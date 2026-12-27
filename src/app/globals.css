@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #f8f8f8;
+  --bg-surface: #eeeeee;
+  --bg-card: #ffffff;
+  --bg-dark: #0a0a0a;
+  --bg-sky-panel: #c6d3df;
+  --bg-sand-panel: #e9e0d2;
+  --bg-accent-tint: #e6f0ea;
+  --ink-primary: #0a0a0a;
+  --ink-muted: #555555;
+  --ink-inverse: #f8f8f8;
+  --accent-primary: #1f6b3a;
+  --border-subtle: #dddddd;
+}
+
+@theme inline {
+  --color-bg-main: var(--bg-main);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-card: var(--bg-card);
+  --color-bg-dark: var(--bg-dark);
+  --color-bg-sky: var(--bg-sky-panel);
+  --color-bg-sand: var(--bg-sand-panel);
+  --color-bg-tint: var(--bg-accent-tint);
+  --color-ink: var(--ink-primary);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-inv: var(--ink-inverse);
+  --color-accent: var(--accent-primary);
+  --color-border-subtle: var(--border-subtle);
+
+  --font-display: var(--font-sora), system-ui, sans-serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-mono: var(--font-martian-mono), ui-monospace, monospace;
+}
+
+html,
+body {
+  background-color: var(--bg-main);
+  color: var(--ink-primary);
+  font-family: var(--font-figtree), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-sora), system-ui, sans-serif;
+}
+
+.font-mono-num {
+  font-family: var(--font-martian-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.session-book-font,
+.session-book-font h1,
+.session-book-font h2,
+.session-book-font h3,
+.session-book-font button,
+.session-book-font input,
+.session-book-font textarea {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), Inter, sans-serif;
+}
+
+.tabular-nums-ios {
+  font-variant-numeric: tabular-nums;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* 3D Flashcard Flip Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}

@@ -1,0 +1,917 @@
+"use client";
+
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Bell,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  Pause,
+  Play,
+  RotateCcw,
+} from "lucide-react";
+import { RollingCounter } from "@/components/RollingCounter";
+import {
+  PartActivityStatus,
+  SessionPartRenderer,
+} from "@/components/session/SessionPartRenderer";
+import { UNIT_PARTS, UnitPartId } from "@/lib/unit-parts-data";
+import {
+  persistSessionLogToStorage,
+  SessionLogEntry,
+  useStudy,
+} from "@/lib/study-store";
+
+const ACTIVE_SESSION_KEY = "tomeband_active_session_v2";
+
+type SessionPhase = "intro" | "active" | "summary";
+type TimerMode = "countup" | "countdown";
+type CountdownPreset = 25 | 45 | 60 | "custom";
+
+interface PersistedSessionState {
+  phase: SessionPhase;
+  timerMode: TimerMode;
+  countdownPreset: CountdownPreset;
+  customMinutes: number;
+  durationMs: number;
+  startedAt: number | null;
+  segmentStartedAt: number | null;
+  accumulatedMs: number;
+  isPaused: boolean;
+  activePartId: UnitPartId;
+  sessionCompletedPartIds: UnitPartId[];
+  savedLog: SessionLogEntry | null;
+}
+
+function getDefaultState(initialPartId: UnitPartId): PersistedSessionState {
+  return {
+    phase: "intro",
+    timerMode: "countup",
+    countdownPreset: 45,
+    customMinutes: 30,
+    durationMs: 45 * 60_000,
+    startedAt: null,
+    segmentStartedAt: null,
+    accumulatedMs: 0,
+    isPaused: false,
+    activePartId: initialPartId,
+    sessionCompletedPartIds: [],
+    savedLog: null,
+  };
+}
+
+function computeElapsedMs(state: PersistedSessionState, now: number): number {
+  if (state.phase === "intro") return 0;
+  const activeDelta =
+    state.segmentStartedAt !== null && !state.isPaused
+      ? Math.max(0, now - state.segmentStartedAt)
+      : 0;
+  return state.accumulatedMs + activeDelta;
+}
+
+function formatClock(ms: number): string {
+  const totalSec = Math.max(0, Math.floor(ms / 1000));
+  const hrs = Math.floor(totalSec / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  if (hrs > 0) {
+    return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+function formatReadableDuration(sec: number): string {
+  const safe = Math.max(0, Math.round(sec));
+  const hrs = Math.floor(safe / 3600);
+  const mins = Math.floor((safe % 3600) / 60);
+  const remSec = safe % 60;
+  if (hrs > 0) return `${hrs}h ${mins}m ${remSec}s`;
+  if (mins > 0) return `${mins}m ${remSec}s`;
+  return `${remSec}s`;
+}
+
+function getLocalDateIso(epochMs: number): string {
+  const d = new Date(epochMs);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+export default function StudySessionPage() {
+  const router = useRouter();
+  const prefersReducedMotion = useReducedMotion();
+  const { metrics, sessionLogs, markPartComplete, saveSessionLog } = useStudy();
+  const activeUnit = metrics.activeUnit;
+  const firstScheduledPart: UnitPartId = metrics.scheduledPartIds[0] ?? "p1";
+
+  const [session, setSession] = useState<PersistedSessionState>(() =>
+    getDefaultState(firstScheduledPart)
+  );
+  const [hydrated, setHydrated] = useState(false);
+  const [now, setNow] = useState<number>(() => Date.now());
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [slideDir, setSlideDir] = useState<1 | -1>(1);
+  const [activityMap, setActivityMap] = useState<Partial<Record<UnitPartId, PartActivityStatus>>>({});
+
+  const tapMotion = prefersReducedMotion ? undefined : { scale: 0.97 };
+
+  const sessionRef = useRef(session);
+  sessionRef.current = session;
+  const unitRef = useRef(activeUnit);
+  unitRef.current = activeUnit;
+  const saveSessionLogRef = useRef(saveSessionLog);
+  saveSessionLogRef.current = saveSessionLog;
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(ACTIVE_SESSION_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as PersistedSessionState;
+        if (parsed && (parsed.phase === "intro" || parsed.phase === "active" || parsed.phase === "summary")) {
+          setSession({
+            ...getDefaultState(firstScheduledPart),
+            ...parsed,
+            sessionCompletedPartIds: Array.isArray(parsed.sessionCompletedPartIds)
+              ? parsed.sessionCompletedPartIds
+              : [],
+          });
+        }
+      }
+    } catch {
+      // ignore storage errors
+    } finally {
+      setNow(Date.now());
+      setHydrated(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(session));
+    } catch {
+      // ignore storage errors
+    }
+  }, [session, hydrated]);
+
+  useEffect(() => {
+    if (session.phase !== "active" || session.isPaused) return;
+    setNow(Date.now());
+    const id = window.setInterval(() => setNow(Date.now()), 250);
+    return () => window.clearInterval(id);
+  }, [session.phase, session.isPaused]);
+
+  useEffect(() => {
+    const sync = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    sync();
+    document.addEventListener("fullscreenchange", sync);
+    document.addEventListener("webkitfullscreenchange", sync);
+    return () => {
+      document.removeEventListener("fullscreenchange", sync);
+      document.removeEventListener("webkitfullscreenchange", sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      const current = sessionRef.current;
+      if (current.phase === "active" && !current.savedLog) {
+        const endedAt = Date.now();
+        const elapsedMs = computeElapsedMs(current, endedAt);
+        const titles = UNIT_PARTS.filter((p) =>
+          current.sessionCompletedPartIds.includes(p.id)
+        ).map((p) => `${p.shortLabel} · ${p.title}`);
+        const logEntry: SessionLogEntry = {
+          id: `sess-${current.startedAt ?? endedAt}`,
+          date: getLocalDateIso(endedAt),
+          startedAt: current.startedAt ?? endedAt,
+          endedAt,
+          durationSec: Math.max(0, Math.round(elapsedMs / 1000)),
+          unitId: unitRef.current.id,
+          unitCode: unitRef.current.code,
+          unitTitle: unitRef.current.title,
+          timerMode: current.timerMode,
+          completedTaskIds: [...current.sessionCompletedPartIds],
+          completedTaskTitles: titles,
+        };
+        persistSessionLogToStorage(logEntry);
+        saveSessionLogRef.current(logEntry);
+        try {
+          localStorage.removeItem(ACTIVE_SESSION_KEY);
+        } catch {
+          // ignore
+        }
+      }
+    };
+  }, []);
+
+  const requestFullscreenNow = useCallback(() => {
+    try {
+      const el = document.documentElement;
+      if (!document.fullscreenElement && typeof el.requestFullscreen === "function") {
+        const res = el.requestFullscreen();
+        if (res && typeof res.catch === "function") res.catch(() => {});
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const exitFullscreenIfActive = useCallback(() => {
+    try {
+      if (document.fullscreenElement && typeof document.exitFullscreen === "function") {
+        const res = document.exitFullscreen();
+        if (res && typeof res.catch === "function") res.catch(() => {});
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const handleStatusChange = useCallback((partId: UnitPartId, status: PartActivityStatus) => {
+    setActivityMap((prev) => {
+      const existing = prev[partId];
+      if (existing && existing.ready === status.ready && existing.hint === status.hint) {
+        return prev;
+      }
+      return { ...prev, [partId]: status };
+    });
+  }, []);
+
+  const activeCountdownMinutes =
+    session.countdownPreset === "custom"
+      ? Math.max(1, Math.min(180, Number(session.customMinutes) || 25))
+      : session.countdownPreset;
+
+  const handleBegin = () => {
+    const startTs = Date.now();
+    requestFullscreenNow();
+    setNow(startTs);
+    setSession((prev) => ({
+      ...prev,
+      phase: "active",
+      durationMs: activeCountdownMinutes * 60_000,
+      startedAt: startTs,
+      segmentStartedAt: startTs,
+      accumulatedMs: 0,
+      isPaused: false,
+      activePartId: firstScheduledPart,
+      sessionCompletedPartIds: [],
+      savedLog: null,
+    }));
+  };
+
+  const handleTogglePause = () => {
+    const ts = Date.now();
+    setNow(ts);
+    setSession((prev) => {
+      if (prev.phase !== "active") return prev;
+      if (prev.isPaused) {
+        return { ...prev, isPaused: false, segmentStartedAt: ts };
+      }
+      return {
+        ...prev,
+        isPaused: true,
+        accumulatedMs: computeElapsedMs(prev, ts),
+        segmentStartedAt: null,
+      };
+    });
+  };
+
+  const handleSelectPart = (nextPartId: UnitPartId) => {
+    const curIdx = UNIT_PARTS.findIndex((p) => p.id === session.activePartId);
+    const nextIdx = UNIT_PARTS.findIndex((p) => p.id === nextPartId);
+    setSlideDir(nextIdx >= curIdx ? 1 : -1);
+    setSession((prev) => ({ ...prev, activePartId: nextPartId }));
+  };
+
+  const handleToggleMarkPartDone = () => {
+    const activeMeta = UNIT_PARTS.find((p) => p.id === session.activePartId);
+    if (!activeMeta) return;
+    const isAlreadyDone = activeUnit.completedParts.includes(activeMeta.id);
+    const status = activityMap[activeMeta.id];
+    if (!isAlreadyDone && !status?.ready) return;
+
+    const nextDone = !isAlreadyDone;
+    markPartComplete(activeUnit.id, activeMeta.id, nextDone);
+
+    setSession((prev) => ({
+      ...prev,
+      sessionCompletedPartIds: nextDone
+        ? prev.sessionCompletedPartIds.includes(activeMeta.id)
+          ? prev.sessionCompletedPartIds
+          : [...prev.sessionCompletedPartIds, activeMeta.id]
+        : prev.sessionCompletedPartIds.filter((id) => id !== activeMeta.id),
+    }));
+  };
+
+  const handleEndSession = () => {
+    const endedAt = Date.now();
+    setNow(endedAt);
+    const current = sessionRef.current;
+    const elapsedMs = computeElapsedMs(current, endedAt);
+    const titles = UNIT_PARTS.filter((p) =>
+      current.sessionCompletedPartIds.includes(p.id)
+    ).map((p) => `${p.shortLabel} · ${p.title}`);
+
+    const logEntry: SessionLogEntry = {
+      id: `sess-${current.startedAt ?? endedAt}`,
+      date: getLocalDateIso(endedAt),
+      startedAt: current.startedAt ?? endedAt,
+      endedAt,
+      durationSec: Math.max(0, Math.round(elapsedMs / 1000)),
+      unitId: activeUnit.id,
+      unitCode: activeUnit.code,
+      unitTitle: activeUnit.title,
+      timerMode: current.timerMode,
+      completedTaskIds: [...current.sessionCompletedPartIds],
+      completedTaskTitles: titles,
+    };
+
+    saveSessionLog(logEntry);
+    exitFullscreenIfActive();
+
+    setSession((prev) => ({
+      ...prev,
+      phase: "summary",
+      accumulatedMs: elapsedMs,
+      segmentStartedAt: null,
+      isPaused: true,
+      savedLog: logEntry,
+    }));
+  };
+
+  const handleReturnToDashboard = () => {
+    exitFullscreenIfActive();
+    try {
+      localStorage.removeItem(ACTIVE_SESSION_KEY);
+    } catch {
+      // ignore
+    }
+    router.push("/dashboard");
+  };
+
+  const handleStartAnother = () => {
+    const fresh = getDefaultState(firstScheduledPart);
+    setSession(fresh);
+    try {
+      localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(fresh));
+    } catch {
+      // ignore
+    }
+  };
+
+  const elapsedMs = computeElapsedMs(session, now);
+  const remainingMs = Math.max(0, session.durationMs - elapsedMs);
+  const countdownFinished =
+    session.phase === "active" &&
+    session.timerMode === "countdown" &&
+    elapsedMs >= session.durationMs;
+
+  const displayClock =
+    session.timerMode === "countdown" ? formatClock(remainingMs) : formatClock(elapsedMs);
+
+  const scheduledParts = useMemo(
+    () => UNIT_PARTS.filter((p) => metrics.scheduledPartIds.includes(p.id)),
+    [metrics.scheduledPartIds]
+  );
+  const otherParts = useMemo(
+    () => UNIT_PARTS.filter((p) => !metrics.scheduledPartIds.includes(p.id)),
+    [metrics.scheduledPartIds]
+  );
+
+  const activePartIdx = UNIT_PARTS.findIndex((p) => p.id === session.activePartId);
+  const activePartMeta = UNIT_PARTS[activePartIdx] ?? UNIT_PARTS[0];
+  const isPartDone = activeUnit.completedParts.includes(activePartMeta.id);
+  const currentActivity = activityMap[activePartMeta.id] ?? { ready: false, hint: "" };
+  const totalScheduledMinutes = scheduledParts.reduce((sum, p) => sum + p.minutes, 0);
+
+  return (
+    <div className="session-book-font min-h-screen bg-[#faf7f2] text-[#1a1917] flex flex-col">
+      <header className="sticky top-0 z-20 bg-[#faf7f2]/92 backdrop-blur-md border-b border-[#e6dfd4]">
+        <div className="mx-auto max-w-[920px] h-[60px] px-5 sm:px-8 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="text-[16px] font-semibold tracking-[-0.02em] text-[#1a1917] shrink-0">
+              {activeUnit.code} · {activeUnit.title}
+            </span>
+            <span className="hidden sm:inline text-[14px] text-[#5c5852] truncate">
+              Week {metrics.currentWeek} of {metrics.totalWeeks} · {metrics.todayName}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            {!isFullscreen && session.phase !== "summary" && (
+              <motion.button
+                type="button"
+                whileTap={tapMotion}
+                onClick={requestFullscreenNow}
+                className="min-h-[36px] px-3 rounded-full bg-[#ede8df] text-[14px] font-medium text-[#1a1917] inline-flex items-center gap-1.5 hover:bg-[#e5dfd4] cursor-pointer transition-colors"
+              >
+                <Maximize2 className="w-3.5 h-3.5 text-[#1f6b3a]" />
+                <span className="hidden sm:inline">Return to full screen</span>
+              </motion.button>
+            )}
+
+            {session.phase === "active" && (
+              <>
+                <div
+                  className={`min-h-[36px] px-3.5 rounded-full text-[15px] font-semibold inline-flex items-center gap-2 ${
+                    countdownFinished
+                      ? "bg-[#f3e6d3] text-[#1a1917]"
+                      : session.isPaused
+                      ? "bg-[#ede8df] text-[#5c5852]"
+                      : "bg-[#e3efe7] text-[#1f6b3a]"
+                  }`}
+                >
+                  <RollingCounter value={displayClock} />
+                  {session.isPaused && <span className="text-[13px] font-medium">Paused</span>}
+                </div>
+
+                <motion.button
+                  type="button"
+                  whileTap={tapMotion}
+                  onClick={handleTogglePause}
+                  className="min-h-[36px] px-3 rounded-full bg-white border border-[#e2dcd2] text-[14px] font-medium text-[#1a1917] inline-flex items-center gap-1.5 hover:border-[#1a1917] cursor-pointer transition-colors"
+                >
+                  {session.isPaused ? (
+                    <>
+                      <Play className="w-3.5 h-3.5 text-[#1f6b3a]" />
+                      <span>Resume</span>
+                    </>
+                  ) : (
+                    <>
+                      <Pause className="w-3.5 h-3.5 text-[#1f6b3a]" />
+                      <span>Pause</span>
+                    </>
+                  )}
+                </motion.button>
+
+                <motion.button
+                  type="button"
+                  whileTap={tapMotion}
+                  onClick={handleEndSession}
+                  className="min-h-[36px] px-3.5 rounded-full bg-[#1a1917] text-[#faf7f2] text-[14px] font-medium hover:opacity-90 cursor-pointer transition-opacity"
+                >
+                  End Session
+                </motion.button>
+              </>
+            )}
+
+            {session.phase === "intro" && (
+              <Link
+                href="/dashboard"
+                onClick={exitFullscreenIfActive}
+                className="min-h-[36px] px-3.5 rounded-full bg-[#ede8df] text-[14px] font-medium text-[#1a1917] inline-flex items-center gap-1.5 hover:bg-[#e5dfd4] transition-colors"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Dashboard</span>
+              </Link>
+            )}
+          </div>
+        </div>
+
+        {session.phase === "active" && (
+          <div className="border-t border-[#ece6dd]">
+            <div className="mx-auto max-w-[920px] px-5 sm:px-8 py-2.5 flex items-center gap-2 overflow-x-auto">
+              <span className="text-[13px] font-medium text-[#1f6b3a] shrink-0 mr-1">Today</span>
+              {scheduledParts.map((part) => {
+                const active = session.activePartId === part.id;
+                const done = activeUnit.completedParts.includes(part.id);
+                return (
+                  <motion.button
+                    key={part.id}
+                    type="button"
+                    whileTap={tapMotion}
+                    onClick={() => handleSelectPart(part.id)}
+                    className={`min-h-[34px] px-3.5 rounded-full text-[14px] font-medium whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                      active
+                        ? "bg-[#1f6b3a] text-white"
+                        : done
+                        ? "bg-[#e3efe7] text-[#1f6b3a]"
+                        : "bg-white border border-[#e2dcd2] text-[#1a1917] hover:border-[#1f6b3a]"
+                    }`}
+                  >
+                    {done && <Check className="w-3.5 h-3.5" />}
+                    <span>
+                      {part.shortLabel} · {part.title}
+                    </span>
+                  </motion.button>
+                );
+              })}
+
+              <span aria-hidden="true" className="h-4 w-px bg-[#ddd6cb] mx-1 shrink-0" />
+              <span className="text-[13px] text-[#5c5852] shrink-0 mr-1">All parts</span>
+
+              {otherParts.map((part) => {
+                const active = session.activePartId === part.id;
+                const done = activeUnit.completedParts.includes(part.id);
+                return (
+                  <motion.button
+                    key={part.id}
+                    type="button"
+                    whileTap={tapMotion}
+                    onClick={() => handleSelectPart(part.id)}
+                    className={`min-h-[34px] px-3 rounded-full text-[14px] font-medium whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                      active
+                        ? "bg-[#1a1917] text-[#faf7f2]"
+                        : done
+                        ? "bg-[#e3efe7] text-[#1f6b3a]"
+                        : "text-[#5c5852] hover:bg-[#ede8df] hover:text-[#1a1917]"
+                    }`}
+                  >
+                    {done && <Check className="w-3.5 h-3.5" />}
+                    <span>
+                      {part.shortLabel} {part.title}
+                    </span>
+                  </motion.button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </header>
+
+      <div className="flex-1 w-full mx-auto max-w-[65ch] px-5 sm:px-6 py-10 sm:py-14">
+        <AnimatePresence mode="wait">
+          {session.phase === "intro" && (
+            <motion.section
+              key="intro"
+              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+              transition={{ duration: 0.2 }}
+              className="grid gap-10"
+            >
+              <header className="grid gap-2.5">
+                <p className="text-[15px] font-medium text-[#1f6b3a]">
+                  Week {metrics.currentWeek} of {metrics.totalWeeks} · {metrics.todayName}
+                </p>
+                <h1 className="text-[34px] sm:text-[38px] font-semibold tracking-[-0.03em] leading-[1.15] text-[#1a1917]">
+                  Unit 0{activeUnit.id}: {activeUnit.title}
+                </h1>
+                <p className="text-[18px] leading-[1.7] text-[#5c5852]">
+                  {scheduledParts.length} parts are scheduled today ({totalScheduledMinutes} minutes). You have completed {activeUnit.partsDone} of 8 parts so far.
+                </p>
+              </header>
+
+              <div className="grid gap-3">
+                <div className="text-[14px] font-medium text-[#5c5852]">Scheduled for today</div>
+                <div className="divide-y divide-[#e6dfd4] border-t border-b border-[#e6dfd4]">
+                  {scheduledParts.map((part) => (
+                    <div
+                      key={part.id}
+                      className="py-4 flex items-baseline justify-between gap-4 text-[18px]"
+                    >
+                      <div className="font-medium text-[#1a1917]">
+                        {part.shortLabel} · {part.title}
+                      </div>
+                      <span className="text-[15px] text-[#5c5852] tabular-nums-ios shrink-0">
+                        {part.minutes} min
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid gap-4">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-[14px] font-medium text-[#5c5852]">Timer</span>
+                  <span className="text-[14px] text-[#5c5852]">Survives page refresh</span>
+                </div>
+
+                <div className="inline-flex bg-[#ede8df] p-1 rounded-xl self-start">
+                  <button
+                    type="button"
+                    onClick={() => setSession((prev) => ({ ...prev, timerMode: "countup" }))}
+                    className={`min-h-[40px] px-5 rounded-lg text-[15px] font-medium cursor-pointer transition-colors ${
+                      session.timerMode === "countup"
+                        ? "bg-white text-[#1a1917] shadow-xs"
+                        : "text-[#5c5852] hover:text-[#1a1917]"
+                    }`}
+                  >
+                    Count up
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSession((prev) => ({
+                        ...prev,
+                        timerMode: "countdown",
+                        durationMs: activeCountdownMinutes * 60_000,
+                      }))
+                    }
+                    className={`min-h-[40px] px-5 rounded-lg text-[15px] font-medium cursor-pointer transition-colors ${
+                      session.timerMode === "countdown"
+                        ? "bg-white text-[#1a1917] shadow-xs"
+                        : "text-[#5c5852] hover:text-[#1a1917]"
+                    }`}
+                  >
+                    Countdown
+                  </button>
+                </div>
+
+                {session.timerMode === "countdown" && (
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    {([25, 45, 60] as const).map((mins) => (
+                      <motion.button
+                        key={mins}
+                        type="button"
+                        whileTap={tapMotion}
+                        onClick={() =>
+                          setSession((prev) => ({
+                            ...prev,
+                            countdownPreset: mins,
+                            durationMs: mins * 60_000,
+                          }))
+                        }
+                        className={`min-h-[40px] px-4 rounded-full text-[15px] font-medium tabular-nums-ios cursor-pointer transition-colors ${
+                          session.countdownPreset === mins
+                            ? "bg-[#1f6b3a] text-white"
+                            : "bg-white border border-[#e2dcd2] text-[#1a1917] hover:border-[#1f6b3a]"
+                        }`}
+                      >
+                        {mins} min
+                      </motion.button>
+                    ))}
+                    <motion.button
+                      type="button"
+                      whileTap={tapMotion}
+                      onClick={() =>
+                        setSession((prev) => ({
+                          ...prev,
+                          countdownPreset: "custom",
+                          durationMs: Math.max(1, prev.customMinutes) * 60_000,
+                        }))
+                      }
+                      className={`min-h-[40px] px-4 rounded-full text-[15px] font-medium cursor-pointer transition-colors ${
+                        session.countdownPreset === "custom"
+                          ? "bg-[#1f6b3a] text-white"
+                          : "bg-white border border-[#e2dcd2] text-[#1a1917] hover:border-[#1f6b3a]"
+                      }`}
+                    >
+                      Custom
+                    </motion.button>
+                    {session.countdownPreset === "custom" && (
+                      <label className="inline-flex items-center gap-2 text-[15px] text-[#5c5852] ml-1">
+                        <input
+                          type="number"
+                          min={1}
+                          max={180}
+                          value={session.customMinutes}
+                          onChange={(e) => {
+                            const val = Math.max(1, Math.min(180, Number(e.target.value) || 1));
+                            setSession((prev) => ({
+                              ...prev,
+                              customMinutes: val,
+                              durationMs: val * 60_000,
+                            }));
+                          }}
+                          aria-label="Custom countdown minutes"
+                          className="w-20 min-h-[40px] px-3 rounded-xl bg-white border border-[#e2dcd2] text-[15px] font-semibold text-[#1a1917] tabular-nums-ios"
+                        />
+                        <span>min</span>
+                      </label>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <div className="pt-2">
+                <motion.button
+                  type="button"
+                  whileTap={tapMotion}
+                  onClick={handleBegin}
+                  className="min-h-[50px] px-8 rounded-full bg-[#1f6b3a] text-white text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+                >
+                  <span>Begin</span>
+                  <ArrowRight className="w-4 h-4" />
+                </motion.button>
+              </div>
+            </motion.section>
+          )}
+
+          {session.phase === "active" && (
+            <motion.section
+              key="active-stage"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className="grid gap-10"
+            >
+              {countdownFinished && (
+                <div
+                  role="status"
+                  className="pl-4 border-l-2 border-[#1f6b3a] py-1 flex flex-wrap items-baseline justify-between gap-2 text-[16px]"
+                >
+                  <div className="flex items-start gap-2">
+                    <Bell className="w-4 h-4 text-[#1f6b3a] mt-1 shrink-0" />
+                    <p className="text-[#1a1917]">
+                      Your {Math.round(session.durationMs / 60_000)}-minute countdown finished. Take a breath or keep going — this session stays open.
+                    </p>
+                  </div>
+                  <span className="text-[14px] text-[#5c5852]">
+                    Total <RollingCounter value={formatClock(elapsedMs)} />
+                  </span>
+                </div>
+              )}
+
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={session.activePartId}
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: slideDir * 18 }
+                  }
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: slideDir * -18 }
+                  }
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <SessionPartRenderer
+                    unitId={activeUnit.id}
+                    partId={session.activePartId}
+                    onStatusChange={handleStatusChange}
+                  />
+                </motion.div>
+              </AnimatePresence>
+
+              <footer className="border-t border-[#e6dfd4] pt-6 grid gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[14px] text-[#5c5852]">
+                  <span>
+                    Part{" "}
+                    <RollingCounter
+                      value={`${activePartIdx + 1}/${UNIT_PARTS.length}`}
+                      className="font-semibold text-[#1a1917]"
+                    />{" "}
+                    · Unit{" "}
+                    <RollingCounter
+                      value={`${activeUnit.partsDone}/8`}
+                      className="font-semibold text-[#1f6b3a]"
+                    />{" "}
+                    done
+                  </span>
+                  <span>{currentActivity.hint}</span>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <motion.button
+                    type="button"
+                    whileTap={tapMotion}
+                    disabled={activePartIdx <= 0}
+                    onClick={() =>
+                      handleSelectPart(UNIT_PARTS[Math.max(0, activePartIdx - 1)].id)
+                    }
+                    className="min-h-[44px] px-4 rounded-full bg-white border border-[#e2dcd2] text-[15px] font-medium text-[#1a1917] inline-flex items-center gap-1 hover:border-[#1a1917] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                    <span>Previous</span>
+                  </motion.button>
+
+                  <div className="flex items-center gap-2.5">
+                    <motion.button
+                      type="button"
+                      whileTap={tapMotion}
+                      disabled={!isPartDone && !currentActivity.ready}
+                      onClick={handleToggleMarkPartDone}
+                      className={`min-h-[44px] px-5 rounded-full text-[15px] font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                        isPartDone
+                          ? "bg-[#e3efe7] text-[#1f6b3a]"
+                          : "bg-[#1f6b3a] text-white hover:opacity-92"
+                      }`}
+                    >
+                      <Check className="w-4 h-4" />
+                      <span>{isPartDone ? "Completed" : "Mark done"}</span>
+                    </motion.button>
+
+                    <motion.button
+                      type="button"
+                      whileTap={tapMotion}
+                      disabled={activePartIdx >= UNIT_PARTS.length - 1}
+                      onClick={() =>
+                        handleSelectPart(
+                          UNIT_PARTS[Math.min(UNIT_PARTS.length - 1, activePartIdx + 1)].id
+                        )
+                      }
+                      className="min-h-[44px] px-4 rounded-full bg-white border border-[#e2dcd2] text-[15px] font-medium text-[#1a1917] inline-flex items-center gap-1 hover:border-[#1a1917] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                    >
+                      <span>Next</span>
+                      <ChevronRight className="w-4 h-4" />
+                    </motion.button>
+                  </div>
+                </div>
+              </footer>
+            </motion.section>
+          )}
+
+          {session.phase === "summary" && (
+            <motion.section
+              key="summary"
+              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+              transition={{ duration: 0.2 }}
+              className="grid gap-10"
+            >
+              <header className="grid gap-2">
+                <p className="text-[15px] font-medium text-[#1f6b3a]">
+                  Session saved · {session.savedLog?.date ?? getLocalDateIso(Date.now())}
+                </p>
+                <h1 className="text-[34px] font-semibold tracking-[-0.03em] text-[#1a1917]">
+                  Session complete
+                </h1>
+                <p className="text-[18px] leading-[1.7] text-[#5c5852]">
+                  {activeUnit.code} {activeUnit.title} ·{" "}
+                  {formatReadableDuration(
+                    session.savedLog?.durationSec ?? Math.round(elapsedMs / 1000)
+                  )}{" "}
+                  studied ({session.timerMode === "countdown" ? "countdown" : "count up"}).
+                </p>
+              </header>
+
+              <div className="grid grid-cols-3 gap-6 border-t border-b border-[#e6dfd4] py-6">
+                <div>
+                  <div className="text-[14px] text-[#5c5852]">Duration</div>
+                  <div className="text-[24px] sm:text-[26px] font-semibold text-[#1a1917] mt-1 tabular-nums-ios">
+                    {formatReadableDuration(
+                      session.savedLog?.durationSec ?? Math.round(elapsedMs / 1000)
+                    )}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[14px] text-[#5c5852]">Unit parts</div>
+                  <div className="text-[24px] sm:text-[26px] font-semibold text-[#1f6b3a] mt-1">
+                    <RollingCounter value={`${activeUnit.partsDone}/8`} />
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[14px] text-[#5c5852]">Saved sessions</div>
+                  <div className="text-[24px] sm:text-[26px] font-semibold text-[#1a1917] mt-1">
+                    <RollingCounter value={`${Math.max(1, sessionLogs.length)}`} />
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid gap-3">
+                <div className="text-[14px] font-medium text-[#5c5852]">Completed in this session</div>
+                {session.sessionCompletedPartIds.length > 0 ? (
+                  <ul className="divide-y divide-[#e6dfd4] border-t border-b border-[#e6dfd4]">
+                    {UNIT_PARTS.filter((p) => session.sessionCompletedPartIds.includes(p.id)).map(
+                      (part) => (
+                        <li
+                          key={part.id}
+                          className="py-3.5 flex items-center justify-between text-[17px]"
+                        >
+                          <span className="inline-flex items-center gap-2 font-medium text-[#1a1917]">
+                            <Check className="w-4 h-4 text-[#1f6b3a]" />
+                            {part.shortLabel} · {part.title}
+                          </span>
+                          <span className="text-[14px] text-[#1f6b3a]">Completed</span>
+                        </li>
+                      )
+                    )}
+                  </ul>
+                ) : (
+                  <p className="text-[17px] text-[#5c5852]">
+                    No new parts were marked complete in this session. Your study time and drafts were saved.
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <motion.button
+                  type="button"
+                  whileTap={tapMotion}
+                  onClick={handleStartAnother}
+                  className="min-h-[46px] px-5 rounded-full bg-white border border-[#e2dcd2] text-[15px] font-medium text-[#1a1917] inline-flex items-center gap-2 hover:border-[#1a1917] cursor-pointer transition-colors"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                  <span>Start another session</span>
+                </motion.button>
+
+                <motion.button
+                  type="button"
+                  whileTap={tapMotion}
+                  onClick={handleReturnToDashboard}
+                  className="min-h-[46px] px-6 rounded-full bg-[#1f6b3a] text-white text-[15px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+                >
+                  <span>Return to Dashboard</span>
+                  <ArrowRight className="w-4 h-4" />
+                </motion.button>
+              </div>
+            </motion.section>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
