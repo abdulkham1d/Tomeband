@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --bg-main: #f8f8f8;
-  --bg-surface: #eeeeee;
+  --bg-main: #faf7f2;
+  --bg-surface: #ede8df;
   --bg-card: #ffffff;
-  --bg-dark: #0a0a0a;
-  --bg-sky-panel: #c6d3df;
-  --bg-sand-panel: #e9e0d2;
-  --bg-accent-tint: #e6f0ea;
-  --ink-primary: #0a0a0a;
-  --ink-muted: #555555;
-  --ink-inverse: #f8f8f8;
+  --bg-dark: #1a1917;
+  --bg-sky-panel: #dde6ee;
+  --bg-sand-panel: #f2ebe0;
+  --bg-accent-tint: #e3efe7;
+  --ink-primary: #1a1917;
+  --ink-muted: #5c5852;
+  --ink-inverse: #faf7f2;
   --accent-primary: #1f6b3a;
-  --border-subtle: #dddddd;
+  --border-subtle: #e6dfd4;
 }
 
 @theme inline {
@@ -29,18 +29,18 @@
   --color-accent: var(--accent-primary);
   --color-border-subtle: var(--border-subtle);
 
-  --font-display: var(--font-sora), system-ui, sans-serif;
-  --font-sans: var(--font-figtree), system-ui, sans-serif;
-  --font-mono: var(--font-martian-mono), ui-monospace, monospace;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), Inter, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), Inter, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html,
 body {
   background-color: var(--bg-main);
   color: var(--ink-primary);
-  font-family: var(--font-figtree), system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), Inter, sans-serif;
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -48,26 +48,19 @@ body {
 h1,
 h2,
 h3,
-.font-display {
-  font-family: var(--font-sora), system-ui, sans-serif;
-}
-
-.font-mono-num {
-  font-family: var(--font-martian-mono), ui-monospace, monospace;
-  font-variant-numeric: tabular-nums;
-}
-
-.session-book-font,
-.session-book-font h1,
-.session-book-font h2,
-.session-book-font h3,
-.session-book-font button,
-.session-book-font input,
-.session-book-font textarea {
+.font-display,
+button,
+input,
+textarea {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), Inter, sans-serif;
 }
 
-.tabular-nums-ios {
+.session-book-font {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), Inter, sans-serif;
+}
+
+.tabular-nums-ios,
+.font-mono-num {
   font-variant-numeric: tabular-nums;
 }
 

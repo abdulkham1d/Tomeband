@@ -15,6 +15,8 @@ export default function ReviewPage() {
   const [flipped, setFlipped] = useState(false);
   const [sessionReviewed, setSessionReviewed] = useState(0);
 
+  const tapMotion = prefersReducedMotion ? undefined : { scale: 0.97 };
+
   const vocabById = useMemo(
     () => new Map(UNIT_1_VOCAB.map((v) => [v.id, v])),
     []
@@ -41,7 +43,6 @@ export default function ReviewPage() {
       if (practiceAllStudied) {
         setIndex((i) => i + 1);
       } else {
-        // Due deck shrinks automatically as cards get rescheduled into the future
         setIndex(0);
       }
     },
@@ -63,193 +64,201 @@ export default function ReviewPage() {
   }, [flipped, current, done, rate]);
 
   return (
-    <div className="session-book-font min-h-[calc(100vh-56px)] bg-[#faf7f2] text-[#1a1917] px-5 sm:px-8 py-10 sm:py-14">
-      <div className="mx-auto max-w-[65ch] grid gap-8">
-        <header className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#e6dfd4] pb-5">
-          <div>
-            <h1 className="text-[30px] sm:text-[34px] font-semibold tracking-[-0.03em]">
-              Review Cards
-            </h1>
-            <p className="text-[16px] text-[#5c5852] mt-1 tabular-nums-ios">
-              {metrics.dueCardsToday} cards due · {metrics.reviewedToday} reviewed today
-            </p>
-          </div>
+    <motion.div
+      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.22 }}
+      className="mx-auto max-w-[65ch] px-5 sm:px-6 py-10 sm:py-16 grid gap-10"
+    >
+      <header className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
+        <div className="grid gap-1">
+          <h1 className="text-[36px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.12]">
+            Review
+          </h1>
+          <p className="text-[17px] text-[var(--ink-muted)] tabular-nums-ios">
+            {metrics.dueCardsToday} review card{metrics.dueCardsToday === 1 ? "" : "s"} due · {metrics.reviewedToday} done today
+          </p>
+        </div>
 
-          {studiedIds.length > 0 && metrics.dueCardsToday === 0 && !practiceAllStudied && (
-            <button
+        {studiedIds.length > 0 && metrics.dueCardsToday === 0 && !practiceAllStudied && (
+          <motion.button
+            type="button"
+            whileTap={tapMotion}
+            onClick={() => {
+              setPracticeAllStudied(true);
+              setIndex(0);
+              setFlipped(false);
+            }}
+            className="min-h-[40px] px-4 rounded-full bg-[var(--bg-surface)] text-[15px] font-medium text-[var(--ink-primary)] cursor-pointer"
+          >
+            Practice {studiedIds.length} studied word{studiedIds.length === 1 ? "" : "s"}
+          </motion.button>
+        )}
+      </header>
+
+      {deck.length === 0 ? (
+        <div className="grid gap-6">
+          <h2 className="text-[24px] font-semibold tracking-[-0.02em]">
+            {studiedIds.length === 0 ? "No cards due yet" : "You are all caught up"}
+          </h2>
+          <p className="text-[18px] leading-[1.7] text-[var(--ink-muted)]">
+            {studiedIds.length === 0
+              ? "Study words in Unit 01 or grade a drill and they will appear here when it is time to review them."
+              : "Every card you studied is scheduled for later. Come back when new cards are due."}
+          </p>
+          <div>
+            <Link
+              href="/units/1"
+              className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-[var(--ink-inverse)] text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 transition-opacity"
+            >
+              <span>Study Unit 01</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      ) : done ? (
+        <div className="grid gap-6">
+          <CheckCircle2 className="w-8 h-8 text-[var(--accent-primary)]" />
+          <h2 className="text-[26px] font-semibold tracking-[-0.02em]">
+            Review finished
+          </h2>
+          <p className="text-[18px] leading-[1.7] text-[var(--ink-muted)] tabular-nums-ios">
+            You reviewed {sessionReviewed} card{sessionReviewed === 1 ? "" : "s"}.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <motion.button
               type="button"
+              whileTap={tapMotion}
               onClick={() => {
-                setPracticeAllStudied(true);
                 setIndex(0);
                 setFlipped(false);
+                setSessionReviewed(0);
               }}
-              className="min-h-[40px] px-4 rounded-full bg-[#ede8df] text-[14px] font-medium text-[#1a1917] hover:bg-[#e4ded3] cursor-pointer"
+              className="min-h-[46px] px-5 rounded-full bg-white border border-[var(--border-subtle)] text-[16px] font-medium inline-flex items-center gap-2 cursor-pointer"
             >
-              Practice {studiedIds.length} studied word{studiedIds.length === 1 ? "" : "s"}
-            </button>
-          )}
-        </header>
-
-        {deck.length === 0 ? (
-          <div className="py-6 grid gap-5">
-            <h2 className="text-[24px] font-semibold tracking-[-0.02em]">
-              {studiedIds.length === 0 ? "No review cards yet" : "You are caught up for now"}
-            </h2>
-            <p className="text-[18px] leading-[1.7] text-[#5c5852]">
-              {studiedIds.length === 0
-                ? "Rate words in Unit 01 or grade a drill to add cards to your review queue."
-                : `You have reviewed ${metrics.reviewedToday} card${metrics.reviewedToday === 1 ? "" : "s"} today and have 0 cards due right now.`}
-            </p>
-            <div>
-              <Link
-                href="/units/1"
-                className="min-h-[48px] px-6 rounded-full bg-[#1f6b3a] text-white text-[15px] font-semibold inline-flex items-center gap-2 hover:opacity-92 transition-opacity"
-              >
-                <span>Study Unit 01 words</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+              <RotateCcw className="w-4 h-4" /> Practice again
+            </motion.button>
+            <Link
+              href="/dashboard"
+              className="min-h-[46px] px-6 rounded-full bg-[var(--accent-primary)] text-white text-[16px] font-semibold inline-flex items-center gap-2"
+            >
+              Back to Today <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
-        ) : done ? (
-          <div className="py-6 grid gap-5">
-            <CheckCircle2 className="w-8 h-8 text-[#1f6b3a]" />
-            <h2 className="text-[26px] font-semibold tracking-[-0.02em]">
-              Review complete
-            </h2>
-            <p className="text-[18px] leading-[1.7] text-[#5c5852] tabular-nums-ios">
-              You reviewed {sessionReviewed} card{sessionReviewed === 1 ? "" : "s"} in this session.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setIndex(0);
-                  setFlipped(false);
-                  setSessionReviewed(0);
-                }}
-                className="min-h-[44px] px-5 rounded-full bg-white border border-[#e2dcd2] text-[15px] font-medium inline-flex items-center gap-2 cursor-pointer"
-              >
-                <RotateCcw className="w-4 h-4" /> Review again
-              </button>
-              <Link
-                href="/dashboard"
-                className="min-h-[44px] px-6 rounded-full bg-[#1f6b3a] text-white text-[15px] font-semibold inline-flex items-center gap-2"
-              >
-                Back to Dashboard <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+        </div>
+      ) : current ? (
+        <div className="grid gap-6">
+          <div className="flex items-center justify-between text-[16px] text-[var(--ink-muted)] tabular-nums-ios">
+            <span>
+              Card {index + 1} of {deck.length}
+            </span>
+            <span className="hidden sm:inline">Space to flip · 1–4 to answer</span>
           </div>
-        ) : current ? (
-          <div className="grid gap-6">
-            <div className="flex items-center justify-between text-[15px] text-[#5c5852] tabular-nums-ios">
-              <span>
-                Card {index + 1} of {deck.length}
-              </span>
-              <span>Space to flip · 1–4 to answer</span>
-            </div>
 
-            <div className="perspective-1000">
-              <div
-                role="button"
-                tabIndex={0}
-                onClick={() => setFlipped((f) => !f)}
-                onKeyDown={(e) => {
-                  if (e.key === " " || e.key === "Enter") {
-                    e.preventDefault();
-                    setFlipped((f) => !f);
-                  }
-                }}
-                className="cursor-pointer outline-none"
+          <div className="perspective-1000">
+            <div
+              role="button"
+              tabIndex={0}
+              onClick={() => setFlipped((f) => !f)}
+              onKeyDown={(e) => {
+                if (e.key === " " || e.key === "Enter") {
+                  e.preventDefault();
+                  setFlipped((f) => !f);
+                }
+              }}
+              className="cursor-pointer outline-none"
+            >
+              <motion.div
+                animate={{ rotateY: flipped && !prefersReducedMotion ? 180 : 0 }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0.01 }
+                    : { type: "spring", stiffness: 260, damping: 24 }
+                }
+                className="relative min-h-[340px] preserve-3d"
               >
-                <motion.div
-                  animate={{ rotateY: flipped && !prefersReducedMotion ? 180 : 0 }}
-                  transition={
-                    prefersReducedMotion
-                      ? { duration: 0.01 }
-                      : { type: "spring", stiffness: 260, damping: 24 }
-                  }
-                  className="relative min-h-[340px] preserve-3d"
-                >
-                  <div
-                    className={`absolute inset-0 backface-hidden rounded-3xl bg-white px-8 py-10 shadow-[0_2px_24px_rgba(26,25,23,0.06)] border border-[#ebe5dc] flex flex-col justify-between text-center ${
-                      flipped && prefersReducedMotion ? "opacity-0 pointer-events-none" : ""
-                    }`}
-                  >
-                    <div className="text-[15px] text-[#5c5852]">{current.pos}</div>
-                    <div className="grid gap-3">
-                      <h2 className="text-[36px] sm:text-[42px] font-semibold tracking-[-0.03em]">
-                        {current.word}
-                      </h2>
-                      <p className="text-[17px] leading-[1.65] text-[#5c5852]">
-                        &ldquo;{current.example.replace(new RegExp(current.word, "gi"), "________")}&rdquo;
-                      </p>
-                    </div>
-                    <div className="text-[15px] text-[#1f6b3a] font-medium">Tap to reveal answer</div>
-                  </div>
-
-                  <div
-                    className={`absolute inset-0 backface-hidden rounded-3xl bg-white px-8 py-8 shadow-[0_2px_24px_rgba(26,25,23,0.06)] border border-[#ebe5dc] flex flex-col justify-between gap-4 ${
-                      prefersReducedMotion
-                        ? flipped
-                          ? "opacity-100"
-                          : "opacity-0 pointer-events-none"
-                        : "rotate-y-180"
-                    }`}
-                  >
-                    <div className="grid gap-3">
-                      <div className="flex items-baseline justify-between gap-3">
-                        <h3 className="text-[24px] font-semibold">{current.word}</h3>
-                        <span className="text-[15px] text-[#1f6b3a] font-medium">
-                          {current.collocation}
-                        </span>
-                      </div>
-                      <p className="text-[19px] leading-[1.65]">{current.definition}</p>
-                      <p className="text-[17px] leading-[1.65] text-[#5c5852] italic">
-                        &ldquo;{current.example}&rdquo;
-                      </p>
-                    </div>
-                    <p className="text-[15px] leading-[1.6] text-[#5c5852] border-t border-[#ece6dd] pt-3">
-                      <strong className="text-[#1f6b3a]">Note:</strong> {current.warning}
-                    </p>
-                  </div>
-                </motion.div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              {(
-                [
-                  [1, "Again", "10m"],
-                  [2, "Hard", "1d"],
-                  [3, "Good", "6d"],
-                  [4, "Easy", "14d"],
-                ] as const
-              ).map(([q, label, interval]) => (
-                <button
-                  key={label}
-                  type="button"
-                  disabled={!flipped}
-                  onClick={() => rate(q)}
-                  className={`min-h-[54px] rounded-2xl border px-3 py-2 flex flex-col items-center justify-center cursor-pointer transition-opacity disabled:opacity-40 ${
-                    label === "Good"
-                      ? "bg-[#1f6b3a] text-white border-[#1f6b3a]"
-                      : "bg-white text-[#1a1917] border-[#e2dcd2] hover:border-[#1f6b3a]"
+                <div
+                  className={`absolute inset-0 backface-hidden rounded-3xl bg-white px-8 py-10 shadow-[0_2px_24px_rgba(26,25,23,0.06)] border border-[#ebe5dc] flex flex-col justify-between text-center ${
+                    flipped && prefersReducedMotion ? "opacity-0 pointer-events-none" : ""
                   }`}
                 >
-                  <span className="text-[15px] font-semibold">{label}</span>
-                  <span
-                    className={`text-[13px] tabular-nums-ios ${
-                      label === "Good" ? "text-white/85" : "text-[#5c5852]"
-                    }`}
-                  >
-                    {interval}
-                  </span>
-                </button>
-              ))}
+                  <div className="text-[16px] text-[var(--ink-muted)]">{current.pos}</div>
+                  <div className="grid gap-3">
+                    <h2 className="text-[36px] sm:text-[42px] font-semibold tracking-[-0.03em]">
+                      {current.word}
+                    </h2>
+                    <p className="text-[17px] leading-[1.7] text-[var(--ink-muted)]">
+                      &ldquo;{current.example.replace(new RegExp(current.word, "gi"), "________")}&rdquo;
+                    </p>
+                  </div>
+                  <div className="text-[16px] text-[var(--accent-primary)] font-medium">
+                    Tap to reveal answer
+                  </div>
+                </div>
+
+                <div
+                  className={`absolute inset-0 backface-hidden rounded-3xl bg-white px-8 py-8 shadow-[0_2px_24px_rgba(26,25,23,0.06)] border border-[#ebe5dc] flex flex-col justify-between gap-4 ${
+                    prefersReducedMotion
+                      ? flipped
+                        ? "opacity-100"
+                        : "opacity-0 pointer-events-none"
+                      : "rotate-y-180"
+                  }`}
+                >
+                  <div className="grid gap-3">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <h3 className="text-[24px] font-semibold">{current.word}</h3>
+                      <span className="text-[16px] text-[var(--accent-primary)] font-medium">
+                        {current.collocation}
+                      </span>
+                    </div>
+                    <p className="text-[19px] leading-[1.7]">{current.definition}</p>
+                    <p className="text-[17px] leading-[1.7] text-[var(--ink-muted)] italic">
+                      &ldquo;{current.example}&rdquo;
+                    </p>
+                  </div>
+                  <p className="text-[16px] leading-[1.6] text-[var(--ink-muted)] border-t border-[var(--border-subtle)] pt-3">
+                    <strong className="text-[var(--accent-primary)]">Note:</strong> {current.warning}
+                  </p>
+                </div>
+              </motion.div>
             </div>
           </div>
-        ) : null}
-      </div>
-    </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            {(
+              [
+                [1, "Again", "10m"],
+                [2, "Hard", "1d"],
+                [3, "Good", "6d"],
+                [4, "Easy", "14d"],
+              ] as const
+            ).map(([q, label, interval]) => (
+              <motion.button
+                key={label}
+                type="button"
+                whileTap={tapMotion}
+                disabled={!flipped}
+                onClick={() => rate(q)}
+                className={`min-h-[56px] rounded-2xl border px-3 py-2 flex flex-col items-center justify-center cursor-pointer transition-opacity disabled:opacity-40 ${
+                  label === "Good"
+                    ? "bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]"
+                    : "bg-white text-[var(--ink-primary)] border-[var(--border-subtle)] hover:border-[var(--accent-primary)]"
+                }`}
+              >
+                <span className="text-[16px] font-semibold">{label}</span>
+                <span
+                  className={`text-[14px] tabular-nums-ios ${
+                    label === "Good" ? "text-white/85" : "text-[var(--ink-muted)]"
+                  }`}
+                >
+                  {interval}
+                </span>
+              </motion.button>
+            ))}
+          </div>
+        </div>
+      ) : null}
+    </motion.div>
   );
 }

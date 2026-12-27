@@ -13,7 +13,7 @@ export const UNIT_PARTS: UnitPartMeta[] = [
   { id: "p2", shortLabel: "P2", title: "Reading & Summary", minutes: 15 },
   { id: "p3", shortLabel: "P3", title: "Model Essay", minutes: 10 },
   { id: "p4", shortLabel: "P4", title: "Breakdown", minutes: 8 },
-  { id: "p5", shortLabel: "P5", title: "Vocab Matrix", minutes: 10 },
+  { id: "p5", shortLabel: "P5", title: "Word Upgrades", minutes: 10 },
   { id: "p6", shortLabel: "P6", title: "Essay Studio", minutes: 35 },
   { id: "p7", shortLabel: "P7", title: "4 Drills", minutes: 20, dashboardTaskId: "t2" },
   { id: "p8", shortLabel: "P8", title: "Speaking", minutes: 15, dashboardTaskId: "t3" },
