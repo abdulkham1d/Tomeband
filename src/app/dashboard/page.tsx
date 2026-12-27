@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
@@ -11,9 +11,15 @@ import { useStudy } from "@/lib/study-store";
 export default function TodayPage() {
   const router = useRouter();
   const prefersReducedMotion = useReducedMotion();
-  const { metrics } = useStudy();
+  const { hydrated, config, metrics } = useStudy();
   const activeUnit = metrics.activeUnit;
   const tapMotion = prefersReducedMotion ? undefined : { scale: 0.97 };
+
+  useEffect(() => {
+    if (hydrated && !config.onboardingCompleted) {
+      router.replace("/onboarding");
+    }
+  }, [hydrated, config.onboardingCompleted, router]);
 
   const handleStartSession = () => {
     try {
@@ -43,6 +49,10 @@ export default function TodayPage() {
     router.push("/session");
   };
 
+  if (!hydrated || !config.onboardingCompleted) {
+    return null;
+  }
+
   return (
     <motion.div
       initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
@@ -54,14 +64,15 @@ export default function TodayPage() {
       <header className="grid gap-3">
         <p className="text-[16px] text-[var(--accent-primary)] font-medium">
           {metrics.todayName} · {activeUnit.code} {activeUnit.title}
+          {config.weakestSkill ? ` · Focus: ${config.weakestSkill}` : ""}
         </p>
         <h1 className="text-[36px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.12]">
-          Today
+          {config.name ? `Today, ${config.name}` : "Today"}
         </h1>
         <p className="text-[17px] leading-[1.65] text-[var(--ink-muted)] tabular-nums-ios">
           Week {metrics.currentWeek} of {metrics.totalWeeks} ·{" "}
           <RollingCounter
-            value={`${metrics.weeklyUnitsDoneFormatted}/${metrics.weeklyTargetUnits}.0`}
+            value={`${metrics.weeklyUnitsDoneFormatted}/${metrics.weeklyTargetUnitsFormatted}`}
             className="font-semibold text-[var(--ink-primary)]"
           />{" "}
           units this week ·{" "}
@@ -69,17 +80,25 @@ export default function TodayPage() {
             {metrics.dueCardsToday} review card{metrics.dueCardsToday === 1 ? "" : "s"} due
           </Link>
         </p>
+        {!metrics.plan.all30Fit && (
+          <p className="text-[15px] text-[#8a4f0e]">
+            Note: About {metrics.plan.unitsThatFit} of 30 units fit before {config.examDate}.{" "}
+            <Link href="/account" className="underline font-medium">
+              Adjust in Profile
+            </Link>
+          </p>
+        )}
       </header>
 
-      {/* Today's Tasks — Clean Hairline List */}
+      {/* Today's Tasks — Exact Daily Study Time */}
       <section aria-label="Today's tasks" className="grid gap-3">
-        <h2 className="text-[16px] font-medium text-[var(--ink-muted)]">Today&apos;s plan</h2>
+        <div className="flex items-baseline justify-between text-[16px] text-[var(--ink-muted)]">
+          <h2 className="font-medium">Today&apos;s plan</h2>
+          <span className="tabular-nums-ios">{metrics.dailyStudyMinutes} min total</span>
+        </div>
         <div className="divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
           {metrics.todayTasks.map((task) => (
-            <div
-              key={task.id}
-              className="py-4 flex items-center justify-between gap-4"
-            >
+            <div key={task.id} className="py-4 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3.5 min-w-0">
                 <span
                   aria-hidden="true"
@@ -93,7 +112,9 @@ export default function TodayPage() {
                 </span>
                 <span
                   className={`text-[18px] leading-[1.5] ${
-                    task.done ? "line-through text-[var(--ink-muted)]" : "font-medium text-[var(--ink-primary)]"
+                    task.done
+                      ? "line-through text-[var(--ink-muted)]"
+                      : "font-medium text-[var(--ink-primary)]"
                   }`}
                 >
                   {task.title}

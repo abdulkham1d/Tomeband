@@ -2,6 +2,15 @@ import { ALL_30_UNITS_META, UNIT_1_VOCAB, UnitMetadata } from "./units-data";
 import { UNIT_PARTS, UnitPartId } from "./unit-parts-data";
 import { DailyStudyRow, WeakWordRow } from "./analytics-data";
 
+export type CurrentLevelOption =
+  | "Band 5.0 or below"
+  | "Band 5.5"
+  | "Band 6.0"
+  | "Band 6.5"
+  | "Band 7.0+";
+
+export type WeakestSkillOption = "Vocabulary" | "Reading" | "Writing" | "Speaking";
+
 export interface DrillAnswersState {
   exA: Record<string, string>;
   exB: Record<string, string>;
@@ -69,16 +78,30 @@ export interface StudyTaskItem {
   done: boolean;
 }
 
+export interface PlanFeasibility {
+  minutesPerUnit: number;
+  weeklyMinutes: number;
+  studyDaysBeforeExam: number;
+  totalHoursBeforeExam: number;
+  unitsPerWeekExact: number;
+  unitsThatFit: number;
+  all30Fit: boolean;
+  weeksNeededFor30: number;
+  honestSummary: string;
+  warningMessage: string | null;
+}
+
 export interface DerivedStudyMetrics {
   currentWeek: number;
   totalWeeks: number;
-  todayIndex: number; // 0=Mon..6=Sun (real local day of week)
+  todayIndex: number; // 0=Mon..6=Sun
   todayName: string;
   todayDateIso: string;
   streakDays: number;
   examDate: string;
   daysToExam: number;
-  // Units & Words (all derived from real user actions)
+  plan: PlanFeasibility;
+  // Units & Words
   units: UnitComputedRecord[];
   activeUnit: UnitComputedRecord;
   nextUnit: UnitComputedRecord;
@@ -91,22 +114,25 @@ export interface DerivedStudyMetrics {
   weeklyUnitsDone: number;
   weeklyUnitsDoneFormatted: string;
   weeklyTargetUnits: number;
+  weeklyTargetUnitsFormatted: string;
   weeklyProgressPct: number;
-  // Review Cards (derived strictly from real word reviews)
+  // Review Cards
   reviewedToday: number;
   dueCardsToday: number;
   dueWordIds: string[];
-  // Scores & Study Time (derived strictly from real drills & sessions)
+  // Scores & Study Time
   drillAvg: number | null;
   totalStudySeconds: number;
   totalStudyHoursFormatted: string;
   dailyStudyRows: DailyStudyRow[];
   weakWords: WeakWordRow[];
-  // Today's dynamically scheduled parts for active unit (minutes always sum to daily study time)
+  // Today's dynamically scheduled parts matching daily study minutes
   dailyStudyMinutes: number;
   scheduledPartIds: UnitPartId[];
   todayTasks: StudyTaskItem[];
 }
+
+export const MINUTES_PER_UNIT = 120; // ~2 hours across all 8 steps of a unit
 
 export function getLocalDateIso(date: Date = new Date()): string {
   const y = date.getFullYear();
@@ -142,12 +168,53 @@ export function computeDaysToExam(examDateIso: string, now: Date = new Date()): 
   return Math.max(0, Math.round((targetUtc - todayUtc) / 86_400_000));
 }
 
+export function calculateStudyPlan(
+  examDate: string,
+  daysPerWeek: number,
+  minutesPerDay: number,
+  totalUnits: number = 30,
+  now: Date = new Date()
+): PlanFeasibility {
+  const safeDays = Math.max(1, Math.min(7, daysPerWeek));
+  const safeMinutes = Math.max(10, minutesPerDay);
+  const daysToExam = computeDaysToExam(examDate, now);
+  const weeksToExam = daysToExam / 7;
+  const studyDaysBeforeExam = Math.floor(weeksToExam * safeDays);
+  const weeklyMinutes = safeDays * safeMinutes;
+  const totalMinutesBeforeExam = studyDaysBeforeExam * safeMinutes;
+  const totalHoursBeforeExam = Number((totalMinutesBeforeExam / 60).toFixed(1));
+  const unitsPerWeekExact = Number((weeklyMinutes / MINUTES_PER_UNIT).toFixed(1));
+  const unitsThatFit = Math.min(totalUnits, Math.floor(totalMinutesBeforeExam / MINUTES_PER_UNIT));
+  const all30Fit = unitsThatFit >= totalUnits;
+  const weeksNeededFor30 = Math.max(1, Math.ceil((totalUnits * MINUTES_PER_UNIT) / weeklyMinutes));
+
+  const honestSummary = all30Fit
+    ? `All ${totalUnits} units fit before your exam — about ${weeksNeededFor30} weeks at ${safeDays} days × ${safeMinutes} min/day (${unitsPerWeekExact} units/week).`
+    : `At ${safeDays} days × ${safeMinutes} min/day before ${examDate}, you have about ${totalHoursBeforeExam} hours (${unitsThatFit} of ${totalUnits} units fit).`;
+
+  const warningMessage = all30Fit
+    ? null
+    : `All ${totalUnits} units will not fit before ${examDate} at ${safeDays} days × ${safeMinutes} min/day. You have time for about ${unitsThatFit} unit${unitsThatFit === 1 ? "" : "s"} (~${totalHoursBeforeExam}h total). Add more daily time, choose a later exam date, or focus on your highest-priority topics.`;
+
+  return {
+    minutesPerUnit: MINUTES_PER_UNIT,
+    weeklyMinutes,
+    studyDaysBeforeExam,
+    totalHoursBeforeExam,
+    unitsPerWeekExact,
+    unitsThatFit,
+    all30Fit,
+    weeksNeededFor30,
+    honestSummary,
+    warningMessage,
+  };
+}
+
 function computeStreakDays(activityDates: string[], now: Date): number {
   if (activityDates.length === 0) return 0;
   const dateSet = new Set(activityDates);
   const cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-  // If no activity yet today, check if streak is alive through yesterday
   if (!dateSet.has(getLocalDateIso(cursor))) {
     cursor.setDate(cursor.getDate() - 1);
     if (!dateSet.has(getLocalDateIso(cursor))) {
@@ -177,8 +244,8 @@ const WEEKDAY_SHORT = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 export function deriveStudyMetrics(
   input: {
     examDate: string;
-    unitsPerWeek: 1 | 2;
-    hoursPerDay: number;
+    daysPerWeek: number;
+    minutesPerDay: number;
     unitsProgress: Record<number, UnitProgressState>;
     wordReviews: Record<string, WordReviewRecord>;
     sessionLogs: SessionLogEntry[];
@@ -188,12 +255,17 @@ export function deriveStudyMetrics(
 ): DerivedStudyMetrics {
   const nowMs = now.getTime();
   const todayDateIso = getLocalDateIso(now);
-  // JS getDay(): 0=Sun..6=Sat -> convert to 0=Mon..6=Sun
   const todayIndex = (now.getDay() + 6) % 7;
   const todayName = WEEKDAY_NAMES[todayIndex];
 
   const totalUnits = ALL_30_UNITS_META.length;
-  const totalWeeks = Math.ceil(totalUnits / input.unitsPerWeek);
+  const dailyStudyMinutes = Math.max(10, Math.round(input.minutesPerDay));
+  const hoursPerDay = dailyStudyMinutes / 60;
+  const plan = calculateStudyPlan(input.examDate, input.daysPerWeek, dailyStudyMinutes, totalUnits, now);
+
+  const weeklyTargetUnits = Math.max(0.5, plan.unitsPerWeekExact);
+  const weeklyTargetUnitsFormatted = weeklyTargetUnits.toFixed(1);
+  const totalWeeks = plan.weeksNeededFor30;
 
   // Build real computed unit records
   const units: UnitComputedRecord[] = [];
@@ -231,24 +303,19 @@ export function deriveStudyMetrics(
   }
 
   const completedUnits = units.filter((u) => u.partsDone >= 8).length;
-  const currentWeek = Math.min(totalWeeks, Math.floor(completedUnits / input.unitsPerWeek) + 1);
-  const weekStartIdx = (currentWeek - 1) * input.unitsPerWeek;
-  const weekUnits = units.slice(weekStartIdx, weekStartIdx + input.unitsPerWeek);
-
+  const currentWeek = Math.min(totalWeeks, Math.floor(completedUnits / Math.max(1, weeklyTargetUnits)) + 1);
   const activeUnit = units.find((u) => u.hasFullContent && u.partsDone < 8) ?? units[0];
   const nextUnit = units[Math.min(units.length - 1, activeUnit.id)] ?? units[1];
 
-  const weeklyUnitsDone = weekUnits.reduce((sum, u) => sum + u.partsDone / 8, 0);
+  const weeklyUnitsDone = units.reduce((sum, u) => sum + u.partsDone / 8, 0);
   const weeklyUnitsDoneFormatted = weeklyUnitsDone.toFixed(1);
-  const weeklyTargetUnits = input.unitsPerWeek;
-  const weeklyProgressPct = Math.round((weeklyUnitsDone / weeklyTargetUnits) * 100);
+  const weeklyProgressPct = Math.min(100, Math.round((weeklyUnitsDone / weeklyTargetUnits) * 100));
 
   const masteredWords = units.reduce((sum, u) => sum + u.wordsMastered, 0);
   const totalBookWords = units.reduce((sum, u) => sum + u.totalWords, 0);
   const masteredWordsPct =
     totalBookWords > 0 ? ((masteredWords / totalBookWords) * 100).toFixed(1) : "0.0";
 
-  // Real review cards
   const allReviews = Object.values(input.wordReviews);
   const reviewedToday = allReviews.filter(
     (r) => getLocalDateIso(new Date(r.lastReviewedAt)) === todayDateIso
@@ -259,7 +326,6 @@ export function deriveStudyMetrics(
     .map((r) => r.wordId);
   const dueCardsToday = dueWordIds.length;
 
-  // Real streak from actual activity dates (sessions, reviews, completed parts)
   const combinedDates = [
     ...input.activityDates,
     ...input.sessionLogs.map((s) => s.date),
@@ -267,7 +333,6 @@ export function deriveStudyMetrics(
   ];
   const streakDays = computeStreakDays(combinedDates, now);
 
-  // Real graded drill average
   const gradedUnits = units.filter((u) => u.drillAccuracy !== null);
   const drillAvg =
     gradedUnits.length > 0
@@ -276,11 +341,9 @@ export function deriveStudyMetrics(
         )
       : null;
 
-  // Real study hours from sessionLogs
   const totalStudySeconds = input.sessionLogs.reduce((sum, s) => sum + s.durationSec, 0);
   const totalStudyHoursFormatted = (totalStudySeconds / 3600).toFixed(1);
 
-  // Build Mon–Sun real study hours for current week
   const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - todayIndex);
   const dailyStudyRows: DailyStudyRow[] = WEEKDAY_SHORT.map((day, idx) => {
     const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + idx);
@@ -292,11 +355,10 @@ export function deriveStudyMetrics(
       day,
       date: iso,
       hours: Number((sec / 3600).toFixed(2)),
-      goal: input.hoursPerDay,
+      goal: hoursPerDay,
     };
   });
 
-  // Real weak words (only words rated Weak or missed in reviews/drills)
   const vocabById = new Map(UNIT_1_VOCAB.map((v) => [v.id, v]));
   const weakWords: WeakWordRow[] = allReviews
     .filter((r) => r.status === "Weak" || r.misses > 0)
@@ -318,8 +380,7 @@ export function deriveStudyMetrics(
       };
     });
 
-  // Pick upcoming incomplete parts and allocate exact minutes matching the user's daily study time
-  const dailyStudyMinutes = Math.max(10, Math.round(input.hoursPerDay * 60));
+  // Allocate exact minutes matching the user's daily study time across upcoming incomplete parts
   const incompleteParts = UNIT_PARTS.filter((p) => !activeUnit.completedParts.includes(p.id));
   const pool = incompleteParts.length > 0 ? incompleteParts : UNIT_PARTS.slice(-2);
 
@@ -364,7 +425,7 @@ export function deriveStudyMetrics(
       partId: part.id,
       time: `${mins} min`,
       minutes: mins,
-      title: `${part.title}`,
+      title: part.title,
       tag: `Step ${UNIT_PARTS.findIndex((x) => x.id === part.id) + 1}`,
       href: `/units/${activeUnit.id}`,
       done: activeUnit.completedParts.includes(part.id),
@@ -380,6 +441,7 @@ export function deriveStudyMetrics(
     streakDays,
     examDate: input.examDate,
     daysToExam: computeDaysToExam(input.examDate, now),
+    plan,
     units,
     activeUnit,
     nextUnit,
@@ -391,6 +453,7 @@ export function deriveStudyMetrics(
     weeklyUnitsDone,
     weeklyUnitsDoneFormatted,
     weeklyTargetUnits,
+    weeklyTargetUnitsFormatted,
     weeklyProgressPct,
     reviewedToday,
     dueCardsToday,

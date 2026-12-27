@@ -1,217 +1,615 @@
 "use client";
 
-import React from "react";
+import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { motion } from "motion/react";
-import { ArrowRight, Calendar, CheckCircle2, Clock } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { BrandMark } from "@/components/AppShell";
+import { RollingCounter } from "@/components/RollingCounter";
+import {
+  calculateStudyPlan,
+  computeDaysToExam,
+  CurrentLevelOption,
+  getLocalDateIso,
+  WeakestSkillOption,
+} from "@/lib/study-metrics";
 import { useStudy } from "@/lib/study-store";
 
-const DAYS = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
+const TOTAL_QUESTIONS = 7;
+
+const BAND_OPTIONS = [6.5, 7.0, 7.5, 8.0, 8.5];
+const LEVEL_OPTIONS: CurrentLevelOption[] = [
+  "Band 5.0 or below",
+  "Band 5.5",
+  "Band 6.0",
+  "Band 6.5",
+  "Band 7.0+",
+];
+const SKILL_OPTIONS: WeakestSkillOption[] = [
+  "Vocabulary",
+  "Reading",
+  "Writing",
+  "Speaking",
+];
+const DAY_OPTIONS = [2, 3, 4, 5, 6, 7];
+const MINUTE_OPTIONS = [20, 30, 45, 60, 90, 120];
+
+function addDaysIso(days: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return getLocalDateIso(d);
+}
 
 export default function OnboardingPage() {
   const router = useRouter();
+  const prefersReducedMotion = useReducedMotion();
   const { config, updateConfig } = useStudy();
 
-  const totalWeeklyHours = Number((config.daysPerWeek * config.hoursPerDay).toFixed(1));
-  const totalWeeks = Math.ceil(30 / config.unitsPerWeek);
+  const [step, setStep] = useState(0); // 0..6 = 7 questions, 7 = plan summary
+  const [dir, setDir] = useState<1 | -1>(1);
+  const [nameInput, setNameInput] = useState(config.name);
 
-  const schedulePreview = DAYS.map((day, i) => {
-    const active = i < config.daysPerWeek;
-    if (!active) {
-      return { day, hours: "Rest", unit: "Optional 10m SM-2", tasks: "Weak Words deck only · Streak protected", active: false };
+  const tapMotion = prefersReducedMotion ? undefined : { scale: 0.97 };
+
+  const daysToExam = useMemo(
+    () => computeDaysToExam(config.examDate),
+    [config.examDate]
+  );
+
+  const plan = useMemo(
+    () => calculateStudyPlan(config.examDate, config.daysPerWeek, config.minutesPerDay, 30),
+    [config.examDate, config.daysPerWeek, config.minutesPerDay]
+  );
+
+  const goTo = (nextStep: number) => {
+    setDir(nextStep >= step ? 1 : -1);
+    setStep(nextStep);
+  };
+
+  const handleNext = () => {
+    if (step === 0) {
+      updateConfig({ name: nameInput.trim() });
     }
-    if (config.unitsPerWeek === 2) {
-      const half = Math.ceil(config.daysPerWeek / 2);
-      const isFirstUnit = i < half;
-      const unitLabel = isFirstUnit ? "Unit 01 Advertising" : "Unit 02 Ageing Pop.";
-      const dayInUnit = isFirstUnit ? i : i - half;
-      const taskMap = [
-        "Part 1 Word List (22w) + Part 2 Reading",
-        "Parts 3–5 Model Essay + Part 6 Essay Studio",
-        "Part 7 (4 Drills) + Part 8 Speaking Cue Card",
-      ];
-      return { day, hours: `${config.hoursPerDay}h`, unit: unitLabel, tasks: taskMap[dayInUnit % 3], active: true };
+    if (step < TOTAL_QUESTIONS) {
+      goTo(step + 1);
     }
-    return {
-      day,
-      hours: `${config.hoursPerDay}h`,
-      unit: "Unit 01 Advertising",
-      tasks: `Part ${Math.min(8, i + 1)} + Daily SM-2 Queue`,
-      active: true,
-    };
-  });
+  };
+
+  const handleFinish = () => {
+    updateConfig({
+      name: nameInput.trim(),
+      onboardingCompleted: true,
+    });
+    router.push("/dashboard");
+  };
 
   return (
-    <div className="mx-auto max-w-[1280px] px-6 md:px-10 py-10 md:py-14 grid gap-8">
-      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
-        <p className="font-mono-num text-[12px] font-semibold text-[var(--accent-primary)] mb-2">
-          POST-AUTH PERSONALIZED STUDY PLANNER
-        </p>
-        <h1 className="font-display text-[32px] md:text-[42px] leading-[1.08] tracking-[-0.035em] font-normal">
-          Build your {config.unitsPerWeek}-unit{config.unitsPerWeek > 1 ? "s" : ""}-per-week IELTS routine
-        </h1>
-      </motion.div>
-
-      <div className="grid lg:grid-cols-12 gap-7 items-start">
-        {/* Left: Personal Questions */}
-        <div className="lg:col-span-7 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-6 md:p-8 grid gap-7">
-          {/* Step 1: Target Band & Exam Date */}
-          <div className="grid gap-3">
-            <h2 className="font-display text-[17px] font-semibold">1. Target IELTS Band &amp; exam date</h2>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              {[6.5, 7.0, 7.5, 8.0].map((band) => {
-                const selected = config.targetBand === band;
-                return (
-                  <button
-                    key={band}
-                    type="button"
-                    onClick={() => updateConfig({ targetBand: band })}
-                    className={`min-h-[52px] rounded-xl border text-left px-4 py-2.5 cursor-pointer transition-colors ${
-                      selected
-                        ? "bg-[var(--bg-accent-tint)] border-[var(--accent-primary)] text-[var(--accent-primary)]"
-                        : "bg-[var(--bg-main)] border-[var(--border-subtle)]"
-                    }`}
-                  >
-                    <div className="font-display text-[17px] font-semibold">Band {band.toFixed(1)}</div>
-                  </button>
-                );
-              })}
-            </div>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <label htmlFor="exam-date" className="text-[14px] text-[var(--ink-muted)] inline-flex items-center gap-1.5">
-                <Calendar className="w-4 h-4" /> Target exam date:
-              </label>
-              <input
-                id="exam-date"
-                type="date"
-                value={config.examDate}
-                onChange={(e) => updateConfig({ examDate: e.target.value })}
-                className="min-h-[44px] px-3.5 rounded-lg bg-[var(--bg-main)] border border-[var(--border-subtle)] font-mono-num text-[14px]"
-              />
-            </div>
-          </div>
-
-          {/* Step 2: Days per week */}
-          <div className="grid gap-3">
-            <h2 className="font-display text-[17px] font-semibold">2. How many days per week can you study?</h2>
-            <div className="flex flex-wrap gap-2.5">
-              {[3, 4, 5, 6, 7].map((d) => {
-                const selected = config.daysPerWeek === d;
-                return (
-                  <button
-                    key={d}
-                    type="button"
-                    onClick={() => updateConfig({ daysPerWeek: d })}
-                    className={`min-h-[44px] px-5 rounded-xl border font-semibold text-[14px] cursor-pointer transition-colors ${
-                      selected
-                        ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[var(--ink-inverse)]"
-                        : "bg-[var(--bg-main)] border-[var(--border-subtle)]"
-                    }`}
-                  >
-                    {d} days
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Step 3: Hours per day */}
-          <div className="grid gap-3">
-            <h2 className="font-display text-[17px] font-semibold inline-flex items-center gap-2">
-              <Clock className="w-4 h-4 text-[var(--accent-primary)]" /> 3. How much time per study day?
-            </h2>
-            <div className="flex flex-wrap gap-2.5">
-              {[
-                { val: 0.5, label: "30 min" },
-                { val: 1, label: "1 hour" },
-                { val: 1.5, label: "1.5 hours" },
-                { val: 2, label: "2 hours" },
-              ].map((h) => {
-                const selected = config.hoursPerDay === h.val;
-                return (
-                  <button
-                    key={h.val}
-                    type="button"
-                    onClick={() => updateConfig({ hoursPerDay: h.val })}
-                    className={`min-h-[44px] px-5 rounded-xl border font-semibold text-[14px] cursor-pointer transition-colors ${
-                      selected
-                        ? "bg-[var(--bg-accent-tint)] border-[var(--accent-primary)] text-[var(--accent-primary)]"
-                        : "bg-[var(--bg-main)] border-[var(--border-subtle)]"
-                    }`}
-                  >
-                    {h.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Step 4: Weekly Unit Pace */}
-          <div className="grid gap-3">
-            <h2 className="font-display text-[17px] font-semibold">4. Weekly unit pace</h2>
-            <div className="grid sm:grid-cols-2 gap-3">
-              {[
-                { pace: 2 as const, title: "2 Units / Week (Recommended)", sub: "Finish all 30 units (660 words) in 15 weeks." },
-                { pace: 1 as const, title: "1 Unit / Week (Steady)", sub: "Deep pace across 30 weeks · ideal for 30 min/day." },
-              ].map((opt) => {
-                const selected = config.unitsPerWeek === opt.pace;
-                return (
-                  <button
-                    key={opt.pace}
-                    type="button"
-                    onClick={() => updateConfig({ unitsPerWeek: opt.pace })}
-                    className={`p-4 rounded-xl border text-left grid gap-1 cursor-pointer transition-colors ${
-                      selected
-                        ? "bg-[var(--bg-accent-tint)] border-[var(--accent-primary)]"
-                        : "bg-[var(--bg-main)] border-[var(--border-subtle)]"
-                    }`}
-                  >
-                    <span className={`font-semibold text-[15px] ${selected ? "text-[var(--accent-primary)]" : ""}`}>
-                      {opt.title}
-                    </span>
-                    <span className="text-[13px] text-[var(--ink-muted)]">{opt.sub}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+    <div className="min-h-screen bg-[var(--bg-main)] text-[var(--ink-primary)] flex flex-col">
+      {/* Minimal Header */}
+      <header className="h-[64px] border-b border-[var(--border-subtle)] px-5 sm:px-8">
+        <div className="mx-auto max-w-[65ch] h-full flex items-center justify-between gap-4">
+          <BrandMark />
+          <span className="text-[15px] text-[var(--ink-muted)] tabular-nums-ios">
+            {step < TOTAL_QUESTIONS ? (
+              <>
+                Question <RollingCounter value={`${step + 1}`} className="font-semibold text-[var(--ink-primary)]" /> of {TOTAL_QUESTIONS}
+              </>
+            ) : (
+              "Your plan"
+            )}
+          </span>
         </div>
+      </header>
 
-        {/* Right: Auto-Generated Week 1 Schedule Preview */}
-        <div className="lg:col-span-5 rounded-2xl bg-[var(--bg-dark)] text-[var(--ink-inverse)] p-6 md:p-7 grid gap-5">
-          <div>
-            <p className="font-mono-num text-[11px] font-semibold text-[var(--accent-primary)] mb-1">
-              AUTO-GENERATED WEEK 1 · {totalWeeklyHours} HRS / WEEK · {totalWeeks}-WEEK PLAN
-            </p>
-            <h2 className="font-display text-[22px] font-semibold">
-              {config.unitsPerWeek === 2 ? "Unit 01 Advertising + Unit 02 Ageing Pop." : "Unit 01 Advertising (Deep Pace)"}
-            </h2>
-          </div>
+      {/* Progress Hairline */}
+      <div className="h-1 bg-[var(--bg-surface)]">
+        <div
+          className="h-full bg-[var(--accent-primary)] transition-all duration-300"
+          style={{ width: `${Math.min(100, ((step + 1) / (TOTAL_QUESTIONS + 1)) * 100)}%` }}
+        />
+      </div>
 
-          <div className="grid gap-2">
-            {schedulePreview.map((row) => (
-              <div
-                key={row.day}
-                className="rounded-xl bg-[var(--bg-card)] text-[var(--ink-primary)] px-3.5 py-2.5 flex items-center justify-between gap-3"
+      {/* Centered Single-Question Stage */}
+      <div className="flex-1 flex items-center justify-center px-5 sm:px-6 py-12">
+        <div className="w-full max-w-[65ch]">
+          <AnimatePresence mode="wait" initial={false}>
+            {/* Q1: NAME */}
+            {step === 0 && (
+              <motion.section
+                key="q1"
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: dir * 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: dir * -20 }}
+                transition={{ duration: 0.2 }}
+                className="grid gap-8"
               >
-                <div className="min-w-0">
-                  <div className="font-mono-num text-[11px] font-semibold text-[var(--accent-primary)]">
-                    {row.day} · {row.hours} · {row.unit}
-                  </div>
-                  <div className="text-[13px] text-[var(--ink-muted)] truncate">{row.tasks}</div>
+                <div className="grid gap-2.5">
+                  <h1 className="text-[34px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.12]">
+                    What should we call you?
+                  </h1>
+                  <p className="text-[18px] leading-[1.7] text-[var(--ink-muted)]">
+                    No sign-in needed. Your answers stay locally in this browser and can be edited anytime in Profile.
+                  </p>
                 </div>
-                {row.active && <CheckCircle2 className="w-4 h-4 text-[var(--accent-primary)] shrink-0" />}
-              </div>
-            ))}
-          </div>
 
-          <button
-            type="button"
-            onClick={() => router.push("/dashboard")}
-            className="min-h-[48px] w-full rounded-xl bg-[var(--accent-primary)] text-[var(--ink-inverse)] font-medium text-[15px] inline-flex items-center justify-center gap-2 cursor-pointer hover:opacity-92 transition-opacity"
-          >
-            Confirm {config.unitsPerWeek}-Unit/Week Plan &amp; Open Dashboard <ArrowRight className="w-4 h-4" />
-          </button>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    handleNext();
+                  }}
+                  className="grid gap-6"
+                >
+                  <input
+                    autoFocus
+                    type="text"
+                    value={nameInput}
+                    onChange={(e) => setNameInput(e.target.value)}
+                    placeholder="Your first name"
+                    aria-label="Your name"
+                    className="min-h-[54px] px-5 rounded-2xl bg-white border border-[var(--border-subtle)] text-[20px] text-[var(--ink-primary)] outline-none focus:border-[var(--accent-primary)]"
+                  />
+
+                  <div className="flex items-center justify-end">
+                    <motion.button
+                      type="submit"
+                      whileTap={tapMotion}
+                      className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-white text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+                    >
+                      <span>Continue</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </motion.button>
+                  </div>
+                </form>
+              </motion.section>
+            )}
+
+            {/* Q2: GOAL BAND */}
+            {step === 1 && (
+              <motion.section
+                key="q2"
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: dir * 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: dir * -20 }}
+                transition={{ duration: 0.2 }}
+                className="grid gap-8"
+              >
+                <div className="grid gap-2.5">
+                  <h1 className="text-[34px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.12]">
+                    What is your goal IELTS band?
+                  </h1>
+                  <p className="text-[18px] leading-[1.7] text-[var(--ink-muted)]">
+                    Choose the overall band score you are aiming for.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                  {BAND_OPTIONS.map((band) => {
+                    const selected = config.targetBand === band;
+                    return (
+                      <motion.button
+                        key={band}
+                        type="button"
+                        whileTap={tapMotion}
+                        onClick={() => updateConfig({ targetBand: band })}
+                        className={`min-h-[60px] rounded-2xl border text-[20px] font-semibold tabular-nums-ios cursor-pointer transition-colors ${
+                          selected
+                            ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white"
+                            : "bg-white border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
+                        }`}
+                      >
+                        {band.toFixed(1)}
+                      </motion.button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex items-center justify-between pt-2">
+                  <button
+                    type="button"
+                    onClick={() => goTo(0)}
+                    className="min-h-[46px] px-4 rounded-full text-[16px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <ArrowLeft className="w-4 h-4" /> Back
+                  </button>
+                  <motion.button
+                    type="button"
+                    whileTap={tapMotion}
+                    onClick={handleNext}
+                    className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-white text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+                  >
+                    <span>Continue</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </motion.button>
+                </div>
+              </motion.section>
+            )}
+
+            {/* Q3: EXAM DATE */}
+            {step === 2 && (
+              <motion.section
+                key="q3"
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: dir * 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: dir * -20 }}
+                transition={{ duration: 0.2 }}
+                className="grid gap-8"
+              >
+                <div className="grid gap-2.5">
+                  <h1 className="text-[34px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.12]">
+                    When is your exam?
+                  </h1>
+                  <p className="text-[18px] leading-[1.7] text-[var(--ink-muted)]">
+                    We will check honestly how many of the 30 units fit before this date.
+                  </p>
+                </div>
+
+                <div className="grid gap-4">
+                  <input
+                    type="date"
+                    value={config.examDate}
+                    onChange={(e) => updateConfig({ examDate: e.target.value })}
+                    aria-label="Exam date"
+                    className="min-h-[54px] px-5 rounded-2xl bg-white border border-[var(--border-subtle)] text-[19px] tabular-nums-ios text-[var(--ink-primary)] outline-none focus:border-[var(--accent-primary)]"
+                  />
+
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      { label: "In 1 month", days: 30 },
+                      { label: "In 3 months", days: 90 },
+                      { label: "In 6 months", days: 180 },
+                    ].map((preset) => (
+                      <button
+                        key={preset.label}
+                        type="button"
+                        onClick={() => updateConfig({ examDate: addDaysIso(preset.days) })}
+                        className="min-h-[38px] px-4 rounded-full bg-[var(--bg-surface)] text-[15px] font-medium text-[var(--ink-primary)] hover:bg-[#e4ded3] cursor-pointer"
+                      >
+                        {preset.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <p className="text-[16px] text-[var(--ink-muted)] tabular-nums-ios">
+                    {daysToExam} days from today
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-between pt-2">
+                  <button
+                    type="button"
+                    onClick={() => goTo(1)}
+                    className="min-h-[46px] px-4 rounded-full text-[16px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <ArrowLeft className="w-4 h-4" /> Back
+                  </button>
+                  <motion.button
+                    type="button"
+                    whileTap={tapMotion}
+                    onClick={handleNext}
+                    className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-white text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+                  >
+                    <span>Continue</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </motion.button>
+                </div>
+              </motion.section>
+            )}
+
+            {/* Q4: CURRENT LEVEL */}
+            {step === 3 && (
+              <motion.section
+                key="q4"
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: dir * 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: dir * -20 }}
+                transition={{ duration: 0.2 }}
+                className="grid gap-8"
+              >
+                <div className="grid gap-2.5">
+                  <h1 className="text-[34px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.12]">
+                    What is your current level?
+                  </h1>
+                  <p className="text-[18px] leading-[1.7] text-[var(--ink-muted)]">
+                    A rough estimate is completely fine.
+                  </p>
+                </div>
+
+                <div className="grid gap-2.5">
+                  {LEVEL_OPTIONS.map((level) => {
+                    const selected = config.currentLevel === level;
+                    return (
+                      <motion.button
+                        key={level}
+                        type="button"
+                        whileTap={tapMotion}
+                        onClick={() => updateConfig({ currentLevel: level })}
+                        className={`min-h-[54px] px-5 rounded-2xl border text-left text-[18px] font-medium cursor-pointer transition-colors ${
+                          selected
+                            ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white"
+                            : "bg-white border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
+                        }`}
+                      >
+                        {level}
+                      </motion.button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex items-center justify-between pt-2">
+                  <button
+                    type="button"
+                    onClick={() => goTo(2)}
+                    className="min-h-[46px] px-4 rounded-full text-[16px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <ArrowLeft className="w-4 h-4" /> Back
+                  </button>
+                  <motion.button
+                    type="button"
+                    whileTap={tapMotion}
+                    onClick={handleNext}
+                    className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-white text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+                  >
+                    <span>Continue</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </motion.button>
+                </div>
+              </motion.section>
+            )}
+
+            {/* Q5: WEAKEST SKILL */}
+            {step === 4 && (
+              <motion.section
+                key="q5"
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: dir * 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: dir * -20 }}
+                transition={{ duration: 0.2 }}
+                className="grid gap-8"
+              >
+                <div className="grid gap-2.5">
+                  <h1 className="text-[34px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.12]">
+                    Which skill feels weakest?
+                  </h1>
+                  <p className="text-[18px] leading-[1.7] text-[var(--ink-muted)]">
+                    We will highlight this skill in your daily focus.
+                  </p>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-3">
+                  {SKILL_OPTIONS.map((skill) => {
+                    const selected = config.weakestSkill === skill;
+                    return (
+                      <motion.button
+                        key={skill}
+                        type="button"
+                        whileTap={tapMotion}
+                        onClick={() => updateConfig({ weakestSkill: skill })}
+                        className={`min-h-[60px] px-5 rounded-2xl border text-left text-[18px] font-medium cursor-pointer transition-colors ${
+                          selected
+                            ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white"
+                            : "bg-white border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
+                        }`}
+                      >
+                        {skill}
+                      </motion.button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex items-center justify-between pt-2">
+                  <button
+                    type="button"
+                    onClick={() => goTo(3)}
+                    className="min-h-[46px] px-4 rounded-full text-[16px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <ArrowLeft className="w-4 h-4" /> Back
+                  </button>
+                  <motion.button
+                    type="button"
+                    whileTap={tapMotion}
+                    onClick={handleNext}
+                    className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-white text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+                  >
+                    <span>Continue</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </motion.button>
+                </div>
+              </motion.section>
+            )}
+
+            {/* Q6: STUDY DAYS PER WEEK */}
+            {step === 5 && (
+              <motion.section
+                key="q6"
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: dir * 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: dir * -20 }}
+                transition={{ duration: 0.2 }}
+                className="grid gap-8"
+              >
+                <div className="grid gap-2.5">
+                  <h1 className="text-[34px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.12]">
+                    How many days a week can you study?
+                  </h1>
+                  <p className="text-[18px] leading-[1.7] text-[var(--ink-muted)]">
+                    Pick a schedule you can realistically keep every week.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+                  {DAY_OPTIONS.map((days) => {
+                    const selected = config.daysPerWeek === days;
+                    return (
+                      <motion.button
+                        key={days}
+                        type="button"
+                        whileTap={tapMotion}
+                        onClick={() => updateConfig({ daysPerWeek: days })}
+                        className={`min-h-[60px] rounded-2xl border text-[18px] font-semibold tabular-nums-ios cursor-pointer transition-colors ${
+                          selected
+                            ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white"
+                            : "bg-white border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
+                        }`}
+                      >
+                        {days}d
+                      </motion.button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex items-center justify-between pt-2">
+                  <button
+                    type="button"
+                    onClick={() => goTo(4)}
+                    className="min-h-[46px] px-4 rounded-full text-[16px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <ArrowLeft className="w-4 h-4" /> Back
+                  </button>
+                  <motion.button
+                    type="button"
+                    whileTap={tapMotion}
+                    onClick={handleNext}
+                    className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-white text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+                  >
+                    <span>Continue</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </motion.button>
+                </div>
+              </motion.section>
+            )}
+
+            {/* Q7: MINUTES PER DAY */}
+            {step === 6 && (
+              <motion.section
+                key="q7"
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: dir * 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: dir * -20 }}
+                transition={{ duration: 0.2 }}
+                className="grid gap-8"
+              >
+                <div className="grid gap-2.5">
+                  <h1 className="text-[34px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.12]">
+                    How many minutes per study day?
+                  </h1>
+                  <p className="text-[18px] leading-[1.7] text-[var(--ink-muted)]">
+                    Your daily tasks in Today and Session will add up to this exact time.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {MINUTE_OPTIONS.map((mins) => {
+                    const selected = config.minutesPerDay === mins;
+                    return (
+                      <motion.button
+                        key={mins}
+                        type="button"
+                        whileTap={tapMotion}
+                        onClick={() => updateConfig({ minutesPerDay: mins })}
+                        className={`min-h-[60px] rounded-2xl border text-[18px] font-semibold tabular-nums-ios cursor-pointer transition-colors ${
+                          selected
+                            ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white"
+                            : "bg-white border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
+                        }`}
+                      >
+                        {mins} min
+                      </motion.button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex items-center justify-between pt-2">
+                  <button
+                    type="button"
+                    onClick={() => goTo(5)}
+                    className="min-h-[46px] px-4 rounded-full text-[16px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <ArrowLeft className="w-4 h-4" /> Back
+                  </button>
+                  <motion.button
+                    type="button"
+                    whileTap={tapMotion}
+                    onClick={handleNext}
+                    className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-white text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+                  >
+                    <span>See my plan</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </motion.button>
+                </div>
+              </motion.section>
+            )}
+
+            {/* FINAL SCREEN: HONEST PLAN SUMMARY */}
+            {step === TOTAL_QUESTIONS && (
+              <motion.section
+                key="summary"
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: dir * 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: dir * -20 }}
+                transition={{ duration: 0.2 }}
+                className="grid gap-8"
+              >
+                <header className="grid gap-2.5">
+                  <p className="text-[16px] font-medium text-[var(--accent-primary)]">
+                    {nameInput.trim() ? `${nameInput.trim()}'s plan` : "Your study plan"}
+                  </p>
+                  <h1 className="text-[34px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.12]">
+                    {plan.all30Fit
+                      ? "All 30 units fit before your exam"
+                      : `About ${plan.unitsThatFit} of 30 units fit before your exam`}
+                  </h1>
+                  <p className="text-[18px] leading-[1.7] text-[var(--ink-muted)]">
+                    {plan.honestSummary}
+                  </p>
+                </header>
+
+                {plan.warningMessage && (
+                  <div
+                    role="status"
+                    className="pl-4 border-l-2 border-[#8a4f0e] py-1 text-[17px] leading-[1.7] text-[var(--ink-primary)]"
+                  >
+                    {plan.warningMessage}
+                  </div>
+                )}
+
+                <dl className="divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)] text-[17px]">
+                  {[
+                    ["Goal band", `Band ${config.targetBand.toFixed(1)} (from ${config.currentLevel})`],
+                    ["Exam date", `${config.examDate} (${daysToExam} days away)`],
+                    ["Focus skill", config.weakestSkill],
+                    ["Weekly routine", `${config.daysPerWeek} days × ${config.minutesPerDay} min/day`],
+                    ["Pace", `${plan.unitsPerWeekExact} units per week`],
+                  ].map(([label, val]) => (
+                    <div key={label} className="py-3.5 flex items-baseline justify-between gap-4">
+                      <dt className="text-[var(--ink-muted)]">{label}</dt>
+                      <dd className="font-medium text-[var(--ink-primary)] text-right tabular-nums-ios">
+                        {val}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => goTo(6)}
+                    className="min-h-[46px] px-4 rounded-full text-[16px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <ArrowLeft className="w-4 h-4" /> Adjust time
+                  </button>
+                  <motion.button
+                    type="button"
+                    whileTap={tapMotion}
+                    onClick={handleFinish}
+                    className="min-h-[52px] px-8 rounded-full bg-[var(--accent-primary)] text-white text-[17px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+                  >
+                    <span>Start my plan</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </motion.button>
+                </div>
+              </motion.section>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </div>

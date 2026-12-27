@@ -4,9 +4,12 @@ import React from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
+import { useStudy } from "@/lib/study-store";
 
 export default function FrontPage() {
   const prefersReducedMotion = useReducedMotion();
+  const { config } = useStudy();
+  const startHref = config.onboardingCompleted ? "/dashboard" : "/onboarding";
 
   return (
     <motion.div
@@ -25,19 +28,13 @@ export default function FrontPage() {
         <p className="text-[19px] leading-[1.7] text-[var(--ink-muted)]">
           Flashcards, reading passages, model essays, timed drills, and speaking cue cards in one calm study space.
         </p>
-        <div className="pt-2 flex flex-wrap items-center gap-4">
+        <div className="pt-2">
           <Link
-            href="/dashboard"
+            href={startHref}
             className="min-h-[52px] px-8 rounded-full bg-[var(--accent-primary)] text-[var(--ink-inverse)] text-[17px] font-semibold inline-flex items-center gap-2 hover:opacity-92 transition-opacity"
           >
             <span>Start studying</span>
             <ArrowRight className="w-4 h-4" />
-          </Link>
-          <Link
-            href="/onboarding"
-            className="text-[16px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
-          >
-            Set up your plan
           </Link>
         </div>
       </header>
@@ -45,9 +42,9 @@ export default function FrontPage() {
       <section className="border-t border-[var(--border-subtle)] pt-8 grid gap-4">
         <h2 className="text-[20px] font-semibold">How it works</h2>
         <ol className="divide-y divide-[var(--border-subtle)] text-[18px] leading-[1.7]">
-          <li className="py-3.5">1. Open Today and press Start session.</li>
-          <li className="py-3.5">2. Study words, reading, writing, drills, and speaking step by step.</li>
-          <li className="py-3.5">3. Review missed words when they come due and track honest progress.</li>
+          <li className="py-3.5">1. Answer 7 quick questions to build an honest study plan.</li>
+          <li className="py-3.5">2. Open Today and press Start session.</li>
+          <li className="py-3.5">3. Review missed words when they come due and track real progress.</li>
         </ol>
       </section>
 

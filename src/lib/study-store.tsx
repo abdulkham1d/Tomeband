@@ -3,26 +3,39 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import {
   createEmptyUnitProgress,
+  CurrentLevelOption,
   DerivedStudyMetrics,
   deriveStudyMetrics,
   DrillAnswersState,
   getLocalDateIso,
   SessionLogEntry,
   UnitProgressState,
+  WeakestSkillOption,
   WordReviewRecord,
 } from "./study-metrics";
 import { UnitPartId } from "./unit-parts-data";
 
-export type { SessionLogEntry, UnitProgressState, WordReviewRecord };
+export type {
+  CurrentLevelOption,
+  SessionLogEntry,
+  UnitProgressState,
+  WeakestSkillOption,
+  WordReviewRecord,
+};
 
 export interface StudyScheduleConfig {
+  name: string;
   targetBand: number;
   examDate: string;
+  currentLevel: CurrentLevelOption;
+  weakestSkill: WeakestSkillOption;
   daysPerWeek: number;
+  minutesPerDay: number;
   hoursPerDay: number;
   unitsPerWeek: 1 | 2;
   studyWindow: "Morning (08:00)" | "Evening (20:00)";
   streakFreeze: boolean;
+  onboardingCompleted: boolean;
   geminiKey: string;
   prioritizedWordIds: string[];
   cmdkOpen: boolean;
@@ -37,6 +50,7 @@ export interface PersistedUserData {
 }
 
 interface StudyContextValue {
+  hydrated: boolean;
   config: StudyScheduleConfig;
   metrics: DerivedStudyMetrics;
   unitsProgress: Record<number, UnitProgressState>;
@@ -56,17 +70,21 @@ interface StudyContextValue {
   setCmdkOpen: (open: boolean) => void;
 }
 
-// Fresh v1 unified local data layer — new users start cleanly at zero
 export const USER_DATA_STORAGE_KEY = "tomeband_user_data_v1";
 
 const DEFAULT_CONFIG: Omit<StudyScheduleConfig, "cmdkOpen"> = {
+  name: "",
   targetBand: 7.5,
   examDate: "2027-04-12",
+  currentLevel: "Band 6.0",
+  weakestSkill: "Writing",
   daysPerWeek: 5,
+  minutesPerDay: 60,
   hoursPerDay: 1,
   unitsPerWeek: 2,
   studyWindow: "Morning (08:00)",
   streakFreeze: true,
+  onboardingCompleted: false,
   geminiKey: "",
   prioritizedWordIds: [],
 };
@@ -86,12 +104,22 @@ function readUserDataFromStorage(): PersistedUserData {
     const raw = localStorage.getItem(USER_DATA_STORAGE_KEY);
     if (!raw) return createDefaultUserData();
     const parsed = JSON.parse(raw) as Partial<PersistedUserData>;
+    const rawCfg = parsed.config ?? ({} as Partial<StudyScheduleConfig>);
+    const minutesPerDay =
+      typeof rawCfg.minutesPerDay === "number"
+        ? rawCfg.minutesPerDay
+        : typeof rawCfg.hoursPerDay === "number"
+        ? Math.round(rawCfg.hoursPerDay * 60)
+        : DEFAULT_CONFIG.minutesPerDay;
+
     return {
       config: {
         ...DEFAULT_CONFIG,
-        ...(parsed.config ?? {}),
-        prioritizedWordIds: Array.isArray(parsed.config?.prioritizedWordIds)
-          ? parsed.config.prioritizedWordIds
+        ...rawCfg,
+        minutesPerDay,
+        hoursPerDay: Number((minutesPerDay / 60).toFixed(2)),
+        prioritizedWordIds: Array.isArray(rawCfg.prioritizedWordIds)
+          ? rawCfg.prioritizedWordIds
           : [],
       },
       unitsProgress: parsed.unitsProgress ?? {},
@@ -108,7 +136,7 @@ function writeUserDataToStorage(data: PersistedUserData) {
   try {
     localStorage.setItem(USER_DATA_STORAGE_KEY, JSON.stringify(data));
   } catch {
-    // ignore quota / storage errors
+    // ignore storage errors
   }
 }
 
@@ -131,23 +159,12 @@ const StudyContext = createContext<StudyContextValue | null>(null);
 
 export function StudyProvider({ children }: { children: React.ReactNode }) {
   const [data, setData] = useState<PersistedUserData>(() => createDefaultUserData());
+  const [hydrated, setHydrated] = useState(false);
   const [cmdkOpen, setCmdkOpen] = useState(false);
 
   useEffect(() => {
     setData(readUserDataFromStorage());
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setCmdkOpen((open) => !open);
-      } else if (e.key === "Escape") {
-        setCmdkOpen(false);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    setHydrated(true);
   }, []);
 
   const commit = useCallback((updater: (prev: PersistedUserData) => PersistedUserData) => {
@@ -163,10 +180,25 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       const { cmdkOpen: nextCmdk, ...rest } = patch;
       if (typeof nextCmdk === "boolean") setCmdkOpen(nextCmdk);
       if (Object.keys(rest).length === 0) return;
-      commit((prev) => ({
-        ...prev,
-        config: { ...prev.config, ...rest },
-      }));
+
+      commit((prev) => {
+        const nextMinutes =
+          typeof rest.minutesPerDay === "number"
+            ? rest.minutesPerDay
+            : typeof rest.hoursPerDay === "number"
+            ? Math.round(rest.hoursPerDay * 60)
+            : prev.config.minutesPerDay;
+        const nextHours = Number((nextMinutes / 60).toFixed(2));
+        return {
+          ...prev,
+          config: {
+            ...prev.config,
+            ...rest,
+            minutesPerDay: nextMinutes,
+            hoursPerDay: nextHours,
+          },
+        };
+      });
     },
     [commit]
   );
@@ -312,7 +344,6 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         let ease = prevEase;
 
         if (quality === 1) {
-          // Again: due in 10 minutes
           intervalDays = 0;
           nextDueAt = nowMs + 10 * 60_000;
           status = "Weak";
@@ -320,20 +351,17 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
           misses = prevMisses + 1;
           ease = Math.max(1.3, prevEase - 0.2);
         } else if (quality === 2) {
-          // Hard: 1 day
           intervalDays = 1;
           nextDueAt = nowMs + 86_400_000;
           status = "Reviewing";
           reps = prevReps + 1;
           ease = Math.max(1.3, prevEase - 0.1);
         } else if (quality === 3) {
-          // Good: 6 days
           intervalDays = Math.max(6, Math.round((existing?.intervalDays || 2) * ease));
           nextDueAt = nowMs + intervalDays * 86_400_000;
           status = "Mastered";
           reps = prevReps + 1;
         } else {
-          // Easy: 14 days
           intervalDays = Math.max(14, Math.round((existing?.intervalDays || 4) * ease * 1.3));
           nextDueAt = nowMs + intervalDays * 86_400_000;
           status = "Mastered";
@@ -370,15 +398,11 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     [commit]
   );
 
-  const saveSessionLog = useCallback(
-    (entry: SessionLogEntry) => {
-      const next = persistSessionLogToStorage(entry);
-      setData(next);
-    },
-    []
-  );
+  const saveSessionLog = useCallback((entry: SessionLogEntry) => {
+    const next = persistSessionLogToStorage(entry);
+    setData(next);
+  }, []);
 
-  // Explicitly strip API key from JSON export
   const getSafeExportData = useCallback(() => {
     const { geminiKey: _omittedKey, ...safeConfig } = data.config;
     void _omittedKey;
@@ -407,8 +431,8 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     () =>
       deriveStudyMetrics({
         examDate: data.config.examDate,
-        unitsPerWeek: data.config.unitsPerWeek,
-        hoursPerDay: data.config.hoursPerDay,
+        daysPerWeek: data.config.daysPerWeek,
+        minutesPerDay: data.config.minutesPerDay,
         unitsProgress: data.unitsProgress,
         wordReviews: data.wordReviews,
         sessionLogs: data.sessionLogs,
@@ -420,6 +444,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   return (
     <StudyContext.Provider
       value={{
+        hydrated,
         config,
         metrics,
         unitsProgress: data.unitsProgress,
