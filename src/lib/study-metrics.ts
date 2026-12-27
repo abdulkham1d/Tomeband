@@ -102,7 +102,8 @@ export interface DerivedStudyMetrics {
   totalStudyHoursFormatted: string;
   dailyStudyRows: DailyStudyRow[];
   weakWords: WeakWordRow[];
-  // Today's dynamically scheduled parts for active unit
+  // Today's dynamically scheduled parts for active unit (minutes always sum to daily study time)
+  dailyStudyMinutes: number;
   scheduledPartIds: UnitPartId[];
   todayTasks: StudyTaskItem[];
 }
@@ -317,22 +318,58 @@ export function deriveStudyMetrics(
       };
     });
 
-  // Schedule today's next 2 incomplete parts of activeUnit (honest progression from 0/8)
+  // Pick upcoming incomplete parts and allocate exact minutes matching the user's daily study time
+  const dailyStudyMinutes = Math.max(10, Math.round(input.hoursPerDay * 60));
   const incompleteParts = UNIT_PARTS.filter((p) => !activeUnit.completedParts.includes(p.id));
-  const scheduledParts =
-    incompleteParts.length > 0 ? incompleteParts.slice(0, 2) : UNIT_PARTS.slice(-2);
-  const scheduledPartIds = scheduledParts.map((p) => p.id);
+  const pool = incompleteParts.length > 0 ? incompleteParts : UNIT_PARTS.slice(-2);
 
-  const todayTasks: StudyTaskItem[] = scheduledParts.map((part) => ({
-    id: `${activeUnit.code}-${part.id}`,
-    partId: part.id,
-    time: `${part.minutes}m`,
-    minutes: part.minutes,
-    title: `${activeUnit.code} ${part.shortLabel}: ${part.title}`,
-    tag: `${activeUnit.code} · ${part.shortLabel}`,
-    href: `/units/${activeUnit.id}`,
-    done: activeUnit.completedParts.includes(part.id),
-  }));
+  const selectedParts: typeof UNIT_PARTS = [];
+  let naturalSum = 0;
+  for (const part of pool) {
+    if (selectedParts.length === 0) {
+      selectedParts.push(part);
+      naturalSum += part.minutes;
+      continue;
+    }
+    if (selectedParts.length >= 4) break;
+    const diffWithout = Math.abs(dailyStudyMinutes - naturalSum);
+    const diffWith = Math.abs(dailyStudyMinutes - (naturalSum + part.minutes));
+    if (diffWith <= diffWithout) {
+      selectedParts.push(part);
+      naturalSum += part.minutes;
+    } else {
+      break;
+    }
+  }
+
+  const totalWeight = selectedParts.reduce((s, p) => s + p.minutes, 0) || 1;
+  const allocatedMinutes = selectedParts.map((p) =>
+    Math.max(5, Math.round((p.minutes / totalWeight) * dailyStudyMinutes))
+  );
+  const diff = dailyStudyMinutes - allocatedMinutes.reduce((s, m) => s + m, 0);
+  if (allocatedMinutes.length > 0 && diff !== 0) {
+    let maxIdx = 0;
+    for (let i = 1; i < allocatedMinutes.length; i++) {
+      if (allocatedMinutes[i] > allocatedMinutes[maxIdx]) maxIdx = i;
+    }
+    allocatedMinutes[maxIdx] = Math.max(1, allocatedMinutes[maxIdx] + diff);
+  }
+
+  const scheduledPartIds = selectedParts.map((p) => p.id);
+
+  const todayTasks: StudyTaskItem[] = selectedParts.map((part, idx) => {
+    const mins = allocatedMinutes[idx] ?? part.minutes;
+    return {
+      id: `${activeUnit.code}-${part.id}`,
+      partId: part.id,
+      time: `${mins} min`,
+      minutes: mins,
+      title: `${part.title}`,
+      tag: `Step ${UNIT_PARTS.findIndex((x) => x.id === part.id) + 1}`,
+      href: `/units/${activeUnit.id}`,
+      done: activeUnit.completedParts.includes(part.id),
+    };
+  });
 
   return {
     currentWeek,
@@ -363,6 +400,7 @@ export function deriveStudyMetrics(
     totalStudyHoursFormatted,
     dailyStudyRows,
     weakWords,
+    dailyStudyMinutes,
     scheduledPartIds,
     todayTasks,
   };

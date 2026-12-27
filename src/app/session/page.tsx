@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -9,6 +9,7 @@ import {
   ArrowRight,
   Bell,
   Check,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Maximize2,
@@ -49,13 +50,15 @@ interface PersistedSessionState {
   savedLog: SessionLogEntry | null;
 }
 
-function getDefaultState(initialPartId: UnitPartId): PersistedSessionState {
+function getDefaultState(initialPartId: UnitPartId, dailyMinutes: number): PersistedSessionState {
+  const defaultPreset: CountdownPreset =
+    dailyMinutes === 25 || dailyMinutes === 45 || dailyMinutes === 60 ? dailyMinutes : "custom";
   return {
     phase: "intro",
     timerMode: "countup",
-    countdownPreset: 45,
-    customMinutes: 30,
-    durationMs: 45 * 60_000,
+    countdownPreset: defaultPreset,
+    customMinutes: dailyMinutes,
+    durationMs: dailyMinutes * 60_000,
     startedAt: null,
     segmentStartedAt: null,
     accumulatedMs: 0,
@@ -109,16 +112,18 @@ export default function StudySessionPage() {
   const firstScheduledPart: UnitPartId = metrics.scheduledPartIds[0] ?? "p1";
 
   const [session, setSession] = useState<PersistedSessionState>(() =>
-    getDefaultState(firstScheduledPart)
+    getDefaultState(firstScheduledPart, metrics.dailyStudyMinutes)
   );
   const [hydrated, setHydrated] = useState(false);
   const [now, setNow] = useState<number>(() => Date.now());
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [slideDir, setSlideDir] = useState<1 | -1>(1);
+  const [partsMenuOpen, setPartsMenuOpen] = useState(false);
   const [activityMap, setActivityMap] = useState<Partial<Record<UnitPartId, PartActivityStatus>>>({});
 
   const tapMotion = prefersReducedMotion ? undefined : { scale: 0.97 };
 
+  const menuContainerRef = useRef<HTMLDivElement | null>(null);
   const sessionRef = useRef(session);
   sessionRef.current = session;
   const unitRef = useRef(activeUnit);
@@ -133,7 +138,7 @@ export default function StudySessionPage() {
         const parsed = JSON.parse(raw) as PersistedSessionState;
         if (parsed && (parsed.phase === "intro" || parsed.phase === "active" || parsed.phase === "summary")) {
           setSession({
-            ...getDefaultState(firstScheduledPart),
+            ...getDefaultState(firstScheduledPart, metrics.dailyStudyMinutes),
             ...parsed,
             sessionCompletedPartIds: Array.isArray(parsed.sessionCompletedPartIds)
               ? parsed.sessionCompletedPartIds
@@ -176,6 +181,25 @@ export default function StudySessionPage() {
       document.removeEventListener("webkitfullscreenchange", sync);
     };
   }, []);
+
+  // Close parts menu on outside click or Escape
+  useEffect(() => {
+    if (!partsMenuOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (menuContainerRef.current && !menuContainerRef.current.contains(e.target as Node)) {
+        setPartsMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPartsMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [partsMenuOpen]);
 
   useEffect(() => {
     return () => {
@@ -287,6 +311,7 @@ export default function StudySessionPage() {
     const curIdx = UNIT_PARTS.findIndex((p) => p.id === session.activePartId);
     const nextIdx = UNIT_PARTS.findIndex((p) => p.id === nextPartId);
     setSlideDir(nextIdx >= curIdx ? 1 : -1);
+    setPartsMenuOpen(false);
     setSession((prev) => ({ ...prev, activePartId: nextPartId }));
   };
 
@@ -357,7 +382,7 @@ export default function StudySessionPage() {
   };
 
   const handleStartAnother = () => {
-    const fresh = getDefaultState(firstScheduledPart);
+    const fresh = getDefaultState(firstScheduledPart, metrics.dailyStudyMinutes);
     setSession(fresh);
     try {
       localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(fresh));
@@ -376,31 +401,20 @@ export default function StudySessionPage() {
   const displayClock =
     session.timerMode === "countdown" ? formatClock(remainingMs) : formatClock(elapsedMs);
 
-  const scheduledParts = useMemo(
-    () => UNIT_PARTS.filter((p) => metrics.scheduledPartIds.includes(p.id)),
-    [metrics.scheduledPartIds]
-  );
-  const otherParts = useMemo(
-    () => UNIT_PARTS.filter((p) => !metrics.scheduledPartIds.includes(p.id)),
-    [metrics.scheduledPartIds]
-  );
-
   const activePartIdx = UNIT_PARTS.findIndex((p) => p.id === session.activePartId);
   const activePartMeta = UNIT_PARTS[activePartIdx] ?? UNIT_PARTS[0];
   const isPartDone = activeUnit.completedParts.includes(activePartMeta.id);
   const currentActivity = activityMap[activePartMeta.id] ?? { ready: false, hint: "" };
-  const totalScheduledMinutes = scheduledParts.reduce((sum, p) => sum + p.minutes, 0);
+  const totalTodayMinutes = metrics.todayTasks.reduce((sum, t) => sum + t.minutes, 0);
 
   return (
     <div className="session-book-font min-h-screen bg-[#faf7f2] text-[#1a1917] flex flex-col">
+      {/* MINIMAL FOCUS TOP BAR — NO SCROLLING TAB BAR */}
       <header className="sticky top-0 z-20 bg-[#faf7f2]/92 backdrop-blur-md border-b border-[#e6dfd4]">
-        <div className="mx-auto max-w-[920px] h-[60px] px-5 sm:px-8 flex items-center justify-between gap-4">
+        <div className="mx-auto max-w-[920px] min-h-[60px] px-4 sm:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="text-[16px] font-semibold tracking-[-0.02em] text-[#1a1917] shrink-0">
+            <span className="text-[16px] font-semibold tracking-[-0.02em] text-[#1a1917] truncate">
               {activeUnit.code} · {activeUnit.title}
-            </span>
-            <span className="hidden sm:inline text-[14px] text-[#5c5852] truncate">
-              Week {metrics.currentWeek} of {metrics.totalWeeks} · {metrics.todayName}
             </span>
           </div>
 
@@ -410,6 +424,7 @@ export default function StudySessionPage() {
                 type="button"
                 whileTap={tapMotion}
                 onClick={requestFullscreenNow}
+                aria-label="Return to full screen"
                 className="min-h-[36px] px-3 rounded-full bg-[#ede8df] text-[14px] font-medium text-[#1a1917] inline-flex items-center gap-1.5 hover:bg-[#e5dfd4] cursor-pointer transition-colors"
               >
                 <Maximize2 className="w-3.5 h-3.5 text-[#1f6b3a]" />
@@ -420,7 +435,7 @@ export default function StudySessionPage() {
             {session.phase === "active" && (
               <>
                 <div
-                  className={`min-h-[36px] px-3.5 rounded-full text-[15px] font-semibold inline-flex items-center gap-2 ${
+                  className={`min-h-[36px] px-3 rounded-full text-[15px] font-semibold inline-flex items-center gap-1.5 ${
                     countdownFinished
                       ? "bg-[#f3e6d3] text-[#1a1917]"
                       : session.isPaused
@@ -436,17 +451,18 @@ export default function StudySessionPage() {
                   type="button"
                   whileTap={tapMotion}
                   onClick={handleTogglePause}
+                  aria-label={session.isPaused ? "Resume timer" : "Pause timer"}
                   className="min-h-[36px] px-3 rounded-full bg-white border border-[#e2dcd2] text-[14px] font-medium text-[#1a1917] inline-flex items-center gap-1.5 hover:border-[#1a1917] cursor-pointer transition-colors"
                 >
                   {session.isPaused ? (
                     <>
                       <Play className="w-3.5 h-3.5 text-[#1f6b3a]" />
-                      <span>Resume</span>
+                      <span className="hidden sm:inline">Resume</span>
                     </>
                   ) : (
                     <>
                       <Pause className="w-3.5 h-3.5 text-[#1f6b3a]" />
-                      <span>Pause</span>
+                      <span className="hidden sm:inline">Pause</span>
                     </>
                   )}
                 </motion.button>
@@ -457,7 +473,7 @@ export default function StudySessionPage() {
                   onClick={handleEndSession}
                   className="min-h-[36px] px-3.5 rounded-full bg-[#1a1917] text-[#faf7f2] text-[14px] font-medium hover:opacity-90 cursor-pointer transition-opacity"
                 >
-                  End Session
+                  End session
                 </motion.button>
               </>
             )}
@@ -469,68 +485,85 @@ export default function StudySessionPage() {
                 className="min-h-[36px] px-3.5 rounded-full bg-[#ede8df] text-[14px] font-medium text-[#1a1917] inline-flex items-center gap-1.5 hover:bg-[#e5dfd4] transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Dashboard</span>
+                <span>Today</span>
               </Link>
             )}
           </div>
         </div>
 
+        {/* CLEAN "STEP X OF 8" + DROPDOWN MENU FOR OTHER PARTS (ZERO HORIZONTAL SCROLLBARS) */}
         {session.phase === "active" && (
           <div className="border-t border-[#ece6dd]">
-            <div className="mx-auto max-w-[920px] px-5 sm:px-8 py-2.5 flex items-center gap-2 overflow-x-auto">
-              <span className="text-[13px] font-medium text-[#1f6b3a] shrink-0 mr-1">Today</span>
-              {scheduledParts.map((part) => {
-                const active = session.activePartId === part.id;
-                const done = activeUnit.completedParts.includes(part.id);
-                return (
-                  <motion.button
-                    key={part.id}
-                    type="button"
-                    whileTap={tapMotion}
-                    onClick={() => handleSelectPart(part.id)}
-                    className={`min-h-[34px] px-3.5 rounded-full text-[14px] font-medium whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
-                      active
-                        ? "bg-[#1f6b3a] text-white"
-                        : done
-                        ? "bg-[#e3efe7] text-[#1f6b3a]"
-                        : "bg-white border border-[#e2dcd2] text-[#1a1917] hover:border-[#1f6b3a]"
-                    }`}
-                  >
-                    {done && <Check className="w-3.5 h-3.5" />}
-                    <span>
-                      {part.shortLabel} · {part.title}
-                    </span>
-                  </motion.button>
-                );
-              })}
+            <div className="mx-auto max-w-[65ch] px-5 sm:px-6 h-[48px] flex items-center justify-between gap-3">
+              <div className="text-[15px] font-medium text-[#1a1917] truncate">
+                Step{" "}
+                <RollingCounter
+                  value={`${activePartIdx + 1}`}
+                  className="font-semibold text-[#1f6b3a]"
+                />{" "}
+                of {UNIT_PARTS.length}
+                <span className="text-[#5c5852]"> · {activePartMeta.title}</span>
+              </div>
 
-              <span aria-hidden="true" className="h-4 w-px bg-[#ddd6cb] mx-1 shrink-0" />
-              <span className="text-[13px] text-[#5c5852] shrink-0 mr-1">All parts</span>
+              <div ref={menuContainerRef} className="relative shrink-0">
+                <motion.button
+                  type="button"
+                  whileTap={tapMotion}
+                  aria-expanded={partsMenuOpen}
+                  aria-haspopup="menu"
+                  onClick={() => setPartsMenuOpen((o) => !o)}
+                  className="min-h-[34px] px-3 rounded-full bg-[#ede8df] text-[14px] font-medium text-[#1a1917] inline-flex items-center gap-1 hover:bg-[#e4ded3] cursor-pointer transition-colors"
+                >
+                  <span>Other parts</span>
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform ${partsMenuOpen ? "rotate-180" : ""}`}
+                  />
+                </motion.button>
 
-              {otherParts.map((part) => {
-                const active = session.activePartId === part.id;
-                const done = activeUnit.completedParts.includes(part.id);
-                return (
-                  <motion.button
-                    key={part.id}
-                    type="button"
-                    whileTap={tapMotion}
-                    onClick={() => handleSelectPart(part.id)}
-                    className={`min-h-[34px] px-3 rounded-full text-[14px] font-medium whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
-                      active
-                        ? "bg-[#1a1917] text-[#faf7f2]"
-                        : done
-                        ? "bg-[#e3efe7] text-[#1f6b3a]"
-                        : "text-[#5c5852] hover:bg-[#ede8df] hover:text-[#1a1917]"
-                    }`}
-                  >
-                    {done && <Check className="w-3.5 h-3.5" />}
-                    <span>
-                      {part.shortLabel} {part.title}
-                    </span>
-                  </motion.button>
-                );
-              })}
+                <AnimatePresence>
+                  {partsMenuOpen && (
+                    <motion.div
+                      role="menu"
+                      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                      transition={{ duration: 0.14 }}
+                      className="absolute right-0 mt-2 w-[264px] rounded-2xl bg-white border border-[#e6dfd4] shadow-[0_10px_30px_rgba(26,25,23,0.1)] p-1.5 z-30"
+                    >
+                      {UNIT_PARTS.map((part, idx) => {
+                        const isCurrent = session.activePartId === part.id;
+                        const isDone = activeUnit.completedParts.includes(part.id);
+                        const isToday = metrics.scheduledPartIds.includes(part.id);
+                        return (
+                          <button
+                            key={part.id}
+                            type="button"
+                            role="menuitem"
+                            onClick={() => handleSelectPart(part.id)}
+                            className={`w-full text-left px-3 py-2.5 rounded-xl text-[15px] flex items-center justify-between gap-2 cursor-pointer transition-colors ${
+                              isCurrent
+                                ? "bg-[#e3efe7] text-[#1f6b3a] font-semibold"
+                                : "text-[#1a1917] hover:bg-[#faf7f2]"
+                            }`}
+                          >
+                            <span className="truncate">
+                              {idx + 1}. {part.title}
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 shrink-0">
+                              {isToday && !isDone && (
+                                <span className="text-[12px] text-[#1f6b3a] font-medium">
+                                  Today
+                                </span>
+                              )}
+                              {isDone && <Check className="w-4 h-4 text-[#1f6b3a]" />}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </div>
           </div>
         )}
@@ -548,30 +581,30 @@ export default function StudySessionPage() {
               className="grid gap-10"
             >
               <header className="grid gap-2.5">
-                <p className="text-[15px] font-medium text-[#1f6b3a]">
+                <p className="text-[16px] font-medium text-[#1f6b3a]">
                   Week {metrics.currentWeek} of {metrics.totalWeeks} · {metrics.todayName}
                 </p>
                 <h1 className="text-[34px] sm:text-[38px] font-semibold tracking-[-0.03em] leading-[1.15] text-[#1a1917]">
                   Unit 0{activeUnit.id}: {activeUnit.title}
                 </h1>
-                <p className="text-[18px] leading-[1.7] text-[#5c5852]">
-                  {scheduledParts.length} parts are scheduled today ({totalScheduledMinutes} minutes). You have completed {activeUnit.partsDone} of 8 parts so far.
+                <p className="text-[18px] leading-[1.7] text-[#5c5852] tabular-nums-ios">
+                  {metrics.todayTasks.length} step{metrics.todayTasks.length === 1 ? "" : "s"} planned for today ({totalTodayMinutes} min total, matching your daily study time).
                 </p>
               </header>
 
               <div className="grid gap-3">
-                <div className="text-[14px] font-medium text-[#5c5852]">Scheduled for today</div>
+                <div className="text-[15px] font-medium text-[#5c5852]">Scheduled for today</div>
                 <div className="divide-y divide-[#e6dfd4] border-t border-b border-[#e6dfd4]">
-                  {scheduledParts.map((part) => (
+                  {metrics.todayTasks.map((task) => (
                     <div
-                      key={part.id}
+                      key={task.id}
                       className="py-4 flex items-baseline justify-between gap-4 text-[18px]"
                     >
                       <div className="font-medium text-[#1a1917]">
-                        {part.shortLabel} · {part.title}
+                        {task.tag} · {task.title}
                       </div>
-                      <span className="text-[15px] text-[#5c5852] tabular-nums-ios shrink-0">
-                        {part.minutes} min
+                      <span className="text-[16px] text-[#5c5852] tabular-nums-ios shrink-0">
+                        {task.time}
                       </span>
                     </div>
                   ))}
@@ -580,8 +613,8 @@ export default function StudySessionPage() {
 
               <div className="grid gap-4">
                 <div className="flex items-baseline justify-between gap-3">
-                  <span className="text-[14px] font-medium text-[#5c5852]">Timer</span>
-                  <span className="text-[14px] text-[#5c5852]">Survives page refresh</span>
+                  <span className="text-[15px] font-medium text-[#5c5852]">Timer</span>
+                  <span className="text-[15px] text-[#5c5852]">Survives page refresh</span>
                 </div>
 
                 <div className="inline-flex bg-[#ede8df] p-1 rounded-xl self-start">
@@ -686,7 +719,7 @@ export default function StudySessionPage() {
                   type="button"
                   whileTap={tapMotion}
                   onClick={handleBegin}
-                  className="min-h-[50px] px-8 rounded-full bg-[#1f6b3a] text-white text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+                  className="min-h-[52px] px-8 rounded-full bg-[#1f6b3a] text-white text-[17px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
                 >
                   <span>Begin</span>
                   <ArrowRight className="w-4 h-4" />
@@ -715,7 +748,7 @@ export default function StudySessionPage() {
                       Your {Math.round(session.durationMs / 60_000)}-minute countdown finished. Take a breath or keep going — this session stays open.
                     </p>
                   </div>
-                  <span className="text-[14px] text-[#5c5852]">
+                  <span className="text-[15px] text-[#5c5852]">
                     Total <RollingCounter value={formatClock(elapsedMs)} />
                   </span>
                 </div>
@@ -746,14 +779,14 @@ export default function StudySessionPage() {
               </AnimatePresence>
 
               <footer className="border-t border-[#e6dfd4] pt-6 grid gap-3">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[14px] text-[#5c5852]">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[15px] text-[#5c5852]">
                   <span>
-                    Part{" "}
+                    Step{" "}
                     <RollingCounter
-                      value={`${activePartIdx + 1}/${UNIT_PARTS.length}`}
+                      value={`${activePartIdx + 1}`}
                       className="font-semibold text-[#1a1917]"
                     />{" "}
-                    · Unit{" "}
+                    of {UNIT_PARTS.length} ·{" "}
                     <RollingCounter
                       value={`${activeUnit.partsDone}/8`}
                       className="font-semibold text-[#1f6b3a]"
@@ -823,7 +856,7 @@ export default function StudySessionPage() {
               className="grid gap-10"
             >
               <header className="grid gap-2">
-                <p className="text-[15px] font-medium text-[#1f6b3a]">
+                <p className="text-[16px] font-medium text-[#1f6b3a]">
                   Session saved · {session.savedLog?.date ?? getLocalDateIso(Date.now())}
                 </p>
                 <h1 className="text-[34px] font-semibold tracking-[-0.03em] text-[#1a1917]">
@@ -840,7 +873,7 @@ export default function StudySessionPage() {
 
               <div className="grid grid-cols-3 gap-6 border-t border-b border-[#e6dfd4] py-6">
                 <div>
-                  <div className="text-[14px] text-[#5c5852]">Duration</div>
+                  <div className="text-[15px] text-[#5c5852]">Duration</div>
                   <div className="text-[24px] sm:text-[26px] font-semibold text-[#1a1917] mt-1 tabular-nums-ios">
                     {formatReadableDuration(
                       session.savedLog?.durationSec ?? Math.round(elapsedMs / 1000)
@@ -848,13 +881,13 @@ export default function StudySessionPage() {
                   </div>
                 </div>
                 <div>
-                  <div className="text-[14px] text-[#5c5852]">Unit parts</div>
+                  <div className="text-[15px] text-[#5c5852]">Unit steps</div>
                   <div className="text-[24px] sm:text-[26px] font-semibold text-[#1f6b3a] mt-1">
                     <RollingCounter value={`${activeUnit.partsDone}/8`} />
                   </div>
                 </div>
                 <div>
-                  <div className="text-[14px] text-[#5c5852]">Saved sessions</div>
+                  <div className="text-[15px] text-[#5c5852]">Saved sessions</div>
                   <div className="text-[24px] sm:text-[26px] font-semibold text-[#1a1917] mt-1">
                     <RollingCounter value={`${Math.max(1, sessionLogs.length)}`} />
                   </div>
@@ -862,7 +895,7 @@ export default function StudySessionPage() {
               </div>
 
               <div className="grid gap-3">
-                <div className="text-[14px] font-medium text-[#5c5852]">Completed in this session</div>
+                <div className="text-[15px] font-medium text-[#5c5852]">Completed in this session</div>
                 {session.sessionCompletedPartIds.length > 0 ? (
                   <ul className="divide-y divide-[#e6dfd4] border-t border-b border-[#e6dfd4]">
                     {UNIT_PARTS.filter((p) => session.sessionCompletedPartIds.includes(p.id)).map(
@@ -873,16 +906,16 @@ export default function StudySessionPage() {
                         >
                           <span className="inline-flex items-center gap-2 font-medium text-[#1a1917]">
                             <Check className="w-4 h-4 text-[#1f6b3a]" />
-                            {part.shortLabel} · {part.title}
+                            {part.title}
                           </span>
-                          <span className="text-[14px] text-[#1f6b3a]">Completed</span>
+                          <span className="text-[15px] text-[#1f6b3a]">Completed</span>
                         </li>
                       )
                     )}
                   </ul>
                 ) : (
                   <p className="text-[17px] text-[#5c5852]">
-                    No new parts were marked complete in this session. Your study time and drafts were saved.
+                    No new steps were marked complete in this session. Your study time and drafts were saved.
                   </p>
                 )}
               </div>
@@ -902,9 +935,9 @@ export default function StudySessionPage() {
                   type="button"
                   whileTap={tapMotion}
                   onClick={handleReturnToDashboard}
-                  className="min-h-[46px] px-6 rounded-full bg-[#1f6b3a] text-white text-[15px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+                  className="min-h-[46px] px-6 rounded-full bg-[#1f6b3a] text-white text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
                 >
-                  <span>Return to Dashboard</span>
+                  <span>Back to Today</span>
                   <ArrowRight className="w-4 h-4" />
                 </motion.button>
               </div>
