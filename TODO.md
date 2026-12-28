@@ -1,10 +1,10 @@
 # Tomeband — Illustrations Checklist (`TODO.md`)
 
-Nano Banana (`gemini-nano-banana-3`) returned `HTTP 503: No capacity available for model gemini-nano-banana-3 on the server` on `unit-05` after 2 retries (15s and 20s waits).
+Nano Banana (`gemini-nano-banana-3`) reached its quota limit (`HTTP 429: RESOURCE_EXHAUSTED`, resets in ~2h54m) on `unit-06` after successfully generating `unit-05`.
 
 All `next/image` illustration slots, `sizes`, `alt` text, lazy-loading, and Night-mode `.unit-art` dimming are wired via `src/lib/illustrations.ts`. Missing unit illustrations gracefully keep the clean ProgressRing design until generated.
 
-## Completed & Verified (10 / 36)
+## Completed & Verified (11 / 36)
 
 - [x] `public/images/hero-desk-day.webp` (`1280×720`, `< 300 KB`) — Master style reference
 - [x] `public/images/hero-desk-night.webp` (`1280×720`, `< 300 KB`) — Night desk with lamp glow
@@ -16,15 +16,15 @@ All `next/image` illustration slots, `sizes`, `alt` text, lazy-loading, and Nigh
 - [x] `public/images/units/unit-02.webp` (`512×512`, `< 100 KB`) — U02 Ageing Population
 - [x] `public/images/units/unit-03.webp` (`512×512`, `< 100 KB`) — U03 Architecture & Housing
 - [x] `public/images/units/unit-04.webp` (`512×512`, `< 100 KB`) — U04 Art and the Arts
+- [x] `public/images/units/unit-05.webp` (`512×512`, `< 100 KB`) — U05 Business & Economy
 
-## Style Reference for Remaining 26 Units
+## Style Reference for Remaining 25 Units
 
 - **Style Reference:** `public/images/hero-desk-day.webp`
 - **Style:** 1:1 square hand-painted matte gouache on the sunlit wooden study desk / warm cream cotton paper (`#faf7f2`), walnut wood, charcoal ink, and deep study green (`#1f6b3a`) accent. Strictly zero text, letters, numbers, logos, real people, or copyrighted characters.
 
-## Missing Unit Illustrations (26 remaining — `512×512` WebP, `< 100 KB` each)
+## Missing Unit Illustrations (25 remaining — `512×512` WebP, `< 100 KB` each)
 
-- [ ] `public/images/units/unit-05.webp` — U05 Business & Economy (antique brass balance scales, closed study-green cloth ledger, blank matte brass coins)
 - [ ] `public/images/units/unit-06.webp` — U06 Character & Leadership (brass pocket compass with green enamel ring — no letters — beside a carved walnut chess king)
 - [ ] `public/images/units/unit-07.webp` — U07 Communication (cream envelope sealed with study-green wax beside two ceramic cups linked by green twine)
 - [ ] `public/images/units/unit-08.webp` — U08 Crime & Laws (walnut gavel resting on a deep study-green hardcover volume beside an antique brass key)

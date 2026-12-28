@@ -9,7 +9,7 @@ export const ILLUSTRATIONS = {
   emptyNotes: "/images/empty-notes.webp",
 } as const;
 
-const AVAILABLE_UNIT_ART = new Set<number>([1, 2, 3, 4]);
+const AVAILABLE_UNIT_ART = new Set<number>([1, 2, 3, 4, 5]);
 
 export function getUnitIllustrationSrc(unitId: number): string | null {
   if (!AVAILABLE_UNIT_ART.has(unitId)) return null;
