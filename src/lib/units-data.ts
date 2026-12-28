@@ -1,23 +1,7 @@
-export interface VocabItem {
-  id: string;
-  word: string;
-  pos: string;
-  definition: string;
-  example: string;
-  collocation: string;
-  warning: string;
-}
+import { getUnitFullContent, hasFullUnitContent } from "./units";
+import type { ReadingSegment, UnitReadingPassage, VocabItem } from "./units/types";
 
-export type ReadingSegment =
-  | { type: "text"; text: string }
-  | { type: "word"; wordId: string; displayText?: string };
-
-export interface UnitReadingPassage {
-  unitId: number;
-  title: string;
-  paragraphs: ReadingSegment[][];
-  modelSummary: string;
-}
+export type { ReadingSegment, UnitReadingPassage, VocabItem };
 
 export interface UnitMetadata {
   id: number;
@@ -31,38 +15,43 @@ export interface UnitMetadata {
   sampleWords: string[];
 }
 
-export const ALL_30_UNITS_META: UnitMetadata[] = [
-  { id: 1, code: "U01", title: "Advertising", group: "Units 1–10", totalWords: 22, hasFullContent: true, warningTitle: "Avoid 'more ubiquitous' & 'manipulate on'", warningBody: "Use 'increasingly ubiquitous' (absolute adjective) and transitive 'manipulate consumers'.", sampleWords: ["ubiquitous", "intrusive", "subliminal", "manipulate", "consumerism", "brand loyalty"] },
-  { id: 2, code: "U02", title: "Ageing Population", group: "Units 1–10", totalWords: 22, hasFullContent: false, warningTitle: "Do not confuse 'fiscal' with 'physical'", warningBody: "Write 'fiscal strain' for government budgets and 'increasing longevity' (not 'high longevity').", sampleWords: ["longevity", "dependency ratio", "fiscal strain", "pension", "demographic", "eldercare"] },
-  { id: 3, code: "U03", title: "Architecture & Housing", group: "Units 1–10", totalWords: 22, hasFullContent: false, warningTitle: "'Accommodation' is uncountable", warningBody: "Never write 'accommodations' in British IELTS; use 'affordable housing' or 'urban accommodation'.", sampleWords: ["urban sprawl", "affordable housing", "aesthetics", "high-rise", "heritage", "gentrification"] },
-  { id: 4, code: "U04", title: "Art and the Arts", group: "Units 1–10", totalWords: 22, hasFullContent: false, warningTitle: "'Art' vs 'the arts'", warningBody: "Use 'art' for visual painting/sculpture and 'the arts' for theatre, music, literature, and film.", sampleWords: ["subsidise", "patronage", "cultural heritage", "aesthetic", "censorship", "masterpiece"] },
-  { id: 5, code: "U05", title: "Business & Economy", group: "Units 1–10", totalWords: 22, hasFullContent: false, warningTitle: "'Economic' vs 'economical'", warningBody: "'Economic' relates to the economy (economic growth); 'economical' means cost-saving.", sampleWords: ["recession", "entrepreneur", "inflation", "monopoly", "fiscal policy", "expenditure"] },
-  { id: 6, code: "U06", title: "Character & Leadership", group: "Units 1–10", totalWords: 22, hasFullContent: false, warningTitle: "'Trait' vs 'character'", warningBody: "Use 'personality traits' (countable) rather than 'a good character' for leadership qualities.", sampleWords: ["resilience", "charisma", "integrity", "altruism", "empathy", "accountability"] },
-  { id: 7, code: "U07", title: "Communication", group: "Units 1–10", totalWords: 22, hasFullContent: false, warningTitle: "'Information' is uncountable", warningBody: "Write 'pieces of information' or 'digital communication', never 'informations'.", sampleWords: ["misinformation", "non-verbal", "rapport", "echo chamber", "articulate", "discourse"] },
-  { id: 8, code: "U08", title: "Crime & Laws", group: "Units 1–10", totalWords: 22, hasFullContent: false, warningTitle: "'Commit a crime', never 'do a crime'", warningBody: "Pair crime with 'commit', 'deter', or 'curb'; write 'rehabilitate offenders'.", sampleWords: ["deterrent", "rehabilitation", "recidivism", "incarceration", "legislation", "offender"] },
-  { id: 9, code: "U09", title: "Culture & Traditions", group: "Units 1–10", totalWords: 22, hasFullContent: false, warningTitle: "'Preserve' vs 'conserve'", warningBody: "Preserve traditions and heritage; conserve energy, water, and wildlife.", sampleWords: ["homogenisation", "ritual", "ancestral", "assimilation", "folklore", "indigenous"] },
-  { id: 10, code: "U10", title: "Education", group: "Units 1–10", totalWords: 22, hasFullContent: false, warningTitle: "'Rote learning', never 'rote study'", warningBody: "Write 'rote learning' or 'learn by rote'; plural of curriculum is 'curricula' (never 'a curricula').", sampleWords: ["rote learning", "vocational", "curricula", "pedagogy", "literacy", "tuition"] },
-  { id: 11, code: "U11", title: "Entertainment & Leisure", group: "Units 11–20", totalWords: 22, hasFullContent: false, warningTitle: "'Leisure time', not 'free leisure'", warningBody: "Avoid redundancy: write 'leisure pursuits' or 'recreational activities'.", sampleWords: ["escapism", "sedentary", "pastime", "binge-watching", "recreational", "immersive"] },
-  { id: 12, code: "U12", title: "Environment & Animals", group: "Units 11–20", totalWords: 22, hasFullContent: false, warningTitle: "Mitigate a risk, never 'mitigate the environment'", warningBody: "You mitigate harm, emissions, or climate risks — never the environment itself.", sampleWords: ["deforestation", "biodiversity", "mitigate", "carbon footprint", "ecosystem", "conservation"] },
-  { id: 13, code: "U13", title: "Ethics", group: "Units 11–20", totalWords: 22, hasFullContent: false, warningTitle: "'Moral dilemma', not 'ethic problem'", warningBody: "Use 'ethical dilemma' or 'moral obligation' as standard academic collocations.", sampleWords: ["dilemma", "accountability", "whistleblower", "integrity", "exploitation", "consent"] },
-  { id: 14, code: "U14", title: "Family & Upbringing", group: "Units 11–20", totalWords: 22, hasFullContent: false, warningTitle: "'Bring up' vs 'grow up'", warningBody: "Parents bring up children (transitive); children grow up (intransitive).", sampleWords: ["nuclear family", "upbringing", "breadwinner", "intergenerational", "nurture", "discipline"] },
-  { id: 15, code: "U15", title: "Fashion & Clothes", group: "Units 11–20", totalWords: 22, hasFullContent: false, warningTitle: "'Clothes' is always plural", warningBody: "Use 'garments' or 'items of clothing' when you need a singular countable noun.", sampleWords: ["fast fashion", "disposable", "sweatshop", "textile waste", "conformity", "status symbol"] },
-  { id: 16, code: "U16", title: "Food & Nutrition", group: "Units 11–20", totalWords: 22, hasFullContent: false, warningTitle: "'Diet' means daily food intake", warningBody: "In IELTS, 'a balanced diet' refers to everyday eating habits, not weight-loss fasting.", sampleWords: ["processed food", "malnutrition", "food miles", "obesity", "staple", "additives"] },
-  { id: 17, code: "U17", title: "Globalisation & Poverty", group: "Units 11–20", totalWords: 22, hasFullContent: false, warningTitle: "'Widening gap', not 'big gap'", warningBody: "Use 'widening wealth gap' or 'socioeconomic disparity' for Band 7.5+ Lexical Resource.", sampleWords: ["disparity", "multinational", "outsourcing", "eradicate", "interdependence", "deprivation"] },
-  { id: 18, code: "U18", title: "Health", group: "Units 11–20", totalWords: 22, hasFullContent: false, warningTitle: "'Preventive' vs 'cure'", warningBody: "Write 'preventive healthcare' and 'alleviate symptoms'; diseases are 'contracted', not 'taken'.", sampleWords: ["preventive", "sedentary", "chronic", "vaccination", "well-being", "life expectancy"] },
-  { id: 19, code: "U19", title: "History", group: "Units 11–20", totalWords: 22, hasFullContent: false, warningTitle: "'Historic' vs 'historical'", warningBody: "'Historic' means famous/important in history; 'historical' means related to the past.", sampleWords: ["artefact", "chronicle", "precedent", "colonial", "archive", "commemorate"] },
-  { id: 20, code: "U20", title: "Language", group: "Units 11–20", totalWords: 22, hasFullContent: false, warningTitle: "'Lingua franca' usage", warningBody: "Use 'global lingua franca' for English; write 'bilingual proficiency', not 'double language'.", sampleWords: ["lingua franca", "endangered", "dialect", "fluency", "vernacular", "revitalise"] },
-  { id: 21, code: "U21", title: "Media & Celebrities", group: "Units 21–30", totalWords: 22, hasFullContent: false, warningTitle: "'News' is singular uncountable", warningBody: "Write 'the news is sensationalised', never 'news are'.", sampleWords: ["sensationalism", "paparazzi", "scrutiny", "tabloid", "editorial bias", "role model"] },
-  { id: 22, code: "U22", title: "People (Ages)", group: "Units 21–30", totalWords: 22, hasFullContent: false, warningTitle: "Avoid 'old people'", warningBody: "Prefer 'older adults', 'senior citizens', or 'the elderly' in formal Task 2 essays.", sampleWords: ["adolescent", "peer pressure", "senior citizen", "cohort", "formative", "autonomy"] },
-  { id: 23, code: "U23", title: "Science & Technology", group: "Units 21–30", totalWords: 22, hasFullContent: false, warningTitle: "'Automation' is uncountable", warningBody: "Write 'rapid automation' (never 'an automation'); 'breakthrough' is countable.", sampleWords: ["automation", "algorithmic", "breakthrough", "obsolete", "surveillance", "innovation"] },
-  { id: 24, code: "U24", title: "Society", group: "Units 21–30", totalWords: 22, hasFullContent: false, warningTitle: "'Social cohesion' collocation", warningBody: "Write 'foster social cohesion' or 'civic engagement' instead of 'good society feeling'.", sampleWords: ["cohesion", "inequality", "welfare", "marginalised", "civic", "polarisation"] },
-  { id: 25, code: "U25", title: "Space Exploration", group: "Units 21–30", totalWords: 22, hasFullContent: false, warningTitle: "'Space' takes no article", warningBody: "Write 'explore space' or 'outer space', never 'the space'.", sampleWords: ["colonisation", "satellite", "exorbitant", "spin-off", "trajectory", "extraterrestrial"] },
-  { id: 26, code: "U26", title: "Sports", group: "Units 21–30", totalWords: 22, hasFullContent: false, warningTitle: "'Do / play / go' with sports", warningBody: "Play team sports (football), go + -ing (swimming), do athletics/martial arts.", sampleWords: ["sponsorship", "doping", "sportsmanship", "stamina", "amateur", "commercialise"] },
-  { id: 27, code: "U27", title: "State, Gov & Taxes", group: "Units 21–30", totalWords: 22, hasFullContent: false, warningTitle: "'Impose a tax on'", warningBody: "Governments 'impose' or 'levy' taxes and 'allocate' public funds.", sampleWords: ["taxation", "subsidy", "bureaucracy", "allocate", "legislation", "public spending"] },
-  { id: 28, code: "U28", title: "Success & Failure", group: "Units 21–30", totalWords: 22, hasFullContent: false, warningTitle: "'Achieve success', not 'make success'", warningBody: "Collocate with 'achieve success', 'overcome setbacks', and 'perseverance'.", sampleWords: ["perseverance", "setback", "ambition", "meritocracy", "fulfilment", "resilient"] },
-  { id: 29, code: "U29", title: "Travel & Transport", group: "Units 21–30", totalWords: 22, hasFullContent: false, warningTitle: "'Travel' vs 'journey' vs 'trip'", warningBody: "'Travel' is uncountable for general movement; 'trip' or 'commute' is countable.", sampleWords: ["congestion", "infrastructure", "commuter", "overtourism", "sustainable", "transit"] },
-  { id: 30, code: "U30", title: "Work", group: "Units 21–30", totalWords: 22, hasFullContent: false, warningTitle: "'Staff retention', not 'worker keeping'", warningBody: "'Burnout' is uncountable ('prevent burnout'); specify 'hybrid schedules' in formal writing.", sampleWords: ["burnout", "hybrid schedules", "retention", "remuneration", "work-life balance", "redundancy"] },
+const RAW_30_UNITS_META: Omit<UnitMetadata, "hasFullContent">[] = [
+  { id: 1, code: "U01", title: "Advertising", group: "Units 1–10", totalWords: 22, warningTitle: "Avoid 'more ubiquitous' & 'manipulate on'", warningBody: "Use 'increasingly ubiquitous' (absolute adjective) and transitive 'manipulate consumers'.", sampleWords: ["ubiquitous", "intrusive", "subliminal", "manipulate", "consumerism", "brand loyalty"] },
+  { id: 2, code: "U02", title: "Ageing Population", group: "Units 1–10", totalWords: 22, warningTitle: "Do not confuse 'fiscal' with 'physical'", warningBody: "Write 'fiscal strain' for government budgets and 'increasing longevity' (not 'high longevity').", sampleWords: ["longevity", "dependency ratio", "fiscal strain", "pension", "demographic", "eldercare"] },
+  { id: 3, code: "U03", title: "Architecture & Housing", group: "Units 1–10", totalWords: 22, warningTitle: "'Accommodation' is uncountable", warningBody: "Never write 'accommodations' in British IELTS; use 'affordable housing' or 'urban accommodation'.", sampleWords: ["urban sprawl", "affordable housing", "aesthetics", "high-rise", "heritage", "gentrification"] },
+  { id: 4, code: "U04", title: "Art and the Arts", group: "Units 1–10", totalWords: 22, warningTitle: "'Art' vs 'the arts'", warningBody: "Use 'art' for visual painting/sculpture and 'the arts' for theatre, music, literature, and film.", sampleWords: ["subsidise", "patronage", "cultural heritage", "aesthetic", "censorship", "masterpiece"] },
+  { id: 5, code: "U05", title: "Business & Economy", group: "Units 1–10", totalWords: 22, warningTitle: "'Economic' vs 'economical'", warningBody: "'Economic' relates to the economy (economic growth); 'economical' means cost-saving.", sampleWords: ["recession", "entrepreneur", "inflation", "monopoly", "fiscal policy", "expenditure"] },
+  { id: 6, code: "U06", title: "Character & Leadership", group: "Units 1–10", totalWords: 22, warningTitle: "'Trait' vs 'character'", warningBody: "Use 'personality traits' (countable) rather than 'a good character' for leadership qualities.", sampleWords: ["resilience", "charisma", "integrity", "altruism", "empathy", "accountability"] },
+  { id: 7, code: "U07", title: "Communication", group: "Units 1–10", totalWords: 22, warningTitle: "'Information' is uncountable", warningBody: "Write 'pieces of information' or 'digital communication', never 'informations'.", sampleWords: ["misinformation", "non-verbal", "rapport", "echo chamber", "articulate", "discourse"] },
+  { id: 8, code: "U08", title: "Crime & Laws", group: "Units 1–10", totalWords: 22, warningTitle: "'Commit a crime', never 'do a crime'", warningBody: "Pair crime with 'commit', 'deter', or 'curb'; write 'rehabilitate offenders'.", sampleWords: ["deterrent", "rehabilitation", "recidivism", "incarceration", "legislation", "offender"] },
+  { id: 9, code: "U09", title: "Culture & Traditions", group: "Units 1–10", totalWords: 22, warningTitle: "'Preserve' vs 'conserve'", warningBody: "Preserve traditions and heritage; conserve energy, water, and wildlife.", sampleWords: ["homogenisation", "ritual", "ancestral", "assimilation", "folklore", "indigenous"] },
+  { id: 10, code: "U10", title: "Education", group: "Units 1–10", totalWords: 22, warningTitle: "'Rote learning', never 'rote study'", warningBody: "Write 'rote learning' or 'learn by rote'; plural of curriculum is 'curricula' (never 'a curricula').", sampleWords: ["rote learning", "vocational", "curricula", "pedagogy", "literacy", "tuition"] },
+  { id: 11, code: "U11", title: "Entertainment & Leisure", group: "Units 11–20", totalWords: 22, warningTitle: "'Leisure time', not 'free leisure'", warningBody: "Avoid redundancy: write 'leisure pursuits' or 'recreational activities'.", sampleWords: ["escapism", "sedentary", "pastime", "binge-watching", "recreational", "immersive"] },
+  { id: 12, code: "U12", title: "Environment & Animals", group: "Units 11–20", totalWords: 22, warningTitle: "Mitigate a risk, never 'mitigate the environment'", warningBody: "You mitigate harm, emissions, or climate risks — never the environment itself.", sampleWords: ["deforestation", "biodiversity", "mitigate", "carbon footprint", "ecosystem", "conservation"] },
+  { id: 13, code: "U13", title: "Ethics", group: "Units 11–20", totalWords: 22, warningTitle: "'Moral dilemma', not 'ethic problem'", warningBody: "Use 'ethical dilemma' or 'moral obligation' as standard academic collocations.", sampleWords: ["dilemma", "accountability", "whistleblower", "integrity", "exploitation", "consent"] },
+  { id: 14, code: "U14", title: "Family & Upbringing", group: "Units 11–20", totalWords: 22, warningTitle: "'Bring up' vs 'grow up'", warningBody: "Parents bring up children (transitive); children grow up (intransitive).", sampleWords: ["nuclear family", "upbringing", "breadwinner", "intergenerational", "nurture", "discipline"] },
+  { id: 15, code: "U15", title: "Fashion & Clothes", group: "Units 11–20", totalWords: 22, warningTitle: "'Clothes' is always plural", warningBody: "Use 'garments' or 'items of clothing' when you need a singular countable noun.", sampleWords: ["fast fashion", "disposable", "sweatshop", "textile waste", "conformity", "status symbol"] },
+  { id: 16, code: "U16", title: "Food & Nutrition", group: "Units 11–20", totalWords: 22, warningTitle: "'Diet' means daily food intake", warningBody: "In IELTS, 'a balanced diet' refers to everyday eating habits, not weight-loss fasting.", sampleWords: ["processed food", "malnutrition", "food miles", "obesity", "staple", "additives"] },
+  { id: 17, code: "U17", title: "Globalisation & Poverty", group: "Units 11–20", totalWords: 22, warningTitle: "'Widening gap', not 'big gap'", warningBody: "Use 'widening wealth gap' or 'socioeconomic disparity' for Band 7.5+ Lexical Resource.", sampleWords: ["disparity", "multinational", "outsourcing", "eradicate", "interdependence", "deprivation"] },
+  { id: 18, code: "U18", title: "Health", group: "Units 11–20", totalWords: 22, warningTitle: "'Preventive' vs 'cure'", warningBody: "Write 'preventive healthcare' and 'alleviate symptoms'; diseases are 'contracted', not 'taken'.", sampleWords: ["preventive", "sedentary", "chronic", "vaccination", "well-being", "life expectancy"] },
+  { id: 19, code: "U19", title: "History", group: "Units 11–20", totalWords: 22, warningTitle: "'Historic' vs 'historical'", warningBody: "'Historic' means famous/important in history; 'historical' means related to the past.", sampleWords: ["artefact", "chronicle", "precedent", "colonial", "archive", "commemorate"] },
+  { id: 20, code: "U20", title: "Language", group: "Units 11–20", totalWords: 22, warningTitle: "'Lingua franca' usage", warningBody: "Use 'global lingua franca' for English; write 'bilingual proficiency', not 'double language'.", sampleWords: ["lingua franca", "endangered", "dialect", "fluency", "vernacular", "revitalise"] },
+  { id: 21, code: "U21", title: "Media & Celebrities", group: "Units 21–30", totalWords: 22, warningTitle: "'News' is singular uncountable", warningBody: "Write 'the news is sensationalised', never 'news are'.", sampleWords: ["sensationalism", "paparazzi", "scrutiny", "tabloid", "editorial bias", "role model"] },
+  { id: 22, code: "U22", title: "People (Ages)", group: "Units 21–30", totalWords: 22, warningTitle: "Avoid 'old people'", warningBody: "Prefer 'older adults', 'senior citizens', or 'the elderly' in formal Task 2 essays.", sampleWords: ["adolescent", "peer pressure", "senior citizen", "cohort", "formative", "autonomy"] },
+  { id: 23, code: "U23", title: "Science & Technology", group: "Units 21–30", totalWords: 22, warningTitle: "'Automation' is uncountable", warningBody: "Write 'rapid automation' (never 'an automation'); 'breakthrough' is countable.", sampleWords: ["automation", "algorithmic", "breakthrough", "obsolete", "surveillance", "innovation"] },
+  { id: 24, code: "U24", title: "Society", group: "Units 21–30", totalWords: 22, warningTitle: "'Social cohesion' collocation", warningBody: "Write 'foster social cohesion' or 'civic engagement' instead of 'good society feeling'.", sampleWords: ["cohesion", "inequality", "welfare", "marginalised", "civic", "polarisation"] },
+  { id: 25, code: "U25", title: "Space Exploration", group: "Units 21–30", totalWords: 22, warningTitle: "'Space' takes no article", warningBody: "Write 'explore space' or 'outer space', never 'the space'.", sampleWords: ["colonisation", "satellite", "exorbitant", "spin-off", "trajectory", "extraterrestrial"] },
+  { id: 26, code: "U26", title: "Sports", group: "Units 21–30", totalWords: 22, warningTitle: "'Do / play / go' with sports", warningBody: "Play team sports (football), go + -ing (swimming), do athletics/martial arts.", sampleWords: ["sponsorship", "doping", "sportsmanship", "stamina", "amateur", "commercialise"] },
+  { id: 27, code: "U27", title: "State, Gov & Taxes", group: "Units 21–30", totalWords: 22, warningTitle: "'Impose a tax on'", warningBody: "Governments 'impose' or 'levy' taxes and 'allocate' public funds.", sampleWords: ["taxation", "subsidy", "bureaucracy", "allocate", "legislation", "public spending"] },
+  { id: 28, code: "U28", title: "Success & Failure", group: "Units 21–30", totalWords: 22, warningTitle: "'Achieve success', not 'make success'", warningBody: "Collocate with 'achieve success', 'overcome setbacks', and 'perseverance'.", sampleWords: ["perseverance", "setback", "ambition", "meritocracy", "fulfilment", "resilient"] },
+  { id: 29, code: "U29", title: "Travel & Transport", group: "Units 21–30", totalWords: 22, warningTitle: "'Travel' vs 'journey' vs 'trip'", warningBody: "'Travel' is uncountable for general movement; 'trip' or 'commute' is countable.", sampleWords: ["congestion", "infrastructure", "commuter", "overtourism", "sustainable", "transit"] },
+  { id: 30, code: "U30", title: "Work", group: "Units 21–30", totalWords: 22, warningTitle: "'Staff retention', not 'worker keeping'", warningBody: "'Burnout' is uncountable ('prevent burnout'); specify 'hybrid schedules' in formal writing.", sampleWords: ["burnout", "hybrid schedules", "retention", "remuneration", "work-life balance", "redundancy"] },
 ];
+
+export const ALL_30_UNITS_META: UnitMetadata[] = RAW_30_UNITS_META.map((u) => ({
+  ...u,
+  hasFullContent: hasFullUnitContent(u.id),
+}));
 
 export const UNIT_1_VOCAB: VocabItem[] = [
   { id: "v1", word: "ubiquitous", pos: "adjective", definition: "Seeming to be everywhere or in several places at the same time.", example: "Mobile video adverts have become increasingly ubiquitous across daily commutes.", collocation: "increasingly ubiquitous", warning: "Do not write 'more ubiquitous'. Use 'increasingly ubiquitous' or 'nearly ubiquitous'." },
@@ -90,6 +79,8 @@ export const UNIT_1_VOCAB: VocabItem[] = [
 ];
 
 export function getUnitVocab(unitId: number): VocabItem[] {
+  const full = getUnitFullContent(unitId);
+  if (full) return full.vocab;
   if (unitId === 1) return UNIT_1_VOCAB;
   const u = ALL_30_UNITS_META.find((x) => x.id === unitId) ?? ALL_30_UNITS_META[0];
   const topicLower = u.title.toLowerCase();
@@ -140,6 +131,8 @@ export function getUnitVocab(unitId: number): VocabItem[] {
 }
 
 export function getUnitReadingPassage(unitId: number): UnitReadingPassage {
+  const full = getUnitFullContent(unitId);
+  if (full) return full.reading;
   const unit = ALL_30_UNITS_META.find((x) => x.id === unitId) ?? ALL_30_UNITS_META[0];
 
   if (unit.id === 1) {

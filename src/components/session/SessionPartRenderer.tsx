@@ -19,18 +19,10 @@ import {
   COMMON_ESSAY_TRAPS,
   getUnitReadingPassage,
   getUnitVocab,
-  UNIT_1_ESSAY_PHRASES,
   VocabItem,
 } from "@/lib/units-data";
-import {
-  UNIT_1_BREAKDOWN,
-  UNIT_1_DRILLS,
-  UNIT_1_ESSAY_STUDIO,
-  UNIT_1_MODEL_ESSAY,
-  UNIT_1_SPEAKING,
-  UNIT_1_VOCAB_MATRIX,
-  UnitPartId,
-} from "@/lib/unit-parts-data";
+import { getUnitFullContent } from "@/lib/units";
+import { UnitPartId } from "@/lib/unit-parts-data";
 import { createEmptyUnitProgress } from "@/lib/study-metrics";
 import { useStudy } from "@/lib/study-store";
 
@@ -106,6 +98,7 @@ export function SessionPartRenderer({
   };
 
   const unitMeta = ALL_30_UNITS_META.find((u) => u.id === unitId) ?? ALL_30_UNITS_META[0];
+  const fullContent = useMemo(() => getUnitFullContent(unitId), [unitId]);
   const unitProg = unitsProgress[unitId] ?? createEmptyUnitProgress();
   const vocabList = useMemo(() => getUnitVocab(unitId), [unitId]);
   const vocabById = useMemo(
@@ -134,6 +127,15 @@ export function SessionPartRenderer({
     setInspectedWordIds([]);
     setRevealedGuessIds({});
     setShowModelSummary(false);
+    setReadParaIds([]);
+    setRevealedBreakIds([]);
+    setMatrixTab("collocations");
+    setVisitedMatrixTabs(["collocations"]);
+    setShowEssayPlan(false);
+    setDrillTab("A");
+    setSpkTab(2);
+    setVisitedSpkTabs([2]);
+    setShowSpkModel(false);
   }, [unitId]);
 
   // P3 local UI state
@@ -201,10 +203,15 @@ export function SessionPartRenderer({
     [essayDraft]
   );
 
+  const targetPhrases = useMemo(
+    () => fullContent?.essayStudio.targetPhrases ?? [],
+    [fullContent]
+  );
+
   const detectedPhrases = useMemo(() => {
     const lower = essayDraft.toLowerCase();
-    return UNIT_1_ESSAY_PHRASES.filter((p) => lower.includes(p.toLowerCase()));
-  }, [essayDraft]);
+    return targetPhrases.filter((p) => lower.includes(p.toLowerCase()));
+  }, [essayDraft, targetPhrases]);
 
   const essayTraps = useMemo(
     () => COMMON_ESSAY_TRAPS.filter((t) => t.pattern.test(essayDraft)),
@@ -212,22 +219,26 @@ export function SessionPartRenderer({
   );
 
   const savedUpgradeCount = useMemo(
-    () => config.prioritizedWordIds.filter((id) => id.startsWith("p5-")).length,
-    [config.prioritizedWordIds]
+    () => config.prioritizedWordIds.filter((id) => id.startsWith(`p5-u${unitId}-`) || id.startsWith("p5-")).length,
+    [config.prioritizedWordIds, unitId]
   );
 
   const drillStats = useMemo(() => {
-    const aAnswered = UNIT_1_DRILLS.exA.filter((q) => Boolean(exA[q.id])).length;
-    const bAnswered = UNIT_1_DRILLS.exB.filter((q) => Boolean(exB[q.id])).length;
-    const cAnswered = UNIT_1_DRILLS.exC.filter((q) => Boolean(exC[q.id])).length;
-    const dAnswered = UNIT_1_DRILLS.exD.filter((q) => (exD[q.id] ?? "").trim().length > 0).length;
+    const drills = fullContent?.drills;
+    if (!drills) {
+      return { aAnswered: 0, bAnswered: 0, cAnswered: 0, dAnswered: 0, answered: 0, correct: 0 };
+    }
+    const aAnswered = drills.exA.filter((q) => Boolean(exA[q.id])).length;
+    const bAnswered = drills.exB.filter((q) => Boolean(exB[q.id])).length;
+    const cAnswered = drills.exC.filter((q) => Boolean(exC[q.id])).length;
+    const dAnswered = drills.exD.filter((q) => (exD[q.id] ?? "").trim().length > 0).length;
     const answered = aAnswered + bAnswered + cAnswered + dAnswered;
 
-    const aCorrect = UNIT_1_DRILLS.exA.filter((q) => exA[q.id] === q.answer).length;
-    const bCorrect = UNIT_1_DRILLS.exB.filter((q) => exB[q.id] === q.answer).length;
-    const cCorrect = UNIT_1_DRILLS.exC.filter((q) => exC[q.id] === q.answer).length;
-    const dCorrect = UNIT_1_DRILLS.exD.filter(
-      (q) => (exD[q.id] ?? "").trim().toLowerCase() === q.answer
+    const aCorrect = drills.exA.filter((q) => exA[q.id] === q.answer).length;
+    const bCorrect = drills.exB.filter((q) => exB[q.id] === q.answer).length;
+    const cCorrect = drills.exC.filter((q) => exC[q.id] === q.answer).length;
+    const dCorrect = drills.exD.filter(
+      (q) => (exD[q.id] ?? "").trim().toLowerCase() === q.answer.toLowerCase()
     ).length;
 
     return {
@@ -238,12 +249,12 @@ export function SessionPartRenderer({
       answered,
       correct: aCorrect + bCorrect + cCorrect + dCorrect,
     };
-  }, [exA, exB, exC, exD]);
+  }, [fullContent, exA, exB, exC, exD]);
 
   // Report honest activity completion status (Steps 1–2 work on all 30 units; Steps 3–8 require full unit content)
   useEffect(() => {
     const isStep1Or2 = partId === "p1" || partId === "p2";
-    if (!unitMeta.hasFullContent && !isStep1Or2) {
+    if (!fullContent && !isStep1Or2) {
       onStatusChange(partId, { ready: false, hint: "Content not written yet for this step" });
       return;
     }
@@ -264,21 +275,23 @@ export function SessionPartRenderer({
           ? "Reading & 60+ word summary complete"
           : `Inspect ${Math.min(2, inspectedWordIds.length)}/2 highlighted words and write ${summaryWords}/60 words`,
       });
-    } else if (partId === "p3") {
-      const ready = readParaIds.length >= UNIT_1_MODEL_ESSAY.paragraphs.length;
+    } else if (partId === "p3" && fullContent) {
+      const totalParas = fullContent.modelEssay.paragraphs.length;
+      const ready = readParaIds.length >= totalParas;
       onStatusChange("p3", {
         ready,
         hint: ready
-          ? "All 4 essay paragraphs read"
-          : `Read and check off ${readParaIds.length}/${UNIT_1_MODEL_ESSAY.paragraphs.length} paragraphs`,
+          ? `All ${totalParas} essay paragraphs read`
+          : `Read and check off ${readParaIds.length}/${totalParas} paragraphs`,
       });
-    } else if (partId === "p4") {
-      const ready = revealedBreakIds.length >= UNIT_1_BREAKDOWN.length;
+    } else if (partId === "p4" && fullContent) {
+      const totalRows = fullContent.breakdown.length;
+      const ready = revealedBreakIds.length >= totalRows;
       onStatusChange("p4", {
         ready,
         hint: ready
-          ? "All 4 paragraph mechanisms reviewed"
-          : `Open all ${UNIT_1_BREAKDOWN.length} breakdown notes (${revealedBreakIds.length}/${UNIT_1_BREAKDOWN.length})`,
+          ? `All ${totalRows} paragraph mechanisms reviewed`
+          : `Open all ${totalRows} breakdown notes (${revealedBreakIds.length}/${totalRows})`,
       });
     } else if (partId === "p5") {
       const ready = savedUpgradeCount >= 2 || visitedMatrixTabs.length >= 3;
@@ -318,7 +331,7 @@ export function SessionPartRenderer({
       });
     }
   }, [
-    unitMeta.hasFullContent,
+    fullContent,
     partId,
     ratedUnitWordCount,
     inspectedWordIds.length,
@@ -337,8 +350,8 @@ export function SessionPartRenderer({
     onStatusChange,
   ]);
 
-  // Never copy Unit 1's content into Steps 3–8 of Units 2–30!
-  if (!unitMeta.hasFullContent && partId !== "p1" && partId !== "p2") {
+  // Never copy Unit 1's content into Steps 3–8 of units without full content!
+  if (!fullContent && partId !== "p1" && partId !== "p2") {
     return (
       <div className="grid gap-5 py-6">
         <p className="text-[15px] font-medium text-[#5c5852]">
@@ -671,20 +684,21 @@ export function SessionPartRenderer({
   // =========================================================================
   // P3 — MODEL ESSAY
   // =========================================================================
-  if (partId === "p3") {
+  if (partId === "p3" && fullContent) {
+    const modelEssay = fullContent.modelEssay;
     return (
       <article className="grid gap-8">
         <header className="border-b border-[#e6dfd4] pb-5 grid gap-1.5">
-          <p className="text-[15px] text-[#1f6b3a] font-medium">
-            {UNIT_1_MODEL_ESSAY.band} · {UNIT_1_MODEL_ESSAY.wordCount} words
+          <p className="text-[15px] text-[var(--accent-primary)] font-medium">
+            {modelEssay.band} · {modelEssay.wordCount} words
           </p>
           <h2 className="text-[28px] font-semibold tracking-[-0.02em] text-[#1a1917] leading-snug">
-            {UNIT_1_MODEL_ESSAY.prompt}
+            {modelEssay.prompt}
           </h2>
         </header>
 
         <div className="grid gap-7">
-          {UNIT_1_MODEL_ESSAY.paragraphs.map((para) => {
+          {modelEssay.paragraphs.map((para) => {
             const isRead = readParaIds.includes(para.id);
             return (
               <div key={para.id} className="grid gap-2.5 pb-6 border-b border-[#ece6dd] last:border-0">
@@ -726,7 +740,7 @@ export function SessionPartRenderer({
   // =========================================================================
   // P4 — PARAGRAPH BREAKDOWN
   // =========================================================================
-  if (partId === "p4") {
+  if (partId === "p4" && fullContent) {
     return (
       <div className="grid gap-7">
         <header className="border-b border-[#e6dfd4] pb-4">
@@ -739,7 +753,7 @@ export function SessionPartRenderer({
         </header>
 
         <div className="divide-y divide-[#e6dfd4]">
-          {UNIT_1_BREAKDOWN.map((row) => {
+          {fullContent.breakdown.map((row) => {
             const open = revealedBreakIds.includes(row.id);
             return (
               <div key={row.id} className="py-5 grid gap-3">
@@ -780,8 +794,8 @@ export function SessionPartRenderer({
   // =========================================================================
   // P5 — VOCAB UPGRADES
   // =========================================================================
-  if (partId === "p5") {
-    const rows = UNIT_1_VOCAB_MATRIX[matrixTab];
+  if (partId === "p5" && fullContent) {
+    const rows = fullContent.vocabMatrix[matrixTab];
     return (
       <div className="grid gap-7">
         <header className="border-b border-[#e6dfd4] pb-4 grid gap-4">
@@ -860,7 +874,8 @@ export function SessionPartRenderer({
   // =========================================================================
   // P6 — ESSAY WRITING SHEET (PERSISTS ACROSS REFRESH)
   // =========================================================================
-  if (partId === "p6") {
+  if (partId === "p6" && fullContent) {
+    const studio = fullContent.essayStudio;
     return (
       <div className="grid gap-6">
         <header className="grid gap-2">
@@ -869,26 +884,26 @@ export function SessionPartRenderer({
               Essay Writing Sheet
             </h2>
             <div className="flex items-center gap-4 text-[15px]">
-              <span className={essayWords >= 250 ? "text-[#1f6b3a] font-semibold" : "text-[#5c5852]"}>
+              <span className={essayWords >= 250 ? "text-[var(--accent-primary)] font-semibold" : "text-[#5c5852]"}>
                 <RollingCounter value={`${essayWords}`} /> / 250 words
               </span>
               <button
                 type="button"
                 onClick={() => setShowEssayPlan((p) => !p)}
-                className="text-[#1f6b3a] font-medium hover:underline cursor-pointer"
+                className="text-[var(--accent-primary)] font-medium hover:underline cursor-pointer"
               >
                 {showEssayPlan ? "Hide outline" : "4-step outline"}
               </button>
             </div>
           </div>
           <p className="text-[18px] leading-[1.65] text-[#5c5852]">
-            {UNIT_1_ESSAY_STUDIO.prompt}
+            {studio.prompt}
           </p>
         </header>
 
         {showEssayPlan && (
           <div className="border-t border-b border-[#e6dfd4] py-4 grid sm:grid-cols-2 gap-4 text-[15px] leading-[1.6]">
-            {UNIT_1_ESSAY_STUDIO.plan.map((item) => (
+            {studio.plan.map((item) => (
               <div key={item.step}>
                 <div className="font-semibold text-[#1a1917]">{item.step}</div>
                 <div className="text-[#5c5852]">{item.detail}</div>
@@ -923,14 +938,14 @@ export function SessionPartRenderer({
             <span>
               Target phrases used:{" "}
               <RollingCounter
-                value={`${detectedPhrases.length}/${UNIT_1_ESSAY_PHRASES.length}`}
+                value={`${detectedPhrases.length}/${targetPhrases.length}`}
                 className="font-semibold text-[#1a1917]"
               />
             </span>
             <span>Draft saved automatically</span>
           </div>
           <div className="flex flex-wrap gap-2">
-            {UNIT_1_ESSAY_PHRASES.map((phrase) => {
+            {targetPhrases.map((phrase) => {
               const hit = detectedPhrases.includes(phrase);
               return (
                 <span
@@ -954,7 +969,8 @@ export function SessionPartRenderer({
   // =========================================================================
   // P7 — 4 AUTO-GRADABLE VOCABULARY DRILLS (PERSIST ACROSS REFRESH)
   // =========================================================================
-  if (partId === "p7") {
+  if (partId === "p7" && fullContent) {
+    const unitDrills = fullContent.drills;
     const tabs = [
       { id: "A" as const, label: "Ex A · Matching", count: drillStats.aAnswered },
       { id: "B" as const, label: "Ex B · Gap Fill", count: drillStats.bAnswered },
@@ -964,18 +980,22 @@ export function SessionPartRenderer({
 
     const handleGrade = () => {
       updateDrillAnswers(unitId, { graded: true, score: drillStats.correct, total: 12 });
-      // Send any missed U01 words directly to the real Review queue
       const missedIds: string[] = [];
-      if (exA.q1 !== "everywhere") missedIds.push("v1");
-      if (exA.q2 !== "unwelcome") missedIds.push("v2");
-      if (exA.q3 !== "subconscious") missedIds.push("v3");
-      if (exB.b1 !== "impulse buying") missedIds.push("v7");
-      if (exB.b2 !== "pester power") missedIds.push("v14");
-      if (exB.b3 !== "regulatory oversight") missedIds.push("v22");
-      if (exD.d1.trim().toLowerCase() !== "consumerism") missedIds.push("v5");
-      if (exD.d2.trim().toLowerCase() !== "persuasive") missedIds.push("v10");
-      if (exD.d3.trim().toLowerCase() !== "misleading") missedIds.push("v13");
-      missedIds.forEach((wid) => recordWordReview(unitId, wid, 1));
+      unitDrills.exA.forEach((q) => {
+        if (exA[q.id] !== q.answer && q.wordId) missedIds.push(q.wordId);
+      });
+      unitDrills.exB.forEach((q) => {
+        if (exB[q.id] !== q.answer && q.wordId) missedIds.push(q.wordId);
+      });
+      unitDrills.exC.forEach((q) => {
+        if (exC[q.id] !== q.answer && q.wordId) missedIds.push(q.wordId);
+      });
+      unitDrills.exD.forEach((q) => {
+        if ((exD[q.id] ?? "").trim().toLowerCase() !== q.answer.toLowerCase() && q.wordId) {
+          missedIds.push(q.wordId);
+        }
+      });
+      Array.from(new Set(missedIds)).forEach((wid) => recordWordReview(unitId, wid, 1));
     };
 
     return (
@@ -1017,7 +1037,7 @@ export function SessionPartRenderer({
 
         {drillTab === "A" && (
           <div className="divide-y divide-[#e6dfd4]">
-            {UNIT_1_DRILLS.exA.map((q, idx) => {
+            {unitDrills.exA.map((q, idx) => {
               const chosen = exA[q.id];
               const isCorrect = drillsGraded && chosen === q.answer;
               const isWrong = drillsGraded && chosen && chosen !== q.answer;
@@ -1065,7 +1085,7 @@ export function SessionPartRenderer({
 
         {drillTab === "B" && (
           <div className="divide-y divide-[#e6dfd4]">
-            {UNIT_1_DRILLS.exB.map((q, idx) => {
+            {unitDrills.exB.map((q, idx) => {
               const chosen = exB[q.id];
               const isCorrect = drillsGraded && chosen === q.answer;
               const isWrong = drillsGraded && chosen && chosen !== q.answer;
@@ -1082,7 +1102,7 @@ export function SessionPartRenderer({
                     )}
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {UNIT_1_DRILLS.exBWordBox.map((opt) => (
+                    {unitDrills.exBWordBox.map((opt) => (
                       <motion.button
                         key={opt}
                         type="button"
@@ -1113,7 +1133,7 @@ export function SessionPartRenderer({
 
         {drillTab === "C" && (
           <div className="divide-y divide-[#e6dfd4]">
-            {UNIT_1_DRILLS.exC.map((q, idx) => {
+            {unitDrills.exC.map((q, idx) => {
               const chosen = exC[q.id];
               const isCorrect = drillsGraded && chosen === q.answer;
               const isWrong = drillsGraded && chosen && chosen !== q.answer;
@@ -1161,9 +1181,9 @@ export function SessionPartRenderer({
 
         {drillTab === "D" && (
           <div className="divide-y divide-[#e6dfd4]">
-            {UNIT_1_DRILLS.exD.map((q, idx) => {
+            {unitDrills.exD.map((q, idx) => {
               const val = exD[q.id] ?? "";
-              const isCorrect = drillsGraded && val.trim().toLowerCase() === q.answer;
+              const isCorrect = drillsGraded && val.trim().toLowerCase() === q.answer.toLowerCase();
               return (
                 <div key={q.id} className="py-5 grid gap-2.5">
                   <p className="text-[18px] leading-[1.7] text-[#1a1917]">
@@ -1229,6 +1249,8 @@ export function SessionPartRenderer({
   // =========================================================================
   // P8 — SPEAKING AS AN AUTHENTIC PHYSICAL CUE CARD
   // =========================================================================
+  if (!fullContent) return null;
+  const speaking = fullContent.speaking;
   return (
     <div className="grid gap-7">
       <header className="border-b border-[#e6dfd4] pb-4 flex flex-wrap items-center justify-between gap-3">
@@ -1263,7 +1285,7 @@ export function SessionPartRenderer({
 
       {spkTab === 1 && (
         <ol className="divide-y divide-[#e6dfd4] text-[19px] leading-[1.7] text-[#1a1917]">
-          {UNIT_1_SPEAKING.part1.map((q, idx) => (
+          {speaking.part1.map((q, idx) => (
             <li key={q} className="py-4">
               <span className="text-[#5c5852] mr-2 tabular-nums-ios">{idx + 1}.</span>
               {q}
@@ -1279,10 +1301,10 @@ export function SessionPartRenderer({
             <div className="px-8 py-8 grid gap-5">
               <div className="text-[15px] font-medium text-[#1f6b3a]">Part 2 Cue Card</div>
               <h3 className="text-[24px] font-semibold tracking-[-0.02em] text-[#1a1917] leading-snug">
-                {UNIT_1_SPEAKING.part2.title}
+                {speaking.part2.title}
               </h3>
               <ul className="grid gap-2.5 text-[18px] leading-[1.7] text-[#49453f] list-disc pl-5">
-                {UNIT_1_SPEAKING.part2.bullets.map((b) => (
+                {speaking.part2.bullets.map((b) => (
                   <li key={b}>{b}</li>
                 ))}
               </ul>
@@ -1377,7 +1399,7 @@ export function SessionPartRenderer({
 
       {spkTab === 3 && (
         <ol className="divide-y divide-[#e6dfd4] text-[19px] leading-[1.7] text-[#1a1917]">
-          {UNIT_1_SPEAKING.part3.map((q, idx) => (
+          {speaking.part3.map((q, idx) => (
             <li key={q} className="py-4">
               <span className="text-[#5c5852] mr-2 tabular-nums-ios">{idx + 1}.</span>
               {q}
@@ -1390,13 +1412,13 @@ export function SessionPartRenderer({
         <button
           type="button"
           onClick={() => setShowSpkModel((m) => !m)}
-          className="text-[15px] font-medium text-[#1f6b3a] hover:underline justify-self-start cursor-pointer"
+          className="text-[15px] font-medium text-[var(--accent-primary)] hover:underline justify-self-start cursor-pointer"
         >
           {showSpkModel ? "Hide Band 8 model response" : "Show Band 8 model response"}
         </button>
         {showSpkModel && (
-          <p className="text-[17px] leading-[1.7] text-[#5c5852] pl-4 border-l-2 border-[#1f6b3a]">
-            &ldquo;{UNIT_1_SPEAKING.modelExcerpt}&rdquo;
+          <p className="font-reading text-[17px] leading-[1.7] text-[var(--ink-muted)] pl-4 border-l-2 border-[var(--accent-primary)]">
+            &ldquo;{speaking.modelExcerpt}&rdquo;
           </p>
         )}
       </div>
