@@ -94,8 +94,17 @@ h3,
 .font-display,
 button,
 input,
-textarea {
+textarea,
+select {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), Inter, sans-serif;
+}
+
+/* Prevent iOS Safari auto-zoom on form controls & ensure keyboard visibility */
+input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+textarea,
+select {
+  font-size: max(16px, 1em);
+  scroll-margin-bottom: 140px;
 }
 
 .font-reading {

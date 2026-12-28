@@ -41,7 +41,9 @@ import {
   createBrowserSupabaseClient,
   isSupabaseConfigured,
 } from "./supabase/client";
-import { ambientSoundEngine } from "./ambient-sound";
+import { ambientSoundEngine, AmbientSoundStatus } from "./ambient-sound";
+
+export type { AmbientSoundStatus };
 
 export type {
   AmbientSoundChoice,
@@ -92,6 +94,7 @@ interface StudyContextValue {
   authUser: AuthUserSummary | null;
   syncStatus: SyncStatus;
   syncError: string | null;
+  soundStatus: AmbientSoundStatus;
   signInWithGoogle: (nextPath?: string) => Promise<{ error: string | null }>;
   signOut: () => Promise<{ error: string | null }>;
   deleteAccount: () => Promise<{ error: string | null }>;
@@ -99,7 +102,8 @@ interface StudyContextValue {
   // Data mutations
   updateConfig: (patch: Partial<StudyScheduleConfig>) => void;
   setTheme: (theme: ThemePreference) => void;
-  updateSoundSettings: (patch: Partial<SoundSettings>) => void;
+  updateSoundSettings: (patch: Partial<SoundSettings>, opts?: { fromUserGesture?: boolean }) => void;
+  resumeSoundFromGesture: () => void;
   togglePrioritizeWord: (id: string) => void;
   markPartComplete: (unitId: number, partId: UnitPartId, done: boolean) => void;
   updateDrillAnswers: (unitId: number, patch: Partial<DrillAnswersState>) => void;
@@ -164,6 +168,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   const [authUser, setAuthUser] = useState<AuthUserSummary | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>("local");
   const [syncError, setSyncError] = useState<string | null>(null);
+  const [soundStatus, setSoundStatus] = useState<AmbientSoundStatus>("off");
 
   const dataRef = useRef<PersistedUserData>(data);
   dataRef.current = data;
@@ -199,13 +204,18 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   }, [hydrated, resolvedTheme]);
 
   useEffect(() => {
-    if (!hydrated) return;
-    ambientSoundEngine.sync(data.config.sound);
-  }, [hydrated, data.config.sound]);
+    const unsub = ambientSoundEngine.subscribe(setSoundStatus);
+    return () => {
+      unsub();
+      ambientSoundEngine.stopAll();
+    };
+  }, []);
 
   useEffect(() => {
-    return () => ambientSoundEngine.stopAll();
-  }, []);
+    if (!hydrated) return;
+    // Never auto-play on reload; mark enabled sound as "needs-tap" until user taps
+    ambientSoundEngine.hydrateWithoutAutoplay(dataRef.current.config.sound);
+  }, [hydrated]);
 
   // Push latest state to Supabase cloud when authenticated
   const pushToCloud = useCallback(async (userId: string, snapshot: PersistedUserData): Promise<boolean> => {
@@ -463,7 +473,23 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   );
 
   const updateSoundSettings = useCallback(
-    (patch: Partial<SoundSettings>) => {
+    (patch: Partial<SoundSettings>, opts?: { fromUserGesture?: boolean }) => {
+      const nextSound: SoundSettings = {
+        ...dataRef.current.config.sound,
+        ...patch,
+      };
+      if (opts?.fromUserGesture === false) {
+        ambientSoundEngine.hydrateWithoutAutoplay(nextSound);
+      } else if (
+        patch.volume !== undefined &&
+        patch.enabled === undefined &&
+        patch.choice === undefined
+      ) {
+        ambientSoundEngine.setVolumeFromGesture(nextSound);
+      } else {
+        ambientSoundEngine.applyFromUserGesture(nextSound);
+      }
+
       commit((prev) => ({
         ...prev,
         config: {
@@ -477,6 +503,10 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     },
     [commit]
   );
+
+  const resumeSoundFromGesture = useCallback(() => {
+    ambientSoundEngine.resumeFromUserGesture(dataRef.current.config.sound);
+  }, []);
 
   const togglePrioritizeWord = useCallback(
     (id: string) => {
@@ -911,6 +941,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         authUser,
         syncStatus,
         syncError,
+        soundStatus,
         signInWithGoogle,
         signOut,
         deleteAccount,
@@ -918,6 +949,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         updateConfig,
         setTheme,
         updateSoundSettings,
+        resumeSoundFromGesture,
         togglePrioritizeWord,
         markPartComplete,
         updateDrillAnswers,

@@ -86,8 +86,8 @@ export default function PathPage() {
   const getWindingAlignClass = (globalIdx: number) => {
     const slot = globalIdx % 4;
     if (slot === 0) return "sm:ml-[6%] ml-0";
-    if (slot === 1) return "sm:ml-[26%] ml-4";
-    if (slot === 2) return "sm:ml-[14%] ml-2";
+    if (slot === 1) return "sm:ml-[26%] ml-1.5";
+    if (slot === 2) return "sm:ml-[14%] ml-1";
     return "sm:ml-[2%] ml-0";
   };
 
@@ -143,7 +143,7 @@ export default function PathPage() {
               </div>
 
               {/* Winding Path Nodes */}
-              <div className="relative grid gap-4 pl-2 sm:pl-0">
+              <div className="relative grid gap-4 pl-0">
                 {group.units.map((unit, idxInGroup) => {
                   const globalIdx = runningIndex++;
                   const isDone = unit.partsDone >= 8;
@@ -179,7 +179,7 @@ export default function PathPage() {
                       <motion.div whileTap={tapMotion}>
                         <Link
                           href={`/units/${unit.id}`}
-                          className={`group flex items-center gap-4 p-3.5 sm:p-4 rounded-3xl border transition-all max-w-[520px] ${
+                          className={`group flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-3xl border transition-all max-w-[520px] min-w-0 ${
                             isHere
                               ? "bg-[var(--bg-card)] border-[var(--accent-primary)] shadow-[var(--shadow-card)]"
                               : "bg-[var(--bg-card)] border-[var(--border-subtle)] hover:border-[var(--accent-primary)]"
@@ -196,7 +196,7 @@ export default function PathPage() {
                             const artSrc = getUnitIllustrationSrc(unit.id);
                             if (!artSrc) return null;
                             return (
-                              <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-paper)] shrink-0">
+                              <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-paper)] shrink-0">
                                 <Image
                                   src={artSrc}
                                   alt={`Hand-painted gouache illustration for ${unit.title}`}

@@ -496,10 +496,10 @@ export function SessionPartRenderer({
                   ? { duration: 0.01 }
                   : { type: "spring", stiffness: 260, damping: 24 }
               }
-              className="relative min-h-[340px] preserve-3d"
+              className="relative grid preserve-3d"
             >
               <div
-                className={`absolute inset-0 backface-hidden rounded-3xl bg-white px-8 py-10 shadow-[0_2px_24px_rgba(26,25,23,0.06)] border border-[#ebe5dc] flex flex-col justify-between ${
+                className={`col-start-1 row-start-1 min-h-[300px] backface-hidden rounded-3xl bg-white px-5 sm:px-8 py-8 sm:py-10 shadow-[0_2px_24px_rgba(26,25,23,0.06)] border border-[#ebe5dc] flex flex-col justify-between ${
                   flipped && prefersReducedMotion ? "opacity-0 pointer-events-none" : ""
                 }`}
               >
@@ -508,7 +508,7 @@ export function SessionPartRenderer({
                   <span>{existingReview ? existingReview.status : "Tap to flip"}</span>
                 </div>
                 <div className="py-6 text-center">
-                  <div className="text-[34px] sm:text-[38px] font-semibold tracking-[-0.025em] text-[#1a1917]">
+                  <div className="text-[30px] sm:text-[38px] font-semibold tracking-[-0.025em] text-[#1a1917] break-words">
                     {card.word}
                   </div>
                 </div>
@@ -518,7 +518,7 @@ export function SessionPartRenderer({
               </div>
 
               <div
-                className={`absolute inset-0 backface-hidden rounded-3xl bg-white px-8 py-8 shadow-[0_2px_24px_rgba(26,25,23,0.06)] border border-[#ebe5dc] flex flex-col justify-between gap-5 ${
+                className={`col-start-1 row-start-1 min-h-[300px] backface-hidden rounded-3xl bg-white px-5 sm:px-8 py-6 sm:py-8 shadow-[0_2px_24px_rgba(26,25,23,0.06)] border border-[#ebe5dc] flex flex-col justify-between gap-5 ${
                   prefersReducedMotion
                     ? flipped
                       ? "opacity-100"
@@ -549,7 +549,7 @@ export function SessionPartRenderer({
 
         <div className="grid gap-4">
           {flipped ? (
-            <div className="grid grid-cols-4 gap-2.5">
+            <div className="grid grid-cols-4 gap-1.5 sm:gap-2.5">
               {(
                 [
                   [1, "Again", "10m"],
@@ -563,7 +563,7 @@ export function SessionPartRenderer({
                   type="button"
                   whileTap={tapMotion}
                   onClick={() => handleRate(quality)}
-                  className={`min-h-[54px] rounded-2xl border px-3 py-2 flex flex-col items-center justify-center cursor-pointer transition-colors ${
+                  className={`min-h-[54px] rounded-2xl border px-1.5 sm:px-3 py-2 flex flex-col items-center justify-center cursor-pointer transition-colors ${
                     label === "Good"
                       ? "bg-[#1f6b3a] text-white border-[#1f6b3a]"
                       : "bg-white text-[#1a1917] border-[#e2dcd2] hover:border-[#1f6b3a]"
@@ -638,7 +638,7 @@ export function SessionPartRenderer({
               setContextGuess((v) => !v);
               setRevealedGuessIds({});
             }}
-            className={`min-h-[38px] px-3.5 rounded-full text-[14px] font-medium cursor-pointer transition-colors ${
+            className={`min-h-[44px] px-4 rounded-full text-[14px] font-medium cursor-pointer transition-colors ${
               contextGuess
                 ? "bg-[#1f6b3a] text-white"
                 : "bg-[#ede8df] text-[#1a1917] hover:bg-[#e5dfd4]"
@@ -733,14 +733,14 @@ export function SessionPartRenderer({
             className="w-full rounded-2xl bg-white border border-[#e6dfd4] px-5 py-4 text-[18px] leading-[1.7] text-[#1a1917] placeholder:text-[#86817a] outline-none focus:border-[#1f6b3a]"
           />
           <div className="flex items-center justify-between gap-3">
-            <motion.button
-              type="button"
-              whileTap={tapMotion}
-              onClick={() => setShowModelSummary((s) => !s)}
-              className="text-[15px] font-medium text-[#1f6b3a] hover:underline cursor-pointer"
-            >
-              {showModelSummary ? "Hide model summary" : "Compare with model summary"}
-            </motion.button>
+              <motion.button
+                type="button"
+                whileTap={tapMotion}
+                onClick={() => setShowModelSummary((s) => !s)}
+                className="min-h-[44px] inline-flex items-center text-[15px] font-medium text-[#1f6b3a] hover:underline cursor-pointer"
+              >
+                {showModelSummary ? "Hide model summary" : "Compare with model summary"}
+              </motion.button>
             <span className="text-[14px] text-[#5c5852]">Saved automatically</span>
           </div>
           {showModelSummary && (
@@ -788,7 +788,7 @@ export function SessionPartRenderer({
                           : [...prev, para.id]
                       )
                     }
-                    className={`min-h-[34px] px-3 rounded-full text-[14px] font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                    className={`min-h-[44px] px-4 rounded-full text-[14px] font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                       isRead
                         ? "bg-[#e3efe7] text-[#1f6b3a]"
                         : "bg-[#ede8df] text-[#5c5852] hover:text-[#1a1917]"
@@ -953,7 +953,7 @@ export function SessionPartRenderer({
                   setMatrixTab(key);
                   setVisitedMatrixTabs((prev) => (prev.includes(key) ? prev : [...prev, key]));
                 }}
-                className={`min-h-[38px] px-3.5 rounded-lg text-[14px] font-medium cursor-pointer transition-colors ${
+                className={`min-h-[44px] px-3.5 rounded-lg text-[14px] font-medium cursor-pointer transition-colors ${
                   matrixTab === key
                     ? "bg-white text-[#1a1917] shadow-xs"
                     : "text-[#5c5852] hover:text-[#1a1917]"
@@ -987,7 +987,7 @@ export function SessionPartRenderer({
                   type="button"
                   whileTap={tapMotion}
                   onClick={() => togglePrioritizeWord(qId)}
-                  className={`min-h-[38px] px-3.5 rounded-full text-[14px] font-medium inline-flex items-center gap-1.5 self-start sm:self-center shrink-0 cursor-pointer transition-colors ${
+                  className={`min-h-[44px] px-4 rounded-full text-[14px] font-medium inline-flex items-center gap-1.5 self-start sm:self-center shrink-0 cursor-pointer transition-colors ${
                     saved
                       ? "bg-[#e3efe7] text-[#1f6b3a]"
                       : "bg-[#ede8df] text-[#1a1917] hover:bg-[#e4ded3]"
@@ -1023,7 +1023,7 @@ export function SessionPartRenderer({
               <button
                 type="button"
                 onClick={() => setShowEssayPlan((p) => !p)}
-                className="text-[var(--accent-primary)] font-medium hover:underline cursor-pointer"
+                className="min-h-[44px] inline-flex items-center text-[var(--accent-primary)] font-medium hover:underline cursor-pointer"
               >
                 {showEssayPlan ? "Hide model plan" : "Model plan"}
               </button>
@@ -1178,7 +1178,7 @@ export function SessionPartRenderer({
                 type="button"
                 whileTap={tapMotion}
                 onClick={() => setDrillTab(t.id)}
-                className={`min-h-[38px] px-3.5 rounded-full text-[14px] font-medium inline-flex items-center gap-2 cursor-pointer transition-colors ${
+                className={`min-h-[44px] px-3.5 rounded-full text-[14px] font-medium inline-flex items-center gap-2 cursor-pointer transition-colors ${
                   drillTab === t.id
                     ? "bg-[#1a1917] text-[#faf7f2]"
                     : "bg-[#ede8df] text-[#5c5852] hover:text-[#1a1917]"
@@ -1554,7 +1554,7 @@ export function SessionPartRenderer({
                 setSpkTab(p);
                 setVisitedSpkTabs((prev) => (prev.includes(p) ? prev : [...prev, p]));
               }}
-              className={`min-h-[36px] px-3.5 rounded-lg text-[14px] font-medium cursor-pointer transition-colors ${
+              className={`min-h-[44px] px-3.5 rounded-lg text-[14px] font-medium cursor-pointer transition-colors ${
                 spkTab === p
                   ? "bg-white text-[#1a1917] shadow-xs"
                   : "text-[#5c5852] hover:text-[#1a1917]"
@@ -1616,7 +1616,7 @@ export function SessionPartRenderer({
                   setSpkRunning(true);
                   markSpeakingPracticed(unitId);
                 }}
-                className={`min-h-[40px] px-4 rounded-full text-[14px] font-medium cursor-pointer transition-colors ${
+                className={`min-h-[44px] px-4 rounded-full text-[14px] font-medium cursor-pointer transition-colors ${
                   spkMode === "prep" && spkRunning
                     ? "bg-[#1f6b3a] text-white"
                     : "bg-[#ede8df] text-[#1a1917] hover:bg-[#e4ded3]"
@@ -1635,7 +1635,7 @@ export function SessionPartRenderer({
                   setSpkRunning(true);
                   markSpeakingPracticed(unitId);
                 }}
-                className="min-h-[40px] px-4 rounded-full bg-[#1f6b3a] text-white text-[14px] font-medium inline-flex items-center gap-1.5 hover:opacity-92 cursor-pointer transition-opacity"
+                className="min-h-[44px] px-4 rounded-full bg-[#1f6b3a] text-white text-[14px] font-medium inline-flex items-center gap-1.5 hover:opacity-92 cursor-pointer transition-opacity"
               >
                 <Mic className="w-4 h-4" /> 02:00 Talk
               </motion.button>
@@ -1656,7 +1656,7 @@ export function SessionPartRenderer({
                       }
                     }}
                     aria-label={spkRunning ? "Pause cue timer" : "Resume cue timer"}
-                    className="h-10 w-10 rounded-full bg-white border border-[#e2dcd2] inline-flex items-center justify-center cursor-pointer"
+                    className="h-11 w-11 rounded-full bg-white border border-[#e2dcd2] inline-flex items-center justify-center cursor-pointer"
                   >
                     {spkRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
                   </motion.button>
@@ -1669,7 +1669,7 @@ export function SessionPartRenderer({
                       setSpkStartedAt(null);
                     }}
                     aria-label="Reset cue timer"
-                    className="h-10 w-10 rounded-full bg-white border border-[#e2dcd2] inline-flex items-center justify-center cursor-pointer"
+                    className="h-11 w-11 rounded-full bg-white border border-[#e2dcd2] inline-flex items-center justify-center cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" />
                   </motion.button>
@@ -1702,7 +1702,7 @@ export function SessionPartRenderer({
         <button
           type="button"
           onClick={() => setShowSpkModel((m) => !m)}
-          className="text-[15px] font-medium text-[var(--accent-primary)] hover:underline justify-self-start cursor-pointer"
+          className="min-h-[44px] inline-flex items-center text-[15px] font-medium text-[var(--accent-primary)] hover:underline justify-self-start cursor-pointer"
         >
           {showSpkModel
             ? `Hide Part ${spkTab} model answer${spkTab === 2 ? "" : "s"}`

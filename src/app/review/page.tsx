@@ -384,18 +384,18 @@ export default function ReviewPage() {
                     ? { duration: 0.01 }
                     : { type: "spring", stiffness: 260, damping: 24 }
                 }
-                className="relative min-h-[340px] preserve-3d"
+                className="relative grid preserve-3d"
               >
                 <div
-                  className={`absolute inset-0 backface-hidden rounded-3xl bg-[var(--bg-paper)] px-8 py-10 shadow-[var(--shadow-card)] border border-[var(--border-subtle)] flex flex-col justify-between text-center ${
+                  className={`col-start-1 row-start-1 min-h-[300px] backface-hidden rounded-3xl bg-[var(--bg-paper)] px-5 sm:px-8 py-8 sm:py-10 shadow-[var(--shadow-card)] border border-[var(--border-subtle)] flex flex-col justify-between text-center ${
                     flipped && prefersReducedMotion ? "opacity-0 pointer-events-none" : ""
                   }`}
                 >
                   <div className="text-[15px] text-[var(--ink-muted)]">
                     {current.pos} · ease {(current.review?.ease ?? 2.5).toFixed(2)}
                   </div>
-                  <div className="grid gap-3">
-                    <h2 className="text-[34px] sm:text-[40px] font-semibold tracking-[-0.03em]">
+                  <div className="grid gap-3 py-4">
+                    <h2 className="text-[30px] sm:text-[40px] font-semibold tracking-[-0.03em] break-words">
                       {current.word}
                     </h2>
                     <p className="font-reading text-[17px] leading-[1.7] text-[var(--ink-muted)]">
@@ -413,7 +413,7 @@ export default function ReviewPage() {
                 </div>
 
                 <div
-                  className={`absolute inset-0 backface-hidden rounded-3xl bg-[var(--bg-paper)] px-8 py-8 shadow-[var(--shadow-card)] border border-[var(--border-subtle)] flex flex-col justify-between gap-4 ${
+                  className={`col-start-1 row-start-1 min-h-[300px] backface-hidden rounded-3xl bg-[var(--bg-paper)] px-5 sm:px-8 py-6 sm:py-8 shadow-[var(--shadow-card)] border border-[var(--border-subtle)] flex flex-col justify-between gap-4 ${
                     prefersReducedMotion
                       ? flipped
                         ? "opacity-100"

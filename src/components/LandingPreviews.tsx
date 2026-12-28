@@ -318,15 +318,15 @@ export function EightStepExplorer() {
                           ? { duration: 0.01 }
                           : { type: "spring", stiffness: 260, damping: 24 }
                       }
-                      className="relative min-h-[250px] preserve-3d"
+                      className="relative grid preserve-3d"
                     >
                       <div
-                        className={`absolute inset-0 backface-hidden rounded-2xl bg-[#faf7f2] border border-[#e6dfd4] px-6 py-8 flex flex-col justify-between text-center ${
+                        className={`col-start-1 row-start-1 min-h-[250px] backface-hidden rounded-2xl bg-[#faf7f2] border border-[#e6dfd4] px-5 sm:px-6 py-8 flex flex-col justify-between text-center ${
                           cardFlipped && prefersReducedMotion ? "opacity-0 pointer-events-none" : ""
                         }`}
                       >
                         <span className="text-[15px] text-[#5c5852]">{sampleCard.pos}</span>
-                        <div className="text-[32px] font-semibold tracking-[-0.025em] text-[#1a1917]">
+                        <div className="text-[28px] sm:text-[32px] font-semibold tracking-[-0.025em] text-[#1a1917] break-words">
                           {sampleCard.word}
                         </div>
                         <span className="text-[15px] font-medium text-[#1f6b3a]">
@@ -335,7 +335,7 @@ export function EightStepExplorer() {
                       </div>
 
                       <div
-                        className={`absolute inset-0 backface-hidden rounded-2xl bg-[#faf7f2] border border-[#1f6b3a]/40 px-6 py-6 flex flex-col justify-between gap-3 ${
+                        className={`col-start-1 row-start-1 min-h-[250px] backface-hidden rounded-2xl bg-[#faf7f2] border border-[#1f6b3a]/40 px-5 sm:px-6 py-6 flex flex-col justify-between gap-3 ${
                           prefersReducedMotion
                             ? cardFlipped
                               ? "opacity-100"

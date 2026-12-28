@@ -84,10 +84,16 @@ export default function OnboardingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-main)] text-[var(--ink-primary)] flex flex-col">
+    <div
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      className="min-h-[100dvh] bg-[var(--bg-main)] text-[var(--ink-primary)] flex flex-col"
+    >
       {/* Minimal Header */}
-      <header className="h-[64px] border-b border-[var(--border-subtle)] px-5 sm:px-8">
-        <div className="mx-auto max-w-[65ch] h-full flex items-center justify-between gap-4">
+      <header
+        style={{ paddingTop: "env(safe-area-inset-top)" }}
+        className="border-b border-[var(--border-subtle)] px-5 sm:px-8"
+      >
+        <div className="mx-auto max-w-[65ch] min-h-[64px] flex items-center justify-between gap-4">
           <BrandMark />
           <span className="text-[15px] text-[var(--ink-muted)] tabular-nums-ios">
             {step < TOTAL_QUESTIONS ? (
@@ -262,7 +268,7 @@ export default function OnboardingPage() {
                         key={preset.label}
                         type="button"
                         onClick={() => updateConfig({ examDate: addDaysIso(preset.days) })}
-                        className="min-h-[38px] px-4 rounded-full bg-[var(--bg-surface)] text-[15px] font-medium text-[var(--ink-primary)] hover:bg-[#e4ded3] cursor-pointer"
+                        className="min-h-[44px] px-4 rounded-full bg-[var(--bg-surface)] text-[15px] font-medium text-[var(--ink-primary)] hover:bg-[#e4ded3] cursor-pointer"
                       >
                         {preset.label}
                       </button>

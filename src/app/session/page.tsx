@@ -100,9 +100,11 @@ export default function StudySessionPage() {
     config,
     metrics,
     sessionLogs,
+    soundStatus,
     markPartComplete,
     saveSessionLog,
     updateSoundSettings,
+    resumeSoundFromGesture,
     addJournalEntry,
   } = useStudy();
   const activeUnit = metrics.activeUnit;
@@ -384,26 +386,32 @@ export default function StudySessionPage() {
   const totalTodayMinutes = metrics.todayTasks.reduce((sum, t) => sum + t.minutes, 0);
 
   return (
-    <div className="session-book-font min-h-screen bg-[#faf7f2] text-[#1a1917] flex flex-col">
+    <div
+      style={{ paddingBottom: "max(16px, env(safe-area-inset-bottom))" }}
+      className="session-book-font min-h-[100dvh] bg-[var(--bg-main)] text-[var(--ink-primary)] flex flex-col"
+    >
       {/* MINIMAL FOCUS TOP BAR — NO SCROLLING TAB BAR */}
-      <header className="sticky top-0 z-20 bg-[#faf7f2]/92 backdrop-blur-md border-b border-[#e6dfd4]">
-        <div className="mx-auto max-w-[920px] min-h-[60px] px-4 sm:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <header
+        style={{ paddingTop: "env(safe-area-inset-top)" }}
+        className="sticky top-0 z-20 bg-[var(--bg-main)]/92 backdrop-blur-md border-b border-[var(--border-subtle)]"
+      >
+        <div className="mx-auto max-w-[920px] min-h-[60px] px-3 sm:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="text-[16px] font-semibold tracking-[-0.02em] text-[#1a1917] truncate">
+            <span className="text-[16px] font-semibold tracking-[-0.02em] text-[var(--ink-primary)] truncate">
               {activeUnit.code} · {activeUnit.title}
             </span>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full sm:w-auto max-w-full justify-between sm:justify-end">
             {!isFullscreen && session.phase !== "summary" && (
               <motion.button
                 type="button"
                 whileTap={tapMotion}
                 onClick={requestFullscreenNow}
                 aria-label="Return to full screen"
-                className="min-h-[36px] px-3 rounded-full bg-[#ede8df] text-[14px] font-medium text-[#1a1917] inline-flex items-center gap-1.5 hover:bg-[#e5dfd4] cursor-pointer transition-colors"
+                className="min-h-[44px] min-w-[44px] px-2.5 sm:px-3 rounded-full bg-[var(--bg-surface)] text-[14px] font-medium text-[var(--ink-primary)] inline-flex items-center justify-center gap-1.5 hover:opacity-85 cursor-pointer transition-opacity"
               >
-                <Maximize2 className="w-3.5 h-3.5 text-[#1f6b3a]" />
+                <Maximize2 className="w-4 h-4 text-[var(--accent-primary)]" />
                 <span className="hidden sm:inline">Return to full screen</span>
               </motion.button>
             )}
@@ -411,16 +419,16 @@ export default function StudySessionPage() {
             {session.phase === "active" && (
               <>
                 <div
-                  className={`min-h-[36px] px-3 rounded-full text-[15px] font-semibold inline-flex items-center gap-1.5 ${
+                  className={`min-h-[44px] px-2.5 sm:px-3 rounded-full text-[14px] sm:text-[15px] font-semibold inline-flex items-center gap-1.5 ${
                     countdownFinished
-                      ? "bg-[#f3e6d3] text-[#1a1917]"
+                      ? "bg-[var(--bg-sand-panel)] text-[var(--ink-primary)]"
                       : session.isPaused
-                      ? "bg-[#ede8df] text-[#5c5852]"
-                      : "bg-[#e3efe7] text-[#1f6b3a]"
+                      ? "bg-[var(--bg-surface)] text-[var(--ink-muted)]"
+                      : "bg-[var(--bg-accent-tint)] text-[var(--accent-primary)]"
                   }`}
                 >
                   <RollingCounter value={displayClock} />
-                  {session.isPaused && <span className="text-[13px] font-medium">Paused</span>}
+                  {session.isPaused && <span className="text-[12px] sm:text-[13px] font-medium">Paused</span>}
                 </div>
 
                 <motion.button
@@ -428,28 +436,40 @@ export default function StudySessionPage() {
                   whileTap={tapMotion}
                   onClick={() => setFocusOverlay(true)}
                   aria-label="Enter focus mode"
-                  className="min-h-[36px] px-3 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[14px] font-medium text-[var(--ink-primary)] inline-flex items-center gap-1.5 hover:border-[var(--accent-primary)] cursor-pointer transition-colors"
+                  className="min-h-[44px] min-w-[44px] px-2.5 sm:px-3 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[14px] font-medium text-[var(--ink-primary)] inline-flex items-center justify-center gap-1.5 hover:border-[var(--accent-primary)] cursor-pointer transition-colors"
                 >
-                  <Maximize2 className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
+                  <Maximize2 className="w-4 h-4 text-[var(--accent-primary)]" />
                   <span className="hidden sm:inline">Focus</span>
                 </motion.button>
 
                 <motion.button
                   type="button"
                   whileTap={tapMotion}
-                  onClick={() => updateSoundSettings({ enabled: !config.sound.enabled })}
-                  aria-label={config.sound.enabled ? "Mute ambient sound" : "Turn on ambient sound"}
+                  onClick={() => {
+                    if (config.sound.enabled && soundStatus === "needs-tap") {
+                      resumeSoundFromGesture();
+                    } else {
+                      updateSoundSettings({ enabled: !config.sound.enabled });
+                    }
+                  }}
+                  aria-label={
+                    config.sound.enabled && soundStatus === "needs-tap"
+                      ? "Tap to play ambient sound"
+                      : config.sound.enabled
+                      ? "Mute ambient sound"
+                      : "Turn on ambient sound"
+                  }
                   title={config.sound.enabled ? "Mute sound" : "Play desk sound"}
-                  className={`min-h-[36px] px-3 rounded-full border text-[14px] font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                  className={`min-h-[44px] min-w-[44px] px-2.5 sm:px-3 rounded-full border text-[14px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
                     config.sound.enabled
                       ? "bg-[var(--bg-accent-tint)] border-[var(--accent-primary)] text-[var(--accent-primary)]"
                       : "bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
                   }`}
                 >
                   {config.sound.enabled ? (
-                    <Volume2 className="w-3.5 h-3.5" />
+                    <Volume2 className="w-4 h-4" />
                   ) : (
-                    <VolumeX className="w-3.5 h-3.5" />
+                    <VolumeX className="w-4 h-4" />
                   )}
                   <span className="hidden sm:inline">{config.sound.enabled ? "Sound" : "Muted"}</span>
                 </motion.button>
@@ -459,16 +479,16 @@ export default function StudySessionPage() {
                   whileTap={tapMotion}
                   onClick={handleTogglePause}
                   aria-label={session.isPaused ? "Resume timer" : "Pause timer"}
-                  className="min-h-[36px] px-3 rounded-full bg-white border border-[#e2dcd2] text-[14px] font-medium text-[#1a1917] inline-flex items-center gap-1.5 hover:border-[#1a1917] cursor-pointer transition-colors"
+                  className="min-h-[44px] min-w-[44px] px-2.5 sm:px-3 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[14px] font-medium text-[var(--ink-primary)] inline-flex items-center justify-center gap-1.5 hover:border-[var(--ink-primary)] cursor-pointer transition-colors"
                 >
                   {session.isPaused ? (
                     <>
-                      <Play className="w-3.5 h-3.5 text-[#1f6b3a]" />
+                      <Play className="w-4 h-4 text-[var(--accent-primary)]" />
                       <span className="hidden sm:inline">Resume</span>
                     </>
                   ) : (
                     <>
-                      <Pause className="w-3.5 h-3.5 text-[#1f6b3a]" />
+                      <Pause className="w-4 h-4 text-[var(--accent-primary)]" />
                       <span className="hidden sm:inline">Pause</span>
                     </>
                   )}
@@ -478,7 +498,7 @@ export default function StudySessionPage() {
                   type="button"
                   whileTap={tapMotion}
                   onClick={handleEndSession}
-                  className="min-h-[36px] px-3.5 rounded-full bg-[#1a1917] text-[#faf7f2] text-[14px] font-medium hover:opacity-90 cursor-pointer transition-opacity"
+                  className="min-h-[44px] px-3 sm:px-3.5 rounded-full bg-[var(--ink-primary)] text-[var(--bg-main)] text-[13px] sm:text-[14px] font-medium whitespace-nowrap hover:opacity-90 cursor-pointer transition-opacity"
                 >
                   End session
                 </motion.button>
@@ -489,27 +509,47 @@ export default function StudySessionPage() {
               <Link
                 href="/dashboard"
                 onClick={exitFullscreenIfActive}
-                className="min-h-[36px] px-3.5 rounded-full bg-[#ede8df] text-[14px] font-medium text-[#1a1917] inline-flex items-center gap-1.5 hover:bg-[#e5dfd4] transition-colors"
+                className="min-h-[44px] px-3.5 rounded-full bg-[var(--bg-surface)] text-[14px] font-medium text-[var(--ink-primary)] inline-flex items-center gap-1.5 hover:opacity-85 transition-opacity"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
+                <ArrowLeft className="w-4 h-4" />
                 <span>Today</span>
               </Link>
             )}
           </div>
         </div>
 
+        {/* Dedicated non-crowding "Tap to play" sound recovery strip after reload/lock */}
+        {config.sound.enabled && soundStatus === "needs-tap" && session.phase !== "summary" && (
+          <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-accent-tint)]/70">
+            <div className="mx-auto max-w-[920px] px-4 sm:px-8 py-1.5 flex items-center justify-between gap-3">
+              <span className="text-[13px] sm:text-[14px] text-[var(--ink-primary)] truncate">
+                Study sound paused after reload
+              </span>
+              <motion.button
+                type="button"
+                whileTap={tapMotion}
+                onClick={resumeSoundFromGesture}
+                className="min-h-[44px] px-4 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[13px] font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0"
+              >
+                <Play className="w-3.5 h-3.5 fill-current" />
+                <span>Tap to play</span>
+              </motion.button>
+            </div>
+          </div>
+        )}
+
         {/* CLEAN "STEP X OF 8" + DROPDOWN MENU FOR OTHER PARTS (ZERO HORIZONTAL SCROLLBARS) */}
         {session.phase === "active" && (
-          <div className="border-t border-[#ece6dd]">
-            <div className="mx-auto max-w-[65ch] px-5 sm:px-6 h-[48px] flex items-center justify-between gap-3">
-              <div className="text-[15px] font-medium text-[#1a1917] truncate">
+          <div className="border-t border-[var(--border-subtle)]">
+            <div className="mx-auto max-w-[65ch] px-4 sm:px-6 min-h-[52px] py-1 flex items-center justify-between gap-3">
+              <div className="text-[15px] font-medium text-[var(--ink-primary)] truncate">
                 Step{" "}
                 <RollingCounter
                   value={`${activePartIdx + 1}`}
-                  className="font-semibold text-[#1f6b3a]"
+                  className="font-semibold text-[var(--accent-primary)]"
                 />{" "}
                 of {UNIT_PARTS.length}
-                <span className="text-[#5c5852]"> · {activePartMeta.title}</span>
+                <span className="text-[var(--ink-muted)]"> · {activePartMeta.title}</span>
               </div>
 
               <div ref={menuContainerRef} className="relative shrink-0">
@@ -519,7 +559,7 @@ export default function StudySessionPage() {
                   aria-expanded={partsMenuOpen}
                   aria-haspopup="menu"
                   onClick={() => setPartsMenuOpen((o) => !o)}
-                  className="min-h-[34px] px-3 rounded-full bg-[#ede8df] text-[14px] font-medium text-[#1a1917] inline-flex items-center gap-1 hover:bg-[#e4ded3] cursor-pointer transition-colors"
+                  className="min-h-[44px] px-3.5 rounded-full bg-[var(--bg-surface)] text-[14px] font-medium text-[var(--ink-primary)] inline-flex items-center gap-1 hover:opacity-85 cursor-pointer transition-opacity"
                 >
                   <span>Other parts</span>
                   <ChevronDown
@@ -632,7 +672,7 @@ export default function StudySessionPage() {
                   <button
                     type="button"
                     onClick={() => setSession((prev) => ({ ...prev, timerMode: "countup" }))}
-                    className={`min-h-[40px] px-5 rounded-lg text-[15px] font-medium cursor-pointer transition-colors ${
+                    className={`min-h-[44px] px-5 rounded-lg text-[15px] font-medium cursor-pointer transition-colors ${
                       session.timerMode === "countup"
                         ? "bg-white text-[#1a1917] shadow-xs"
                         : "text-[#5c5852] hover:text-[#1a1917]"
@@ -649,7 +689,7 @@ export default function StudySessionPage() {
                         durationMs: activeCountdownMinutes * 60_000,
                       }))
                     }
-                    className={`min-h-[40px] px-5 rounded-lg text-[15px] font-medium cursor-pointer transition-colors ${
+                    className={`min-h-[44px] px-5 rounded-lg text-[15px] font-medium cursor-pointer transition-colors ${
                       session.timerMode === "countdown"
                         ? "bg-white text-[#1a1917] shadow-xs"
                         : "text-[#5c5852] hover:text-[#1a1917]"
@@ -673,7 +713,7 @@ export default function StudySessionPage() {
                             durationMs: mins * 60_000,
                           }))
                         }
-                        className={`min-h-[40px] px-4 rounded-full text-[15px] font-medium tabular-nums-ios cursor-pointer transition-colors ${
+                        className={`min-h-[44px] px-4 rounded-full text-[15px] font-medium tabular-nums-ios cursor-pointer transition-colors ${
                           session.countdownPreset === mins
                             ? "bg-[#1f6b3a] text-white"
                             : "bg-white border border-[#e2dcd2] text-[#1a1917] hover:border-[#1f6b3a]"
@@ -692,7 +732,7 @@ export default function StudySessionPage() {
                           durationMs: Math.max(1, prev.customMinutes) * 60_000,
                         }))
                       }
-                      className={`min-h-[40px] px-4 rounded-full text-[15px] font-medium cursor-pointer transition-colors ${
+                      className={`min-h-[44px] px-4 rounded-full text-[15px] font-medium cursor-pointer transition-colors ${
                         session.countdownPreset === "custom"
                           ? "bg-[#1f6b3a] text-white"
                           : "bg-white border border-[#e2dcd2] text-[#1a1917] hover:border-[#1f6b3a]"
@@ -716,7 +756,7 @@ export default function StudySessionPage() {
                             }));
                           }}
                           aria-label="Custom countdown minutes"
-                          className="w-20 min-h-[40px] px-3 rounded-xl bg-white border border-[#e2dcd2] text-[15px] font-semibold text-[#1a1917] tabular-nums-ios"
+                          className="w-20 min-h-[44px] px-3 rounded-xl bg-white border border-[#e2dcd2] text-[16px] font-semibold text-[#1a1917] tabular-nums-ios"
                         />
                         <span>min</span>
                       </label>
@@ -984,7 +1024,7 @@ export default function StudySessionPage() {
                       });
                       setReflectionSaved(true);
                     }}
-                    className="min-h-[42px] px-5 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[14px] font-semibold disabled:opacity-40 cursor-pointer"
+                    className="min-h-[44px] px-5 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[14px] font-semibold disabled:opacity-40 cursor-pointer"
                   >
                     {reflectionSaved ? "Saved to Journal" : "Save to Journal"}
                   </motion.button>

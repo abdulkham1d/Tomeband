@@ -66,7 +66,7 @@ export default function UnitDetailPage({
         <div className="flex items-center justify-between gap-4">
           <Link
             href="/units"
-            className="text-[16px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] inline-flex items-center gap-1.5"
+            className="min-h-[44px] text-[16px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] inline-flex items-center gap-1.5"
           >
             <ArrowLeft className="w-4 h-4" /> Path
           </Link>
@@ -142,7 +142,7 @@ export default function UnitDetailPage({
                 type="button"
                 whileTap={tapMotion}
                 onClick={() => selectPart(part.id)}
-                className={`min-h-[38px] px-3.5 rounded-full text-[15px] font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                className={`min-h-[44px] px-3.5 rounded-full text-[15px] font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                   active
                     ? "bg-[var(--accent-primary)] text-[var(--ink-on-accent)]"
                     : done

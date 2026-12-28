@@ -166,7 +166,7 @@ export default function ProfilePage() {
             <button
               type="button"
               onClick={() => void retrySyncNow()}
-              className="min-h-[36px] px-3.5 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[13px] font-semibold cursor-pointer"
+              className="min-h-[44px] px-4 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[14px] font-semibold cursor-pointer"
             >
               Retry sync
             </button>

@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { Download, Monitor, Moon, Sun, Trash2, Volume2, VolumeX } from "lucide-react";
+import { Download, Monitor, Moon, Play, Sun, Trash2, Volume2, VolumeX } from "lucide-react";
 import { AmbientSoundChoice, ThemePreference, useStudy } from "@/lib/study-store";
 import { checkLibrarySoundAvailable } from "@/lib/ambient-sound";
 
@@ -23,9 +23,11 @@ export default function SettingsPage() {
   const {
     config,
     resolvedTheme,
+    soundStatus,
     setTheme,
     updateConfig,
     updateSoundSettings,
+    resumeSoundFromGesture,
     getSafeExportData,
     resetAllData,
   } = useStudy();
@@ -40,7 +42,7 @@ export default function SettingsPage() {
       if (!active) return;
       setLibraryAvailable(ok);
       if (!ok && config.sound.choice === "library") {
-        updateSoundSettings({ choice: "rain" });
+        updateSoundSettings({ choice: "rain" }, { fromUserGesture: false });
       }
     });
     return () => {
@@ -134,17 +136,38 @@ export default function SettingsPage() {
             aria-checked={config.sound.enabled}
             aria-label="Enable study sounds"
             onClick={() => updateSoundSettings({ enabled: !config.sound.enabled })}
-            className={`relative w-12 h-7 rounded-full transition-colors cursor-pointer shrink-0 ${
-              config.sound.enabled ? "bg-[var(--accent-primary)]" : "bg-[var(--border-strong)]"
-            }`}
+            className="min-h-[44px] min-w-[56px] inline-flex items-center justify-end cursor-pointer shrink-0"
           >
             <span
-              className={`block w-5 h-5 rounded-full bg-[var(--bg-card)] shadow-xs transition-transform ${
-                config.sound.enabled ? "translate-x-[24px]" : "translate-x-[4px]"
+              className={`relative w-12 h-7 rounded-full transition-colors inline-flex items-center ${
+                config.sound.enabled ? "bg-[var(--accent-primary)]" : "bg-[var(--border-strong)]"
               }`}
-            />
+            >
+              <span
+                className={`block w-5 h-5 rounded-full bg-[var(--bg-card)] shadow-xs transition-transform ${
+                  config.sound.enabled ? "translate-x-[24px]" : "translate-x-[4px]"
+                }`}
+              />
+            </span>
           </button>
         </div>
+
+        {config.sound.enabled && soundStatus === "needs-tap" && (
+          <div className="rounded-2xl bg-[var(--bg-accent-tint)] border border-[var(--accent-primary)]/40 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <span className="text-[15px] text-[var(--ink-primary)]">
+              Sound is paused after reload or screen lock.
+            </span>
+            <motion.button
+              type="button"
+              whileTap={tapMotion}
+              onClick={resumeSoundFromGesture}
+              className="min-h-[44px] px-4 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[15px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <Play className="w-4 h-4 fill-current" />
+              <span>Tap to play</span>
+            </motion.button>
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center gap-2">
           {(
@@ -192,8 +215,11 @@ export default function SettingsPage() {
             max={100}
             value={Math.round(config.sound.volume * 100)}
             onChange={(e) => updateSoundSettings({ volume: Number(e.target.value) / 100 })}
+            onInput={(e) =>
+              updateSoundSettings({ volume: Number((e.target as HTMLInputElement).value) / 100 })
+            }
             aria-label="Study sound volume"
-            className="w-full accent-[var(--accent-primary)] cursor-pointer"
+            className="w-full min-h-[44px] accent-[var(--accent-primary)] cursor-pointer"
           />
         </div>
       </section>

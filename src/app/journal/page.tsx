@@ -143,7 +143,7 @@ export default function JournalPage() {
             type="button"
             whileTap={tapMotion}
             onClick={() => updateConfig({ streakFreeze: !config.streakFreeze })}
-            className={`min-h-[38px] px-3.5 rounded-full text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+            className={`min-h-[44px] px-4 rounded-full text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
               config.streakFreeze
                 ? "bg-[var(--bg-accent-tint)] text-[var(--accent-primary)]"
                 : "bg-[var(--bg-surface)] text-[var(--ink-muted)]"
@@ -222,7 +222,7 @@ export default function JournalPage() {
               value={selectedUnitId}
               onChange={(e) => setSelectedUnitId(Number(e.target.value))}
               aria-label="Related unit"
-              className="min-h-[42px] px-3.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[14px] text-[var(--ink-primary)]"
+              className="min-h-[44px] max-w-full px-3.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[16px] text-[var(--ink-primary)]"
             >
               {ALL_30_UNITS_META.map((u) => (
                 <option key={u.id} value={u.id}>
@@ -314,14 +314,14 @@ export default function JournalPage() {
                         {u.code} · {u.title} ({hl.partId.toUpperCase()})
                       </Link>
                     )}
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1">
                       <button
                         type="button"
                         onClick={() => {
                           sendPhraseToReview(hl.unitId, hl.quote, hl.note);
                           setSentHighlightId(hl.id);
                         }}
-                        className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--accent-primary)] hover:underline cursor-pointer"
+                        className="min-h-[44px] px-2.5 inline-flex items-center gap-1 text-[13px] font-medium text-[var(--accent-primary)] hover:underline cursor-pointer"
                       >
                         <Layers className="w-3.5 h-3.5" />
                         {sentHighlightId === hl.id ? "Queued" : "Send to Review"}
@@ -330,9 +330,9 @@ export default function JournalPage() {
                         type="button"
                         aria-label="Delete highlight"
                         onClick={() => removeHighlight(hl.id)}
-                        className="p-1 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
+                        className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
@@ -370,7 +370,7 @@ export default function JournalPage() {
                     type="button"
                     aria-label="Delete note"
                     onClick={() => removeMarginNote(note.id)}
-                    className="p-1 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] shrink-0 cursor-pointer"
+                    className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)] shrink-0 cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
