@@ -1,416 +1,1120 @@
 import { UnitFullContent } from "./types";
 
 export const UNIT_23_CONTENT: UnitFullContent = {
-  unitId: 23,
-  code: "U23",
-  title: "Science & Technology",
-  vocab: [
+  "unitId": 23,
+  "code": "U23",
+  "title": "Science and Technology",
+  "topicsCovered": "Technology in daily life · Older people and the internet · Science and research. Useful for Speaking Parts 1–3, Writing Task 2 and Reading.",
+  "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones.",
+  "vocab": [
     {
-      id: "u23-v1",
-      word: "automation",
-      pos: "noun",
-      definition: "The use of machines, robotics, or software to perform repetitive or complex tasks with minimal human intervention.",
-      example: "Warehouse automation has accelerated order fulfilment while reducing demand for manual packing jobs.",
-      collocation: "widespread automation",
-      warning: "Uncountable noun: write 'automation threatens routine roles', never 'an automation'.",
+      "id": "u23-v1",
+      "word": "technological advances",
+      "pos": "noun phrase",
+      "definition": "new developments in technology",
+      "example": "Technological advances have transformed healthcare.",
+      "collocation": "technological advances",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v2",
-      word: "breakthrough",
-      pos: "noun",
-      definition: "A major, sudden discovery or technical advance that overcomes a long-standing obstacle.",
-      example: "The mRNA vaccine platform marked a historic breakthrough in rapid immunology.",
-      collocation: "scientific breakthrough",
-      warning: "Countable noun: 'a major breakthrough in battery chemistry'; spell as one word.",
+      "id": "u23-v2",
+      "word": "scientific breakthrough",
+      "pos": "noun phrase",
+      "definition": "an important new discovery in science",
+      "example": "The vaccine was a major scientific breakthrough.",
+      "collocation": "scientific breakthrough",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v3",
-      word: "ethical dilemma",
-      pos: "noun phrase",
-      definition: "A difficult moral choice in which competing principles make every available option imperfect.",
-      example: "Autonomous vehicles create an urgent ethical dilemma whenever collisions become unavoidable.",
-      collocation: "pose an ethical dilemma",
-      warning: "Countable: use verbs 'pose', 'raise', or 'confront' ('pose a serious ethical dilemma').",
+      "id": "u23-v3",
+      "word": "cutting-edge",
+      "pos": "noun",
+      "definition": "the most modern and advanced",
+      "example": "The lab uses cutting-edge equipment.",
+      "collocation": "cutting-edge",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v4",
-      word: "artificial intelligence",
-      pos: "noun phrase",
-      definition: "Computer systems engineered to perform tasks that ordinarily require human perception, reasoning, or learning.",
-      example: "Hospitals deploy artificial intelligence to flag subtle tumour patterns in radiology scans.",
-      collocation: "generative artificial intelligence",
-      warning: "Uncountable phrase; spell out on first mention before using the abbreviation 'AI'.",
+      "id": "u23-v4",
+      "word": "artificial intelligence",
+      "pos": "noun phrase",
+      "definition": "computer systems that can do tasks needing human intelligence",
+      "example": "Artificial intelligence can now write and translate texts.",
+      "collocation": "artificial intelligence",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v5",
-      word: "obsolescence",
-      pos: "noun",
-      definition: "The state of becoming outdated, unusable, or superseded by newer technical designs.",
-      example: "Consumer advocates condemn planned obsolescence in smartphones that cannot be easily repaired.",
-      collocation: "planned obsolescence",
-      warning: "Uncountable noun; adjective form is 'obsolete' ('render older devices obsolete').",
+      "id": "u23-v5",
+      "word": "automation",
+      "pos": "noun",
+      "definition": "using machines to do work previously done by people",
+      "example": "Automation has replaced many factory jobs.",
+      "collocation": "automation",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v6",
-      word: "empirical evidence",
-      pos: "noun phrase",
-      definition: "Verifiable data gathered through systematic observation, measurement, or controlled experimentation.",
-      example: "Climate policy must rest on rigorous empirical evidence rather than anecdotal claims.",
-      collocation: "compelling empirical evidence",
-      warning: "Uncountable: never write 'an empirical evidence' or 'empirical evidences'.",
+      "id": "u23-v6",
+      "word": "smart devices",
+      "pos": "noun phrase",
+      "definition": "electronic equipment connected to the internet",
+      "example": "Smart devices such as speakers and watches are now common.",
+      "collocation": "smart devices",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v7",
-      word: "biotechnology",
-      pos: "noun",
-      definition: "The industrial and medical application of living organisms or biological processes to develop useful products.",
-      example: "Agricultural biotechnology has produced drought-tolerant cereal crops for arid regions.",
-      collocation: "medical biotechnology",
-      warning: "Uncountable field noun; plural 'biotechnologies' only when listing distinct tools.",
+      "id": "u23-v7",
+      "word": "user-friendly",
+      "pos": "noun",
+      "definition": "easy to use",
+      "example": "The new app is much more user-friendly.",
+      "collocation": "user-friendly",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v8",
-      word: "digital divide",
-      pos: "noun phrase",
-      definition: "The widening gap between households or nations with reliable high-speed internet and those without it.",
-      example: "Remote schooling during lockdowns exposed a stark digital divide in rural districts.",
-      collocation: "bridge the digital divide",
-      warning: "Always takes 'the' or 'a': 'narrow the digital divide'.",
+      "id": "u23-v8",
+      "word": "tech-savvy",
+      "pos": "noun",
+      "definition": "knowing a lot about modern technology",
+      "example": "Teenagers are usually more tech-savvy than their parents.",
+      "collocation": "tech-savvy",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v9",
-      word: "cybersecurity",
-      pos: "noun",
-      definition: "Technical and institutional safeguards protecting networks, servers, and data from digital intrusion.",
-      example: "National power grids require continuous investment in cybersecurity to deter ransomware attacks.",
-      collocation: "robust cybersecurity",
-      warning: "Uncountable noun; usually written as one word in contemporary British and US English.",
+      "id": "u23-v9",
+      "word": "digital literacy",
+      "pos": "noun phrase",
+      "definition": "the skills needed to use digital technology well",
+      "example": "Schools should teach digital literacy from an early age.",
+      "collocation": "digital literacy",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v10",
-      word: "peer-reviewed",
-      pos: "adjective",
-      definition: "Critically evaluated by independent experts in the same academic discipline before publication.",
-      example: "Policy advisers rely on peer-reviewed clinical trials rather than unvetted press releases.",
-      collocation: "peer-reviewed journal",
-      warning: "Hyphenate before a noun ('a peer-reviewed study'); strong Band 8.5 science vocabulary.",
+      "id": "u23-v10",
+      "word": "be left behind",
+      "pos": "verb phrase",
+      "definition": "to fail to keep up with progress",
+      "example": "People without internet skills risk being left behind.",
+      "collocation": "be left behind",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v11",
-      word: "disruptive innovation",
-      pos: "noun phrase",
-      definition: "A new technology or business model that fundamentally transforms or displaces an established industry.",
-      example: "Solid-state batteries could prove a disruptive innovation across both aviation and grid storage.",
-      collocation: "spark disruptive innovation",
-      warning: "Can be countable ('a disruptive innovation') or uncountable; avoid overusing 'disruptive' loosely.",
+      "id": "u23-v11",
+      "word": "be overwhelmed by",
+      "pos": "verb phrase",
+      "definition": "to feel unable to deal with something because there is too much",
+      "example": "Many older users are overwhelmed by complicated menus.",
+      "collocation": "be overwhelmed by",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v12",
-      word: "data privacy",
-      pos: "noun phrase",
-      definition: "The legal and technical protection of personal information collected, stored, or processed digitally.",
-      example: "Biometric payment terminals have raised fresh concerns regarding citizen data privacy.",
-      collocation: "safeguard data privacy",
-      warning: "Uncountable phrase; pair with 'safeguard', 'compromise', or 'breach'.",
+      "id": "u23-v12",
+      "word": "step-by-step guidance",
+      "pos": "noun phrase",
+      "definition": "instructions that explain each stage in order",
+      "example": "The library offers step-by-step guidance on using email.",
+      "collocation": "step-by-step guidance",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v13",
-      word: "scientific consensus",
-      pos: "noun phrase",
-      definition: "The collective, evidence-based judgement held by the overwhelming majority of qualified researchers in a field.",
-      example: "There is broad scientific consensus that rapid decarbonisation lowers extreme weather risks.",
-      collocation: "broad scientific consensus",
-      warning: "Uncountable: write 'a broad scientific consensus exists', never 'consensuses'.",
+      "id": "u23-v13",
+      "word": "hands-on workshop",
+      "pos": "noun phrase",
+      "definition": "a practical class where people try things themselves",
+      "example": "The council runs hands-on workshops for pensioners.",
+      "collocation": "hands-on workshop",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v14",
-      word: "wearable technology",
-      pos: "noun phrase",
-      definition: "Compact electronic devices worn on the body to monitor health metrics, movement, or communications.",
-      example: "Cardiac patients increasingly use wearable technology to alert clinicians to irregular heartbeats.",
-      collocation: "medical wearable technology",
-      warning: "Uncountable phrase; use 'wearable devices' when you need a countable plural.",
+      "id": "u23-v14",
+      "word": "stay connected",
+      "pos": "verb phrase",
+      "definition": "to keep in contact with people",
+      "example": "Video calls help grandparents stay connected with family abroad.",
+      "collocation": "stay connected",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v15",
-      word: "renewable energy",
-      pos: "noun phrase",
-      definition: "Power generated from naturally replenishing sources such as sunlight, wind, or geothermal heat.",
-      example: "Grid-scale storage is vital to balance intermittent renewable energy supply overnight.",
-      collocation: "transition to renewable energy",
-      warning: "Uncountable phrase; write 'renewable energy sources' when pluralising.",
+      "id": "u23-v15",
+      "word": "video calling",
+      "pos": "noun phrase",
+      "definition": "talking to someone while seeing them on a screen",
+      "example": "Video calling became essential during the pandemic.",
+      "collocation": "video calling",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v16",
-      word: "genetic engineering",
-      pos: "noun phrase",
-      definition: "The deliberate modification of an organism's DNA to alter traits or correct hereditary disorders.",
-      example: "Targeted genetic engineering shows promise in curing sickle-cell anaemia but demands strict oversight.",
-      collocation: "regulate genetic engineering",
-      warning: "Uncountable noun phrase; avoid writing 'gene engineering'.",
+      "id": "u23-v16",
+      "word": "access information",
+      "pos": "verb phrase",
+      "definition": "to find and use information",
+      "example": "The internet lets anyone access information instantly.",
+      "collocation": "access information",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v17",
-      word: "scalability",
-      pos: "noun",
-      definition: "The capacity of a system, invention, or clean technology to expand smoothly to large-scale deployment.",
-      example: "Hydrogen steelmaking remains promising in laboratories, yet its commercial scalability depends on cheap power.",
-      collocation: "commercial scalability",
-      warning: "Uncountable noun; adjective form is 'scalable' ('scalable solutions').",
+      "id": "u23-v17",
+      "word": "online banking",
+      "pos": "noun phrase",
+      "definition": "managing your bank account on the internet",
+      "example": "Online banking saves a trip to the bank.",
+      "collocation": "online banking",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v18",
-      word: "reproducibility",
-      pos: "noun",
-      definition: "The ability of independent laboratories to repeat an experiment and obtain consistent results.",
-      example: "Open-data repositories strengthen reproducibility and curb selective reporting in biomedical journals.",
-      collocation: "experimental reproducibility",
-      warning: "Uncountable academic noun; precise Band 8.5 vocabulary for scientific integrity topics.",
+      "id": "u23-v18",
+      "word": "telemedicine",
+      "pos": "noun",
+      "definition": "medical advice and care provided remotely by phone or video",
+      "example": "Telemedicine helps patients in remote villages.",
+      "collocation": "telemedicine",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v19",
-      word: "technological determinism",
-      pos: "noun phrase",
-      definition: "The assumption that technological change inevitably shapes society independently of human law or values.",
-      example: "Critics reject technological determinism, insisting that democracies can still regulate automated surveillance.",
-      collocation: "reject technological determinism",
-      warning: "Uncountable philosophical concept; always define or contextualise clearly in an essay.",
+      "id": "u23-v19",
+      "word": "online scams",
+      "pos": "noun phrase",
+      "definition": "dishonest schemes on the internet to steal money",
+      "example": "Older people are often targeted by online scams.",
+      "collocation": "online scams",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v20",
-      word: "algorithmic bias",
-      pos: "noun phrase",
-      definition: "Systematic unfairness produced when automated models inherit prejudiced patterns from historical training data.",
-      example: "Recruitment software audited for algorithmic bias was found to penalise career breaks disproportionately.",
-      collocation: "audit for algorithmic bias",
-      warning: "Uncountable phrase; strong Band 8.0-8.5 collocation for AI ethics prompts.",
+      "id": "u23-v20",
+      "word": "cybersecurity",
+      "pos": "noun",
+      "definition": "protection of computers and data from attack",
+      "example": "Banks spend millions on cybersecurity.",
+      "collocation": "cybersecurity",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v21",
-      word: "prototype",
-      pos: "noun",
-      definition: "An early working model of a device or software system built to test feasibility before mass production.",
-      example: "Engineers tested three desalination prototypes before commissioning the coastal treatment plant.",
-      collocation: "working prototype",
-      warning: "Countable noun: 'a working prototype', 'test prototypes'.",
+      "id": "u23-v21",
+      "word": "data privacy",
+      "pos": "noun phrase",
+      "definition": "the protection of personal information",
+      "example": "Many users worry about data privacy on social media.",
+      "collocation": "data privacy",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
     },
     {
-      id: "u23-v22",
-      word: "streamline",
-      pos: "verb",
-      definition: "Make a workflow, technical process, or service faster and more efficient by removing unnecessary steps.",
-      example: "Digital patient portals streamline hospital triage without replacing face-to-face consultations.",
-      collocation: "streamline complex workflows",
-      warning: "Transitive verb: write 'streamline operations', never 'streamline to operations'.",
-    },
+      "id": "u23-v22",
+      "word": "over-reliance on technology",
+      "pos": "noun phrase",
+      "definition": "depending on technology too much",
+      "example": "Over-reliance on technology can weaken basic skills.",
+      "collocation": "over-reliance on technology",
+      "warning": "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones."
+    }
   ],
-  reading: {
-    unitId: 23,
-    title: "Innovation, Evidence, and Democratic Guardrails",
-    paragraphs: [
+  "reading": {
+    "unitId": 23,
+    "title": "Never Too Old to Go Online",
+    "paragraphs": [
       [
-        { type: "text", text: "Over the past decade, rapid advances in " },
-        { type: "word", wordId: "u23-v4" },
-        { type: "text", text: " and medical " },
-        { type: "word", wordId: "u23-v7" },
-        { type: "text", text: " have moved from laboratory " },
-        { type: "word", wordId: "u23-v21", displayText: "prototypes" },
-        { type: "text", text: " into everyday hospitals and factories. Clinicians now use diagnostic models and " },
-        { type: "word", wordId: "u23-v14" },
-        { type: "text", text: " to detect illnesses earlier, while industrial " },
-        { type: "word", wordId: "u23-v1" },
-        { type: "text", text: " helps manufacturers " },
-        { type: "word", wordId: "u23-v22" },
-        { type: "text", text: " supply chains and accelerate the transition to " },
-        { type: "word", wordId: "u23-v15" },
-        { type: "text", text: ". Each genuine " },
-        { type: "word", wordId: "u23-v2" },
-        { type: "text", text: ", however, relies on transparent " },
-        { type: "word", wordId: "u23-v10" },
-        { type: "text", text: " trials and independent " },
-        { type: "word", wordId: "u23-v18" },
-        { type: "text", text: " before public deployment." },
+        {
+          "type": "text",
+          "text": "Few periods in history have seen "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v1"
+        },
+        {
+          "type": "text",
+          "text": " as rapid as the past thirty years. The internet, smartphones and now "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v4"
+        },
+        {
+          "type": "text",
+          "text": " have changed how we work, learn and communicate. Every year brings another "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v2"
+        },
+        {
+          "type": "text",
+          "text": ", from gene therapies to "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v3"
+        },
+        {
+          "type": "text",
+          "text": " batteries, and "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v5"
+        },
+        {
+          "type": "text",
+          "text": " is transforming industries from farming to finance."
+        }
       ],
       [
-        { type: "text", text: "Yet deploying " },
-        { type: "word", wordId: "u23-v11" },
-        { type: "text", text: " without oversight carries steep social risks. Automated hiring and lending platforms have exhibited persistent " },
-        { type: "word", wordId: "u23-v20" },
-        { type: "text", text: ", while vast biometric databases endanger citizen " },
-        { type: "word", wordId: "u23-v12" },
-        { type: "text", text: " whenever " },
-        { type: "word", wordId: "u23-v9" },
-        { type: "text", text: " defences fail. Meanwhile, uneven broadband access deepens the global " },
-        { type: "word", wordId: "u23-v8" },
-        { type: "text", text: ", ensuring that wealthier regions capture productivity gains first. Legal scholars therefore reject " },
-        { type: "word", wordId: "u23-v19" },
-        { type: "text", text: ", arguing that every " },
-        { type: "word", wordId: "u23-v3" },
-        { type: "text", text: " surrounding " },
-        { type: "word", wordId: "u23-v16" },
-        { type: "text", text: " or machine autonomy must be governed by " },
-        { type: "word", wordId: "u23-v6" },
-        { type: "text", text: " and democratic accountability." },
+        {
+          "type": "text",
+          "text": "For most young people, this technology is second nature. Children grow up surrounded by "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v6"
+        },
+        {
+          "type": "text",
+          "text": " and quickly become "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v8"
+        },
+        {
+          "type": "text",
+          "text": ". For many older people, however, the digital world can feel confusing and even frightening. Without basic "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v9"
+        },
+        {
+          "type": "text",
+          "text": ", they risk "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v10",
+          "displayText": "being left behind"
+        },
+        {
+          "type": "text",
+          "text": " in a society where shopping, banking and government services increasingly move online."
+        }
       ],
+      [
+        {
+          "type": "text",
+          "text": "Yet the benefits for older people are enormous. "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v15",
+          "displayText": "Video calling"
+        },
+        {
+          "type": "text",
+          "text": " allows grandparents to "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v14"
+        },
+        {
+          "type": "text",
+          "text": " with children and grandchildren who live far away, reducing loneliness. "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v17",
+          "displayText": "Online banking"
+        },
+        {
+          "type": "text",
+          "text": " and shopping save trips that may be difficult for people with limited mobility. "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v18",
+          "displayText": "Telemedicine"
+        },
+        {
+          "type": "text",
+          "text": " lets patients consult a doctor from home, which is especially valuable in rural areas. The internet also allows older people to "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v16"
+        },
+        {
+          "type": "text",
+          "text": " about health, news and hobbies, and to keep learning throughout their lives."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "There are obstacles, however. Many devices are not designed with older users in mind; small text and complicated menus mean that people are easily "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v11",
+          "displayText": "overwhelmed by"
+        },
+        {
+          "type": "text",
+          "text": " new apps. Older people are also frequent targets of "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v19"
+        },
+        {
+          "type": "text",
+          "text": ", and many worry about "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v21"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v20"
+        },
+        {
+          "type": "text",
+          "text": ". Experts say that the solution is patient, practical training. Libraries and community centres that run a "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v13"
+        },
+        {
+          "type": "text",
+          "text": ", offering "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v12"
+        },
+        {
+          "type": "text",
+          "text": ", report that even people in their eighties can learn to use a smartphone confidently. Companies, too, are being encouraged to make products more "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v7"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Of course, technology is not the answer to everything, and some researchers warn about "
+        },
+        {
+          "type": "word",
+          "wordId": "u23-v22"
+        },
+        {
+          "type": "text",
+          "text": " at every age. But used wisely, it can make later life more connected, more independent and more interesting."
+        }
+      ]
     ],
-    modelSummary:
-      "Advances in artificial intelligence, biotechnology, and automation can streamline healthcare and clean energy, provided discoveries meet peer-reviewed standards of reproducibility. However, unchecked deployment risks algorithmic bias, weak cybersecurity, compromised data privacy, and a wider digital divide. Rejecting technological determinism ensures ethical dilemmas remain governed by empirical evidence and public law.",
+    "modelSummary": "The article explains that technological advances have changed daily life, but many older people lack the digital literacy to keep up. Technology offers them major benefits, such as video calling, online banking, telemedicine and easy access to information. However, older users can be overwhelmed by complex devices and worry about scams and privacy. Practical training and more user-friendly products can help."
   },
-  modelEssay: {
-    prompt:
-      "Some people believe that scientific research should be funded and controlled solely by governments rather than private companies. To what extent do you agree or disagree?",
-    wordCount: 273,
-    band: "Band 8.0",
-    paragraphs: [
+  "modelEssay": {
+    "prompt": "More and more older people are using mobile phones and the internet. How does this help them? How can more older people be encouraged to use technology?",
+    "wordCount": 273,
+    "band": "Band 7.0–7.5",
+    "tip": "Notice that in a two-question essay (benefits + solutions), each body paragraph starts with a topic sentence that repeats the question in your own words. This makes it very easy for the examiner to see that you have answered both parts. This question was reported by test-takers in November 2025.",
+    "paragraphs": [
       {
-        id: "intro",
-        label: "Introduction",
-        role: "Context & Thesis",
-        text: "Scientific progress underpins modern medicine, renewable energy, and digital infrastructure, yet fierce debate surrounds who should finance and direct research priorities. While private corporations undoubtedly accelerate commercial engineering and product scalability, I largely agree that governments must retain primary funding control over foundational science—paired with strict public oversight of corporate laboratories—so that inquiry serves society rather than narrow profit.",
+        "id": "intro",
+        "label": "Introduction",
+        "role": "Paraphrase & Position",
+        "text": "In many countries, an increasing number of older people are making use of smartphones and the internet. This essay will outline the main benefits of this trend and suggest ways to encourage more elderly people to go online."
       },
       {
-        id: "body1",
-        label: "Body 1",
-        role: "Public Funding & Integrity",
-        text: "First, state-financed universities and agencies are uniquely positioned to pursue long-horizon breakthroughs that yield no immediate quarterly return. Basic research in physics, rare-disease biotechnology, and climate modelling requires decades of patient capital before practical prototypes emerge. Equally important, publicly funded scientists operate under peer-reviewed transparency rules that strengthen experimental reproducibility and build scientific consensus. By contrast, when pharmaceutical or technology firms monopolise research agendas, commercial secrecy can delay the release of inconvenient empirical evidence, while profitable cosmetic treatments or planned obsolescence often absorb funds sorely needed for neglected public-health priorities.",
+        "id": "body1",
+        "label": "Body 1",
+        "role": "Body Paragraph 1",
+        "text": "Technology offers older people several important benefits. The most significant is that it helps them stay connected with their families. Through video calling and messaging apps, grandparents can see and talk to relatives who live in other cities or countries, which reduces feelings of loneliness. In addition, the internet makes daily life easier. Online banking, shopping and telemedicine allow older people, especially those with health problems, to manage their affairs without travelling. Finally, the internet enables them to access information on almost any subject, from health advice to news and hobbies, which keeps their minds active."
       },
       {
-        id: "body2",
-        label: "Body 2",
-        role: "Targeted Private Role & Safeguards",
-        text: "Nevertheless, excluding private enterprise altogether would needlessly slow the translation of promising laboratory discoveries into affordable everyday tools. Competitive technology firms excel at streamlining complex manufacturing, refining medical wearable technology, and scaling grid-level battery storage rapidly across global markets. Rather than imposing a rigid state monopoly, policymakers should maintain dominant public funding for foundational scientific inquiry while enforcing independent ethical reviews, robust data privacy standards, and mandatory external audits for algorithmic bias across corporate research in artificial intelligence and genetic engineering.",
+        "id": "body2",
+        "label": "Body 2",
+        "role": "Body Paragraph 2",
+        "text": "Several steps could encourage more older people to use technology. First, local authorities and libraries could offer free classes, such as a hands-on workshop in which trained volunteers provide step-by-step guidance. Many older people are overwhelmed by new devices, so learning slowly in a friendly environment builds their confidence. Second, technology companies should design more user-friendly phones and apps, with larger text and simpler menus. Third, older people need reassurance about safety. If courses also taught them how to recognise online scams and protect their data privacy, fewer of them would be afraid to go online."
       },
       {
-        id: "conclusion",
-        label: "Conclusion",
-        role: "Balanced Verdict",
-        text: "In conclusion, although private industry plays a valuable secondary role in commercialising proven inventions and expanding scalability, governments must anchor foundational scientific research and enforce transparent ethical guardrails so that technological progress serves the wider public equitably and remains accountable to empirical evidence.",
-      },
-    ],
+        "id": "conclusion",
+        "label": "Conclusion",
+        "role": "Summary & Final View",
+        "text": "In conclusion, technology helps older people to stay in touch with their families, manage daily tasks and access information. To encourage more of them to use it, governments, companies and communities should provide practical training, simpler devices and advice on staying safe online."
+      }
+    ]
   },
-  breakdown: [
+  "breakdown": [
     {
-      id: "claim",
-      slot: "Topic Claim",
-      body1: "Public funding is indispensable for patient basic research and transparent scientific integrity.",
-      body2: "Private firms accelerate commercialisation effectively, provided states enforce strict ethical guardrails.",
+      "id": "row1",
+      "slot": "Main idea",
+      "body1": "Technology brings several important benefits.",
+      "body2": "Several steps could help."
     },
     {
-      id: "mechanism",
-      slot: "Causal Mechanism",
-      body1: "Profit-driven secrecy distorts priorities towards quick returns, whereas peer-reviewed grants uphold reproducibility.",
-      body2: "Market competition refines scalability and manufacturing while statutory audits contain privacy and bias risks.",
+      "id": "row2",
+      "slot": "Benefit 1 / Solution 1",
+      "body1": "Video calls help them stay in touch with family and feel less lonely.",
+      "body2": "Free practical classes with patient volunteers."
     },
     {
-      id: "evidence",
-      slot: "Concrete Evidence",
-      body1: "Rare-disease biotechnology and climate modelling compared with corporate focus on cosmetic drugs and obsolescence.",
-      body2: "Wearable health devices and battery storage scaled commercially under mandatory AI and genetic audits.",
+      "id": "row3",
+      "slot": "Benefit 2 / Solution 2",
+      "body1": "Online banking, shopping and doctors make daily life easier.",
+      "body2": "Simpler phones and apps with larger text."
     },
     {
-      id: "cohesion",
-      slot: "Cohesion Linker",
-      body1: "First, / Equally important, / By contrast, when pharmaceutical...",
-      body2: "Nevertheless, / Rather than imposing a rigid state monopoly, / In conclusion, although...",
-    },
+      "id": "row4",
+      "slot": "Benefit 3 / Solution 3",
+      "body1": "Access to information keeps their minds active.",
+      "body2": "Teaching them how to stay safe from scams."
+    }
   ],
-  vocabMatrix: {
-    collocations: [
-      { band6: "big new discovery in science", band8: "a long-horizon scientific breakthrough", note: "Band 8.0 LR" },
-      { band6: "real tested facts", band8: "rigorous empirical evidence", note: "Band 8.5 LR" },
-      { band6: "hard moral question", band8: "pose an urgent ethical dilemma", note: "Band 8.0 LR" },
-      { band6: "unfair computer decisions", band8: "audit for algorithmic bias", note: "Band 8.5 LR" },
-      { band6: "products made to break early", band8: "condemn planned obsolescence", note: "Band 8.0 LR" },
-      { band6: "close the internet gap", band8: "bridge the digital divide", note: "Band 8.0 LR" },
+  "bodySections": [
+    {
+      "heading": "Body Paragraph 1: how technology helps older people",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "Technology brings several important benefits."
+        },
+        {
+          "label": "Benefit 1",
+          "answer": "Video calls help them stay in touch with family and feel less lonely."
+        },
+        {
+          "label": "Benefit 2",
+          "answer": "Online banking, shopping and doctors make daily life easier."
+        },
+        {
+          "label": "Benefit 3",
+          "answer": "Access to information keeps their minds active."
+        }
+      ]
+    },
+    {
+      "heading": "Body Paragraph 2: how to encourage them",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "Several steps could help."
+        },
+        {
+          "label": "Solution 1",
+          "answer": "Free practical classes with patient volunteers."
+        },
+        {
+          "label": "Solution 2",
+          "answer": "Simpler phones and apps with larger text."
+        },
+        {
+          "label": "Solution 3",
+          "answer": "Teaching them how to stay safe from scams."
+        }
+      ]
+    }
+  ],
+  "vocabMatrix": {
+    "usage": [
+      {
+        "band6": "",
+        "band8": "stay connected / video calling",
+        "note": "The first benefit."
+      },
+      {
+        "band6": "",
+        "band8": "online banking / telemedicine",
+        "note": "The second benefit."
+      },
+      {
+        "band6": "",
+        "band8": "access information",
+        "note": "Verb phrase; the third benefit."
+      },
+      {
+        "band6": "",
+        "band8": "hands-on workshop / step-by-step guidance",
+        "note": "The first solution."
+      },
+      {
+        "band6": "",
+        "band8": "be overwhelmed by",
+        "note": "Explains why training is needed."
+      },
+      {
+        "band6": "",
+        "band8": "user-friendly",
+        "note": "Adjective; the second solution."
+      },
+      {
+        "band6": "",
+        "band8": "online scams / data privacy",
+        "note": "The third solution."
+      }
     ],
-    usage: [
-      { band6: "checked by other scientists", band8: "peer-reviewed clinical trials", note: "Word #10" },
-      { band6: "repeating tests reliably", band8: "strengthen experimental reproducibility", note: "Word #18" },
-      { band6: "most experts agree", band8: "broad scientific consensus", note: "Word #13" },
-      { band6: "make processes faster", band8: "streamline manufacturing workflows", note: "Word #22" },
-      { band6: "ability to grow big", band8: "commercial scalability", note: "Word #17" },
-      { band6: "protecting digital records", band8: "robust cybersecurity and data privacy", note: "Word #9 & #12" },
+    "collocations": [
+      {
+        "band6": "",
+        "band8": "making use of",
+        "note": "Using something in a useful way."
+      },
+      {
+        "band6": "",
+        "band8": "go online",
+        "note": "To start using the internet."
+      },
+      {
+        "band6": "",
+        "band8": "reduces feelings of loneliness",
+        "note": "A precise way to describe an emotional benefit."
+      },
+      {
+        "band6": "",
+        "band8": "manage their affairs",
+        "note": "Deal with their personal business, such as money and bills."
+      },
+      {
+        "band6": "",
+        "band8": "keeps their minds active",
+        "note": "Helps people to keep thinking clearly."
+      },
+      {
+        "band6": "",
+        "band8": "builds their confidence",
+        "note": "Makes them feel more able to do something."
+      }
     ],
-    linkers: [
-      { band6: "First, governments can wait", band8: "First, state-financed agencies are uniquely positioned to...", note: "Claim" },
-      { band6: "Just as important", band8: "Equally important, publicly funded scientists operate...", note: "Addition" },
-      { band6: "On the other side, firms", band8: "By contrast, when corporate laboratories monopolise...", note: "Contrast" },
-      { band6: "Still, banning companies hurts", band8: "Nevertheless, excluding private enterprise altogether would...", note: "Concession" },
-      { band6: "Instead of only state labs", band8: "Rather than imposing a rigid state monopoly, policymakers...", note: "Solution" },
-      { band6: "To finish, companies help", band8: "In conclusion, although private industry plays a secondary role,", note: "Closing" },
-    ],
+    "linkers": [
+      {
+        "band6": "",
+        "band8": "This essay will outline … and suggest …",
+        "note": "Previews both parts."
+      },
+      {
+        "band6": "",
+        "band8": "Technology offers older people several important benefits.",
+        "note": "Topic sentence repeating part 1 of the question."
+      },
+      {
+        "band6": "",
+        "band8": "The most significant is that …",
+        "note": "Introduces the strongest point."
+      },
+      {
+        "band6": "",
+        "band8": "Through …, …",
+        "note": "Shows the method used."
+      },
+      {
+        "band6": "",
+        "band8": "from … to …",
+        "note": "Shows a wide range."
+      },
+      {
+        "band6": "",
+        "band8": "Several steps could encourage …",
+        "note": "Topic sentence repeating part 2 of the question."
+      },
+      {
+        "band6": "",
+        "band8": "First, … Second, … Third, …",
+        "note": "Order the solutions."
+      },
+      {
+        "band6": "",
+        "band8": "If courses also taught …, fewer of them would …",
+        "note": "Second conditional for a likely result."
+      }
+    ]
   },
-  essayStudio: {
-    prompt:
-      "Rapid advances in artificial intelligence and automation will eliminate more jobs than they create. Do you agree or disagree?",
-    plan: [
-      { step: "1. Introduction", detail: "Frame the rise of AI and automation and state a balanced position on workforce disruption." },
-      { step: "2. Body 1 — Displacement Pressures", detail: "Explain how automation and disruptive innovation shrink routine clerical and factory employment." },
-      { step: "3. Body 2 — New Roles & Policy Choice", detail: "Reject technological determinism: show how reskilling, cybersecurity, and clean tech generate new work." },
-      { step: "4. Conclusion", detail: "Conclude that net employment outcomes depend on proactive education policy rather than technology alone." },
+  "essayStudio": {
+    "prompt": "Some people think that modern technology has made life more complicated, while others believe it has made life easier. Discuss both views and give your own opinion.",
+    "reuseTip": "This is a discuss both views essay: one paragraph per view, with a clear opinion. More complicated: being overwhelmed by new apps, online scams, data privacy and cybersecurity worries, over-reliance on technology, automation and job loss. Easier: online banking, telemedicine, video calling, access information instantly, smart devices save time. Use real examples from daily life, as the sample essay does.",
+    "plan": [
+      {
+        "step": "Introduction + opinion",
+        "detail": "Paraphrase both views. Opinion: technology has made life easier overall, though it brings new problems."
+      },
+      {
+        "step": "Body 1: more complicated",
+        "detail": "Constant updates overwhelm users; online scams and data privacy worries; over-reliance on technology weakens basic skills."
+      },
+      {
+        "step": "Body 2: easier",
+        "detail": "Online banking and shopping save time; telemedicine and video calling; anyone can access information instantly."
+      },
+      {
+        "step": "Conclusion",
+        "detail": "Restate; the benefits are greater, especially with good digital literacy."
+      }
     ],
-    targetPhrases: [
+    "targetPhrases": [
       "automation",
-      "breakthrough",
-      "ethical dilemma",
-      "artificial intelligence",
-      "digital divide",
+      "smart devices",
+      "digital literacy",
+      "be overwhelmed by",
+      "video calling",
+      "access information",
+      "online banking",
+      "telemedicine",
+      "online scams",
       "cybersecurity",
-      "disruptive innovation",
       "data privacy",
-      "renewable energy",
-      "technological determinism",
-      "algorithmic bias",
-      "streamline",
-    ],
+      "over-reliance on technology",
+      "hands-on workshop"
+    ]
   },
-  drills: {
-    exA: [
-      { id: "q1", prompt: "obsolescence", options: ["becoming outdated", "rapid expansion", "scientific proof"], answer: "becoming outdated", wordId: "u23-v5" },
-      { id: "q2", prompt: "prototype", options: ["final retail manual", "early working test model", "safety law"], answer: "early working test model", wordId: "u23-v21" },
-      { id: "q3", prompt: "streamline", options: ["make more efficient", "delay indefinitely", "encrypt privately"], answer: "make more efficient", wordId: "u23-v22" },
+  "drills": {
+    "exADefinitions": [
+      {
+        "letter": "A",
+        "text": "an important new discovery in science"
+      },
+      {
+        "letter": "B",
+        "text": "knowing a lot about modern technology"
+      },
+      {
+        "letter": "C",
+        "text": "protection of computers and data from attack"
+      },
+      {
+        "letter": "D",
+        "text": "using machines to do work previously done by people"
+      },
+      {
+        "letter": "E",
+        "text": "to fail to keep up with progress"
+      },
+      {
+        "letter": "F",
+        "text": "medical advice and care provided remotely by phone or video"
+      },
+      {
+        "letter": "G",
+        "text": "to feel unable to deal with something because there is too much"
+      },
+      {
+        "letter": "H",
+        "text": "depending on technology too much"
+      },
+      {
+        "letter": "I",
+        "text": "the skills needed to use digital technology well"
+      },
+      {
+        "letter": "J",
+        "text": "the most modern and advanced"
+      }
     ],
-    exBWordBox: ["empirical evidence", "digital divide", "algorithmic bias"],
-    exB: [
-      { id: "b1", sentence: "Remote lessons during school closures exposed a stark ________ in low-income villages.", answer: "digital divide", wordId: "u23-v8" },
-      { id: "b2", sentence: "Independent auditors tested the hiring software to eliminate ________.", answer: "algorithmic bias", wordId: "u23-v20" },
-      { id: "b3", sentence: "Public health regulations should always be grounded in ________ rather than rumour.", answer: "empirical evidence", wordId: "u23-v6" },
+    "exA": [
+      {
+        "id": "a1",
+        "prompt": "scientific breakthrough",
+        "answerLetter": "A",
+        "options": [
+          "protection of computers and data from attack",
+          "medical advice and care provided remotely by phone or video",
+          "the skills needed to use digital technology well",
+          "an important new discovery in science"
+        ],
+        "answer": "an important new discovery in science",
+        "wordId": "u23-v2"
+      },
+      {
+        "id": "a2",
+        "prompt": "cutting-edge",
+        "answerLetter": "J",
+        "options": [
+          "medical advice and care provided remotely by phone or video",
+          "the skills needed to use digital technology well",
+          "the most modern and advanced",
+          "protection of computers and data from attack"
+        ],
+        "answer": "the most modern and advanced",
+        "wordId": "u23-v3"
+      },
+      {
+        "id": "a3",
+        "prompt": "automation",
+        "answerLetter": "D",
+        "options": [
+          "an important new discovery in science",
+          "using machines to do work previously done by people",
+          "to fail to keep up with progress",
+          "depending on technology too much"
+        ],
+        "answer": "using machines to do work previously done by people",
+        "wordId": "u23-v5"
+      },
+      {
+        "id": "a4",
+        "prompt": "tech-savvy",
+        "answerLetter": "B",
+        "options": [
+          "knowing a lot about modern technology",
+          "medical advice and care provided remotely by phone or video",
+          "the skills needed to use digital technology well",
+          "protection of computers and data from attack"
+        ],
+        "answer": "knowing a lot about modern technology",
+        "wordId": "u23-v8"
+      },
+      {
+        "id": "a5",
+        "prompt": "digital literacy",
+        "answerLetter": "I",
+        "options": [
+          "medical advice and care provided remotely by phone or video",
+          "the most modern and advanced",
+          "protection of computers and data from attack",
+          "the skills needed to use digital technology well"
+        ],
+        "answer": "the skills needed to use digital technology well",
+        "wordId": "u23-v9"
+      },
+      {
+        "id": "a6",
+        "prompt": "be left behind",
+        "answerLetter": "E",
+        "options": [
+          "an important new discovery in science",
+          "using machines to do work previously done by people",
+          "to fail to keep up with progress",
+          "depending on technology too much"
+        ],
+        "answer": "to fail to keep up with progress",
+        "wordId": "u23-v10"
+      },
+      {
+        "id": "a7",
+        "prompt": "be overwhelmed by",
+        "answerLetter": "G",
+        "options": [
+          "to fail to keep up with progress",
+          "to feel unable to deal with something because there is too much",
+          "the skills needed to use digital technology well",
+          "knowing a lot about modern technology"
+        ],
+        "answer": "to feel unable to deal with something because there is too much",
+        "wordId": "u23-v11"
+      },
+      {
+        "id": "a8",
+        "prompt": "telemedicine",
+        "answerLetter": "F",
+        "options": [
+          "medical advice and care provided remotely by phone or video",
+          "the most modern and advanced",
+          "protection of computers and data from attack",
+          "to feel unable to deal with something because there is too much"
+        ],
+        "answer": "medical advice and care provided remotely by phone or video",
+        "wordId": "u23-v18"
+      },
+      {
+        "id": "a9",
+        "prompt": "cybersecurity",
+        "answerLetter": "C",
+        "options": [
+          "an important new discovery in science",
+          "to fail to keep up with progress",
+          "depending on technology too much",
+          "protection of computers and data from attack"
+        ],
+        "answer": "protection of computers and data from attack",
+        "wordId": "u23-v20"
+      },
+      {
+        "id": "a10",
+        "prompt": "over-reliance on technology",
+        "answerLetter": "H",
+        "options": [
+          "to fail to keep up with progress",
+          "the skills needed to use digital technology well",
+          "depending on technology too much",
+          "knowing a lot about modern technology"
+        ],
+        "answer": "depending on technology too much",
+        "wordId": "u23-v22"
+      }
     ],
-    exC: [
-      { id: "c1", sentence: "Gene-editing clinics ____ an urgent ethical dilemma for international regulators.", options: ["pose", "do", "make", "give"], answer: "pose", wordId: "u23-v3" },
-      { id: "c2", sentence: "Strict encryption laws help ____ citizen data privacy on medical apps.", options: ["safeguard", "keep", "hold", "stay"], answer: "safeguard", wordId: "u23-v12" },
-      { id: "c3", sentence: "Subsidised broadband networks can ____ the digital divide in rural provinces.", options: ["bridge", "fix", "join", "tie"], answer: "bridge", wordId: "u23-v8" },
+    "exBWordBox": [
+      "Artificial intelligence",
+      "cybersecurity",
+      "online banking",
+      "online scams",
+      "smart devices",
+      "stay connected",
+      "step-by-step guidance",
+      "Technological advances",
+      "user-friendly",
+      "Video calling"
     ],
-    exD: [
-      { id: "d1", sentence: "Open laboratory datasets improve experimental ________ across independent teams.", root: "REPRODUCE", answer: "reproducibility", wordId: "u23-v18" },
-      { id: "d2", sentence: "Industrial ________ has reduced repetitive manual tasks on assembly lines.", root: "AUTOMATE", answer: "automation", wordId: "u23-v1" },
-      { id: "d3", sentence: "Investors evaluated the commercial ________ of the clean hydrogen plant.", root: "SCALE", answer: "scalability", wordId: "u23-v17" },
+    "exB": [
+      {
+        "id": "b1",
+        "sentence": "________ have changed the way we work.",
+        "answer": "Technological advances",
+        "wordId": "u23-v1"
+      },
+      {
+        "id": "b2",
+        "sentence": "________ is now used to write emails and translate documents.",
+        "answer": "Artificial intelligence",
+        "wordId": "u23-v4"
+      },
+      {
+        "id": "b3",
+        "sentence": "Watches and speakers connected to the internet are called ________.",
+        "answer": "smart devices",
+        "wordId": "u23-v6"
+      },
+      {
+        "id": "b4",
+        "sentence": "The new website is much more ________ than the old one.",
+        "answer": "user-friendly",
+        "wordId": "u23-v7"
+      },
+      {
+        "id": "b5",
+        "sentence": "The library offers ________ on how to send emails.",
+        "answer": "step-by-step guidance",
+        "wordId": "u23-v12"
+      },
+      {
+        "id": "b6",
+        "sentence": "Social media helps students ________ with friends from school.",
+        "answer": "stay connected",
+        "wordId": "u23-v14"
+      },
+      {
+        "id": "b7",
+        "sentence": "________ has made it easy to see family members living abroad.",
+        "answer": "Video calling",
+        "wordId": "u23-v15"
+      },
+      {
+        "id": "b8",
+        "sentence": "With ________, you can pay bills from your sofa.",
+        "answer": "online banking",
+        "wordId": "u23-v17"
+      },
+      {
+        "id": "b9",
+        "sentence": "My grandmother lost money because of one of those ________.",
+        "answer": "online scams",
+        "wordId": "u23-v19"
+      },
+      {
+        "id": "b10",
+        "sentence": "Companies must invest in ________ to stop hackers.",
+        "answer": "cybersecurity",
+        "wordId": "u23-v20"
+      }
     ],
+    "exC": [
+      {
+        "id": "c1",
+        "sentence": "The hospital uses cutting-________ technology.",
+        "options": [
+          "edge",
+          "end",
+          "point"
+        ],
+        "answer": "edge",
+        "wordId": "u23-v3"
+      },
+      {
+        "id": "c2",
+        "sentence": "Children today are very tech-________.",
+        "options": [
+          "savvy",
+          "savy",
+          "save"
+        ],
+        "answer": "savvy",
+        "wordId": "u23-v8"
+      },
+      {
+        "id": "c3",
+        "sentence": "Older people without internet skills risk being left ________.",
+        "options": [
+          "behind",
+          "back",
+          "out"
+        ],
+        "answer": "behind",
+        "wordId": "u23-v10"
+      },
+      {
+        "id": "c4",
+        "sentence": "Many people are overwhelmed ________ new apps.",
+        "options": [
+          "by",
+          "with",
+          "from"
+        ],
+        "answer": "by",
+        "wordId": "u23-v11"
+      },
+      {
+        "id": "c5",
+        "sentence": "The internet allows us to access ________ instantly.",
+        "options": [
+          "information",
+          "informations",
+          "informing"
+        ],
+        "answer": "information",
+        "wordId": "u23-v16"
+      },
+      {
+        "id": "c6",
+        "sentence": "Over-________ on technology can be dangerous.",
+        "options": [
+          "reliance",
+          "reliant",
+          "rely"
+        ],
+        "answer": "reliance",
+        "wordId": "u23-v22"
+      },
+      {
+        "id": "c7",
+        "sentence": "The council organises a hands-________ workshop every Friday.",
+        "options": [
+          "on",
+          "in",
+          "up"
+        ],
+        "answer": "on",
+        "wordId": "u23-v13"
+      }
+    ],
+    "exD": [
+      {
+        "id": "d1",
+        "sentence": "The ________ of the internet changed the world.",
+        "root": "invent",
+        "answer": "invention"
+      },
+      {
+        "id": "d2",
+        "sentence": "She is a ________ who studies the human brain.",
+        "root": "science",
+        "answer": "scientist"
+      },
+      {
+        "id": "d3",
+        "sentence": "Modern phones are extremely ________.",
+        "root": "power",
+        "answer": "powerful"
+      },
+      {
+        "id": "d4",
+        "sentence": "The app is not very ________ for beginners.",
+        "root": "use",
+        "answer": "useful"
+      },
+      {
+        "id": "d5",
+        "sentence": "Many factories are now fully ________.",
+        "root": "automation",
+        "answer": "automated",
+        "wordId": "u23-v5"
+      },
+      {
+        "id": "d6",
+        "sentence": "There has been a huge ________ in mobile phone use.",
+        "root": "grow",
+        "answer": "growth"
+      }
+    ]
   },
-  speaking: {
-    part1: [
-      "Which piece of everyday technology would you find hardest to live without?",
-      "Do you enjoy reading about new scientific discoveries in the news?",
-      "How do you usually protect your personal data when using mobile apps?",
+  "speaking": {
+    "part1Topic": "Technology",
+    "part1": [
+      "What piece of technology do you use most?",
+      "How much time do you spend online every day?",
+      "Do you find it easy to learn how to use new technology?",
+      "Do your parents or grandparents use the internet?",
+      "What did you use technology for when you were a child?",
+      "Could you live without your phone for a week?",
+      "Do you worry about your privacy online?",
+      "What new technology would you like to buy?"
     ],
-    part2: {
-      title: "Describe a recent technological innovation that has changed daily life in your country.",
-      bullets: [
-        "What the technology is and how it streamlines routine tasks",
-        "Who benefits most from adopting it",
-        "What data privacy or ethical challenges it has introduced",
-      ],
+    "part1Models": [
+      {
+        "questionNum": 1,
+        "question": "What piece of technology do you use most?",
+        "answer": "Definitely my smartphone. I use it for almost everything: online banking, maps, messages and studying. Honestly, I sometimes think I suffer from over-reliance on technology, because I panic if I leave it at home."
+      },
+      {
+        "questionNum": 4,
+        "question": "Do your parents or grandparents use the internet?",
+        "answer": "My parents do, but my grandmother found it difficult at first. She was overwhelmed by all the apps. I gave her step-by-step guidance on video calling, and now she calls my cousins in Russia every week."
+      },
+      {
+        "questionNum": 7,
+        "question": "Do you worry about your privacy online?",
+        "answer": "Yes, a bit. I try to be careful with data privacy, so I don’t share personal details on social media. I also read about online scams recently, and I’ve started using stronger passwords."
+      }
+    ],
+    "part2": {
+      "title": "Describe a piece of technology that you find useful.",
+      "bullets": [
+        "what it is",
+        "when you started using it",
+        "what you use it for",
+        "and explain why you find it useful."
+      ]
     },
-    part3: [
-      "Should governments restrict artificial intelligence tools until independent safety audits are complete?",
-      "Why do some citizens remain sceptical of peer-reviewed scientific consensus?",
-      "How can nations prevent disruptive innovation from widening the global digital divide?",
+    "part2Model": "I’d like to talk about an artificial intelligence language app that I started using about a year ago to prepare for IELTS.\n\nA friend recommended it when I told her I had nobody to practise speaking with. It’s quite user-friendly: you just choose a topic, and the app asks you questions like an examiner. It records your answers and gives feedback on grammar, vocabulary and pronunciation.\n\nI use it almost every day, usually for twenty minutes on the bus to university. I also use it to check my writing, although I’ve learned not to trust it completely; sometimes its corrections are wrong, so I still ask my teacher.\n\nI find it useful for three reasons. First, it’s available at any time, which suits my busy schedule. Second, it’s much cheaper than private lessons. And third, it’s helped my confidence a lot, because I can make mistakes without feeling embarrassed. It’s a good example of how technological advances can make learning available to everyone. Of course, it can’t replace a real teacher, but it’s an excellent extra tool.",
+    "part3Tip": "Give an opinion + reason + example or contrast. Useful starters: “To some extent …”, “In my opinion …”, “That said, …”, “I’d argue that …”.",
+    "part3": [
+      "How has technology changed the way people communicate?",
+      "Should older people be encouraged to use the internet?",
+      "Will artificial intelligence take people’s jobs?",
+      "Do children use technology too much?",
+      "Should governments spend more money on scientific research?",
+      "Is it possible to protect our privacy online?"
     ],
-    modelExcerpt:
-      "I believe we should firmly reject technological determinism when debating artificial intelligence. While automation can streamline hospital diagnostics and renewable energy grids, governments still need peer-reviewed testing, strict data privacy laws, and regular audits for algorithmic bias so innovation works for everyone.",
-    discourseStarters: [
-      "From an ethical standpoint, rapid deployment without empirical evidence...",
-      "While private firms excel at commercial scalability, public oversight...",
+    "part3Models": [
+      {
+        "questionNum": 2,
+        "question": "Should older people be encouraged to use the internet?",
+        "answer": "Definitely. The internet helps them stay connected with family and access information about health and services. With a bit of patient training, most older people can learn the basics, and otherwise they risk being left behind."
+      },
+      {
+        "questionNum": 3,
+        "question": "Will artificial intelligence take people’s jobs?",
+        "answer": "Some jobs, yes. Automation has already replaced many factory roles, and AI will probably affect office work too. But history shows that technology also creates new jobs, so the key is retraining people rather than trying to stop progress."
+      },
+      {
+        "questionNum": 5,
+        "question": "Should governments spend more money on scientific research?",
+        "answer": "Yes, I think so. Almost every scientific breakthrough, from vaccines to renewable energy, started with research that didn’t seem profitable at first. Governments are in the best position to fund long-term projects that private companies might ignore."
+      }
     ],
-  },
+    "modelExcerpt": "Definitely. The internet helps them stay connected with family and access information about health and services. With a bit of patient training, most older people can learn the basics, and otherwise they risk being left behind.",
+    "discourseStarters": [
+      "To some extent …",
+      "In my opinion …",
+      "That said, …",
+      "I’d argue that …"
+    ]
+  }
 };

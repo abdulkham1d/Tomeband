@@ -1,411 +1,1112 @@
 import { UnitFullContent } from "./types";
 
 export const UNIT_16_CONTENT: UnitFullContent = {
-  unitId: 16,
-  code: "U16",
-  title: "Food & Nutrition",
-  vocab: [
+  "unitId": 16,
+  "code": "U16",
+  "title": "Food",
+  "topicsCovered": "Local and imported food · Fruit and vegetables · Processed and fast food. Useful for Speaking Parts 1–3, Writing Task 2 and Reading.",
+  "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight.",
+  "vocab": [
     {
-      id: "u16-v1",
-      word: "ultra-processed",
-      pos: "adjective",
-      definition: "Industrially formulated from refined starches, oils, additives, and flavourings with minimal whole ingredients.",
-      example: "High consumption of ultra-processed snacks correlates closely with rising rates of metabolic disease.",
-      collocation: "ultra-processed foods",
-      warning: "Always hyphenate 'ultra-processed' before a noun; distinguish from lightly processed items like yoghurt."
+      "id": "u16-v1",
+      "word": "locally grown produce",
+      "pos": "noun phrase",
+      "definition": "fruit and vegetables grown near where they are sold",
+      "example": "The restaurant only uses locally grown produce.",
+      "collocation": "locally grown produce",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v2",
-      word: "malnutrition",
-      pos: "noun",
-      definition: "Poor physical health caused by deficiencies, excesses, or imbalances in energy and nutrient intake.",
-      example: "Malnutrition affects both underfed rural communities and obese urban populations lacking micronutrients.",
-      collocation: "combat childhood malnutrition",
-      warning: "Uncountable noun covering both undernutrition and nutrient-poor overconsumption."
+      "id": "u16-v2",
+      "word": "imported food",
+      "pos": "noun phrase",
+      "definition": "food brought in from other countries",
+      "example": "Imported food is often more expensive than local food.",
+      "collocation": "imported food",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v3",
-      word: "food security",
-      pos: "noun phrase",
-      definition: "Reliable physical and economic access to sufficient, safe, and nutritious food for an active life.",
-      example: "Prolonged droughts in grain-exporting regions threaten global food security.",
-      collocation: "safeguard national food security",
-      warning: "Uncountable policy term; opposite is 'food insecurity'."
+      "id": "u16-v3",
+      "word": "food miles",
+      "pos": "noun phrase",
+      "definition": "the distance food travels from farm to consumer",
+      "example": "Buying local food reduces food miles.",
+      "collocation": "food miles",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v4",
-      word: "balanced diet",
-      pos: "noun phrase",
-      definition: "Daily eating habits supplying appropriate proportions of proteins, complex carbohydrates, healthy fats, and fibre.",
-      example: "Subsidised canteen lunches help low-income pupils maintain a balanced diet.",
-      collocation: "maintain a balanced diet",
-      warning: "Use the indefinite article: 'a balanced diet', never 'balanced diet' alone."
+      "id": "u16-v4",
+      "word": "out of season",
+      "pos": "noun phrase",
+      "definition": "not naturally available at this time of year",
+      "example": "Strawberries are expensive when they are out of season.",
+      "collocation": "out of season",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v5",
-      word: "obesity",
-      pos: "noun",
-      definition: "A medical condition involving excessive accumulation of body fat that significantly elevates health risks.",
-      example: "Childhood obesity has climbed steeply alongside sedentary screen habits and sugary beverages.",
-      collocation: "stem the obesity epidemic",
-      warning: "Uncountable medical noun; adjective is 'obese' ('obese patients', never 'obesity people')."
+      "id": "u16-v5",
+      "word": "all year round",
+      "pos": "noun phrase",
+      "definition": "during every season",
+      "example": "Supermarkets sell tomatoes all year round.",
+      "collocation": "all year round",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v6",
-      word: "nutritional value",
-      pos: "noun phrase",
-      definition: "The concentration of essential vitamins, minerals, protein, and fibre delivered by a food item.",
-      example: "Refined breakfast cereals often carry appealing packaging despite negligible nutritional value.",
-      collocation: "high nutritional value",
-      warning: "Uncountable in general use; pair with 'high', 'low', 'poor', or 'negligible'."
+      "id": "u16-v6",
+      "word": "support local farmers",
+      "pos": "verb phrase",
+      "definition": "to help farmers in your area by buying their products",
+      "example": "Shopping at markets helps to support local farmers.",
+      "collocation": "support local farmers",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v7",
-      word: "food desert",
-      pos: "noun phrase",
-      definition: "A low-income neighbourhood with severely limited access to affordable fresh produce and full-service supermarkets.",
-      example: "Residents living in an urban food desert often depend on corner shops stocking only packaged meals.",
-      collocation: "eliminate urban food deserts",
-      warning: "Countable sociological term ('a food desert' / 'food deserts'); spell 'desert' with one 's'."
+      "id": "u16-v7",
+      "word": "the local economy",
+      "pos": "noun phrase",
+      "definition": "the businesses and jobs in a particular area",
+      "example": "Tourism is vital to the local economy.",
+      "collocation": "the local economy",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v8",
-      word: "preservative",
-      pos: "noun",
-      definition: "A natural or synthetic chemical added to packaged food to inhibit spoilage and extend shelf life.",
-      example: "Long-distance retail supply chains rely heavily on synthetic preservatives to prevent mould.",
-      collocation: "artificial preservatives",
-      warning: "Countable noun ('preservatives'); do not confuse with 'conservation' or 'preservation'."
+      "id": "u16-v8",
+      "word": "supermarket chains",
+      "pos": "noun phrase",
+      "definition": "large companies that own many supermarkets",
+      "example": "Supermarket chains have pushed many small shops out of business.",
+      "collocation": "supermarket chains",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v9",
-      word: "caloric intake",
-      pos: "noun phrase",
-      definition: "The total amount of dietary energy consumed through food and beverages over a given period.",
-      example: "Oversized restaurant portions quietly inflate daily caloric intake without improving satiety.",
-      collocation: "excessive caloric intake",
-      warning: "Uncountable phrase; 'calorie intake' is also acceptable, while 'caloric intake' sounds more academic."
+      "id": "u16-v9",
+      "word": "farmers’ market",
+      "pos": "noun phrase",
+      "definition": "a market where farmers sell their products directly",
+      "example": "Every Saturday there is a farmers’ market in the square.",
+      "collocation": "farmers’ market",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v10",
-      word: "plant-based",
-      pos: "adjective",
-      definition: "Derived predominantly or exclusively from vegetables, legumes, grains, nuts, and fruits rather than animals.",
-      example: "Shifting even two weekly meals toward plant-based proteins lowers both cholesterol and carbon output.",
-      collocation: "plant-based diet",
-      warning: "Always hyphenate 'plant-based' before a noun."
+      "id": "u16-v10",
+      "word": "processed food",
+      "pos": "noun phrase",
+      "definition": "food changed by industrial methods, often with added chemicals",
+      "example": "Processed food is usually high in salt and sugar.",
+      "collocation": "processed food",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v11",
-      word: "food waste",
-      pos: "noun phrase",
-      definition: "Edible agricultural produce and cooked meals discarded at farms, supermarkets, restaurants, or homes.",
-      example: "Supermarket aesthetic standards reject misshapen vegetables, inflating preventable food waste.",
-      collocation: "curb household food waste",
-      warning: "Uncountable noun phrase: never write 'food wastes'."
+      "id": "u16-v11",
+      "word": "convenience food",
+      "pos": "noun phrase",
+      "definition": "food that is quick and easy to prepare",
+      "example": "Busy families rely heavily on convenience food.",
+      "collocation": "convenience food",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v12",
-      word: "organic farming",
-      pos: "noun phrase",
-      definition: "Agricultural production that avoids synthetic pesticides, artificial fertilisers, and routine livestock antibiotics.",
-      example: "Organic farming protects soil biodiversity, though lower yields often keep retail prices elevated.",
-      collocation: "certified organic farming",
-      warning: "Uncountable; do not claim organic food is automatically cheaper or higher-yielding."
+      "id": "u16-v12",
+      "word": "ready meals",
+      "pos": "noun phrase",
+      "definition": "complete meals bought ready to heat and eat",
+      "example": "Ready meals are popular with people who live alone.",
+      "collocation": "ready meals",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v13",
-      word: "genetically modified",
-      pos: "adjective",
-      definition: "Having DNA deliberately altered in a laboratory to introduce traits such as pest or drought resistance.",
-      example: "Proponents argue genetically modified rice varieties can fortify diets in arid regions.",
-      collocation: "genetically modified crops",
-      warning: "No hyphen when preceded by an adverb ending in '-ly' ('genetically modified', NOT 'genetically-modified')."
+      "id": "u16-v13",
+      "word": "fast-food outlet",
+      "pos": "noun phrase",
+      "definition": "a restaurant serving quick, cheap food such as burgers",
+      "example": "A new fast-food outlet has opened near the school.",
+      "collocation": "fast-food outlet",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v14",
-      word: "micronutrient",
-      pos: "noun",
-      definition: "An essential vitamin or trace mineral—such as iron, iodine, or vitamin A—required in tiny daily amounts.",
-      example: "Fortifying staple flour with key micronutrients prevents anaemia across vulnerable communities.",
-      collocation: "micronutrient deficiency",
-      warning: "Countable noun ('micronutrients'); contrasts with macronutrients (protein, fat, carbohydrate)."
+      "id": "u16-v14",
+      "word": "additives and preservatives",
+      "pos": "noun phrase",
+      "definition": "chemicals added to food to improve taste or make it last longer",
+      "example": "Many snacks are full of additives and preservatives.",
+      "collocation": "additives and preservatives",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v15",
-      word: "food miles",
-      pos: "noun phrase",
-      definition: "The total distance a food product travels from harvest or slaughter to the consumer's plate.",
-      example: "Buying seasonal produce at local markets dramatically cuts transport-related food miles.",
-      collocation: "reduce food miles",
-      warning: "Always plural ('food miles'); note that production method can matter even more than distance."
+      "id": "u16-v15",
+      "word": "home-cooked meal",
+      "pos": "noun phrase",
+      "definition": "food prepared at home from basic ingredients",
+      "example": "Nothing beats a home-cooked meal after a long day.",
+      "collocation": "home-cooked meal",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v16",
-      word: "portion size",
-      pos: "noun phrase",
-      definition: "The standard quantity of food served or packaged for a single sitting.",
-      example: "Gradual expansion of cinema and fast-food portion sizes has distorted perceptions of normal meals.",
-      collocation: "inflated portion sizes",
-      warning: "Countable noun phrase ('portion size' / 'portion sizes')."
+      "id": "u16-v16",
+      "word": "fresh ingredients",
+      "pos": "noun phrase",
+      "definition": "natural foods that have not been processed or stored long",
+      "example": "Good cooking starts with fresh ingredients.",
+      "collocation": "fresh ingredients",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v17",
-      word: "staple food",
-      pos: "noun phrase",
-      definition: "A basic, affordable food item—such as rice, wheat, maize, or cassava—forming the core of a regional diet.",
-      example: "Sudden export bans on staple foods can trigger severe inflation across importing nations.",
-      collocation: "essential staple foods",
-      warning: "Countable ('a staple food' / 'staple crops'); do not spell as 'stable food'."
+      "id": "u16-v17",
+      "word": "nutritious",
+      "pos": "adjective",
+      "definition": "containing substances that help the body grow and stay healthy",
+      "example": "Lentils are cheap and very nutritious.",
+      "collocation": "nutritious",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v18",
-      word: "dietary guidelines",
-      pos: "noun phrase",
-      definition: "Evidence-based public-health recommendations outlining healthy daily food groups and nutrient limits.",
-      example: "National dietary guidelines increasingly advise curbing added sugars and refined sodium.",
-      collocation: "adhere to dietary guidelines",
-      warning: "Always plural ('dietary guidelines'); pair with 'follow', 'update', or 'adhere to'."
+      "id": "u16-v18",
+      "word": "a balanced diet",
+      "pos": "noun phrase",
+      "definition": "eating the right amounts of different types of food",
+      "example": "A balanced diet includes plenty of vegetables.",
+      "collocation": "a balanced diet",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v19",
-      word: "subsidise",
-      pos: "verb",
-      definition: "Support a food sector or healthy product with public funds so retail prices stay affordable.",
-      example: "Governments could subsidise fresh fruit and legumes using revenue from sugary-drink levies.",
-      collocation: "subsidise fresh produce",
-      warning: "Transitive verb ('subsidise farmers'); noun form is 'subsidy' (plural: 'subsidies')."
+      "id": "u16-v19",
+      "word": "organic",
+      "pos": "adjective",
+      "definition": "grown without artificial chemicals",
+      "example": "Organic vegetables usually cost more.",
+      "collocation": "organic",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v20",
-      word: "fortify",
-      pos: "verb",
-      definition: "Deliberately add essential vitamins or minerals to everyday foods to prevent population-wide deficiencies.",
-      example: "Public health agencies fortify table salt with iodine to protect infant brain development.",
-      collocation: "fortify staple grains",
-      warning: "Use 'fortify X with Y': 'fortify cereal with iron'."
+      "id": "u16-v20",
+      "word": "affordable",
+      "pos": "adjective",
+      "definition": "cheap enough for most people to buy",
+      "example": "Local markets offer fresh food at affordable prices.",
+      "collocation": "affordable",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v21",
-      word: "perishable",
-      pos: "adjective",
-      definition: "Likely to spoil, decay, or lose freshness rapidly without refrigeration or careful storage.",
-      example: "Unreliable rural cold chains cause farmers to lose up to a third of perishable harvests.",
-      collocation: "perishable produce",
-      warning: "Also used as a plural noun ('perishables') in logistics and retail contexts."
+      "id": "u16-v21",
+      "word": "food security",
+      "pos": "noun phrase",
+      "definition": "a situation in which everyone has enough food",
+      "example": "Climate change is a threat to food security.",
+      "collocation": "food security",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     },
     {
-      id: "u16-v22",
-      word: "culinary tradition",
-      pos: "noun phrase",
-      definition: "Distinctive regional cooking techniques, ingredients, and shared meal customs inherited over generations.",
-      example: "Busy urban lifestyles are gradually eroding slow-cooked family culinary traditions.",
-      collocation: "preserve local culinary traditions",
-      warning: "Countable ('a rich culinary tradition' / 'culinary traditions')."
+      "id": "u16-v22",
+      "word": "local cuisine",
+      "pos": "noun phrase",
+      "definition": "the typical cooking style and dishes of an area",
+      "example": "Trying the local cuisine is the best part of travelling.",
+      "collocation": "local cuisine",
+      "warning": "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight."
     }
   ],
-  reading: {
-    unitId: 16,
-    title: "The Double Burden of Modern Nutrition",
-    paragraphs: [
+  "reading": {
+    "unitId": 16,
+    "title": "From Field to Fork",
+    "paragraphs": [
       [
-        { type: "text", text: "Public health researchers increasingly describe a puzzling global paradox: hunger and diet-related weight gain now coexist within the very same cities. While drought and conflict still undermine " },
-        { type: "word", wordId: "u16-v3" },
-        { type: "text", text: " in vulnerable rural districts, urban supermarkets overflow with cheap " },
-        { type: "word", wordId: "u16-v1" },
-        { type: "text", text: " snacks engineered for maximum shelf stability. Packed with refined oils, added sugars, and synthetic " },
-        { type: "word", wordId: "u16-v8", displayText: "preservatives" },
-        { type: "text", text: ", these convenience meals inflate daily " },
-        { type: "word", wordId: "u16-v9" },
-        { type: "text", text: " while offering negligible " },
-        { type: "word", wordId: "u16-v6" },
-        { type: "text", text: "." }
+        {
+          "type": "text",
+          "text": "A typical supermarket today offers an astonishing choice. Bananas from Ecuador, cheese from France and rice from Thailand sit side by side, and strawberries are on sale "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v5"
+        },
+        {
+          "type": "text",
+          "text": ", even when they are "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v4"
+        },
+        {
+          "type": "text",
+          "text": ". For consumers, "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v2"
+        },
+        {
+          "type": "text",
+          "text": " means variety and convenience. Yet a growing number of people are asking whether this global food system makes sense."
+        }
       ],
       [
-        { type: "text", text: "Consequently, low-income neighbourhoods designated as a " },
-        { type: "word", wordId: "u16-v7" },
-        { type: "text", text: " frequently exhibit both rising adult " },
-        { type: "word", wordId: "u16-v5" },
-        { type: "text", text: " and widespread " },
-        { type: "word", wordId: "u16-v14" },
-        { type: "text", text: " deficiencies—a dual crisis known as hidden " },
-        { type: "word", wordId: "u16-v2" },
-        { type: "text", text: ". Because fresh " },
-        { type: "word", wordId: "u16-v21" },
-        { type: "text", text: " vegetables spoil quickly and cost more per calorie than boxed noodles, stretched households struggle to maintain a " },
-        { type: "word", wordId: "u16-v4" },
-        { type: "text", text: " even when they fully understand official " },
-        { type: "word", wordId: "u16-v18" },
-        { type: "text", text: "." }
+        {
+          "type": "text",
+          "text": "One concern is environmental. The longer the journey from farm to plate, the more fuel is used, and campaigners encourage shoppers to reduce their "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v3"
+        },
+        {
+          "type": "text",
+          "text": " by choosing "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v1"
+        },
+        {
+          "type": "text",
+          "text": ". Buying locally also helps to "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v6"
+        },
+        {
+          "type": "text",
+          "text": ", who often struggle to compete with large "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v8"
+        },
+        {
+          "type": "text",
+          "text": ", and keeps money in "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v7"
+        },
+        {
+          "type": "text",
+          "text": ". Weekly "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v9",
+          "displayText": "farmers’ markets"
+        },
+        {
+          "type": "text",
+          "text": ", where growers sell directly to customers, have become popular in many cities for this reason."
+        }
       ],
       [
-        { type: "text", text: "Nutrition economists contend that lecturing consumers rarely alters shopping baskets unless healthy options become economically competitive. Proposals range from using sugary-drink levies to " },
-        { type: "word", wordId: "u16-v19" },
-        { type: "text", text: " local " },
-        { type: "word", wordId: "u16-v10" },
-        { type: "text", text: " produce to trimming supermarket " },
-        { type: "word", wordId: "u16-v11" },
-        { type: "text", text: " and cooking lessons that revive affordable " },
-        { type: "word", wordId: "u16-v22", displayText: "culinary traditions" },
-        { type: "text", text: "." }
+        {
+          "type": "text",
+          "text": "A second concern is health. Over the last fifty years, diets in many countries have shifted from "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v16"
+        },
+        {
+          "type": "text",
+          "text": " to "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v10"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v11",
+          "displayText": "Convenience food"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v12"
+        },
+        {
+          "type": "text",
+          "text": " save time for busy workers, and a "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v13"
+        },
+        {
+          "type": "text",
+          "text": " can be found on almost every high street. However, such products often contain high levels of salt, sugar and fat, as well as "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v14"
+        },
+        {
+          "type": "text",
+          "text": ". Doctors link these changes to rising rates of obesity and diabetes, and they recommend "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v18"
+        },
+        {
+          "type": "text",
+          "text": " based on vegetables, grains and pulses."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Price is the main obstacle. In many places, fast food is more "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v20"
+        },
+        {
+          "type": "text",
+          "text": " than fresh vegetables, and "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v19"
+        },
+        {
+          "type": "text",
+          "text": " products can cost twice as much as ordinary ones. For low-income families, a "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v17"
+        },
+        {
+          "type": "text",
+          "text": ", "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v15"
+        },
+        {
+          "type": "text",
+          "text": " may feel like a luxury they cannot afford, either in money or in time."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Food is also part of identity. Many people fear that global brands are replacing "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v22"
+        },
+        {
+          "type": "text",
+          "text": " and traditional recipes. Meanwhile, governments worry about "
+        },
+        {
+          "type": "word",
+          "wordId": "u16-v21"
+        },
+        {
+          "type": "text",
+          "text": ": countries that depend heavily on imports may face shortages if global supply chains are disrupted, as happened during the pandemic. The food on our plates, it seems, is connected to almost every major issue of our time."
+        }
       ]
     ],
-    modelSummary:
-      "Modern food systems create a double nutritional burden where rising obesity coexists with micronutrient deficiency. In urban food deserts, cheap ultra-processed meals with long shelf lives crowd out perishable fresh produce, leaving families unable to maintain a balanced diet despite clear dietary guidelines. Economists argue that subsidising nutritious plant-based staples and cutting food waste outperform consumer lectures alone."
+    "modelSummary": "The article explains that supermarkets offer imported food all year round, but many people now prefer locally grown produce, which reduces food miles and supports farmers and the local economy. Diets have also shifted towards processed and fast food, which is linked to obesity. Fresh, organic food is often less affordable, and the article notes concerns about local cuisine and food security."
   },
-  modelEssay: {
-    prompt: "Governments should impose higher taxes on sugary drinks and ultra-processed foods to improve public health. To what extent do you agree or disagree?",
-    wordCount: 274,
-    band: "Band 8.0",
-    paragraphs: [
+  "modelEssay": {
+    "prompt": "In many countries, people are buying more imported food rather than food produced locally. Why is this happening? How can people be encouraged to buy local products?",
+    "wordCount": 264,
+    "band": "Band 7.0–7.5",
+    "tip": "Notice the structure of a causes and solutions essay: introduction → Body 1 (two causes, each explained) → Body 2 (three solutions, the strongest first) → conclusion that summarises both parts. This question was reported by test-takers in November 2025.",
+    "paragraphs": [
       {
-        id: "intro",
-        label: "Introduction",
-        role: "Context & Thesis",
-        text: "Diet-related chronic illnesses place a rapidly escalating fiscal and human burden on national healthcare budgets worldwide. Because voluntary industry pledges have consistently failed to curb soaring consumption of sugary beverages and ultra-processed snacks, I strongly agree that targeted fiscal taxes should be imposed on unhealthy industrial foods, provided the resulting revenue directly subsidises nutritious everyday alternatives."
+        "id": "intro",
+        "label": "Introduction",
+        "role": "Paraphrase & Position",
+        "text": "In many parts of the world, consumers increasingly choose imported food over products grown in their own region. This essay will discuss the reasons for this trend and suggest ways to encourage people to buy locally."
       },
       {
-        id: "body1",
-        label: "Body 1",
-        role: "Price Signals & Reformulation",
-        text: "First, fiscal levies reshape both household purchasing habits and corporate recipes at a speed public awareness campaigns rarely achieve. When convenience snacks deliver excessive caloric intake alongside negligible nutritional value, a transparent price surcharge nudges price-sensitive shoppers toward water, fruit, and whole grains. Equally important, tiered sugar taxes incentivise food conglomerates to reformulate products quietly in order to avoid higher tax brackets. Following the introduction of the United Kingdom's Soft Drinks Industry Levy, producers slashed added sugar across major brands without collapsing retail sales, demonstrating that well-designed taxation tackles childhood obesity upstream before costly medical complications develop."
+        "id": "body1",
+        "label": "Body 1",
+        "role": "Body Paragraph 1",
+        "text": "There are two main reasons for this shift. Firstly, imported goods offer far greater variety. Thanks to global trade, shoppers can buy tropical fruit, foreign cheeses and vegetables all year round, even when local crops are out of season. Secondly, imported food is often cheaper. Large supermarket chains buy in bulk from countries where production costs are low, so they can sell these products at prices that small local farmers cannot compete with. For busy families on limited budgets, price and convenience naturally come first, while concerns about the environment or farmers come second."
       },
       {
-        id: "body2",
-        label: "Body 2",
-        role: "Regressive Risk & Subsidy Fix",
-        text: "Critics understandably caution that food levies can act regressively, absorbing a disproportionately larger share of household earnings among low-income residents living inside an urban food desert. Where fresh perishable produce remains costly or geographically scarce, simply raising snack prices risks deepening financial hardship rather than preventing hidden malnutrition. However, this genuine drawback largely disappears when policymakers ring-fence tax revenue to subsidise local vegetables, legumes, and plant-based staple foods, while funding school kitchens that teach practical cooking aligned with national dietary guidelines."
+        "id": "body2",
+        "label": "Body 2",
+        "role": "Body Paragraph 2",
+        "text": "Nevertheless, there are several ways to make local food more attractive. The most effective measure would be for governments to subsidise local agriculture, which would make locally grown produce more affordable. In addition, authorities could set up more farmers’ markets in towns and cities, where people can buy fresh ingredients directly from growers. Finally, public campaigns could raise awareness of the benefits of buying locally. If consumers understood that local food reduces food miles, helps to support local farmers and strengthens the local economy, many would be willing to change their habits, even if it meant paying slightly more."
       },
       {
-        id: "conclusion",
-        label: "Conclusion",
-        role: "Restated Position",
-        text: "In conclusion, taxing nutrient-poor industrial foods represents a proportionate, evidence-backed strategy for safeguarding population health. Paired with targeted subsidies that make a balanced diet genuinely affordable for lower-income households, such fiscal policies reform both commercial incentives and everyday family nutrition."
+        "id": "conclusion",
+        "label": "Conclusion",
+        "role": "Summary & Final View",
+        "text": "In conclusion, people buy imported food mainly because of its variety and low price. However, financial support for farmers, more farmers’ markets and better public information could persuade consumers to choose local products more often."
       }
     ]
   },
-  breakdown: [
+  "breakdown": [
     {
-      id: "claim",
-      slot: "Topic Claim",
-      body1: "Targeted food taxes shift consumer demand and compel manufacturers to cut unhealthy ingredients quickly.",
-      body2: "The regressive impact on low-income shoppers can be neutralised by reinvesting tax revenue into healthy food subsidies."
+      "id": "row1",
+      "slot": "Main idea",
+      "body1": "There are two main reasons.",
+      "body2": "Several measures can make local food more attractive."
     },
     {
-      id: "mechanism",
-      slot: "Causal Mechanism",
-      body1: "Tiered surcharges create price deterrence at checkout while rewarding corporations that reduce sugar levels.",
-      body2: "Ring-fencing tax income lowers retail prices of perishable produce and funds school nutrition programmes."
+      "id": "row2",
+      "slot": "Reason 1 / Solution 1",
+      "body1": "Variety: imported food lets people buy any product at any time of year.",
+      "body2": "Government subsidies to make local food cheaper."
     },
     {
-      id: "evidence",
-      slot: "Concrete Evidence",
-      body1: "The UK Soft Drinks Industry Levy prompting widespread beverage reformulation without hurting retail viability.",
-      body2: "Low-income urban food deserts where subsidised fresh produce and school kitchens make balanced diets accessible."
+      "id": "row3",
+      "slot": "Reason 2 / Solution 2",
+      "body1": "Price: big supermarkets buy cheaply abroad, so imported food costs less.",
+      "body2": "More farmers’ markets selling directly to the public."
     },
     {
-      id: "cohesion",
-      slot: "Cohesion Linker",
-      body1: "First, fiscal levies alter... / Equally important, tiered sugar taxes...",
-      body2: "Critics understandably caution... / However, this drawback disappears when..."
+      "id": "row4",
+      "slot": "Solution 3",
+      "body1": "",
+      "body2": "Campaigns explaining the benefits of local food."
     }
   ],
-  vocabMatrix: {
-    collocations: [
-      { band6: "eat too many calories", band8: "inflate daily caloric intake", note: "Band 8.0 LR" },
-      { band6: "very little healthy stuff inside", band8: "deliver negligible nutritional value", note: "Band 8.0 LR" },
-      { band6: "make healthy food cheaper", band8: "subsidise perishable fresh produce", note: "Band 8.0 LR" },
-      { band6: "stop people getting very fat", band8: "stem the childhood obesity epidemic", note: "Band 8.0 LR" },
-      { band6: "follow healthy eating advice", band8: "adhere to national dietary guidelines", note: "Band 8.0 LR" },
-      { band6: "ensure enough safe food", band8: "safeguard national food security", note: "Band 8.5 LR" }
-    ],
-    usage: [
-      { band6: "factory junk food", band8: "ultra-processed convenience meals", note: "Word #1" },
-      { band6: "lack of vitamins and minerals", band8: "widespread micronutrient deficiency", note: "Word #14" },
-      { band6: "poor area with no fresh shops", band8: "an underserved urban food desert", note: "Word #7" },
-      { band6: "meals mostly from vegetables", band8: "affordable plant-based proteins", note: "Word #10" },
-      { band6: "throwing away good groceries", band8: "preventable household food waste", note: "Word #11" },
-      { band6: "adding vitamins to flour", band8: "fortifying staple grains with iron", note: "Word #20" }
-    ],
-    linkers: [
-      { band6: "Only if the money is used well", band8: "Provided the resulting revenue directly subsidises...", note: "Condition" },
-      { band6: "Another big thing is", band8: "Equally important, tiered taxation incentivises...", note: "Parallel Point" },
-      { band6: "Some people fairly worry", band8: "Critics understandably caution that...", note: "Concession" },
-      { band6: "But this problem goes away if", band8: "However, this drawback disappears when policymakers...", note: "Rebuttal" },
-      { band6: "Combined with cheaper vegetables", band8: "Paired with targeted subsidies that lower retail prices,", note: "Synthesis" },
-      { band6: "This shows that taxes work", band8: "Proving that well-designed fiscal measures operate upstream,", note: "Evaluation" }
-    ]
-  },
-  essayStudio: {
-    prompt: "Roughly a third of all food produced globally is wasted, even while millions suffer from hunger. What are the main causes of food waste, and what practical measures can reduce it?",
-    plan: [
-      { step: "1. Introduction", detail: "Contrast global food insecurity with massive preventable waste and preview structural and household causes." },
-      { step: "2. Body 1 — Causes", detail: "Analyse weak rural cold chains for perishable crops, rigid supermarket cosmetic rules, and oversized portions." },
-      { step: "3. Body 2 — Practical Solutions", detail: "Propose cold-storage investment, clearer date labels, and surplus redistribution partnerships." },
-      { step: "4. Conclusion", detail: "Summarise why cutting waste across both farms and kitchens strengthens global food security." }
-    ],
-    targetPhrases: [
-      "food security",
-      "food waste",
-      "perishable",
-      "malnutrition",
-      "staple food",
-      "portion size",
-      "food miles",
-      "nutritional value",
-      "subsidise",
-      "balanced diet",
-      "plant-based",
-      "culinary tradition"
-    ]
-  },
-  drills: {
-    exA: [
-      { id: "u16-a1", prompt: "perishable", options: ["likely to spoil rapidly without refrigeration", "fortified with extra iron and calcium", "imported across multiple continents"], answer: "likely to spoil rapidly without refrigeration", wordId: "u16-v21" },
-      { id: "u16-a2", prompt: "food desert", options: ["an arid farming region with low rainfall", "a neighbourhood lacking affordable fresh groceries", "a sweet course eaten after dinner"], answer: "a neighbourhood lacking affordable fresh groceries", wordId: "u16-v7" },
-      { id: "u16-a3", prompt: "fortify", options: ["add essential vitamins or minerals to staple food", "freeze raw produce for overseas shipping", "tax restaurants selling oversized portions"], answer: "add essential vitamins or minerals to staple food", wordId: "u16-v20" }
-    ],
-    exBWordBox: ["food security", "caloric intake", "dietary guidelines"],
-    exB: [
-      { id: "u16-b1", sentence: "Extreme droughts in grain-exporting countries pose a direct threat to global ________.", answer: "food security", wordId: "u16-v3" },
-      { id: "u16-b2", sentence: "Supersized restaurant meals quietly raise daily ________ without increasing lasting fullness.", answer: "caloric intake", wordId: "u16-v9" },
-      { id: "u16-b3", sentence: "School canteens are legally required to follow updated national ________.", answer: "dietary guidelines", wordId: "u16-v18" }
-    ],
-    exC: [
-      { id: "u16-c1", sentence: "Governments can use sugar-tax revenue to ____ fresh fruit and legumes.", options: ["subsidise", "donate", "sponsor", "reward"], answer: "subsidise", wordId: "u16-v19" },
-      { id: "u16-c2", sentence: "Public health agencies ____ staple flour with folic acid to prevent deficiencies.", options: ["fortify", "strengthen", "harden", "build"], answer: "fortify", wordId: "u16-v20" },
-      { id: "u16-c3", sentence: "Buying seasonal vegetables locally helps ____ transport-related food miles.", options: ["reduce", "drop", "fall", "sink"], answer: "reduce", wordId: "u16-v15" }
-    ],
-    exD: [
-      { id: "u16-d1", sentence: "Childhood ________ has increased steeply alongside sugary beverages and sedentary habits.", root: "OBESE", answer: "obesity", wordId: "u16-v5" },
-      { id: "u16-d2", sentence: "Long-haul packaged snacks often contain synthetic ________ to extend shelf life.", root: "PRESERVE", answer: "preservatives", wordId: "u16-v8" },
-      { id: "u16-d3", sentence: "Both hunger and nutrient-poor diets fall under the medical term ________.", root: "NUTRITION", answer: "malnutrition", wordId: "u16-v2" }
-    ]
-  },
-  speaking: {
-    part1: [
-      "How often do you cook fresh meals at home rather than relying on convenience food?",
-      "Have your eating habits become more plant-based or health-conscious in recent years?",
-      "What staple food is most central to everyday meals in your country?"
-    ],
-    part2: {
-      title: "Describe a traditional dish from your region that reflects local culinary traditions.",
-      bullets: [
-        "What ingredients and preparation techniques the dish requires",
-        "How its nutritional value compares with modern fast food",
-        "Why you think families still prepare it on special occasions"
+  "bodySections": [
+    {
+      "heading": "Body Paragraph 1: why people buy imported food",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "There are two main reasons."
+        },
+        {
+          "label": "Reason 1",
+          "answer": "Variety: imported food lets people buy any product at any time of year."
+        },
+        {
+          "label": "Reason 2",
+          "answer": "Price: big supermarkets buy cheaply abroad, so imported food costs less."
+        }
       ]
     },
-    part3: [
-      "Should schools ban vending machines selling ultra-processed snacks and sugary drinks?",
-      "Why do people in affluent cities still struggle with malnutrition and micronutrient deficiencies?",
-      "Can genetically modified crops play a responsible role in protecting future global food security?"
+    {
+      "heading": "Body Paragraph 2: how to encourage local buying",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "Several measures can make local food more attractive."
+        },
+        {
+          "label": "Solution 1",
+          "answer": "Government subsidies to make local food cheaper."
+        },
+        {
+          "label": "Solution 2",
+          "answer": "More farmers’ markets selling directly to the public."
+        },
+        {
+          "label": "Solution 3",
+          "answer": "Campaigns explaining the benefits of local food."
+        }
+      ]
+    }
+  ],
+  "vocabMatrix": {
+    "usage": [
+      {
+        "band6": "",
+        "band8": "imported food",
+        "note": "Noun phrase; repeats the key idea of the question."
+      },
+      {
+        "band6": "",
+        "band8": "all year round / out of season",
+        "note": "Explain the first reason, variety."
+      },
+      {
+        "band6": "",
+        "band8": "supermarket chains",
+        "note": "Noun phrase; explains the second reason, price."
+      },
+      {
+        "band6": "",
+        "band8": "locally grown produce",
+        "note": "Noun phrase; a formal paraphrase of “local products”."
+      },
+      {
+        "band6": "",
+        "band8": "affordable",
+        "note": "Adjective; the result of subsidies."
+      },
+      {
+        "band6": "",
+        "band8": "farmers’ markets / fresh ingredients",
+        "note": "The second solution."
+      },
+      {
+        "band6": "",
+        "band8": "food miles / support local farmers / the local economy",
+        "note": "Three benefits listed in one sentence."
+      }
     ],
-    modelExcerpt:
-      "I don't think education alone solves poor diets when ultra-processed snacks cost half as much as fresh produce. If authorities subsidise perishable vegetables and cut portion sizes in school canteens, maintaining a balanced diet stops feeling like a luxury reserved for wealthier neighbourhoods.",
-    discourseStarters: [
-      "From a public-health perspective, the root challenge isn't ignorance of dietary guidelines, it's...",
-      "While organic farming appeals to environmentally minded shoppers, safeguarding global food security also requires..."
+    "collocations": [
+      {
+        "band6": "",
+        "band8": "far greater variety",
+        "note": "“Far” makes the comparative stronger."
+      },
+      {
+        "band6": "",
+        "band8": "in bulk",
+        "note": "In large quantities, usually more cheaply."
+      },
+      {
+        "band6": "",
+        "band8": "cannot compete with",
+        "note": "Cannot sell at the same price or quality as others."
+      },
+      {
+        "band6": "",
+        "band8": "naturally come first",
+        "note": "Are the most important, as you would expect."
+      },
+      {
+        "band6": "",
+        "band8": "subsidise",
+        "note": "To pay part of the cost of something to make it cheaper. A key verb for government solutions."
+      },
+      {
+        "band6": "",
+        "band8": "set up",
+        "note": "To create or establish something."
+      }
+    ],
+    "linkers": [
+      {
+        "band6": "",
+        "band8": "This essay will discuss … and suggest …",
+        "note": "Previews both parts of the answer."
+      },
+      {
+        "band6": "",
+        "band8": "There are two main reasons for this shift.",
+        "note": "Short topic sentence for the causes."
+      },
+      {
+        "band6": "",
+        "band8": "Firstly, … Secondly, …",
+        "note": "Order the causes."
+      },
+      {
+        "band6": "",
+        "band8": "For …, … naturally come first.",
+        "note": "Explains people’s priorities."
+      },
+      {
+        "band6": "",
+        "band8": "Nevertheless, there are several ways to …",
+        "note": "Moves from causes to solutions."
+      },
+      {
+        "band6": "",
+        "band8": "The most effective measure would be for … to …",
+        "note": "Introduces the strongest solution."
+      },
+      {
+        "band6": "",
+        "band8": "In addition, … / Finally, …",
+        "note": "Add further solutions."
+      },
+      {
+        "band6": "",
+        "band8": "If consumers understood …, many would …",
+        "note": "Second conditional for a likely result."
+      }
+    ]
+  },
+  "essayStudio": {
+    "prompt": "Fast food and processed food are becoming more and more popular in many countries. Why is this happening? What can be done to encourage people to eat more healthily?",
+    "reuseTip": "This is another causes and solutions essay, so you can follow exactly the same structure as the sample. Causes: busy lifestyles, convenience food and ready meals, fast-food outlets everywhere, low prices, advertising. Solutions: cooking lessons at school, making fresh ingredients affordable, clear labels on processed food, limiting fast-food outlets near schools. Use “The most effective measure would be for …” to introduce your best solution.",
+    "plan": [
+      {
+        "step": "Introduction",
+        "detail": "Paraphrase. Outline: caused by busy lifestyles and low prices; can be solved through education and price measures."
+      },
+      {
+        "step": "Body 1: causes",
+        "detail": "Working parents have little time, so they rely on convenience food and ready meals; fast-food outlets are everywhere and affordable."
+      },
+      {
+        "step": "Body 2: solutions",
+        "detail": "Cooking lessons teach children to prepare a home-cooked meal; subsidise fresh ingredients; clear labels on additives and preservatives."
+      },
+      {
+        "step": "Conclusion",
+        "detail": "Restate causes and the best solutions."
+      }
+    ],
+    "targetPhrases": [
+      "processed food",
+      "convenience food",
+      "ready meals",
+      "fast-food outlet",
+      "additives and preservatives",
+      "home-cooked meal",
+      "fresh ingredients",
+      "nutritious",
+      "a balanced diet",
+      "affordable",
+      "organic",
+      "support local farmers"
+    ]
+  },
+  "drills": {
+    "exADefinitions": [
+      {
+        "letter": "A",
+        "text": "containing substances that help the body grow and stay healthy"
+      },
+      {
+        "letter": "B",
+        "text": "food brought in from other countries"
+      },
+      {
+        "letter": "C",
+        "text": "food that is quick and easy to prepare"
+      },
+      {
+        "letter": "D",
+        "text": "a situation in which everyone has enough food"
+      },
+      {
+        "letter": "E",
+        "text": "not naturally available at this time of year"
+      },
+      {
+        "letter": "F",
+        "text": "a market where farmers sell their products directly"
+      },
+      {
+        "letter": "G",
+        "text": "to help farmers in your area by buying their products"
+      },
+      {
+        "letter": "H",
+        "text": "chemicals added to food to improve taste or make it last longer"
+      },
+      {
+        "letter": "I",
+        "text": "the distance food travels from farm to consumer"
+      },
+      {
+        "letter": "J",
+        "text": "grown without artificial chemicals"
+      }
+    ],
+    "exA": [
+      {
+        "id": "a1",
+        "prompt": "imported food",
+        "answerLetter": "B",
+        "options": [
+          "food that is quick and easy to prepare",
+          "a market where farmers sell their products directly",
+          "the distance food travels from farm to consumer",
+          "food brought in from other countries"
+        ],
+        "answer": "food brought in from other countries",
+        "wordId": "u16-v2"
+      },
+      {
+        "id": "a2",
+        "prompt": "food miles",
+        "answerLetter": "I",
+        "options": [
+          "a market where farmers sell their products directly",
+          "grown without artificial chemicals",
+          "the distance food travels from farm to consumer",
+          "food that is quick and easy to prepare"
+        ],
+        "answer": "the distance food travels from farm to consumer",
+        "wordId": "u16-v3"
+      },
+      {
+        "id": "a3",
+        "prompt": "out of season",
+        "answerLetter": "E",
+        "options": [
+          "containing substances that help the body grow and stay healthy",
+          "not naturally available at this time of year",
+          "a situation in which everyone has enough food",
+          "chemicals added to food to improve taste or make it last longer"
+        ],
+        "answer": "not naturally available at this time of year",
+        "wordId": "u16-v4"
+      },
+      {
+        "id": "a4",
+        "prompt": "support local farmers",
+        "answerLetter": "G",
+        "options": [
+          "to help farmers in your area by buying their products",
+          "not naturally available at this time of year",
+          "the distance food travels from farm to consumer",
+          "food brought in from other countries"
+        ],
+        "answer": "to help farmers in your area by buying their products",
+        "wordId": "u16-v6"
+      },
+      {
+        "id": "a5",
+        "prompt": "farmers’ market",
+        "answerLetter": "F",
+        "options": [
+          "to help farmers in your area by buying their products",
+          "grown without artificial chemicals",
+          "food that is quick and easy to prepare",
+          "a market where farmers sell their products directly"
+        ],
+        "answer": "a market where farmers sell their products directly",
+        "wordId": "u16-v9"
+      },
+      {
+        "id": "a6",
+        "prompt": "convenience food",
+        "answerLetter": "C",
+        "options": [
+          "containing substances that help the body grow and stay healthy",
+          "not naturally available at this time of year",
+          "food that is quick and easy to prepare",
+          "chemicals added to food to improve taste or make it last longer"
+        ],
+        "answer": "food that is quick and easy to prepare",
+        "wordId": "u16-v11"
+      },
+      {
+        "id": "a7",
+        "prompt": "additives and preservatives",
+        "answerLetter": "H",
+        "options": [
+          "not naturally available at this time of year",
+          "chemicals added to food to improve taste or make it last longer",
+          "the distance food travels from farm to consumer",
+          "food brought in from other countries"
+        ],
+        "answer": "chemicals added to food to improve taste or make it last longer",
+        "wordId": "u16-v14"
+      },
+      {
+        "id": "a8",
+        "prompt": "nutritious",
+        "answerLetter": "A",
+        "options": [
+          "containing substances that help the body grow and stay healthy",
+          "grown without artificial chemicals",
+          "a situation in which everyone has enough food",
+          "to help farmers in your area by buying their products"
+        ],
+        "answer": "containing substances that help the body grow and stay healthy",
+        "wordId": "u16-v17"
+      },
+      {
+        "id": "a9",
+        "prompt": "organic",
+        "answerLetter": "J",
+        "options": [
+          "containing substances that help the body grow and stay healthy",
+          "a situation in which everyone has enough food",
+          "to help farmers in your area by buying their products",
+          "grown without artificial chemicals"
+        ],
+        "answer": "grown without artificial chemicals",
+        "wordId": "u16-v19"
+      },
+      {
+        "id": "a10",
+        "prompt": "food security",
+        "answerLetter": "D",
+        "options": [
+          "a market where farmers sell their products directly",
+          "the distance food travels from farm to consumer",
+          "a situation in which everyone has enough food",
+          "food brought in from other countries"
+        ],
+        "answer": "a situation in which everyone has enough food",
+        "wordId": "u16-v21"
+      }
+    ],
+    "exBWordBox": [
+      "a balanced diet",
+      "all year round",
+      "fast-food outlet",
+      "fresh ingredients",
+      "local cuisine",
+      "locally grown produce",
+      "processed food",
+      "ready meals",
+      "supermarket chains",
+      "the local economy"
+    ],
+    "exB": [
+      {
+        "id": "b1",
+        "sentence": "This café uses ________ from farms nearby.",
+        "answer": "locally grown produce",
+        "wordId": "u16-v1"
+      },
+      {
+        "id": "b2",
+        "sentence": "You can buy apples ________ in supermarkets.",
+        "answer": "all year round",
+        "wordId": "u16-v5"
+      },
+      {
+        "id": "b3",
+        "sentence": "The new factory has created many jobs and boosted ________.",
+        "answer": "the local economy",
+        "wordId": "u16-v7"
+      },
+      {
+        "id": "b4",
+        "sentence": "Small shops struggle to compete with large ________.",
+        "answer": "supermarket chains",
+        "wordId": "u16-v8"
+      },
+      {
+        "id": "b5",
+        "sentence": "Most crisps and biscuits are examples of ________.",
+        "answer": "processed food",
+        "wordId": "u16-v10"
+      },
+      {
+        "id": "b6",
+        "sentence": "He lives alone and eats ________ most evenings.",
+        "answer": "ready meals",
+        "wordId": "u16-v12"
+      },
+      {
+        "id": "b7",
+        "sentence": "There is a ________ on every corner of the main street.",
+        "answer": "fast-food outlet",
+        "wordId": "u16-v13"
+      },
+      {
+        "id": "b8",
+        "sentence": "My grandmother says that good food starts with ________.",
+        "answer": "fresh ingredients",
+        "wordId": "u16-v16"
+      },
+      {
+        "id": "b9",
+        "sentence": "Doctors recommend ________ with plenty of fruit and vegetables.",
+        "answer": "a balanced diet",
+        "wordId": "u16-v18"
+      },
+      {
+        "id": "b10",
+        "sentence": "Travelling is the best way to try ________.",
+        "answer": "local cuisine",
+        "wordId": "u16-v22"
+      }
+    ],
+    "exC": [
+      {
+        "id": "c1",
+        "sentence": "Buying local food reduces food ________.",
+        "options": [
+          "miles",
+          "kilometres",
+          "distances"
+        ],
+        "answer": "miles",
+        "wordId": "u16-v3"
+      },
+      {
+        "id": "c2",
+        "sentence": "Tomatoes are expensive when they are out of ________.",
+        "options": [
+          "season",
+          "time",
+          "date"
+        ],
+        "answer": "season"
+      },
+      {
+        "id": "c3",
+        "sentence": "Shopping at markets helps to ________ local farmers.",
+        "options": [
+          "support",
+          "supply",
+          "suppose"
+        ],
+        "answer": "support",
+        "wordId": "u16-v6"
+      },
+      {
+        "id": "c4",
+        "sentence": "This bread contains no additives or ________.",
+        "options": [
+          "preservatives",
+          "preservations",
+          "preserves"
+        ],
+        "answer": "preservatives"
+      },
+      {
+        "id": "c5",
+        "sentence": "There is nothing like a home-________ meal.",
+        "options": [
+          "cooked",
+          "cooking",
+          "cook"
+        ],
+        "answer": "cooked",
+        "wordId": "u16-v15"
+      },
+      {
+        "id": "c6",
+        "sentence": "Fresh food should be ________ for everyone.",
+        "options": [
+          "affordable",
+          "afforded",
+          "affording"
+        ],
+        "answer": "affordable"
+      },
+      {
+        "id": "c7",
+        "sentence": "Droughts are a threat to food ________.",
+        "options": [
+          "security",
+          "safety",
+          "secure"
+        ],
+        "answer": "security",
+        "wordId": "u16-v21"
+      }
+    ],
+    "exD": [
+      {
+        "id": "d1",
+        "sentence": "Spinach is very ________.",
+        "root": "nutrition",
+        "answer": "nutritious",
+        "wordId": "u16-v17"
+      },
+      {
+        "id": "d2",
+        "sentence": "The country is no longer able to ________ enough wheat.",
+        "root": "production",
+        "answer": "produce",
+        "wordId": "u16-v1"
+      },
+      {
+        "id": "d3",
+        "sentence": "Eating too much sugar is ________.",
+        "root": "health",
+        "answer": "unhealthy"
+      },
+      {
+        "id": "d4",
+        "sentence": "Many people choose ________ products for health reasons.",
+        "root": "organism",
+        "answer": "organic",
+        "wordId": "u16-v19"
+      },
+      {
+        "id": "d5",
+        "sentence": "Fast food is popular because of its ________.",
+        "root": "convenient",
+        "answer": "convenience",
+        "wordId": "u16-v11"
+      },
+      {
+        "id": "d6",
+        "sentence": "Food prices have risen ________ this year.",
+        "root": "dramatic",
+        "answer": "dramatically"
+      }
+    ]
+  },
+  "speaking": {
+    "part1Topic": "Food and cooking",
+    "part1": [
+      "What is your favourite food?",
+      "Do you like cooking?",
+      "Do you prefer eating at home or eating out?",
+      "How often do you eat fast food?",
+      "What kind of food did you like as a child?",
+      "Do you eat a lot of fruit and vegetables?",
+      "Where do you usually buy food?",
+      "Is there any food you dislike?"
+    ],
+    "part1Models": [
+      {
+        "questionNum": 3,
+        "question": "Do you prefer eating at home or eating out?",
+        "answer": "At home, for most meals. A home-cooked meal is healthier and much cheaper. But I enjoy eating out once a week or so, especially at small restaurants that serve local cuisine."
+      },
+      {
+        "questionNum": 4,
+        "question": "How often do you eat fast food?",
+        "answer": "Not very often, maybe twice a month. When I was at university I lived on burgers, but I’ve realised how much salt and how many additives and preservatives they contain, so now it’s more of an occasional treat."
+      },
+      {
+        "questionNum": 7,
+        "question": "Where do you usually buy food?",
+        "answer": "Mostly at the bazaar near my house. The fruit and vegetables there are locally grown produce, so they’re fresher and often cheaper than in supermarket chains. I also like being able to chat with the sellers."
+      }
+    ],
+    "part2": {
+      "title": "Describe a traditional dish from your country.",
+      "bullets": [
+        "what the dish is",
+        "what ingredients are used",
+        "how it is prepared",
+        "and explain why it is important in your country."
+      ]
+    },
+    "part2Model": "I’d like to talk about plov, which is probably the most famous dish in Uzbekistan. It’s a rice dish cooked with meat, usually lamb or beef, carrots, onions and spices like cumin.\n\nThe quality really depends on fresh ingredients, especially the yellow carrots from the Fergana Valley. It’s prepared in a large iron pot called a kazan. First, the meat is fried in oil, then onions and carrots are added, and finally the rice is placed on top and steamed slowly. Every region has its own version, and in Samarkand, for example, the rice is cooked separately from the meat.\n\nTraditionally, plov is cooked by men, especially for big events. On Thursday mornings, for instance, you’ll see crowds at plov centres all over Tashkent, and it’s served at every wedding and family celebration.\n\nIt’s important because it’s much more than just food; it’s a symbol of hospitality. If a family invites you for plov, it means they really respect you. In fact, plov is even included on UNESCO’s list of intangible cultural heritage. In a world where fast-food outlets are everywhere, I think it’s great that our local cuisine is still so popular.",
+    "part3Tip": "Give an opinion + reason + example or contrast. Useful starters: “To some extent …”, “In my opinion …”, “That said, …”, “I’d argue that …”.",
+    "part3": [
+      "Why is fast food so popular?",
+      "Should people buy local food rather than imported food?",
+      "Is it the government’s job to make people eat healthily?",
+      "How have eating habits changed in your country?",
+      "Is organic food worth the extra cost?",
+      "Should children learn to cook at school?"
+    ],
+    "part3Models": [
+      {
+        "questionNum": 1,
+        "question": "Why is fast food so popular?",
+        "answer": "Mainly because it’s quick, cheap and tasty. People work long hours, so convenience food fits their lifestyle. There’s also a lot of clever advertising aimed at children, which creates habits that last into adulthood."
+      },
+      {
+        "questionNum": 2,
+        "question": "Should people buy local food rather than imported food?",
+        "answer": "Where possible, yes. Buying locally grown produce reduces food miles and helps to support local farmers. But I don’t think we should reject imported food completely; some products simply can’t be grown in our climate, and trade creates jobs too."
+      },
+      {
+        "questionNum": 6,
+        "question": "Should children learn to cook at school?",
+        "answer": "Absolutely. Many young people leave home without knowing how to prepare a simple home-cooked meal, so they rely on ready meals. A few practical lessons on cooking with fresh ingredients would improve their health for the rest of their lives."
+      }
+    ],
+    "modelExcerpt": "Mainly because it’s quick, cheap and tasty. People work long hours, so convenience food fits their lifestyle. There’s also a lot of clever advertising aimed at children, which creates habits that last into adulthood.",
+    "discourseStarters": [
+      "To some extent …",
+      "In my opinion …",
+      "That said, …",
+      "I’d argue that …"
     ]
   }
 };

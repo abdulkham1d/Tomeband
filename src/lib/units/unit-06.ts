@@ -1,406 +1,1144 @@
 import { UnitFullContent } from "./types";
 
 export const UNIT_06_CONTENT: UnitFullContent = {
-  unitId: 6,
-  code: "U06",
-  title: "Character & Leadership",
-  vocab: [
+  "unitId": 6,
+  "code": "U06",
+  "title": "Character and Leadership",
+  "topicsCovered": "Character and personality · Upbringing and role models · Leadership. Useful for Speaking Parts 1–3, Writing Task 2 and Reading.",
+  "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”.",
+  "vocab": [
     {
-      id: "u6-v1",
-      word: "integrity",
-      pos: "noun",
-      definition: "Steadfast adherence to moral principles and honesty even when doing so carries personal cost.",
-      example: "Public confidence in civic institutions depends on leaders who demonstrate unwavering integrity.",
-      collocation: "unwavering integrity",
-      warning: "Uncountable noun: write 'a person of integrity', never 'an integrity'.",
+      "id": "u6-v1",
+      "word": "personality trait",
+      "pos": "noun phrase",
+      "definition": "a quality that forms part of a person’s character",
+      "example": "Patience is a personality trait that every teacher needs.",
+      "collocation": "personality trait",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v2",
-      word: "resilience",
-      pos: "noun",
-      definition: "The psychological capacity to recover swiftly from setbacks, adversity, or prolonged pressure.",
-      example: "Coaches cultivate emotional resilience in young athletes by treating defeat as feedback.",
-      collocation: "cultivate emotional resilience",
-      warning: "Uncountable noun; adjective form is 'resilient' ('resilient under pressure').",
+      "id": "u6-v2",
+      "word": "innate quality",
+      "pos": "noun phrase",
+      "definition": "a quality that a person is born with, not one they learn",
+      "example": "Some people believe that musical talent is an innate quality.",
+      "collocation": "innate quality",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v3",
-      word: "charisma",
-      pos: "noun",
-      definition: "Compelling personal magnetism that inspires enthusiasm, loyalty, or devotion in others.",
-      example: "While charisma wins applause at rallies, disciplined governance requires patient listening.",
-      collocation: "magnetic charisma",
-      warning: "Uncountable noun; adjective is 'charismatic' ('a charismatic speaker').",
+      "id": "u6-v3",
+      "word": "upbringing",
+      "pos": "noun",
+      "definition": "the way a child is cared for and taught by their parents",
+      "example": "Her strict upbringing taught her to respect older people.",
+      "collocation": "upbringing",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v4",
-      word: "accountability",
-      pos: "noun",
-      definition: "The willingness and obligation of decision-makers to answer transparently for their actions and outcomes.",
-      example: "Independent audits reinforce executive accountability across public hospital trusts.",
-      collocation: "hold leaders to account",
-      warning: "Uncountable noun; pair with 'transparent', 'reinforce', or 'evade'.",
+      "id": "u6-v4",
+      "word": "role model",
+      "pos": "noun phrase",
+      "definition": "a person whose behaviour others admire and copy",
+      "example": "Older brothers and sisters are often role models for younger children.",
+      "collocation": "role model",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v5",
-      word: "empathy",
-      pos: "noun",
-      definition: "The ability to understand and share another person's perspective and emotional experience.",
-      example: "Managers who practise genuine empathy retain committed teams through difficult restructuring.",
-      collocation: "demonstrate genuine empathy",
-      warning: "Distinguish 'empathy' (understanding another's feelings deeply) from 'sympathy' (feeling pity).",
+      "id": "u6-v5",
+      "word": "outgoing",
+      "pos": "adjective",
+      "definition": "friendly and confident with other people",
+      "example": "Outgoing students usually find it easy to make new friends.",
+      "collocation": "outgoing",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v6",
-      word: "decisiveness",
-      pos: "noun",
-      definition: "The capacity to weigh evidence calmly and commit to a timely course of action.",
-      example: "Emergency coordinators must balance careful consultation with calm decisiveness.",
-      collocation: "calm decisiveness",
-      warning: "Uncountable noun; do not confuse with stubbornness or impulsiveness.",
+      "id": "u6-v6",
+      "word": "introverted",
+      "pos": "adjective",
+      "definition": "quiet and happier alone or with a few close friends",
+      "example": "Introverted people often think carefully before they speak.",
+      "collocation": "introverted",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v7",
-      word: "humility",
-      pos: "noun",
-      definition: "A grounded recognition of one's own limitations and openness to learning from others.",
-      example: "Intellectual humility enables senior scientists to revise theories when new data emerge.",
-      collocation: "intellectual humility",
-      warning: "Uncountable noun; distinct from 'humiliation' (shame or embarrassment).",
+      "id": "u6-v7",
+      "word": "self-confidence",
+      "pos": "noun",
+      "definition": "belief in your own abilities",
+      "example": "Public speaking classes helped him build his self-confidence.",
+      "collocation": "self-confidence",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v8",
-      word: "authoritarian",
-      pos: "adjective",
-      definition: "Demanding strict obedience to centralised authority at the expense of personal autonomy or dissent.",
-      example: "An authoritarian management style stifles candour and hides operational errors until crises erupt.",
-      collocation: "authoritarian leadership style",
-      warning: "Do not confuse 'authoritarian' (controlling) with 'authoritative' (knowledgeable and respected).",
+      "id": "u6-v8",
+      "word": "self-discipline",
+      "pos": "noun",
+      "definition": "the ability to make yourself do things you should do",
+      "example": "Preparing for IELTS alone requires a lot of self-discipline.",
+      "collocation": "self-discipline",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v9",
-      word: "collaborative",
-      pos: "adjective",
-      definition: "Involving shared decision-making and mutual contribution across diverse team members.",
-      example: "Collaborative leadership harnesses specialist insights that no solitary director could possess.",
-      collocation: "collaborative leadership",
-      warning: "Use with nouns like 'approach', 'culture', or 'environment'.",
+      "id": "u6-v9",
+      "word": "strong-willed",
+      "pos": "adjective",
+      "definition": "determined to do what you want, even when others disagree",
+      "example": "Strong-willed people rarely give up when things get difficult.",
+      "collocation": "strong-willed",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v10",
-      word: "visionary",
-      pos: "adjective",
-      definition: "Showing imaginative foresight and the capacity to plan ambitiously for future challenges.",
-      example: "Visionary urban mayors invested in metro networks decades before congestion became acute.",
-      collocation: "visionary foresight",
-      warning: "Can also be a countable noun ('a civic visionary').",
+      "id": "u6-v10",
+      "word": "open-minded",
+      "pos": "adjective",
+      "definition": "willing to consider new ideas and opinions",
+      "example": "A good manager is open-minded enough to listen to junior staff.",
+      "collocation": "open-minded",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v11",
-      word: "mentorship",
-      pos: "noun",
-      definition: "Structured guidance and encouragement provided by an experienced practitioner to a developing colleague.",
-      example: "Consistent mentorship often transforms hesitant graduates into confident project leads.",
-      collocation: "structured mentorship",
-      warning: "Uncountable noun; verb is 'mentor' ('mentor junior engineers').",
+      "id": "u6-v11",
+      "word": "emotional intelligence",
+      "pos": "noun phrase",
+      "definition": "the ability to understand your own feelings and other people’s",
+      "example": "Leaders with emotional intelligence notice when their team is under pressure.",
+      "collocation": "emotional intelligence",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v12",
-      word: "perseverance",
-      pos: "noun",
-      definition: "Sustained effort and steady determination in pursuing a goal despite obstacles or slow progress.",
-      example: "Long-term scientific breakthroughs usually owe more to quiet perseverance than sudden genius.",
-      collocation: "quiet perseverance",
-      warning: "Watch spelling: p-e-r-s-e-v-e-r-a-n-c-e (no 'i' after 'v').",
+      "id": "u6-v12",
+      "word": "natural-born leader",
+      "pos": "noun phrase",
+      "definition": "someone who seems to have the ability to lead from birth",
+      "example": "Even at primary school, she was a natural-born leader in every group project.",
+      "collocation": "natural-born leader",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v13",
-      word: "altruism",
-      pos: "noun",
-      definition: "Selfless concern for the wellbeing of others without expectation of personal reward.",
-      example: "Community blood drives and disaster shelters depend on everyday civic altruism.",
-      collocation: "genuine altruism",
-      warning: "Uncountable noun; adjective form is 'altruistic'.",
+      "id": "u6-v13",
+      "word": "lead by example",
+      "pos": "verb phrase",
+      "definition": "to show others how to behave by doing it yourself",
+      "example": "The captain led by example and trained harder than anyone else.",
+      "collocation": "lead by example",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v14",
-      word: "innate",
-      pos: "adjective",
-      definition: "Present from birth as an inborn temperament or natural predisposition rather than learned.",
-      example: "Psychologists debate how much leadership stems from innate temperament versus deliberate training.",
-      collocation: "innate temperament",
-      warning: "Pair with 'talent', 'trait', or 'curiosity', never with acquired diplomas or skills.",
+      "id": "u6-v14",
+      "word": "take the initiative",
+      "pos": "verb phrase",
+      "definition": "to act first, before other people tell you to",
+      "example": "Employees who take the initiative are often promoted quickly.",
+      "collocation": "take the initiative",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v15",
-      word: "nurture",
-      pos: "verb",
-      definition: "Carefully cultivate and develop a quality, talent, or character trait over time.",
-      example: "Secondary schools can nurture civic responsibility through student-led service initiatives.",
-      collocation: "nurture leadership potential",
-      warning: "Also used as an uncountable noun in the classic 'nature versus nurture' debate.",
+      "id": "u6-v15",
+      "word": "make tough decisions",
+      "pos": "verb phrase",
+      "definition": "to make difficult choices that may be unpopular",
+      "example": "A head teacher sometimes has to make tough decisions about the budget.",
+      "collocation": "make tough decisions",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v16",
-      word: "role model",
-      pos: "noun phrase",
-      definition: "An admirable person whose conduct, values, and achievements inspire others to emulate them.",
-      example: "Dedicated teachers often serve as ethical role models long after pupils leave school.",
-      collocation: "serve as a role model",
-      warning: "Two separate words; always countable ('a positive role model').",
+      "id": "u6-v16",
+      "word": "take responsibility for",
+      "pos": "verb phrase",
+      "definition": "to accept that something is your duty or your fault",
+      "example": "A good leader takes responsibility for the team’s mistakes.",
+      "collocation": "take responsibility for",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v17",
-      word: "moral compass",
-      pos: "noun phrase",
-      definition: "An internalised set of ethical values that guides judgement when facing difficult dilemmas.",
-      example: "Without a clear moral compass, ambitious executives risk cutting corners for short-term praise.",
-      collocation: "steady moral compass",
-      warning: "Countable idiomatically acceptable in IELTS ('a firm moral compass').",
+      "id": "u6-v17",
+      "word": "delegate tasks",
+      "pos": "verb phrase",
+      "definition": "to give part of your work to other people",
+      "example": "Managers who never delegate tasks soon become exhausted.",
+      "collocation": "delegate tasks",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v18",
-      word: "delegation",
-      pos: "noun",
-      definition: "The thoughtful assignment of authority and responsibility to capable colleagues.",
-      example: "Effective delegation prevents managerial bottlenecks while building staff confidence.",
-      collocation: "effective delegation",
-      warning: "Uncountable when describing the management skill; countable when meaning a group of envoys.",
+      "id": "u6-v18",
+      "word": "inspire loyalty",
+      "pos": "verb phrase",
+      "definition": "to make people want to support you and stay with you",
+      "example": "Treating staff fairly is the best way to inspire loyalty.",
+      "collocation": "inspire loyalty",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v19",
-      word: "complacency",
-      pos: "noun",
-      definition: "Uncritical self-satisfaction that blinds an individual or organisation to emerging risks.",
-      example: "Years of effortless market success bred complacency within the boardroom.",
-      collocation: "breed complacency",
-      warning: "Uncountable noun; always carries a negative cautionary tone.",
+      "id": "u6-v19",
+      "word": "earn respect",
+      "pos": "verb phrase",
+      "definition": "to be respected because of your actions or qualities",
+      "example": "Teachers earn respect by being fair and well prepared.",
+      "collocation": "earn respect",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v20",
-      word: "emotional intelligence",
-      pos: "noun phrase",
-      definition: "The skill of recognising, regulating, and responding constructively to one's own and others' emotions.",
-      example: "Recruiters increasingly prize emotional intelligence over pure technical credentials in senior directors.",
-      collocation: "high emotional intelligence",
-      warning: "Uncountable phrase; write 'high emotional intelligence', never 'an emotional intelligence'.",
+      "id": "u6-v20",
+      "word": "decision-making skills",
+      "pos": "noun phrase",
+      "definition": "the ability to choose well between different options",
+      "example": "Strategy games can improve children’s decision-making skills.",
+      "collocation": "decision-making skills",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v21",
-      word: "consensus",
-      pos: "noun",
-      definition: "Broad general agreement achieved through open dialogue and compromise among stakeholders.",
-      example: "Skilled mediators forge durable consensus even when committee members hold competing priorities.",
-      collocation: "forge broad consensus",
-      warning: "Watch spelling: c-o-n-s-e-n-s-u-s (starts with 'con-', not 'conc-').",
+      "id": "u6-v21",
+      "word": "hands-on experience",
+      "pos": "noun phrase",
+      "definition": "practical experience gained by actually doing something",
+      "example": "Internships give students hands-on experience of real workplaces.",
+      "collocation": "hands-on experience",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
     },
     {
-      id: "u6-v22",
-      word: "principled",
-      pos: "adjective",
-      definition: "Guided consistently by strong ethical standards rather than convenience or popularity.",
-      example: "Principled whistle-blowers frequently protect the public from hidden corporate negligence.",
-      collocation: "principled decision-making",
-      warning: "Spelled '-pled' (from 'principle'), never confused with 'principal' (main / school head).",
-    },
+      "id": "u6-v22",
+      "word": "learn from mistakes",
+      "pos": "verb phrase",
+      "definition": "to use errors as a chance to improve",
+      "example": "Successful people learn from their mistakes instead of hiding them.",
+      "collocation": "learn from mistakes",
+      "warning": "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”."
+    }
   ],
-  reading: {
-    unitId: 6,
-    title: "Are Great Leaders Born or Forged?",
-    paragraphs: [
+  "reading": {
+    "unitId": 6,
+    "title": "Born to Lead?",
+    "paragraphs": [
       [
-        { type: "text", text: "Popular biographies and business profiles often portray celebrated leaders as singular figures blessed with " },
-        { type: "word", wordId: "u6-v14" },
-        { type: "text", text: " brilliance and effortless personal " },
-        { type: "word", wordId: "u6-v3" },
-        { type: "text", text: ". Yet organisational psychologists increasingly challenge this romantic myth. While an extroverted temperament may attract early attention in meetings, lasting leadership relies far more on cultivated character traits—above all unwavering " },
-        { type: "word", wordId: "u6-v1" },
-        { type: "text", text: ", steady emotional " },
-        { type: "word", wordId: "u6-v2" },
-        { type: "text", text: " under severe pressure, and intellectual " },
-        { type: "word", wordId: "u6-v7" },
-        { type: "text", text: " that actively guards organisations against dangerous " },
-        { type: "word", wordId: "u6-v19" },
-        { type: "text", text: "." },
+        {
+          "type": "text",
+          "text": "Think of the best boss, teacher or team captain you have ever had. What made them special? Some people would say they were a "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v12"
+        },
+        {
+          "type": "text",
+          "text": ", someone with an "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v2"
+        },
+        {
+          "type": "text",
+          "text": " that simply cannot be taught. Others argue that leadership, like any other "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v1"
+        },
+        {
+          "type": "text",
+          "text": ", is largely the product of a person’s "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v3"
+        },
+        {
+          "type": "text",
+          "text": " and experience."
+        }
       ],
       [
-        { type: "text", text: "Crucially, these competencies can be systematically developed through structured " },
-        { type: "word", wordId: "u6-v11" },
-        { type: "text", text: ", reflective feedback, and challenging civic projects. Modern workplaces reward " },
-        { type: "word", wordId: "u6-v9" },
-        { type: "text", text: " directors who practise genuine " },
-        { type: "word", wordId: "u6-v5" },
-        { type: "text", text: " and thoughtful " },
-        { type: "word", wordId: "u6-v18" },
-        { type: "text", text: " rather than relying on outdated " },
-        { type: "word", wordId: "u6-v8" },
-        { type: "text", text: " commands. When institutions actively " },
-        { type: "word", wordId: "u6-v15" },
-        { type: "text", text: " high " },
-        { type: "word", wordId: "u6-v20" },
-        { type: "text", text: " and transparent " },
-        { type: "word", wordId: "u6-v4" },
-        { type: "text", text: ", ordinary citizens repeatedly rise to guide teams with clarity and purpose." },
+        {
+          "type": "text",
+          "text": "Psychologists generally agree that both nature and nurture play a part. Some children are naturally "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v5"
+        },
+        {
+          "type": "text",
+          "text": " and enjoy being the centre of attention, while others are more "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v6"
+        },
+        {
+          "type": "text",
+          "text": " and prefer to observe. However, neither type is automatically better at leading. Quiet people often listen more carefully, and many have the "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v8"
+        },
+        {
+          "type": "text",
+          "text": " to plan ahead. What seems to matter more is how a child is raised: parents who give children small responsibilities help them to build "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v7"
+        },
+        {
+          "type": "text",
+          "text": ", and a good "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v4"
+        },
+        {
+          "type": "text",
+          "text": " at home or at school shows them what fair behaviour looks like."
+        }
       ],
+      [
+        {
+          "type": "text",
+          "text": "So what do effective leaders actually do? First, they "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v13"
+        },
+        {
+          "type": "text",
+          "text": ": they arrive early, work hard and never ask their team to do something they would not do themselves. Second, they "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v14"
+        },
+        {
+          "type": "text",
+          "text": " when problems appear instead of waiting for instructions. Third, they are willing to "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v15"
+        },
+        {
+          "type": "text",
+          "text": " and to "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v16"
+        },
+        {
+          "type": "text",
+          "text": " the results, even when those results are disappointing. Being "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v9"
+        },
+        {
+          "type": "text",
+          "text": " helps here, but stubbornness does not; the best leaders remain "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v10"
+        },
+        {
+          "type": "text",
+          "text": " and change direction when the evidence demands it."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Modern research also highlights the importance of "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v11"
+        },
+        {
+          "type": "text",
+          "text": ". Managers who understand how their staff feel are able to "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v18"
+        },
+        {
+          "type": "text",
+          "text": ", and they "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v19"
+        },
+        {
+          "type": "text",
+          "text": " rather than demanding it. They also know their own limits, so they "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v17"
+        },
+        {
+          "type": "text",
+          "text": " to people with the right skills instead of trying to control everything themselves."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "The encouraging message is that most of these abilities can be developed. "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v20",
+          "displayText": "Decision-making skills"
+        },
+        {
+          "type": "text",
+          "text": " improve with practice, and "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v21"
+        },
+        {
+          "type": "text",
+          "text": ", such as captaining a sports team or organising a school event, teaches lessons that no textbook can. Above all, people who "
+        },
+        {
+          "type": "word",
+          "wordId": "u6-v22"
+        },
+        {
+          "type": "text",
+          "text": " tend to grow into stronger leaders over time. Leadership may come more easily to some, but it is open to anyone who is willing to work at it."
+        }
+      ]
     ],
-    modelSummary:
-      "Although popular stories equate leadership with innate charisma, psychological research indicates that integrity, resilience, and humility matter far more. Because emotional intelligence, empathy, and delegation can be taught through mentorship and collaborative practice, institutions can nurture capable, accountable leaders rather than waiting for rare natural-born figures.",
+    "modelSummary": "The article argues that leadership is not simply an innate quality. Although some people are naturally outgoing, introverted people can lead just as well, and a person’s upbringing and role models play an important part. Effective leaders lead by example, take the initiative, make tough decisions and show emotional intelligence. Most of these abilities can be developed through hands-on experience, practice and learning from mistakes."
   },
-  modelEssay: {
-    prompt:
-      "Some people believe that leadership skills are innate, whereas others argue they can be learned through training and experience. Discuss both views and give your own opinion.",
-    wordCount: 275,
-    band: "Band 8.0",
-    paragraphs: [
+  "modelEssay": {
+    "prompt": "The leaders or directors of organisations are often older people. However, some people say that young people can also be leaders. To what extent do you agree or disagree?",
+    "wordCount": 265,
+    "band": "Band 7.0–7.5",
+    "tip": "Notice the structure: introduction (paraphrase + position) → Body 1 (what is true in the other view) → Body 2 (your main argument) → Body 3 (a practical solution) → short conclusion. This question was reported by test-takers in 2025.",
+    "paragraphs": [
       {
-        id: "intro",
-        label: "Introduction",
-        role: "Context & Thesis",
-        text: "Whether effective leadership stems primarily from inborn personality or deliberate cultivation remains a recurring debate in business and education. While certain natural temperaments undoubtedly offer an early advantage in commanding attention, I contend that the ethical and practical qualities defining enduring leadership are predominantly learned through experience and mentorship.",
+        "id": "intro",
+        "label": "Introduction",
+        "role": "Paraphrase & Position",
+        "text": "It is true that most organisations are run by older people, but some argue that young people are equally capable of leadership. I largely agree with this view, provided that young leaders receive the right support."
       },
       {
-        id: "body1",
-        label: "Body 1",
-        role: "The Innate Temperament View",
-        text: "Proponents of the innate view point out that traits such as magnetic charisma, persuasive verbal fluency, and calm decisiveness frequently appear strikingly early in life. Even on primary-school playgrounds, a handful of children instinctively organise group games, assign roles, and mediate peer disputes without any formal instruction. From this standpoint, genetic temperament strongly shapes stress tolerance and social confidence, making it far easier for naturally extroverted individuals to step forward into visible positions of authority during sudden emergencies when more hesitant peers momentarily freeze.",
+        "id": "body1",
+        "label": "Body 1",
+        "role": "Body Paragraph 1",
+        "text": "Admittedly, older leaders have clear advantages. Decades of hands-on experience mean that they have usually faced similar problems before, so they are often better able to make tough decisions under pressure. In addition, their age and track record help them to earn respect from employees, which makes it easier to inspire loyalty. It is therefore understandable that boards of directors often prefer senior candidates."
       },
       {
-        id: "body2",
-        label: "Body 2",
-        role: "The Learned Leadership View",
-        text: "Nevertheless, mistaking early social prominence for complete leadership overlooks what actually sustains complex organisations over decades. Genuine effectiveness rests on mature emotional intelligence, principled integrity, thoughtful delegation, and the intellectual humility required to forge durable consensus among diverse technical specialists—none of which arrives fully formed at birth. History abounds with quiet, initially diffident figures who developed remarkable resilience and visionary judgement through structured mentorship, demanding community service, and candid feedback after professional failure. Conversely, unchecked innate charisma operating without transparent institutional accountability frequently slides into rigid authoritarian habits or destructive boardroom complacency.",
+        "id": "body2",
+        "label": "Body 2",
+        "role": "Body Paragraph 2",
+        "text": "Nevertheless, age is no guarantee of good leadership. Young people tend to be more open-minded, and they are often quicker to adopt new technology and to take the initiative in rapidly changing markets. Moreover, many of the qualities that matter most, such as emotional intelligence and the willingness to take responsibility for results, depend on personality rather than age. A clear example is the large number of technology companies that were founded and successfully run by people in their twenties."
       },
       {
-        id: "conclusion",
-        label: "Conclusion",
-        role: "Balanced Opinion",
-        text: "In conclusion, although natural confidence may open the first door to public influence, lasting leadership is forged through reflection rather than inherited by chance. Schools and workplaces should therefore actively nurture empathy, perseverance, and transparent accountability in all learners instead of assuming only a gifted minority are born to lead.",
+        "id": "body3",
+        "label": "Body 3",
+        "role": "Body Paragraph 3",
+        "text": "The most effective approach, in my view, is to combine the strengths of both generations. Organisations could give promising young employees leadership roles at an early stage, while experienced managers act as mentors. In this way, young leaders can learn from mistakes in a supportive environment, and older staff can benefit from fresh ideas in return."
       },
-    ],
+      {
+        "id": "conclusion",
+        "label": "Conclusion",
+        "role": "Summary & Final View",
+        "text": "In conclusion, although older people bring valuable experience to leadership positions, I am convinced that young people can lead equally well when they have the right qualities and guidance."
+      }
+    ]
   },
-  breakdown: [
+  "breakdown": [
     {
-      id: "claim",
-      slot: "Topic Claim",
-      body1: "Supporters of the innate view note that charisma and calm decisiveness surface early in childhood.",
-      body2: "Enduring leadership relies on ethical and collaborative skills that are learned through practice and mentorship.",
+      "id": "row1",
+      "slot": "Main idea",
+      "body1": "Older leaders have real advantages, so it makes sense that they are often chosen.",
+      "body2": "Age does not guarantee good leadership; young people can lead well too."
     },
     {
-      id: "mechanism",
-      slot: "Causal Mechanism",
-      body1: "Inborn stress tolerance and social confidence help extroverted individuals claim authority under pressure.",
-      body2: "Mentorship, constructive failure, and accountability cultivate emotional intelligence, humility, and delegation.",
+      "id": "row2",
+      "slot": "Reason 1 / Reason",
+      "body1": "Long practical experience helps them make difficult decisions under pressure.",
+      "body2": "They are open to new ideas and technology, and the key qualities (emotional intelligence, responsibility) depend on personality, not age."
     },
     {
-      id: "evidence",
-      slot: "Concrete Evidence",
-      body1: "Primary-school children instinctively organising playground games and settling disputes without formal coaching.",
-      body2: "Quiet figures growing into visionary leaders while unchecked charisma without accountability degenerates into complacency.",
-    },
-    {
-      id: "cohesion",
-      slot: "Cohesion Linker",
-      body1: "Proponents of the innate view point out... / From this standpoint,",
-      body2: "Nevertheless, / Conversely, unchecked innate charisma...",
-    },
+      "id": "row3",
+      "slot": "Reason 2 / Example",
+      "body1": "Their age and past success earn respect and make staff loyal.",
+      "body2": "Many technology companies were started and successfully run by people in their twenties."
+    }
   ],
-  vocabMatrix: {
-    collocations: [
-      { band6: "strong honesty always", band8: "unwavering personal integrity", note: "Band 8.0 LR" },
-      { band6: "bouncing back from failure", band8: "cultivate emotional resilience", note: "Band 8.0 LR" },
-      { band6: "admitting what you don't know", band8: "intellectual humility", note: "Band 8.5 LR" },
-      { band6: "getting everyone to agree", band8: "forge durable consensus", note: "Band 8.0 LR" },
-      { band6: "strict bossy style", band8: "authoritarian leadership style", note: "Band 7.5 LR" },
-      { band6: "becoming lazy after winning", band8: "slide into destructive complacency", note: "Band 8.5 LR" },
+  "bodySections": [
+    {
+      "heading": "Body Paragraph 1: why older people are often chosen",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "Older leaders have real advantages, so it makes sense that they are often chosen."
+        },
+        {
+          "label": "Reason 1",
+          "answer": "Long practical experience helps them make difficult decisions under pressure."
+        },
+        {
+          "label": "Reason 2",
+          "answer": "Their age and past success earn respect and make staff loyal."
+        }
+      ]
+    },
+    {
+      "heading": "Body Paragraph 2: why young people can also lead",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "Age does not guarantee good leadership; young people can lead well too."
+        },
+        {
+          "label": "Reason",
+          "answer": "They are open to new ideas and technology, and the key qualities (emotional intelligence, responsibility) depend on personality, not age."
+        },
+        {
+          "label": "Example",
+          "answer": "Many technology companies were started and successfully run by people in their twenties."
+        }
+      ]
+    },
+    {
+      "heading": "Body Paragraph 3: the solution",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "Organisations should combine the strengths of young and older people."
+        },
+        {
+          "label": "Solution",
+          "answer": "Give talented young employees leadership roles early, with experienced managers as mentors."
+        },
+        {
+          "label": "Result",
+          "answer": "Young leaders learn safely from their mistakes; older staff gain fresh ideas."
+        }
+      ]
+    }
+  ],
+  "vocabMatrix": {
+    "usage": [
+      {
+        "band6": "",
+        "band8": "hands-on experience",
+        "note": "Noun phrase; the first advantage of older leaders."
+      },
+      {
+        "band6": "",
+        "band8": "make tough decisions",
+        "note": "Verb phrase; what experience allows older leaders to do."
+      },
+      {
+        "band6": "",
+        "band8": "earn respect",
+        "note": "Verb phrase; a second advantage of age and past success."
+      },
+      {
+        "band6": "",
+        "band8": "inspire loyalty",
+        "note": "Verb phrase; the result of earning respect."
+      },
+      {
+        "band6": "",
+        "band8": "open-minded",
+        "note": "Adjective; the first strength of young leaders."
+      },
+      {
+        "band6": "",
+        "band8": "take the initiative",
+        "note": "Verb phrase; young people act quickly in changing markets."
+      },
+      {
+        "band6": "",
+        "band8": "emotional intelligence",
+        "note": "Noun phrase; a key leadership quality that does not depend on age."
+      },
+      {
+        "band6": "",
+        "band8": "take responsibility for",
+        "note": "Verb phrase + object (“for results”). Do not forget “for”."
+      },
+      {
+        "band6": "",
+        "band8": "learn from mistakes",
+        "note": "Verb phrase; the benefit of the mentoring solution."
+      }
     ],
-    usage: [
-      { band6: "born with leadership", band8: "stem from innate temperament", note: "Word #14" },
-      { band6: "understanding staff feelings", band8: "high emotional intelligence and empathy", note: "Words #5 & #20" },
-      { band6: "sharing tasks with staff", band8: "thoughtful delegation of authority", note: "Word #18" },
-      { band6: "clear sense of right and wrong", band8: "a steady moral compass", note: "Word #17" },
-      { band6: "good guidance from seniors", band8: "structured mentorship", note: "Word #11" },
-      { band6: "making bosses answerable", band8: "institutional accountability", note: "Word #4" },
+    "collocations": [
+      {
+        "band6": "",
+        "band8": "track record",
+        "note": "A person’s past achievements. Useful in work and leadership essays."
+      },
+      {
+        "band6": "",
+        "band8": "be no guarantee of",
+        "note": "“X is no guarantee of Y” = X does not always lead to Y. Excellent for disagreeing politely."
+      },
+      {
+        "band6": "",
+        "band8": "be quick to do sth",
+        "note": "To do something without delay. A natural alternative to “do something fast”."
+      },
+      {
+        "band6": "",
+        "band8": "combine the strengths of",
+        "note": "Introduces a balanced solution that takes the best from two sides."
+      },
+      {
+        "band6": "",
+        "band8": "at an early stage",
+        "note": "Early in a process or career. More formal than “early”."
+      },
+      {
+        "band6": "",
+        "band8": "act as mentors",
+        "note": "To guide and advise less experienced people."
+      }
     ],
-    linkers: [
-      { band6: "People who think it is natural say", band8: "Proponents of the innate view point out that...", note: "Attribution" },
-      { band6: "Looking at it that way", band8: "From this standpoint, genetic temperament...", note: "Perspective" },
-      { band6: "However, that ignores", band8: "Nevertheless, mistaking early prominence for...", note: "Rebuttal" },
-      { band6: "On the other side, bad charisma", band8: "Conversely, unchecked innate charisma...", note: "Contrast" },
-      { band6: "There are many examples of", band8: "History abounds with quiet figures who...", note: "Exemplification" },
-      { band6: "So schools ought to teach", band8: "Schools and workplaces should therefore nurture...", note: "Recommendation" },
-    ],
+    "linkers": [
+      {
+        "band6": "",
+        "band8": "It is true that …, but some argue that …",
+        "note": "Paraphrases the question in the introduction without copying it."
+      },
+      {
+        "band6": "",
+        "band8": "I largely agree with this view, provided that …",
+        "note": "Gives a clear position with a condition; helps Task Response at Band 7."
+      },
+      {
+        "band6": "",
+        "band8": "Admittedly, …",
+        "note": "Concedes a point from the other side before arguing against it."
+      },
+      {
+        "band6": "",
+        "band8": "In addition, … / Moreover, …",
+        "note": "Add a second reason in the same paragraph."
+      },
+      {
+        "band6": "",
+        "band8": "It is therefore understandable that …",
+        "note": "Summarises the concession paragraph."
+      },
+      {
+        "band6": "",
+        "band8": "Nevertheless, …",
+        "note": "Turns from the concession to your main argument."
+      },
+      {
+        "band6": "",
+        "band8": "A clear example is …",
+        "note": "Introduces a supporting example."
+      },
+      {
+        "band6": "",
+        "band8": "The most effective approach, in my view, is to …",
+        "note": "Introduces a practical solution."
+      },
+      {
+        "band6": "",
+        "band8": "In conclusion, … I am convinced that …",
+        "note": "Signals the end of the essay and restates your position strongly."
+      }
+    ]
   },
-  essayStudio: {
-    prompt:
-      "Academic grades alone are not enough to prepare young people for adult life; schools should place equal emphasis on character education such as resilience and integrity. To what extent do you agree or disagree?",
-    plan: [
-      { step: "1. Introduction", detail: "Acknowledge the value of academic rigour while strongly supporting explicit character education." },
-      { step: "2. Body 1 — Workplace & Civic Readiness", detail: "Employers and communities prize emotional intelligence, perseverance, and collaborative skills alongside exam scores." },
-      { step: "3. Body 2 — Countering Ethical Gaps", detail: "Without a firm moral compass and accountability, technical brilliance risks serving short-sighted or selfish ends." },
-      { step: "4. Conclusion", detail: "Conclude that integrating mentorship and service projects enriches rather than dilutes academic standards." },
+  "essayStudio": {
+    "prompt": "Some people think that good leaders are born with the right qualities, while others believe that leadership skills can be learned. Discuss both views and give your own opinion.",
+    "reuseTip": "This is a discussion essay, not an agree/disagree essay: give one body paragraph to each view, then make your own opinion clear in the introduction and conclusion. View 1 (leaders are born): use the article’s ideas about innate qualities, outgoing personalities, self-confidence and natural-born leaders. View 2 (leadership can be learned): use upbringing, role models, hands-on experience, decision-making skills and learning from mistakes. Reuse the linking language from Part 5 (Admittedly, Nevertheless, A clear example is …), but write your own sentences.",
+    "plan": [
+      {
+        "step": "Introduction + opinion",
+        "detail": "Paraphrase: some say leaders are born with the right qualities; others say leadership is a skill people learn. Opinion: both play a part, but leadership is mainly learned."
+      },
+      {
+        "step": "Body 1: leaders are born",
+        "detail": "Some people have innate qualities (self-confidence, an outgoing personality) and stand out early as natural-born leaders, e.g. the child who organises every game."
+      },
+      {
+        "step": "Body 2: leadership is learned",
+        "detail": "Upbringing and role models shape behaviour; hands-on experience (sports teams, school events) builds decision-making skills; people who learn from mistakes improve over time."
+      },
+      {
+        "step": "Conclusion",
+        "detail": "Restate: natural talent helps, but practice, experience and good role models matter more, so anyone can become a good leader."
+      }
     ],
-    targetPhrases: [
-      "integrity",
-      "resilience",
-      "accountability",
-      "empathy",
-      "humility",
-      "collaborative",
-      "mentorship",
-      "perseverance",
-      "altruism",
+    "targetPhrases": [
+      "innate quality",
+      "natural-born leader",
+      "personality trait",
+      "outgoing",
+      "self-confidence",
+      "upbringing",
       "role model",
-      "moral compass",
+      "hands-on experience",
+      "decision-making skills",
+      "learn from mistakes",
+      "lead by example",
+      "take the initiative",
       "emotional intelligence",
-    ],
+      "strong-willed"
+    ]
   },
-  drills: {
-    exA: [
-      { id: "u6-q1", prompt: "complacency", options: ["uncritical self-satisfaction", "selfless civic generosity", "fear of public speaking"], answer: "uncritical self-satisfaction", wordId: "u6-v19" },
-      { id: "u6-q2", prompt: "altruism", options: ["strict centralised control", "selfless concern for others", "rapid career ambition"], answer: "selfless concern for others", wordId: "u6-v13" },
-      { id: "u6-q3", prompt: "innate", options: ["acquired through study", "present from birth", "enforced by rules"], answer: "present from birth", wordId: "u6-v14" },
+  "drills": {
+    "exADefinitions": [
+      {
+        "letter": "A",
+        "text": "to make people want to support you and stay with you"
+      },
+      {
+        "letter": "B",
+        "text": "a person whose behaviour others admire and copy"
+      },
+      {
+        "letter": "C",
+        "text": "the ability to understand your own feelings and other people’s"
+      },
+      {
+        "letter": "D",
+        "text": "a quality that a person is born with, not one they learn"
+      },
+      {
+        "letter": "E",
+        "text": "the ability to make yourself do things you should do"
+      },
+      {
+        "letter": "F",
+        "text": "willing to consider new ideas and opinions"
+      },
+      {
+        "letter": "G",
+        "text": "determined to do what you want, even when others disagree"
+      },
+      {
+        "letter": "H",
+        "text": "to give part of your work to other people"
+      },
+      {
+        "letter": "I",
+        "text": "quiet and happier alone or with a few close friends"
+      },
+      {
+        "letter": "J",
+        "text": "practical experience gained by actually doing something"
+      }
     ],
-    exBWordBox: ["moral compass", "emotional intelligence", "intellectual humility"],
-    exB: [
-      { id: "u6-b1", sentence: "Recruiters value ________ because senior directors must navigate tense team conflicts.", answer: "emotional intelligence", wordId: "u6-v20" },
-      { id: "u6-b2", sentence: "A steady ________ prevents ambitious executives from cutting ethical corners.", answer: "moral compass", wordId: "u6-v17" },
-      { id: "u6-b3", sentence: "Practising ________ lets experienced researchers revise theories when new evidence appears.", answer: "intellectual humility", wordId: "u6-v7" },
+    "exA": [
+      {
+        "id": "a1",
+        "prompt": "role model",
+        "answerLetter": "B",
+        "options": [
+          "the ability to understand your own feelings and other people’s",
+          "willing to consider new ideas and opinions",
+          "quiet and happier alone or with a few close friends",
+          "a person whose behaviour others admire and copy"
+        ],
+        "answer": "a person whose behaviour others admire and copy",
+        "wordId": "u6-v4"
+      },
+      {
+        "id": "a2",
+        "prompt": "introverted",
+        "answerLetter": "I",
+        "options": [
+          "willing to consider new ideas and opinions",
+          "practical experience gained by actually doing something",
+          "quiet and happier alone or with a few close friends",
+          "the ability to understand your own feelings and other people’s"
+        ],
+        "answer": "quiet and happier alone or with a few close friends",
+        "wordId": "u6-v6"
+      },
+      {
+        "id": "a3",
+        "prompt": "self-discipline",
+        "answerLetter": "E",
+        "options": [
+          "to make people want to support you and stay with you",
+          "the ability to make yourself do things you should do",
+          "a quality that a person is born with, not one they learn",
+          "to give part of your work to other people"
+        ],
+        "answer": "the ability to make yourself do things you should do",
+        "wordId": "u6-v8"
+      },
+      {
+        "id": "a4",
+        "prompt": "strong-willed",
+        "answerLetter": "G",
+        "options": [
+          "determined to do what you want, even when others disagree",
+          "the ability to make yourself do things you should do",
+          "quiet and happier alone or with a few close friends",
+          "a person whose behaviour others admire and copy"
+        ],
+        "answer": "determined to do what you want, even when others disagree",
+        "wordId": "u6-v9"
+      },
+      {
+        "id": "a5",
+        "prompt": "open-minded",
+        "answerLetter": "F",
+        "options": [
+          "determined to do what you want, even when others disagree",
+          "practical experience gained by actually doing something",
+          "the ability to understand your own feelings and other people’s",
+          "willing to consider new ideas and opinions"
+        ],
+        "answer": "willing to consider new ideas and opinions",
+        "wordId": "u6-v10"
+      },
+      {
+        "id": "a6",
+        "prompt": "emotional intelligence",
+        "answerLetter": "C",
+        "options": [
+          "to make people want to support you and stay with you",
+          "the ability to make yourself do things you should do",
+          "the ability to understand your own feelings and other people’s",
+          "to give part of your work to other people"
+        ],
+        "answer": "the ability to understand your own feelings and other people’s",
+        "wordId": "u6-v11"
+      },
+      {
+        "id": "a7",
+        "prompt": "delegate tasks",
+        "answerLetter": "H",
+        "options": [
+          "the ability to make yourself do things you should do",
+          "to give part of your work to other people",
+          "quiet and happier alone or with a few close friends",
+          "a person whose behaviour others admire and copy"
+        ],
+        "answer": "to give part of your work to other people",
+        "wordId": "u6-v17"
+      },
+      {
+        "id": "a8",
+        "prompt": "inspire loyalty",
+        "answerLetter": "A",
+        "options": [
+          "to make people want to support you and stay with you",
+          "practical experience gained by actually doing something",
+          "a quality that a person is born with, not one they learn",
+          "determined to do what you want, even when others disagree"
+        ],
+        "answer": "to make people want to support you and stay with you",
+        "wordId": "u6-v18"
+      },
+      {
+        "id": "a9",
+        "prompt": "hands-on experience",
+        "answerLetter": "J",
+        "options": [
+          "to make people want to support you and stay with you",
+          "a quality that a person is born with, not one they learn",
+          "determined to do what you want, even when others disagree",
+          "practical experience gained by actually doing something"
+        ],
+        "answer": "practical experience gained by actually doing something",
+        "wordId": "u6-v21"
+      },
+      {
+        "id": "a10",
+        "prompt": "innate quality",
+        "answerLetter": "D",
+        "options": [
+          "willing to consider new ideas and opinions",
+          "quiet and happier alone or with a few close friends",
+          "a quality that a person is born with, not one they learn",
+          "a person whose behaviour others admire and copy"
+        ],
+        "answer": "a quality that a person is born with, not one they learn",
+        "wordId": "u6-v2"
+      }
     ],
-    exC: [
-      { id: "u6-c1", sentence: "Skilled mediators ____ broad consensus even among competing departments.", options: ["forge", "do", "push", "rise"], answer: "forge", wordId: "u6-v21" },
-      { id: "u6-c2", sentence: "Years of effortless dominance can ____ dangerous complacency in a boardroom.", options: ["breed", "make", "throw", "put"], answer: "breed", wordId: "u6-v19" },
-      { id: "u6-c3", sentence: "Dedicated mentors help ____ leadership potential in hesitant young graduates.", options: ["nurture", "press", "carry", "spend"], answer: "nurture", wordId: "u6-v15" },
+    "exBWordBox": [
+      "decision-making skills",
+      "earn respect",
+      "lead by example",
+      "make tough decisions",
+      "natural-born leader",
+      "outgoing",
+      "personality trait",
+      "self-confidence",
+      "take the initiative",
+      "upbringing"
     ],
-    exD: [
-      { id: "u6-d1", sentence: "Scientific breakthroughs owe more to quiet ________ than sudden luck.", root: "PERSEVERE", answer: "perseverance", wordId: "u6-v12" },
-      { id: "u6-d2", sentence: "Emergency directors must combine consultation with calm ________.", root: "DECIDE", answer: "decisiveness", wordId: "u6-v6" },
-      { id: "u6-d3", sentence: "Effective ________ empowers junior staff while avoiding bottlenecks.", root: "DELEGATE", answer: "delegation", wordId: "u6-v18" },
+    "exB": [
+      {
+        "id": "b1",
+        "sentence": "Honesty is the ________ I value most in a friend.",
+        "answer": "personality trait",
+        "wordId": "u6-v1"
+      },
+      {
+        "id": "b2",
+        "sentence": "Her ________ in a large family taught her to share.",
+        "answer": "upbringing",
+        "wordId": "u6-v3"
+      },
+      {
+        "id": "b3",
+        "sentence": "My sister is very ________; she talks to everyone at parties.",
+        "answer": "outgoing",
+        "wordId": "u6-v5"
+      },
+      {
+        "id": "b4",
+        "sentence": "Winning the debate competition gave him a lot of ________.",
+        "answer": "self-confidence",
+        "wordId": "u6-v7"
+      },
+      {
+        "id": "b5",
+        "sentence": "At the age of eight, he was already organising all the games; he was a ________.",
+        "answer": "natural-born leader",
+        "wordId": "u6-v12"
+      },
+      {
+        "id": "b6",
+        "sentence": "Parents who want their children to read should ________ and read every day themselves.",
+        "answer": "lead by example",
+        "wordId": "u6-v13"
+      },
+      {
+        "id": "b7",
+        "sentence": "Instead of waiting for her boss, she decided to ________ and solve the problem herself.",
+        "answer": "take the initiative",
+        "wordId": "u6-v14"
+      },
+      {
+        "id": "b8",
+        "sentence": "During a crisis, a manager has to ________, even if some staff are unhappy.",
+        "answer": "make tough decisions",
+        "wordId": "u6-v15"
+      },
+      {
+        "id": "b9",
+        "sentence": "A new teacher has to ________ by being fair and well prepared.",
+        "answer": "earn respect",
+        "wordId": "u6-v19"
+      },
+      {
+        "id": "b10",
+        "sentence": "Chess can help children develop their ________.",
+        "answer": "decision-making skills",
+        "wordId": "u6-v20"
+      }
     ],
+    "exC": [
+      {
+        "id": "c1",
+        "sentence": "A good captain ________ responsibility for the team’s results.",
+        "options": [
+          "takes",
+          "makes",
+          "does"
+        ],
+        "answer": "takes",
+        "wordId": "u6-v16"
+      },
+      {
+        "id": "c2",
+        "sentence": "Busy managers should ________ tasks to the right people.",
+        "options": [
+          "delegate",
+          "deliver",
+          "divide"
+        ],
+        "answer": "delegate",
+        "wordId": "u6-v17"
+      },
+      {
+        "id": "c3",
+        "sentence": "She ________ the tough decision to close the shop.",
+        "options": [
+          "made",
+          "did",
+          "took"
+        ],
+        "answer": "made",
+        "wordId": "u6-v15"
+      },
+      {
+        "id": "c4",
+        "sentence": "Fair treatment ________ loyalty among employees.",
+        "options": [
+          "inspires",
+          "invents",
+          "insists"
+        ],
+        "answer": "inspires",
+        "wordId": "u6-v18"
+      },
+      {
+        "id": "c5",
+        "sentence": "He ________ by example throughout the project.",
+        "options": [
+          "led",
+          "leaded",
+          "leading"
+        ],
+        "answer": "led",
+        "wordId": "u6-v13"
+      },
+      {
+        "id": "c6",
+        "sentence": "Successful people learn ________ their mistakes.",
+        "options": [
+          "from",
+          "with",
+          "by"
+        ],
+        "answer": "from",
+        "wordId": "u6-v22"
+      },
+      {
+        "id": "c7",
+        "sentence": "Internships give students hands-________ experience.",
+        "options": [
+          "on",
+          "in",
+          "up"
+        ],
+        "answer": "on",
+        "wordId": "u6-v21"
+      }
+    ],
+    "exD": [
+      {
+        "id": "d1",
+        "sentence": "She has a very strong ________.",
+        "root": "personal",
+        "answer": "personality",
+        "wordId": "u6-v1"
+      },
+      {
+        "id": "d2",
+        "sentence": "Good ________ is essential in any crisis.",
+        "root": "lead",
+        "answer": "leadership",
+        "wordId": "u6-v13"
+      },
+      {
+        "id": "d3",
+        "sentence": "He is a very ________ person; he always does what he promised.",
+        "root": "responsibility",
+        "answer": "responsible",
+        "wordId": "u6-v16"
+      },
+      {
+        "id": "d4",
+        "sentence": "The new manager is extremely ________ and rarely loses his temper.",
+        "root": "patience",
+        "answer": "patient"
+      },
+      {
+        "id": "d5",
+        "sentence": "Looking ________ can help you in a job interview.",
+        "root": "confidence",
+        "answer": "confident",
+        "wordId": "u6-v7"
+      },
+      {
+        "id": "d6",
+        "sentence": "She showed great ________ when she spoke out against the unfair rules.",
+        "root": "brave",
+        "answer": "bravery"
+      }
+    ]
   },
-  speaking: {
-    part1: [
-      "Do you usually enjoy taking the lead in group projects, or do you prefer supporting roles?",
-      "What personality trait do you admire most in your close friends?",
-      "Who served as an important role model for you during your teenage years?",
+  "speaking": {
+    "part1Topic": "Personality",
+    "part1": [
+      "How would you describe your personality?",
+      "Are you more like your mother or your father?",
+      "Do you prefer to work alone or in a team?",
+      "Have you changed much since you were a child?",
+      "What kind of people do you like to spend time with?",
+      "Were you ever a leader at school, for example a class monitor?",
+      "Is it important to be confident? Why?",
+      "Would you like to be a manager in the future?"
     ],
-    part2: {
-      title: "Describe a leader—in public life, work, or your community—whose character you respect.",
-      bullets: [
-        "Who this individual is and what responsibilities they carry",
-        "How they display integrity, empathy, or calm decisiveness",
-        "Why their collaborative approach earns genuine trust",
-      ],
+    "part1Models": [
+      {
+        "questionNum": 1,
+        "question": "How would you describe your personality?",
+        "answer": "I’d say I’m fairly outgoing, especially with people I know well, although I do need some quiet time after a busy day. My friends also say I’m quite strong-willed: once I’ve set myself a goal, I rarely give up on it."
+      },
+      {
+        "questionNum": 3,
+        "question": "Do you prefer to work alone or in a team?",
+        "answer": "It depends on the task. For studying or writing I prefer working alone, because it takes self-discipline and concentration. But for bigger projects I enjoy teamwork, as other people often notice things I’ve missed."
+      },
+      {
+        "questionNum": 6,
+        "question": "Were you ever a leader at school, for example a class monitor?",
+        "answer": "Yes, I was our class monitor for two years. It wasn’t a big role, but it gave me some hands-on experience of organising people, and I learned to take responsibility for small things, like collecting everyone’s homework on time."
+      }
+    ],
+    "part2": {
+      "title": "Describe a person you know who is a good leader.",
+      "bullets": [
+        "who this person is",
+        "how you know them",
+        "what they do as a leader",
+        "and explain why you think they are a good leader."
+      ]
     },
-    part3: [
-      "Why do some charismatic leaders still fail once they take office?",
-      "How have modern expectations of workplace leadership shifted away from authoritarian styles?",
-      "Can schools genuinely teach resilience and altruism, or do those values come mainly from home?",
+    "part2Model": "I’d like to talk about my first manager, a woman called Malika, who ran the small language centre where I worked part-time as a university student.\n\nShe managed a team of about fifteen teachers and administrators, and although she was only around thirty at the time, everyone respected her. What impressed me most was that she always led by example. She was the first to arrive in the morning, and when we were short of staff, she would cover classes herself rather than asking someone else to do it.\n\nShe was also very good at noticing how people felt. If someone looked stressed, she would quietly ask what was wrong, which I now realise was a sign of real emotional intelligence. At the same time, she wasn’t afraid to make tough decisions: once she had to cancel a popular course because it was losing money, and she explained her reasons honestly to everyone.\n\nI think she was a great leader because she managed to inspire loyalty without being strict. Most of the staff stayed at the centre for years, and personally, she became a role model for me. Whenever I work in a team now, I try to remember the way she treated people.",
+    "part3Tip": "Give an opinion + reason + example or contrast. Useful starters: “To some extent …”, “In my opinion …”, “That said, …”, “I’d argue that …”.",
+    "part3": [
+      "Are leaders born or made?",
+      "What qualities does a good leader need?",
+      "Should schools teach leadership skills?",
+      "Is it better to have a young manager or an older one?",
+      "Who has a bigger influence on a child’s personality: parents or friends?",
+      "Why do some people not want to become leaders?"
     ],
-    modelExcerpt:
-      "In my view, charisma attracts headlines, yet integrity and emotional intelligence are what actually hold a team together during a crisis. Leaders who show intellectual humility and practise fair delegation build far deeper loyalty than authoritarian bosses.",
-    discourseStarters: [
-      "What separates enduring leadership from mere popularity is...",
-      "While an innate knack for public speaking helps, genuine accountability...",
+    "part3Models": [
+      {
+        "questionNum": 1,
+        "question": "Are leaders born or made?",
+        "answer": "I think it’s a mixture of both. Some people do seem to have an innate quality that makes others want to follow them, but I’d argue that most leadership skills are learned. Decision-making skills, for example, only develop through practice, and people who learn from mistakes often end up as better leaders than those who were simply confident from the start."
+      },
+      {
+        "questionNum": 3,
+        "question": "Should schools teach leadership skills?",
+        "answer": "Yes, to some extent. Schools don’t need a separate subject for it, but group projects and sports teams give students the chance to take the initiative and delegate tasks. These experiences build self-confidence, especially in introverted children who might never volunteer otherwise."
+      },
+      {
+        "questionNum": 5,
+        "question": "Who has a bigger influence on a child’s personality: parents or friends?",
+        "answer": "In early childhood, it’s clearly the parents, because a child’s upbringing shapes their basic values. That said, once children become teenagers, friends have a huge influence, sometimes more than parents would like. So I’d say parents lay the foundations and friends add the finishing touches."
+      }
     ],
-  },
+    "modelExcerpt": "I think it’s a mixture of both. Some people do seem to have an innate quality that makes others want to follow them, but I’d argue that most leadership skills are learned. Decision-making skills, for example, only develop through practice, and people who learn from mistakes often end up as better leaders than those who were simply confident from the start.",
+    "discourseStarters": [
+      "To some extent …",
+      "In my opinion …",
+      "That said, …",
+      "I’d argue that …"
+    ]
+  }
 };

@@ -127,7 +127,7 @@ export default function UnitDetailPage({
 
         {/* Unit exam warning note */}
         <p className="text-[16px] leading-[1.65] text-[var(--ink-muted)] pl-3.5 border-l-2 border-[var(--accent-primary)]">
-          <strong className="text-[var(--ink-primary)]">Watch out:</strong> {unit.warningTitle}. {unit.warningBody}
+          <strong className="text-[var(--ink-primary)]">Watch out:</strong> {unit.warningBody}
         </p>
 
         {/* All 8 Steps */}

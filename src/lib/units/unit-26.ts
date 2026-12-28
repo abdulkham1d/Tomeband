@@ -1,408 +1,1109 @@
 import { UnitFullContent } from "./types";
 
 export const UNIT_26_CONTENT: UnitFullContent = {
-  unitId: 26,
-  code: "U26",
-  title: "Sports",
-  vocab: [
+  "unitId": 26,
+  "code": "U26",
+  "title": "Sports",
+  "topicsCovered": "Professional and grassroots sport · Sport and health · Extreme sports. Useful for Speaking Parts 1–3, Writing Task 2 and Reading.",
+  "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”.",
+  "vocab": [
     {
-      id: "u26-v1",
-      word: "sportsmanship",
-      pos: "noun",
-      definition: "Fair, respectful, and generous behaviour towards opponents and officials during athletic competition.",
-      example: "Youth leagues should reward genuine sportsmanship alongside tournament trophies.",
-      collocation: "exemplify true sportsmanship",
-      warning: "Uncountable noun: never write 'a sportsmanship' or 'sportsmanships'.",
+      "id": "u26-v1",
+      "word": "elite athletes",
+      "pos": "noun phrase",
+      "definition": "the best sportspeople who compete at the highest level",
+      "example": "Elite athletes train for up to six hours a day.",
+      "collocation": "elite athletes",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v2",
-      word: "sedentary",
-      pos: "adjective",
-      definition: "Characterised by prolonged sitting and minimal daily physical movement.",
-      example: "Desk-bound commutes and screen leisure have entrenched sedentary lifestyles among adolescents.",
-      collocation: "sedentary lifestyle",
-      warning: "Use to describe habits, jobs, or lifestyles, not directly as 'sedentary sports'.",
+      "id": "u26-v2",
+      "word": "professional sport",
+      "pos": "noun phrase",
+      "definition": "sport played as a paid job",
+      "example": "Professional sport is a multi-billion-dollar industry.",
+      "collocation": "professional sport",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v3",
-      word: "doping",
-      pos: "noun",
-      definition: "The illicit use of banned substances or medical methods to artificially boost athletic performance.",
-      example: "High-profile doping scandals erode public faith in international championships.",
-      collocation: "anti-doping testing",
-      warning: "Uncountable gerund noun: write 'widespread doping', never 'a doping'.",
+      "id": "u26-v3",
+      "word": "grassroots sport",
+      "pos": "noun phrase",
+      "definition": "sport played by ordinary people in local clubs",
+      "example": "Funding for grassroots sport has been cut.",
+      "collocation": "grassroots sport",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v4",
-      word: "grassroots",
-      pos: "adjective",
-      definition: "Operating at the local community level among ordinary participants rather than elite professionals.",
-      example: "Sustained investment in grassroots clubs widens access to coaching for low-income families.",
-      collocation: "grassroots participation",
-      warning: "Always ends in '-s' even when used before a singular noun ('a grassroots programme').",
+      "id": "u26-v4",
+      "word": "sports facilities",
+      "pos": "noun phrase",
+      "definition": "places and equipment for playing sport",
+      "example": "The town has excellent sports facilities.",
+      "collocation": "sports facilities",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v5",
-      word: "stamina",
-      pos: "noun",
-      definition: "The physical and mental capacity to sustain prolonged strenuous effort without exhaustion.",
-      example: "Rowers follow structured interval regimens to build aerobic stamina ahead of regattas.",
-      collocation: "build physical stamina",
-      warning: "Uncountable noun: write 'remarkable stamina', never 'many staminas'.",
+      "id": "u26-v5",
+      "word": "world-class",
+      "pos": "noun",
+      "definition": "among the best in the world",
+      "example": "The country has built several world-class stadiums.",
+      "collocation": "world-class",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v6",
-      word: "commercialisation",
-      pos: "noun",
-      definition: "The transformation of sporting competitions into profit-driven entertainment enterprises.",
-      example: "Aggressive commercialisation has priced many lifelong supporters out of stadium seats.",
-      collocation: "rampant commercialisation",
-      warning: "Uncountable noun; spell consistently as 'commercialisation' (UK) or 'commercialization' (US).",
+      "id": "u26-v6",
+      "word": "international competitions",
+      "pos": "noun phrase",
+      "definition": "sports events between countries",
+      "example": "Uzbek boxers have won many international competitions.",
+      "collocation": "international competitions",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v7",
-      word: "spectator",
-      pos: "noun",
-      definition: "A person who watches a live sporting match or public event rather than competing in it.",
-      example: "Improved rail connections allow thousands of spectators to reach the arena safely.",
-      collocation: "spectator sport",
-      warning: "Distinguish from 'audience' (theatre/TV): live sports venues have 'spectators'.",
+      "id": "u26-v7",
+      "word": "host a major event",
+      "pos": "verb phrase",
+      "definition": "to organise a big competition in your country",
+      "example": "Hosting a major event can boost tourism.",
+      "collocation": "host a major event",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v8",
-      word: "performance-enhancing",
-      pos: "adjective",
-      definition: "Designed to artificially increase strength, speed, or recovery beyond natural training limits.",
-      example: "Random blood screenings deter athletes from experimenting with performance-enhancing drugs.",
-      collocation: "performance-enhancing substances",
-      warning: "Hyphenate when placed before a noun: 'performance-enhancing drugs'.",
+      "id": "u26-v8",
+      "word": "national pride",
+      "pos": "adjective phrase",
+      "definition": "feeling proud of your country",
+      "example": "Olympic medals are a great source of national pride.",
+      "collocation": "national pride",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v9",
-      word: "camaraderie",
-      pos: "noun",
-      definition: "Mutual trust, warmth, and solidarity developed among teammates sharing a common goal.",
-      example: "Weekend amateur leagues foster neighbourhood camaraderie across different age groups.",
-      collocation: "foster team camaraderie",
-      warning: "Mind the spelling: c-a-m-a-r-a-d-e-r-i-e (often misspelled with 'o' instead of 'a').",
+      "id": "u26-v9",
+      "word": "sporting heroes",
+      "pos": "noun phrase",
+      "definition": "famous sportspeople whom people admire",
+      "example": "Children often copy their sporting heroes.",
+      "collocation": "sporting heroes",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v10",
-      word: "competitive edge",
-      pos: "noun phrase",
-      definition: "A decisive technical, physical, or tactical advantage over rival competitors.",
-      example: "Sports biomechanics labs help sprinters gain a marginal competitive edge.",
-      collocation: "gain a competitive edge",
-      warning: "Always takes the singular indefinite article in 'gain a competitive edge'.",
+      "id": "u26-v10",
+      "word": "nurture talent",
+      "pos": "verb phrase",
+      "definition": "to help people’s abilities develop",
+      "example": "Sports academies nurture talent from an early age.",
+      "collocation": "nurture talent",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v11",
-      word: "amateur",
-      pos: "noun",
-      definition: "An athlete who participates in sport for enjoyment or personal challenge rather than payment.",
-      example: "Dedicated amateurs often balance early-morning track sessions with full-time employment.",
-      collocation: "dedicated amateur",
-      warning: "Do not confuse with 'amateurish' (which means clumsy or poorly done).",
+      "id": "u26-v11",
+      "word": "sponsorship deals",
+      "pos": "noun phrase",
+      "definition": "agreements in which companies pay athletes or teams to promote them",
+      "example": "Top footballers earn millions from sponsorship deals.",
+      "collocation": "sponsorship deals",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v12",
-      word: "match-fixing",
-      pos: "noun",
-      definition: "The fraudulent manipulation of a game's outcome, usually linked to illegal gambling syndicates.",
-      example: "Governing bodies imposed lifetime bans to stamp out match-fixing in lower divisions.",
-      collocation: "stamp out match-fixing",
-      warning: "Uncountable compound noun; always hyphenated in formal writing.",
+      "id": "u26-v12",
+      "word": "take part in sport",
+      "pos": "verb phrase",
+      "definition": "to play sport",
+      "example": "Children should be encouraged to take part in sport.",
+      "collocation": "take part in sport",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v13",
-      word: "endurance",
-      pos: "noun",
-      definition: "The ability to withstand prolonged physical strain or discomfort over long distances or durations.",
-      example: "Marathon cycling events demand exceptional cardiovascular endurance and nutritional planning.",
-      collocation: "endurance athlete",
-      warning: "Uncountable noun: pair with 'test', 'build', or 'require', not 'make endurance'.",
+      "id": "u26-v13",
+      "word": "an active lifestyle",
+      "pos": "noun phrase",
+      "definition": "a way of life with regular physical activity",
+      "example": "An active lifestyle reduces the risk of disease.",
+      "collocation": "an active lifestyle",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v14",
-      word: "elite athlete",
-      pos: "noun phrase",
-      definition: "A top-tier competitor trained to perform at national, Olympic, or world-championship standards.",
-      example: "National institutes provide elite athletes with specialist physiotherapy and sports psychologists.",
-      collocation: "nurture elite athletes",
-      warning: "Countable phrase: use 'an elite athlete' or plural 'elite athletes'.",
+      "id": "u26-v14",
+      "word": "recreational",
+      "pos": "adjective",
+      "definition": "done for enjoyment rather than competition",
+      "example": "Recreational cycling is very popular in the Netherlands.",
+      "collocation": "recreational",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v15",
-      word: "civic pride",
-      pos: "noun phrase",
-      definition: "A collective sense of honour and belonging shared by residents of a city or nation.",
-      example: "Hosting a well-managed regional championship can temporarily boost civic pride.",
-      collocation: "inspire civic pride",
-      warning: "Uncountable noun phrase: write 'boost civic pride', never 'a civic pride'.",
+      "id": "u26-v15",
+      "word": "team spirit",
+      "pos": "noun phrase",
+      "definition": "the feeling of loyalty and cooperation in a team",
+      "example": "The coach praised the players’ team spirit.",
+      "collocation": "team spirit",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v16",
-      word: "mega-event",
-      pos: "noun",
-      definition: "A massive international competition, such as the Olympic Games or World Cup, attracting global media.",
-      example: "Host cities frequently underestimate the post-tournament upkeep costs of a sporting mega-event.",
-      collocation: "host a sporting mega-event",
-      warning: "Countable noun; reserve for globally scaled spectacles rather than local tournaments.",
+      "id": "u26-v16",
+      "word": "competitive",
+      "pos": "adjective",
+      "definition": "wanting very much to win",
+      "example": "He is so competitive that he hates losing even at cards.",
+      "collocation": "competitive",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v17",
-      word: "physical literacy",
-      pos: "noun phrase",
-      definition: "The foundational motor skills, confidence, and motivation needed to stay active throughout life.",
-      example: "Primary-school curricula should emphasise physical literacy rather than narrow talent selection.",
-      collocation: "develop physical literacy",
-      warning: "Uncountable academic phrase; do not confuse with reading literacy.",
+      "id": "u26-v17",
+      "word": "sportsmanship",
+      "pos": "noun",
+      "definition": "fair and respectful behaviour in sport",
+      "example": "Shaking hands after the match shows good sportsmanship.",
+      "collocation": "sportsmanship",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v18",
-      word: "disqualify",
-      pos: "verb",
-      definition: "Officially bar a competitor from an event due to a rule violation or failed drug test.",
-      example: "Stewards voted to disqualify the relay squad after a lane infringement.",
-      collocation: "disqualify from competition",
-      warning: "Follow with 'from': 'disqualified from the finals', never 'disqualified of'.",
+      "id": "u26-v18",
+      "word": "extreme sports",
+      "pos": "noun phrase",
+      "definition": "sports with a high level of danger, such as skydiving",
+      "example": "Extreme sports attract people who love excitement.",
+      "collocation": "extreme sports",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v19",
-      word: "sponsorship",
-      pos: "noun",
-      definition: "Financial or equipment support given by a company in return for brand visibility at sporting events.",
-      example: "Corporate sponsorship covers travel expenses for squads that receive minimal state funding.",
-      collocation: "lucrative sponsorship deal",
-      warning: "Uncountable in general ('corporate sponsorship') and countable for specific contracts ('three sponsorships').",
+      "id": "u26-v19",
+      "word": "adrenaline rush",
+      "pos": "noun phrase",
+      "definition": "a sudden feeling of excitement and energy",
+      "example": "Bungee jumping gives you a huge adrenaline rush.",
+      "collocation": "adrenaline rush",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v20",
-      word: "discipline",
-      pos: "noun",
-      definition: "Consistent self-control and adherence to structured routines, or a specific branch of athletics.",
-      example: "Daily training instils personal discipline that transfers smoothly into academic study.",
-      collocation: "instil self-discipline",
-      warning: "Notice the dual IELTS meaning: uncountable ('personal discipline') vs countable ('track disciplines').",
+      "id": "u26-v20",
+      "word": "risk of injury",
+      "pos": "noun phrase",
+      "definition": "the chance of getting hurt",
+      "example": "Rugby carries a high risk of injury.",
+      "collocation": "risk of injury",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v21",
-      word: "recreational",
-      pos: "adjective",
-      definition: "Undertaken for leisure, relaxation, and general fitness rather than professional competition.",
-      example: "Municipal parks must preserve open green pitches for recreational runners and families.",
-      collocation: "recreational facilities",
-      warning: "Always used before a noun ('recreational sport'), rarely predicatively.",
+      "id": "u26-v21",
+      "word": "safety precautions",
+      "pos": "noun phrase",
+      "definition": "actions taken to prevent accidents",
+      "example": "Climbers must take proper safety precautions.",
+      "collocation": "safety precautions",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
     },
     {
-      id: "u26-v22",
-      word: "lucrative",
-      pos: "adjective",
-      definition: "Generating substantial financial profit or exceptionally high earnings.",
-      example: "Broadcast rights have turned premier football leagues into a highly lucrative global industry.",
-      collocation: "lucrative broadcast rights",
-      warning: "Describes deals, careers, or markets—never describe a person as 'a lucrative athlete'.",
-    },
+      "id": "u26-v22",
+      "word": "a strain on public funds",
+      "pos": "noun phrase",
+      "definition": "a heavy cost for the government budget",
+      "example": "Building a new stadium can be a strain on public funds.",
+      "collocation": "a strain on public funds",
+      "warning": "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”."
+    }
   ],
-  reading: {
-    unitId: 26,
-    title: "Medal Tables Versus Community Health",
-    paragraphs: [
+  "reading": {
+    "unitId": 26,
+    "title": "Medals or Playgrounds?",
+    "paragraphs": [
       [
-        { type: "text", text: "In recent decades, the rapid " },
-        { type: "word", wordId: "u26-v6" },
-        { type: "text", text: " of international athletics has reshaped how ministries distribute sports budgets. Governments often pour billions into training academies for " },
-        { type: "word", wordId: "u26-v14", displayText: "elite athletes" },
-        { type: "text", text: " and bidding for a global " },
-        { type: "word", wordId: "u26-v16" },
-        { type: "text", text: ", hoping podium finishes will strengthen national " },
-        { type: "word", wordId: "u26-v15" },
-        { type: "text", text: " and attract " },
-        { type: "word", wordId: "u26-v22" },
-        { type: "text", text: " tourism and corporate " },
-        { type: "word", wordId: "u26-v19" },
-        { type: "text", text: ". Yet intense pressure to secure a " },
-        { type: "word", wordId: "u26-v10" },
-        { type: "text", text: " has also tempted some competitors towards illicit " },
-        { type: "word", wordId: "u26-v3" },
-        { type: "text", text: " and tarnished traditional ideals of " },
-        { type: "word", wordId: "u26-v1" },
-        { type: "text", text: "." },
+        {
+          "type": "text",
+          "text": "Every four years, the Olympic Games remind the world of the power of sport. When "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v1"
+        },
+        {
+          "type": "text",
+          "text": " win gold, millions of people celebrate, and success in "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v6"
+        },
+        {
+          "type": "text",
+          "text": " creates a powerful sense of "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v8"
+        },
+        {
+          "type": "text",
+          "text": ". Uzbekistan’s boxers, wrestlers and weightlifters have become "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v9"
+        },
+        {
+          "type": "text",
+          "text": ", and their victories have inspired thousands of children to start training."
+        }
       ],
       [
-        { type: "text", text: "Meanwhile, public-health researchers point out that medal hauls rarely reverse the rise of " },
-        { type: "word", wordId: "u26-v2" },
-        { type: "text", text: " urban routines unless towns invest directly in " },
-        { type: "word", wordId: "u26-v4" },
-        { type: "text", text: " courts, pools, and cycling paths. Accessible " },
-        { type: "word", wordId: "u26-v21" },
-        { type: "text", text: " clubs nurture lifelong " },
-        { type: "word", wordId: "u26-v17" },
-        { type: "text", text: ", build cardiovascular " },
-        { type: "word", wordId: "u26-v5" },
-        { type: "text", text: ", and cultivate local " },
-        { type: "word", wordId: "u26-v9" },
-        { type: "text", text: " among everyday citizens who will never step onto an Olympic track." },
+        {
+          "type": "text",
+          "text": "Behind every medal, however, lies huge investment. Countries that want to succeed in "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v2"
+        },
+        {
+          "type": "text",
+          "text": " spend large sums to "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v10"
+        },
+        {
+          "type": "text",
+          "text": ", building "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v5"
+        },
+        {
+          "type": "text",
+          "text": " training centres and hiring foreign coaches. Some go further and "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v7"
+        },
+        {
+          "type": "text",
+          "text": ", such as the Olympics or the World Cup, hoping to boost tourism and international prestige. Critics point out that such projects often become "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v22"
+        },
+        {
+          "type": "text",
+          "text": ", and that many stadiums stand empty once the event is over."
+        }
       ],
+      [
+        {
+          "type": "text",
+          "text": "Many experts argue that money would be better spent on "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v3"
+        },
+        {
+          "type": "text",
+          "text": ". Local "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v4"
+        },
+        {
+          "type": "text",
+          "text": ", from football pitches to swimming pools, allow ordinary people to "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v12"
+        },
+        {
+          "type": "text",
+          "text": " and maintain "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v13"
+        },
+        {
+          "type": "text",
+          "text": ". In an age of rising obesity, "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v14"
+        },
+        {
+          "type": "text",
+          "text": " sport may do more for public health than any number of gold medals. Sport also teaches valuable life skills: young people learn "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v15"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v17"
+        },
+        {
+          "type": "text",
+          "text": ", and even those who are not naturally "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v16"
+        },
+        {
+          "type": "text",
+          "text": " benefit from exercise and friendship."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Not all sports are equally safe. "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v18",
+          "displayText": "Extreme sports"
+        },
+        {
+          "type": "text",
+          "text": " such as skydiving, mountain biking and free climbing have become increasingly popular, especially among young people looking for an "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v19"
+        },
+        {
+          "type": "text",
+          "text": ". These activities carry a high "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v20"
+        },
+        {
+          "type": "text",
+          "text": ", and some people believe they should be more strictly controlled. Supporters reply that, with proper "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v21"
+        },
+        {
+          "type": "text",
+          "text": ", they are no more dangerous than many everyday activities, and that adults should be free to choose."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Meanwhile, the business of sport continues to grow. Top players earn far more from "
+        },
+        {
+          "type": "word",
+          "wordId": "u26-v11"
+        },
+        {
+          "type": "text",
+          "text": " than from their salaries, and sport has become one of the world’s most powerful forms of entertainment."
+        }
+      ]
     ],
-    modelSummary:
-      "Rapid commercialisation and national prestige frequently push governments to pour public funds into elite athletes and sporting mega-events, even as win-at-all-costs pressures fuel illicit doping scandals. Public-health researchers counter that investing directly in grassroots recreational facilities delivers far broader societal gains by curbing sedentary lifestyles, cultivating lifelong physical literacy, and strengthening neighbourhood camaraderie.",
+    "modelSummary": "The article explains that success in international competitions creates national pride and inspires children, but requires expensive world-class facilities, and hosting major events can strain public funds. Many experts prefer investment in grassroots sport, which supports public health and teaches team spirit. The article also discusses extreme sports, which carry a high risk of injury but can be safe with precautions."
   },
-  modelEssay: {
-    prompt:
-      "Some people believe governments should spend more money on elite international sports, while others argue public funds should prioritise grassroots community facilities. Discuss both views and give your own opinion.",
-    wordCount: 275,
-    band: "Band 8.0",
-    paragraphs: [
+  "modelEssay": {
+    "prompt": "Some people believe that governments should spend money on building sports facilities for top athletes, while others think the money should be used to provide public sports facilities for everyone. Discuss both views and give your own opinion.",
+    "wordCount": 255,
+    "band": "Band 7.0–7.5",
+    "tip": "Notice the clever final point in Body 2: grassroots sport also helps elite sport. Showing that your view includes the benefits of the other side is a strong way to win the argument. This question was reported by test-takers in July 2025.",
+    "paragraphs": [
       {
-        id: "intro",
-        label: "Introduction",
-        role: "Context & Thesis",
-        text: "Debate frequently arises over whether national sports budgets should favour elite international competitors or local recreational infrastructure. While funding world-class squads can inspire civic pride and raise a country's global profile, I firmly believe that public expenditure must prioritise grassroots community facilities because they generate far broader, more equitable health and social dividends.",
+        "id": "intro",
+        "label": "Introduction",
+        "role": "Paraphrase & Position",
+        "text": "Governments have limited budgets for sport, and opinions differ on how they should be spent. Some argue that the priority should be elite athletes, whereas others believe public facilities deserve more investment. In my opinion, although both have value, public facilities should take priority."
       },
       {
-        id: "body1",
-        label: "Body 1",
-        role: "Case for Elite Funding",
-        text: "Supporters of elite investment contend that high-performance programmes deliver tangible cultural and economic benefits. When national institutes finance specialist coaching and sports science for elite athletes, podium victories during a global mega-event unite diverse citizens and stimulate youth interest in structured athletics. Furthermore, internationally prominent teams attract lucrative corporate sponsorship and overseas spectators, injecting substantial revenue into hospitality and broadcast industries. Proponents also note that rigorous Olympic pathways model personal discipline and genuine sportsmanship, motivating adolescents to pursue demanding endurance sports rather than passive screen entertainment.",
+        "id": "body1",
+        "label": "Body 1",
+        "role": "Body Paragraph 1",
+        "text": "Supporters of funding for top athletes make several strong points. Firstly, world-class training centres are necessary if a country wants to succeed in international competitions. Secondly, medals at events such as the Olympics create national pride and raise a country’s profile abroad. Moreover, successful athletes become sporting heroes who inspire young people to take up sport. For example, after Uzbek boxers won several Olympic medals, boxing clubs across the country saw a sharp rise in membership."
       },
       {
-        id: "body2",
-        label: "Body 2",
-        role: "Case for Grassroots Priority",
-        text: "Nevertheless, channelling disproportionate tax revenue into a tiny cohort of professionals leaves the wider population underserved. Across industrialised societies, sedentary lifestyles drive soaring rates of obesity, diabetes, and cardiovascular illness, placing relentless financial strain on national healthcare systems. Accessible municipal swimming pools, floodlit pitches, and subsidised amateur leagues cultivate lifelong physical literacy and everyday stamina among children, commuters, and older adults alike. Unlike short-lived bursts of tournament excitement, local clubs foster lasting neighbourhood camaraderie and prevent chronic disease—outcomes that private broadcast markets rarely finance because everyday community recreation is seldom commercially lucrative.",
+        "id": "body2",
+        "label": "Body 2",
+        "role": "Body Paragraph 2",
+        "text": "However, I believe public sports facilities bring far greater benefits to society. The main reason is public health. When local parks, pools and pitches are free or cheap, many more people can take part in sport and maintain an active lifestyle, which reduces obesity and heart disease. This, in turn, lowers healthcare costs for the government. In addition, community facilities help young people to develop team spirit and stay away from crime. Finally, grassroots sport is also where future champions begin. Without accessible local clubs, talented children from poor families would never be discovered, so investing in public facilities ultimately helps elite sport as well."
       },
       {
-        id: "conclusion",
-        label: "Conclusion",
-        role: "Balanced Verdict",
-        text: "In conclusion, although selective backing for elite squads carries clear symbolic and commercial appeal, taxpayers derive far greater long-term value from grassroots provision. Governments should therefore ring-fence core public funding for local community facilities and leave professional sporting arenas largely to private corporate sponsorship.",
-      },
-    ],
+        "id": "conclusion",
+        "label": "Conclusion",
+        "role": "Summary & Final View",
+        "text": "In conclusion, while elite athletes bring pride and inspiration, I believe that public sports facilities offer wider and longer-lasting benefits, and should therefore receive the larger share of government funding."
+      }
+    ]
   },
-  breakdown: [
+  "breakdown": [
     {
-      id: "claim",
-      slot: "Topic Claim",
-      body1: "Elite sports investment yields national unity, youth inspiration, and commercial revenue.",
-      body2: "Prioritising grassroots facilities tackles population-wide inactivity and healthcare costs.",
+      "id": "row1",
+      "slot": "Main idea",
+      "body1": "There are strong arguments for funding top athletes.",
+      "body2": "Public facilities benefit society much more."
     },
     {
-      id: "mechanism",
-      slot: "Causal Mechanism",
-      body1: "Specialist coaching yields podium wins that draw corporate sponsorship and role-model appeal.",
-      body2: "Accessible local pitches and pools embed physical literacy and stamina into daily routines.",
+      "id": "row2",
+      "slot": "Reason 1",
+      "body1": "Top facilities are needed to win international competitions.",
+      "body2": "Public health: more people exercise, so healthcare costs fall."
     },
     {
-      id: "evidence",
-      slot: "Concrete Evidence",
-      body1: "Olympic podium exposure boosting hospitality, broadcast revenue, and adolescent interest.",
-      body2: "Municipal pools and amateur leagues mitigating obesity and chronic cardiovascular strain.",
+      "id": "row3",
+      "slot": "Reason 2",
+      "body1": "Medals create national pride and international reputation.",
+      "body2": "Young people learn teamwork and avoid crime."
     },
     {
-      id: "cohesion",
-      slot: "Cohesion Linker",
-      body1: "Supporters of elite investment contend... / Furthermore, / Proponents also note...",
-      body2: "Nevertheless, / Across industrialised societies, / Unlike short-lived bursts...",
-    },
+      "id": "row4",
+      "slot": "Example / Reason 3",
+      "body1": "Olympic boxing success led to more children joining boxing clubs.",
+      "body2": "Future champions are discovered in local clubs."
+    }
   ],
-  vocabMatrix: {
-    collocations: [
-      { band6: "local sports clubs", band8: "grassroots community facilities", note: "Band 8.0 LR" },
-      { band6: "sitting around too much", band8: "entrenched sedentary lifestyles", note: "Band 8.0 LR" },
-      { band6: "feel proud of the country", band8: "inspire genuine civic pride", note: "Band 7.5 LR" },
-      { band6: "make a lot of money", band8: "attract lucrative corporate sponsorship", note: "Band 8.0 LR" },
-      { band6: "play fairly in games", band8: "exemplify true sportsmanship", note: "Band 7.5 LR" },
-      { band6: "get an advantage over rivals", band8: "gain a marginal competitive edge", note: "Band 8.5 LR" },
-    ],
-    usage: [
-      { band6: "top sports stars", band8: "world-class elite athletes", note: "Word #14" },
-      { band6: "taking illegal drugs", band8: "resorting to illicit doping", note: "Word #3" },
-      { band6: "friends on a team", band8: "lasting neighbourhood camaraderie", note: "Word #9" },
-      { band6: "big global games", band8: "international sporting mega-events", note: "Word #16" },
-      { band6: "kicked out of the match", band8: "disqualified from competition", note: "Word #18" },
-      { band6: "sports turning into business", band8: "rampant commercialisation of sport", note: "Word #6" },
-    ],
-    linkers: [
-      { band6: "Some people say yes", band8: "Supporters of elite investment contend that...", note: "Attribution" },
-      { band6: "But on the other side", band8: "Nevertheless, channelling disproportionate funds...", note: "Pivot" },
-      { band6: "Also, another good thing", band8: "Furthermore, internationally prominent teams...", note: "Addition" },
-      { band6: "Different from big games", band8: "Unlike short-lived bursts of tournament excitement,", note: "Contrast" },
-      { band6: "Because of this reason", band8: "Governments should therefore ring-fence core funding...", note: "Conclusion" },
-      { band6: "In the end I think", band8: "In conclusion, although selective backing has appeal,", note: "Concession" },
-    ],
-  },
-  essayStudio: {
-    prompt:
-      "Top professional athletes earn far higher salaries than essential public-sector workers such as nurses and teachers. Is this a positive or negative development?",
-    plan: [
-      { step: "1. Introduction", detail: "Acknowledge the pay gap created by global sports markets and state your clear stance." },
-      { step: "2. Body 1 — Market Reality", detail: "Explain broadcast commercialisation, lucrative sponsorship, and short athletic careers." },
-      { step: "3. Body 2 — Social Distortion", detail: "Evaluate why distorted rewards devalue civic service and fuel win-at-all-costs doping or match-fixing." },
-      { step: "4. Conclusion", detail: "Weigh both sides and advocate fairer public-sector pay rather than arbitrary salary caps alone." },
-    ],
-    targetPhrases: [
-      "commercialisation",
-      "elite athlete",
-      "lucrative",
-      "sponsorship",
-      "spectator",
-      "sportsmanship",
-      "doping",
-      "match-fixing",
-      "civic pride",
-      "grassroots",
-      "discipline",
-      "nevertheless",
-    ],
-  },
-  drills: {
-    exA: [
-      { id: "q1", prompt: "sedentary", options: ["physically inactive", "highly competitive", "financially profitable"], answer: "physically inactive", wordId: "u26-v2" },
-      { id: "q2", prompt: "camaraderie", options: ["strict punishment", "teammate solidarity", "ticket revenue"], answer: "teammate solidarity", wordId: "u26-v9" },
-      { id: "q3", prompt: "lucrative", options: ["exhausting", "amateur", "highly profitable"], answer: "highly profitable", wordId: "u26-v22" },
-    ],
-    exBWordBox: ["physical literacy", "civic pride", "competitive edge"],
-    exB: [
-      { id: "b1", sentence: "Primary schools should prioritise foundational ________ over early trophy hunting.", answer: "physical literacy", wordId: "u26-v17" },
-      { id: "b2", sentence: "Biomechanics analysis helps sprinters gain a slight ________ in Olympic finals.", answer: "competitive edge", wordId: "u26-v10" },
-      { id: "b3", sentence: "A successful home championship can temporarily elevate local ________.", answer: "civic pride", wordId: "u26-v15" },
-    ],
-    exC: [
-      { id: "c1", sentence: "League authorities introduced stricter audits to ____ match-fixing.", options: ["stamp out", "make up", "bring in", "push on"], answer: "stamp out", wordId: "u26-v12" },
-      { id: "c2", sentence: "Daily swimming sessions ____ personal discipline in teenagers.", options: ["instil", "do", "give", "raise"], answer: "instil", wordId: "u26-v20" },
-      { id: "c3", sentence: "The governing body decided to ____ the cyclist from the race after a positive test.", options: ["disqualify", "decline", "refuse", "dismiss"], answer: "disqualify", wordId: "u26-v18" },
-    ],
-    exD: [
-      { id: "d1", sentence: "Unchecked ________ has pushed stadium ticket prices beyond ordinary families.", root: "COMMERCIAL", answer: "commercialisation", wordId: "u26-v6" },
-      { id: "d2", sentence: "Long-distance triathlons test both mental resolve and aerobic ________.", root: "ENDURE", answer: "endurance", wordId: "u26-v13" },
-      { id: "d3", sentence: "Councils must protect green parks for ________ cycling and jogging.", root: "RECREATION", answer: "recreational", wordId: "u26-v21" },
-    ],
-  },
-  speaking: {
-    part1: [
-      "Do you prefer playing recreational sports yourself or watching live matches as a spectator?",
-      "Which sports were most popular at your secondary school?",
-      "How do you avoid falling into a sedentary routine during busy work or study weeks?",
-    ],
-    part2: {
-      title: "Describe a sporting event or match that left a strong impression on you.",
-      bullets: [
-        "When and where the match or tournament took place",
-        "Who competed and what made the contest memorable",
-        "How the athletes demonstrated endurance, discipline, or sportsmanship",
-      ],
+  "bodySections": [
+    {
+      "heading": "Body Paragraph 1: funding for top athletes",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "There are strong arguments for funding top athletes."
+        },
+        {
+          "label": "Reason 1",
+          "answer": "Top facilities are needed to win international competitions."
+        },
+        {
+          "label": "Reason 2",
+          "answer": "Medals create national pride and international reputation."
+        },
+        {
+          "label": "Example",
+          "answer": "Olympic boxing success led to more children joining boxing clubs."
+        }
+      ]
     },
-    part3: [
-      "Has rampant commercialisation strengthened or undermined the integrity of modern professional sport?",
-      "Why do some elite athletes still risk disqualification by using performance-enhancing substances?",
-      "What practical measures can cities take to boost grassroots participation among older residents?",
+    {
+      "heading": "Body Paragraph 2: public facilities for everyone",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "Public facilities benefit society much more."
+        },
+        {
+          "label": "Reason 1",
+          "answer": "Public health: more people exercise, so healthcare costs fall."
+        },
+        {
+          "label": "Reason 2",
+          "answer": "Young people learn teamwork and avoid crime."
+        },
+        {
+          "label": "Reason 3",
+          "answer": "Future champions are discovered in local clubs."
+        }
+      ]
+    }
+  ],
+  "vocabMatrix": {
+    "usage": [
+      {
+        "band6": "",
+        "band8": "elite athletes",
+        "note": "Noun phrase; paraphrases “top athletes”."
+      },
+      {
+        "band6": "",
+        "band8": "world-class / international competitions",
+        "note": "The first argument for elite funding."
+      },
+      {
+        "band6": "",
+        "band8": "national pride / sporting heroes",
+        "note": "The second and third arguments."
+      },
+      {
+        "band6": "",
+        "band8": "sports facilities / take part in sport",
+        "note": "The writer’s preferred option."
+      },
+      {
+        "band6": "",
+        "band8": "an active lifestyle",
+        "note": "Noun phrase; the health benefit."
+      },
+      {
+        "band6": "",
+        "band8": "team spirit",
+        "note": "Noun phrase; the social benefit."
+      },
+      {
+        "band6": "",
+        "band8": "grassroots sport",
+        "note": "Noun phrase; the final point that links both views."
+      }
     ],
-    modelExcerpt:
-      "While hosting a sporting mega-event certainly boosts civic pride for a few weeks, the real public-health impact comes from grassroots investment. When councils keep recreational swimming pools and amateur pitches affordable, ordinary families build lasting stamina and camaraderie.",
-    discourseStarters: [
-      "From a public-health perspective, investing in grassroots facilities...",
-      "Although elite championships generate undeniable excitement, the commercial pressure...",
+    "collocations": [
+      {
+        "band6": "",
+        "band8": "make several strong points",
+        "note": "Give good arguments."
+      },
+      {
+        "band6": "",
+        "band8": "raise a country’s profile",
+        "note": "Make a country better known internationally."
+      },
+      {
+        "band6": "",
+        "band8": "saw a sharp rise in",
+        "note": "Experienced a fast increase in. Also useful in Task 1."
+      },
+      {
+        "band6": "",
+        "band8": "lowers healthcare costs",
+        "note": "Reduces spending on health."
+      },
+      {
+        "band6": "",
+        "band8": "receive the larger share of",
+        "note": "Get more of the money than the other option."
+      }
     ],
+    "linkers": [
+      {
+        "band6": "",
+        "band8": "Some argue that …, whereas others believe …",
+        "note": "Presents both views."
+      },
+      {
+        "band6": "",
+        "band8": "In my opinion, although …, … should take priority.",
+        "note": "Gives a clear, balanced opinion."
+      },
+      {
+        "band6": "",
+        "band8": "Supporters of … make several strong points.",
+        "note": "Opens Body 1."
+      },
+      {
+        "band6": "",
+        "band8": "Firstly, … Secondly, … Moreover, …",
+        "note": "Order the arguments."
+      },
+      {
+        "band6": "",
+        "band8": "However, I believe …",
+        "note": "Opens your own view."
+      },
+      {
+        "band6": "",
+        "band8": "This, in turn, …",
+        "note": "Shows a chain of effects."
+      },
+      {
+        "band6": "",
+        "band8": "Without …, … would never …",
+        "note": "A strong conditional argument."
+      },
+      {
+        "band6": "",
+        "band8": "ultimately",
+        "note": "In the end; introduces the final result."
+      }
+    ]
   },
+  "essayStudio": {
+    "prompt": "Some people think that dangerous sports such as skydiving and extreme skiing should be banned. To what extent do you agree or disagree?",
+    "reuseTip": "This is an agree/disagree essay. A strong position is to disagree with a ban but support strict regulation. For a ban: high risk of injury, rescue costs are a strain on public funds, young people may copy extreme stunts. Against a ban: personal freedom, an adrenaline rush and confidence, safety precautions reduce risk, many everyday activities are also dangerous, a ban would push people to do it illegally. Reuse “However, this argument overlooks …” (from Unit 23) or “This, in turn, …” from this unit.",
+    "plan": [
+      {
+        "step": "Introduction + position",
+        "detail": "Paraphrase. Position: disagree with a ban; support strict safety rules instead."
+      },
+      {
+        "step": "Body 1: arguments for a ban",
+        "detail": "High risk of injury and death; rescue and hospital costs are a strain on public funds; risk to young people."
+      },
+      {
+        "step": "Body 2: why a ban is wrong",
+        "detail": "Adults have the right to choose; with proper safety precautions, risks are reduced; benefits such as an adrenaline rush and confidence; bans lead to illegal, less safe activity."
+      },
+      {
+        "step": "Conclusion",
+        "detail": "Restate; regulate, train and insure instead of banning."
+      }
+    ],
+    "targetPhrases": [
+      "extreme sports",
+      "adrenaline rush",
+      "risk of injury",
+      "safety precautions",
+      "a strain on public funds",
+      "an active lifestyle",
+      "recreational",
+      "competitive",
+      "take part in sport",
+      "sporting heroes",
+      "sports facilities",
+      "sportsmanship"
+    ]
+  },
+  "drills": {
+    "exADefinitions": [
+      {
+        "letter": "A",
+        "text": "fair and respectful behaviour in sport"
+      },
+      {
+        "letter": "B",
+        "text": "sport played by ordinary people in local clubs"
+      },
+      {
+        "letter": "C",
+        "text": "done for enjoyment rather than competition"
+      },
+      {
+        "letter": "D",
+        "text": "a heavy cost for the government budget"
+      },
+      {
+        "letter": "E",
+        "text": "to organise a big competition in your country"
+      },
+      {
+        "letter": "F",
+        "text": "to help people’s abilities develop"
+      },
+      {
+        "letter": "G",
+        "text": "feeling proud of your country"
+      },
+      {
+        "letter": "H",
+        "text": "the feeling of loyalty and cooperation in a team"
+      },
+      {
+        "letter": "I",
+        "text": "among the best in the world"
+      },
+      {
+        "letter": "J",
+        "text": "a sudden feeling of excitement and energy"
+      }
+    ],
+    "exA": [
+      {
+        "id": "a1",
+        "prompt": "grassroots sport",
+        "answerLetter": "B",
+        "options": [
+          "done for enjoyment rather than competition",
+          "to help people’s abilities develop",
+          "among the best in the world",
+          "sport played by ordinary people in local clubs"
+        ],
+        "answer": "sport played by ordinary people in local clubs",
+        "wordId": "u26-v3"
+      },
+      {
+        "id": "a2",
+        "prompt": "world-class",
+        "answerLetter": "I",
+        "options": [
+          "to help people’s abilities develop",
+          "a sudden feeling of excitement and energy",
+          "among the best in the world",
+          "done for enjoyment rather than competition"
+        ],
+        "answer": "among the best in the world",
+        "wordId": "u26-v5"
+      },
+      {
+        "id": "a3",
+        "prompt": "host a major event",
+        "answerLetter": "E",
+        "options": [
+          "fair and respectful behaviour in sport",
+          "to organise a big competition in your country",
+          "a heavy cost for the government budget",
+          "the feeling of loyalty and cooperation in a team"
+        ],
+        "answer": "to organise a big competition in your country",
+        "wordId": "u26-v7"
+      },
+      {
+        "id": "a4",
+        "prompt": "national pride",
+        "answerLetter": "G",
+        "options": [
+          "feeling proud of your country",
+          "to organise a big competition in your country",
+          "among the best in the world",
+          "sport played by ordinary people in local clubs"
+        ],
+        "answer": "feeling proud of your country",
+        "wordId": "u26-v8"
+      },
+      {
+        "id": "a5",
+        "prompt": "nurture talent",
+        "answerLetter": "F",
+        "options": [
+          "feeling proud of your country",
+          "a sudden feeling of excitement and energy",
+          "done for enjoyment rather than competition",
+          "to help people’s abilities develop"
+        ],
+        "answer": "to help people’s abilities develop",
+        "wordId": "u26-v10"
+      },
+      {
+        "id": "a6",
+        "prompt": "recreational",
+        "answerLetter": "C",
+        "options": [
+          "fair and respectful behaviour in sport",
+          "to organise a big competition in your country",
+          "done for enjoyment rather than competition",
+          "the feeling of loyalty and cooperation in a team"
+        ],
+        "answer": "done for enjoyment rather than competition",
+        "wordId": "u26-v14"
+      },
+      {
+        "id": "a7",
+        "prompt": "team spirit",
+        "answerLetter": "H",
+        "options": [
+          "to organise a big competition in your country",
+          "the feeling of loyalty and cooperation in a team",
+          "among the best in the world",
+          "sport played by ordinary people in local clubs"
+        ],
+        "answer": "the feeling of loyalty and cooperation in a team",
+        "wordId": "u26-v15"
+      },
+      {
+        "id": "a8",
+        "prompt": "sportsmanship",
+        "answerLetter": "A",
+        "options": [
+          "fair and respectful behaviour in sport",
+          "a sudden feeling of excitement and energy",
+          "a heavy cost for the government budget",
+          "feeling proud of your country"
+        ],
+        "answer": "fair and respectful behaviour in sport",
+        "wordId": "u26-v17"
+      },
+      {
+        "id": "a9",
+        "prompt": "adrenaline rush",
+        "answerLetter": "J",
+        "options": [
+          "fair and respectful behaviour in sport",
+          "a heavy cost for the government budget",
+          "feeling proud of your country",
+          "a sudden feeling of excitement and energy"
+        ],
+        "answer": "a sudden feeling of excitement and energy",
+        "wordId": "u26-v19"
+      },
+      {
+        "id": "a10",
+        "prompt": "a strain on public funds",
+        "answerLetter": "D",
+        "options": [
+          "to help people’s abilities develop",
+          "among the best in the world",
+          "a heavy cost for the government budget",
+          "sport played by ordinary people in local clubs"
+        ],
+        "answer": "a heavy cost for the government budget",
+        "wordId": "u26-v22"
+      }
+    ],
+    "exBWordBox": [
+      "an active lifestyle",
+      "competitive",
+      "Elite athletes",
+      "extreme sports",
+      "international competitions",
+      "professional sport",
+      "sponsorship deals",
+      "sporting heroes",
+      "sports facilities",
+      "take part in sport"
+    ],
+    "exB": [
+      {
+        "id": "b1",
+        "sentence": "________ need special diets and coaching.",
+        "answer": "Elite athletes",
+        "wordId": "u26-v1"
+      },
+      {
+        "id": "b2",
+        "sentence": "Football is the most popular ________ in Europe.",
+        "answer": "professional sport",
+        "wordId": "u26-v2"
+      },
+      {
+        "id": "b3",
+        "sentence": "The new park includes tennis courts and other ________.",
+        "answer": "sports facilities",
+        "wordId": "u26-v4"
+      },
+      {
+        "id": "b4",
+        "sentence": "Our wrestlers have won medals in many ________.",
+        "answer": "international competitions",
+        "wordId": "u26-v6"
+      },
+      {
+        "id": "b5",
+        "sentence": "Children often want to be like their ________.",
+        "answer": "sporting heroes",
+        "wordId": "u26-v9"
+      },
+      {
+        "id": "b6",
+        "sentence": "The footballer earns more from ________ than from his salary.",
+        "answer": "sponsorship deals",
+        "wordId": "u26-v11"
+      },
+      {
+        "id": "b7",
+        "sentence": "Schools should encourage every child to ________.",
+        "answer": "take part in sport",
+        "wordId": "u26-v12"
+      },
+      {
+        "id": "b8",
+        "sentence": "Walking to work is a simple way to maintain ________.",
+        "answer": "an active lifestyle",
+        "wordId": "u26-v13"
+      },
+      {
+        "id": "b9",
+        "sentence": "My brother is very ________ and hates losing.",
+        "answer": "competitive",
+        "wordId": "u26-v16"
+      },
+      {
+        "id": "b10",
+        "sentence": "Skydiving and bungee jumping are ________.",
+        "answer": "extreme sports",
+        "wordId": "u26-v18"
+      }
+    ],
+    "exC": [
+      {
+        "id": "c1",
+        "sentence": "Local clubs are the heart of ________ sport.",
+        "options": [
+          "grassroots",
+          "grassroot",
+          "grass-root"
+        ],
+        "answer": "grassroots",
+        "wordId": "u26-v3"
+      },
+      {
+        "id": "c2",
+        "sentence": "Brazil will ________ a major event next year.",
+        "options": [
+          "host",
+          "hold up",
+          "guest"
+        ],
+        "answer": "host",
+        "wordId": "u26-v7"
+      },
+      {
+        "id": "c3",
+        "sentence": "The coach praised the team’s ________.",
+        "options": [
+          "team spirit",
+          "team soul",
+          "team mind"
+        ],
+        "answer": "team spirit",
+        "wordId": "u26-v15"
+      },
+      {
+        "id": "c4",
+        "sentence": "Shaking hands after a match shows good ________.",
+        "options": [
+          "sportsmanship",
+          "sportiness",
+          "sporting"
+        ],
+        "answer": "sportsmanship"
+      },
+      {
+        "id": "c5",
+        "sentence": "Rugby carries a high risk ________ injury.",
+        "options": [
+          "of",
+          "for",
+          "to"
+        ],
+        "answer": "of",
+        "wordId": "u26-v20"
+      },
+      {
+        "id": "c6",
+        "sentence": "Climbers must take proper safety ________.",
+        "options": [
+          "precautions",
+          "precaution",
+          "precautionary"
+        ],
+        "answer": "precautions",
+        "wordId": "u26-v21"
+      },
+      {
+        "id": "c7",
+        "sentence": "Academies help to ________ talent from an early age.",
+        "options": [
+          "nurture",
+          "nature",
+          "nourish"
+        ],
+        "answer": "nurture",
+        "wordId": "u26-v10"
+      }
+    ],
+    "exD": [
+      {
+        "id": "d1",
+        "sentence": "She is a very ________ swimmer.",
+        "root": "talent",
+        "answer": "talented",
+        "wordId": "u26-v10"
+      },
+      {
+        "id": "d2",
+        "sentence": "He won the ________ for the third time.",
+        "root": "champion",
+        "answer": "championship"
+      },
+      {
+        "id": "d3",
+        "sentence": "Regular exercise is ________ for children.",
+        "root": "benefit",
+        "answer": "beneficial"
+      },
+      {
+        "id": "d4",
+        "sentence": "The fans were ________ after their team lost.",
+        "root": "disappoint",
+        "answer": "disappointed"
+      },
+      {
+        "id": "d5",
+        "sentence": "Skydiving can be extremely ________.",
+        "root": "danger",
+        "answer": "dangerous"
+      },
+      {
+        "id": "d6",
+        "sentence": "The team’s ________ surprised everyone.",
+        "root": "perform",
+        "answer": "performance"
+      }
+    ]
+  },
+  "speaking": {
+    "part1Topic": "Sport",
+    "part1": [
+      "Do you like sport?",
+      "What sports are popular in your country?",
+      "Did you play any sports at school?",
+      "Do you prefer playing sport or watching it?",
+      "Are there good sports facilities where you live?",
+      "Have you ever tried an extreme sport?",
+      "Who is your favourite sportsperson?",
+      "Would you like to try a new sport in the future?"
+    ],
+    "part1Models": [
+      {
+        "questionNum": 2,
+        "question": "What sports are popular in your country?",
+        "answer": "Football is the most popular by far, but combat sports like boxing, wrestling and judo are also huge. Our boxers have won so many medals in international competitions that they’re real sporting heroes, and they’ve brought a lot of national pride."
+      },
+      {
+        "questionNum": 5,
+        "question": "Are there good sports facilities where you live?",
+        "answer": "They’re getting better. A few years ago, there were only old school gyms, but now there are new public pitches and an outdoor gym in the park. They’re free, so lots of people take part in sport in the evenings."
+      },
+      {
+        "questionNum": 6,
+        "question": "Have you ever tried an extreme sport?",
+        "answer": "Only once. I went paragliding in the mountains last summer. The adrenaline rush was incredible, but I was nervous before taking off. The instructor took all the safety precautions, though, so I felt quite safe."
+      }
+    ],
+    "part2": {
+      "title": "Describe a sporting event you watched or took part in.",
+      "bullets": [
+        "what the event was",
+        "where and when it took place",
+        "who you were with",
+        "and explain why it was memorable."
+      ]
+    },
+    "part2Model": "I’d like to talk about a football match I watched at the stadium in Tashkent two years ago: a World Cup qualifier between Uzbekistan and Iran.\n\nI went with my father and two of my cousins. The stadium was completely full, and the atmosphere was electric. Everyone was wearing blue and white, and people were singing for hours before the match even started.\n\nIran scored first, and the stadium went silent. But in the second half, our team showed amazing team spirit. They kept attacking, and in the final ten minutes they scored twice. When the final whistle blew, complete strangers were hugging each other.\n\nIt was memorable for several reasons. Firstly, it was the first time I had been to a big match with my father, who used to play football himself. Secondly, I realised how much sport can create national pride and bring people together. And finally, I loved the sportsmanship at the end: the Iranian players applauded our fans, and our fans applauded them back. It reminded me that sport, at its best, is about respect as well as winning.",
+    "part3Tip": "Give an opinion + reason + example or contrast. Useful starters: “To some extent …”, “In my opinion …”, “That said, …”, “I’d argue that …”.",
+    "part3": [
+      "Should the government spend more on top athletes or on public sports facilities?",
+      "Why do some people not take part in sport?",
+      "Are professional athletes paid too much?",
+      "Should dangerous sports be banned?",
+      "What can children learn from playing team sports?",
+      "Is it good for a country to host a major sporting event?"
+    ],
+    "part3Models": [
+      {
+        "questionNum": 1,
+        "question": "Should the government spend more on top athletes or on public sports facilities?",
+        "answer": "I’d prioritise public facilities. Elite athletes bring medals and pride, but grassroots sport helps millions of people maintain an active lifestyle. Besides, future champions usually start in local clubs, so good public facilities help top sport as well."
+      },
+      {
+        "questionNum": 3,
+        "question": "Are professional athletes paid too much?",
+        "answer": "In many cases, yes, especially in football, where salaries and sponsorship deals are enormous. On the other hand, their careers are short and they carry a high risk of injury, so I understand why they try to earn as much as possible while they can."
+      },
+      {
+        "questionNum": 6,
+        "question": "Is it good for a country to host a major sporting event?",
+        "answer": "It can be, but it’s risky. Hosting a major event brings tourists and worldwide attention. However, many countries have built stadiums that were never used again, which became a strain on public funds. So it only makes sense if the facilities will be used afterwards."
+      }
+    ],
+    "modelExcerpt": "I’d prioritise public facilities. Elite athletes bring medals and pride, but grassroots sport helps millions of people maintain an active lifestyle. Besides, future champions usually start in local clubs, so good public facilities help top sport as well.",
+    "discourseStarters": [
+      "To some extent …",
+      "In my opinion …",
+      "That said, …",
+      "I’d argue that …"
+    ]
+  }
 };

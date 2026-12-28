@@ -1,4 +1,5 @@
 import { getUnitFullContent, hasFullUnitContent } from "./units";
+import { UNIT_01_CONTENT } from "./units/unit-01";
 import type { ReadingSegment, UnitReadingPassage, VocabItem } from "./units/types";
 
 export type { ReadingSegment, UnitReadingPassage, VocabItem };
@@ -16,36 +17,36 @@ export interface UnitMetadata {
 }
 
 const RAW_30_UNITS_META: Omit<UnitMetadata, "hasFullContent">[] = [
-  { id: 1, code: "U01", title: "Advertising", group: "Units 1–10", totalWords: 22, warningTitle: "Avoid 'more ubiquitous' & 'manipulate on'", warningBody: "Use 'increasingly ubiquitous' (absolute adjective) and transitive 'manipulate consumers'.", sampleWords: ["ubiquitous", "intrusive", "subliminal", "manipulate", "consumerism", "brand loyalty"] },
-  { id: 2, code: "U02", title: "Ageing Population", group: "Units 1–10", totalWords: 22, warningTitle: "Do not confuse 'fiscal' with 'physical'", warningBody: "Write 'fiscal strain' for government budgets and 'increasing longevity' (not 'high longevity').", sampleWords: ["longevity", "dependency ratio", "fiscal strain", "pension", "demographic", "eldercare"] },
-  { id: 3, code: "U03", title: "Architecture & Housing", group: "Units 1–10", totalWords: 22, warningTitle: "'Accommodation' is uncountable", warningBody: "Never write 'accommodations' in British IELTS; use 'affordable housing' or 'urban accommodation'.", sampleWords: ["urban sprawl", "affordable housing", "aesthetics", "high-rise", "heritage", "gentrification"] },
-  { id: 4, code: "U04", title: "Art and the Arts", group: "Units 1–10", totalWords: 22, warningTitle: "'Art' vs 'the arts'", warningBody: "Use 'art' for visual painting/sculpture and 'the arts' for theatre, music, literature, and film.", sampleWords: ["subsidise", "patronage", "cultural heritage", "aesthetic", "censorship", "masterpiece"] },
-  { id: 5, code: "U05", title: "Business & Economy", group: "Units 1–10", totalWords: 22, warningTitle: "'Economic' vs 'economical'", warningBody: "'Economic' relates to the economy (economic growth); 'economical' means cost-saving.", sampleWords: ["recession", "entrepreneur", "inflation", "monopoly", "fiscal policy", "expenditure"] },
-  { id: 6, code: "U06", title: "Character & Leadership", group: "Units 1–10", totalWords: 22, warningTitle: "'Trait' vs 'character'", warningBody: "Use 'personality traits' (countable) rather than 'a good character' for leadership qualities.", sampleWords: ["resilience", "charisma", "integrity", "altruism", "empathy", "accountability"] },
-  { id: 7, code: "U07", title: "Communication", group: "Units 1–10", totalWords: 22, warningTitle: "'Information' is uncountable", warningBody: "Write 'pieces of information' or 'digital communication', never 'informations'.", sampleWords: ["misinformation", "non-verbal", "rapport", "echo chamber", "articulate", "discourse"] },
-  { id: 8, code: "U08", title: "Crime & Laws", group: "Units 1–10", totalWords: 22, warningTitle: "'Commit a crime', never 'do a crime'", warningBody: "Pair crime with 'commit', 'deter', or 'curb'; write 'rehabilitate offenders'.", sampleWords: ["deterrent", "rehabilitation", "recidivism", "incarceration", "legislation", "offender"] },
-  { id: 9, code: "U09", title: "Culture & Traditions", group: "Units 1–10", totalWords: 22, warningTitle: "'Preserve' vs 'conserve'", warningBody: "Preserve traditions and heritage; conserve energy, water, and wildlife.", sampleWords: ["homogenisation", "ritual", "ancestral", "assimilation", "folklore", "indigenous"] },
-  { id: 10, code: "U10", title: "Education", group: "Units 1–10", totalWords: 22, warningTitle: "'Rote learning', never 'rote study'", warningBody: "Write 'rote learning' or 'learn by rote'; plural of curriculum is 'curricula' (never 'a curricula').", sampleWords: ["rote learning", "vocational", "curricula", "pedagogy", "literacy", "tuition"] },
-  { id: 11, code: "U11", title: "Entertainment & Leisure", group: "Units 11–20", totalWords: 22, warningTitle: "'Leisure time', not 'free leisure'", warningBody: "Avoid redundancy: write 'leisure pursuits' or 'recreational activities'.", sampleWords: ["escapism", "sedentary", "pastime", "binge-watching", "recreational", "immersive"] },
-  { id: 12, code: "U12", title: "Environment & Animals", group: "Units 11–20", totalWords: 22, warningTitle: "Mitigate a risk, never 'mitigate the environment'", warningBody: "You mitigate harm, emissions, or climate risks — never the environment itself.", sampleWords: ["deforestation", "biodiversity", "mitigate", "carbon footprint", "ecosystem", "conservation"] },
-  { id: 13, code: "U13", title: "Ethics", group: "Units 11–20", totalWords: 22, warningTitle: "'Moral dilemma', not 'ethic problem'", warningBody: "Use 'ethical dilemma' or 'moral obligation' as standard academic collocations.", sampleWords: ["dilemma", "accountability", "whistleblower", "integrity", "exploitation", "consent"] },
-  { id: 14, code: "U14", title: "Family & Upbringing", group: "Units 11–20", totalWords: 22, warningTitle: "'Bring up' vs 'grow up'", warningBody: "Parents bring up children (transitive); children grow up (intransitive).", sampleWords: ["nuclear family", "upbringing", "breadwinner", "intergenerational", "nurture", "discipline"] },
-  { id: 15, code: "U15", title: "Fashion & Clothes", group: "Units 11–20", totalWords: 22, warningTitle: "'Clothes' is always plural", warningBody: "Use 'garments' or 'items of clothing' when you need a singular countable noun.", sampleWords: ["fast fashion", "disposable", "sweatshop", "textile waste", "conformity", "status symbol"] },
-  { id: 16, code: "U16", title: "Food & Nutrition", group: "Units 11–20", totalWords: 22, warningTitle: "'Diet' means daily food intake", warningBody: "In IELTS, 'a balanced diet' refers to everyday eating habits, not weight-loss fasting.", sampleWords: ["processed food", "malnutrition", "food miles", "obesity", "staple", "additives"] },
-  { id: 17, code: "U17", title: "Globalisation & Poverty", group: "Units 11–20", totalWords: 22, warningTitle: "'Widening gap', not 'big gap'", warningBody: "Use 'widening wealth gap' or 'socioeconomic disparity' for Band 7.5+ Lexical Resource.", sampleWords: ["disparity", "multinational", "outsourcing", "eradicate", "interdependence", "deprivation"] },
-  { id: 18, code: "U18", title: "Health", group: "Units 11–20", totalWords: 22, warningTitle: "'Preventive' vs 'cure'", warningBody: "Write 'preventive healthcare' and 'alleviate symptoms'; diseases are 'contracted', not 'taken'.", sampleWords: ["preventive", "sedentary", "chronic", "vaccination", "well-being", "life expectancy"] },
-  { id: 19, code: "U19", title: "History", group: "Units 11–20", totalWords: 22, warningTitle: "'Historic' vs 'historical'", warningBody: "'Historic' means famous/important in history; 'historical' means related to the past.", sampleWords: ["artefact", "chronicle", "precedent", "colonial", "archive", "commemorate"] },
-  { id: 20, code: "U20", title: "Language", group: "Units 11–20", totalWords: 22, warningTitle: "'Lingua franca' usage", warningBody: "Use 'global lingua franca' for English; write 'bilingual proficiency', not 'double language'.", sampleWords: ["lingua franca", "endangered", "dialect", "fluency", "vernacular", "revitalise"] },
-  { id: 21, code: "U21", title: "Media & Celebrities", group: "Units 21–30", totalWords: 22, warningTitle: "'News' is singular uncountable", warningBody: "Write 'the news is sensationalised', never 'news are'.", sampleWords: ["sensationalism", "paparazzi", "scrutiny", "tabloid", "editorial bias", "role model"] },
-  { id: 22, code: "U22", title: "People (Ages)", group: "Units 21–30", totalWords: 22, warningTitle: "Avoid 'old people'", warningBody: "Prefer 'older adults', 'senior citizens', or 'the elderly' in formal Task 2 essays.", sampleWords: ["adolescent", "peer pressure", "senior citizen", "cohort", "formative", "autonomy"] },
-  { id: 23, code: "U23", title: "Science & Technology", group: "Units 21–30", totalWords: 22, warningTitle: "'Automation' is uncountable", warningBody: "Write 'rapid automation' (never 'an automation'); 'breakthrough' is countable.", sampleWords: ["automation", "algorithmic", "breakthrough", "obsolete", "surveillance", "innovation"] },
-  { id: 24, code: "U24", title: "Society", group: "Units 21–30", totalWords: 22, warningTitle: "'Social cohesion' collocation", warningBody: "Write 'foster social cohesion' or 'civic engagement' instead of 'good society feeling'.", sampleWords: ["cohesion", "inequality", "welfare", "marginalised", "civic", "polarisation"] },
-  { id: 25, code: "U25", title: "Space Exploration", group: "Units 21–30", totalWords: 22, warningTitle: "'Space' takes no article", warningBody: "Write 'explore space' or 'outer space', never 'the space'.", sampleWords: ["colonisation", "satellite", "exorbitant", "spin-off", "trajectory", "extraterrestrial"] },
-  { id: 26, code: "U26", title: "Sports", group: "Units 21–30", totalWords: 22, warningTitle: "'Do / play / go' with sports", warningBody: "Play team sports (football), go + -ing (swimming), do athletics/martial arts.", sampleWords: ["sponsorship", "doping", "sportsmanship", "stamina", "amateur", "commercialise"] },
-  { id: 27, code: "U27", title: "State, Gov & Taxes", group: "Units 21–30", totalWords: 22, warningTitle: "'Impose a tax on'", warningBody: "Governments 'impose' or 'levy' taxes and 'allocate' public funds.", sampleWords: ["taxation", "subsidy", "bureaucracy", "allocate", "legislation", "public spending"] },
-  { id: 28, code: "U28", title: "Success & Failure", group: "Units 21–30", totalWords: 22, warningTitle: "'Achieve success', not 'make success'", warningBody: "Collocate with 'achieve success', 'overcome setbacks', and 'perseverance'.", sampleWords: ["perseverance", "setback", "ambition", "meritocracy", "fulfilment", "resilient"] },
-  { id: 29, code: "U29", title: "Travel & Transport", group: "Units 21–30", totalWords: 22, warningTitle: "'Travel' vs 'journey' vs 'trip'", warningBody: "'Travel' is uncountable for general movement; 'trip' or 'commute' is countable.", sampleWords: ["congestion", "infrastructure", "commuter", "overtourism", "sustainable", "transit"] },
-  { id: 30, code: "U30", title: "Work", group: "Units 21–30", totalWords: 22, warningTitle: "'Staff retention', not 'worker keeping'", warningBody: "'Burnout' is uncountable ('prevent burnout'); specify 'hybrid schedules' in formal writing.", sampleWords: ["burnout", "hybrid schedules", "retention", "remuneration", "work-life balance", "redundancy"] },
+  { id: 1, code: "U01", title: "Advertising", group: "Units 1–10", totalWords: 22, warningTitle: "“Advertising” is uncountable", warningBody: "“Advertising” is uncountable: say “a lot of advertising”, never “an advertising” or “advertisings”. For one item, use an advertisement / an advert / an ad. Related words: advertise (verb), advertiser (person or company).", sampleWords: ["target audience", "brand loyalty", "brand awareness", "household name", "celebrity endorsement", "hold sway over"] },
+  { id: 2, code: "U02", title: "Ageing Population", group: "Units 1–10", totalWords: 22, warningTitle: "Ageing vs aging & the elderly", warningBody: "Ageing is British spelling; aging is American. Use one spelling consistently. Elderly is an adjective (“elderly people”); the elderly is a group noun with a plural verb (“the elderly are …”). Avoid “old peoples”: people is already plural.", sampleWords: ["ageing population", "life expectancy", "birth rate", "demographic shift", "the working-age population", "dependency ratio"] },
+  { id: 3, code: "U03", title: "Architecture and Housing", group: "Units 1–10", totalWords: 22, warningTitle: "Housing & construction are uncountable", warningBody: "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”.", sampleWords: ["urban planning", "residential area", "commercial district", "mixed-use development", "urban sprawl", "car-dependent"] },
+  { id: 4, code: "U04", title: "Art", group: "Units 1–10", totalWords: 22, warningTitle: "Art is usually uncountable", warningBody: "Art is usually uncountable: say “I love art”, not “I love arts”, unless you mean the arts (painting, music, theatre, literature). For one item, say a work of art, an artwork or a piece of art, never “an art”. A gallery mostly shows art; a museum also shows historical or scientific objects. Artefact is British spelling; artifact is American.", sampleWords: ["work of art", "masterpiece", "art gallery", "exhibition", "cultural heritage", "creative expression"] },
+  { id: 5, code: "U05", title: "Business and Shopping", group: "Units 1–10", totalWords: 22, warningTitle: "Economic vs economical & shopping", warningBody: "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”.", sampleWords: ["e-commerce", "online retailers", "bricks-and-mortar stores", "the high street", "independent shops", "small businesses"] },
+  { id: 6, code: "U06", title: "Character and Leadership", group: "Units 1–10", totalWords: 22, warningTitle: "Personality vs character & sensible vs sensitive", warningBody: "Personality describes how you behave with other people (outgoing, shy, talkative); character describes your moral qualities (honest, brave, loyal). Do not confuse sensible (practical, showing good judgement) with sensitive (easily upset, or aware of other people’s feelings). A leader is a person; leadership is the skill: say “leadership skills”, not “leader skills”.", sampleWords: ["personality trait", "innate quality", "upbringing", "role model", "outgoing", "introverted"] },
+  { id: 7, code: "U07", title: "Communication", group: "Units 1–10", totalWords: 22, warningTitle: "Communicate with & discuss (no “about”)", warningBody: "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time.", sampleWords: ["face-to-face", "keep in touch", "body language", "tone of voice", "misunderstanding", "get your point across"] },
+  { id: 8, code: "U08", title: "Crime and Punishment", group: "Units 1–10", totalWords: 22, warningTitle: "Commit a crime & sentence someone to", warningBody: "Crime is the general idea or an illegal act; a criminal is the person. Say “commit a crime”, not “do a crime” or “make a crime”. Sentence someone to a punishment: “He was sentenced to five years in prison.” Prison and jail have the same meaning; “jail” is more common in American English.", sampleWords: ["commit a crime", "break the law", "law-abiding", "offender", "reoffend", "petty crime"] },
+  { id: 9, code: "U09", title: "Culture and Traditions", group: "Units 1–10", totalWords: 22, warningTitle: "Custom vs tradition & celebrate vs congratulate", warningBody: "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person.", sampleWords: ["custom", "tradition", "cultural identity", "sense of belonging", "deeply rooted", "pass down"] },
+  { id: 10, code: "U10", title: "Education", group: "Units 1–10", totalWords: 22, warningTitle: "Education is uncountable; learn vs teach", warningBody: "Education is uncountable when it means the process: say “a good education”, but not “educations”. Use learn for what the student does and teach for what the teacher does: “She taught me English”, not “She learned me English”. In British English, school is for children; university students study at university.", sampleWords: ["compulsory education", "higher education", "tuition fees", "student loan", "scholarship", "access to education"] },
+  { id: 11, code: "U11", title: "Entertainment and Leisure", group: "Units 11–20", totalWords: 22, warningTitle: "Entertainment & leisure are uncountable", warningBody: "Entertainment and leisure are uncountable: say “a lot of entertainment”, not “entertainments”. Fun is a noun (“It was fun”), while funny means something makes you laugh (“The film was funny”). We play games and sports, but we do activities such as yoga, and we go hiking or swimming.", sampleWords: ["leisure time", "pastime", "unwind", "streaming service", "binge-watch", "box-office hit"] },
+  { id: 12, code: "U12", title: "Environment", group: "Units 11–20", totalWords: 22, warningTitle: "The environment vs nature (no article)", warningBody: "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you.", sampleWords: ["endangered species", "on the verge of extinction", "natural habitat", "deforestation", "biodiversity", "ecosystem"] },
+  { id: 13, code: "U13", title: "Ethics", group: "Units 11–20", totalWords: 22, warningTitle: "Ethics, humane vs human & moral vs morale", warningBody: "Ethics (the study of right and wrong) is usually followed by a plural verb when it means moral principles: “His ethics are questionable.” Humane (kind) and human (a person) are different words. Moral is an adjective (“a moral question”); morale means the confidence of a group (“staff morale is low”).", sampleWords: ["ethical", "morally wrong", "ethical dilemma", "moral obligation", "the greater good", "a necessary evil"] },
+  { id: 14, code: "U14", title: "Family and Upbringing", group: "Units 11–20", totalWords: 22, warningTitle: "Bring up vs grow up & raise vs rise", warningBody: "Bring up (raise a child) is different from grow up (become an adult): “My parents brought me up in Samarkand” but “I grew up in Samarkand.” Raise a child, but rise (no object) means go up. Parent can be used as a verb in modern English, but parenting is the more common form: “good parenting”.", sampleWords: ["bring up", "parenting style", "strict", "overprotective", "set boundaries", "discipline"] },
+  { id: 15, code: "U15", title: "Fashion and Clothes", group: "Units 11–20", totalWords: 22, warningTitle: "Clothes is always plural; wear vs dress", warningBody: "Clothes is always plural (“My clothes are new”); there is no singular form, so say “a piece of clothing” or name the item. Cloth (uncountable) is the material. Wear clothes (“She is wearing a dress”), but dress a person or get dressed: “He got dressed quickly.” Fashion is a noun; fashionable is the adjective.", sampleWords: ["fashion-conscious", "keep up with the latest trends", "go out of fashion", "timeless", "designer label", "status symbol"] },
+  { id: 16, code: "U16", title: "Food", group: "Units 11–20", totalWords: 22, warningTitle: "Food & fruit are uncountable; cook vs cooker", warningBody: "Food is usually uncountable (“a lot of food”); use foods only for different types (“foods rich in iron”). Fruit is normally uncountable too: “I eat a lot of fruit”. We cook food, a cooker is the machine, and a cook is the person (not “a cooker”). A diet is what you usually eat; be on a diet means eating less to lose weight.", sampleWords: ["locally grown produce", "imported food", "food miles", "out of season", "all year round", "support local farmers"] },
+  { id: 17, code: "U17", title: "Globalisation and Poverty", group: "Units 11–20", totalWords: 22, warningTitle: "Poverty (noun) vs poor (adjective)", warningBody: "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer.", sampleWords: ["globalisation", "interconnected", "multinational corporations", "cross-border", "on a global scale", "global challenges"] },
+  { id: 18, code: "U18", title: "Health", group: "Units 11–20", totalWords: 22, warningTitle: "Health vs healthy & medical care", warningBody: "Health is a noun (“good health”); healthy is the adjective (“a healthy diet”). Avoid “healthful” in IELTS: it exists but is rare. Say “go to the doctor” or “see a doctor”, not “visit a doctor” in everyday contexts. Medicine is what you take; medical is the adjective: “medical care”, not “medicine care”.", sampleWords: ["public health", "healthcare system", "put a strain on", "life expectancy", "obesity", "lifestyle diseases"] },
+  { id: 19, code: "U19", title: "History", group: "Units 11–20", totalWords: 22, warningTitle: "Historic vs historical & in the past", warningBody: "Historic means important in history (“a historic building”, “a historic victory”); historical means connected with the past (“historical documents”, “a historical novel”). History is the subject; a story is a narrative, real or invented. Say “in the past”, not “in the history”, when you simply mean earlier times.", sampleWords: ["historical figure", "national hero", "historical events", "era", "ancient civilisation", "archaeological"] },
+  { id: 20, code: "U20", title: "Language", group: "Units 11–20", totalWords: 22, warningTitle: "Speak a language; fluent / fluency / native speaker", warningBody: "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”.", sampleWords: ["mother tongue", "native speaker", "bilingual", "fluent", "acquire a language", "at an early age"] },
+  { id: 21, code: "U21", title: "Media and Fame", group: "Units 21–30", totalWords: 22, warningTitle: "News is uncountable; famous vs infamous", warningBody: "News looks plural but is uncountable and takes a singular verb: “The news is bad”, “a piece of news”. Media is technically plural (“the media are”), but a singular verb is now very common and accepted. Famous is positive or neutral; infamous means famous for something bad, not “not famous”.", sampleWords: ["news outlet", "mainstream media", "media coverage", "shape public opinion", "biased", "objective reporting"] },
+  { id: 22, code: "U22", title: "Young and Old", group: "Units 21–30", totalWords: 22, warningTitle: "People is plural; the elderly & youth", warningBody: "People is plural: “People are moving”, not “people is”. Peoples means nations or ethnic groups. Say the elderly or older people; “old men” can sound rude. Youth can mean the period of being young (“in his youth”) or young people as a group (“youth unemployment”).", sampleWords: ["the younger generation", "school leavers", "ambitious", "broaden your horizons", "youth unemployment", "job opportunities"] },
+  { id: 23, code: "U23", title: "Science and Technology", group: "Units 21–30", totalWords: 22, warningTitle: "Technology, the internet & electric vs electronic", warningBody: "Technology is usually uncountable (“modern technology”), but technologies is used for different types (“new medical technologies”). Science is the subject; a scientist is the person; scientific is the adjective. Internet normally takes the: “on the internet”. Electric describes things powered by electricity; electronic describes devices with circuits, like phones.", sampleWords: ["technological advances", "scientific breakthrough", "cutting-edge", "artificial intelligence", "automation", "smart devices"] },
+  { id: 24, code: "U24", title: "Society", group: "Units 21–30", totalWords: 22, warningTitle: "Society (no article) & social vs sociable", warningBody: "Society usually has no article when it means people in general: “Society has changed”, not “The society has changed”. Use a society or societies for particular countries or cultures. Social relates to society (“social problems”); sociable describes a friendly person who enjoys company.", sampleWords: ["urbanisation", "fast-paced", "modern lifestyle", "shift in values", "social norms", "individualism"] },
+  { id: 25, code: "U25", title: "Space Exploration", group: "Units 21–30", totalWords: 22, warningTitle: "Space (no article), astronomy vs astrology & on Earth", warningBody: "Space with no article means the universe beyond Earth: “travel into space”, not “into the space”. Astronomy is the science of stars and planets; astrology is the belief that stars influence people’s lives (not a science). Earth can be used with or without the, but always on Earth or on the Earth, not “in Earth”.", sampleWords: ["space exploration", "space agency", "launch", "satellite", "space station", "astronaut"] },
+  { id: 26, code: "U26", title: "Sports", group: "Units 21–30", totalWords: 22, warningTitle: "Play / go / do & win vs beat", warningBody: "Play is used with ball games and competitive games (“play football”, “play chess”); go is used with activities ending in -ing (“go swimming”, “go skiing”); do is used with other activities (“do yoga”, “do karate”). Win a match or a prize, but beat a person or team: “We beat them 2–0”, not “We won them”.", sampleWords: ["elite athletes", "professional sport", "grassroots sport", "sports facilities", "world-class", "international competitions"] },
+  { id: 27, code: "U27", title: "Government and Taxes", group: "Units 21–30", totalWords: 22, warningTitle: "Tax evasion vs avoidance & afford", warningBody: "Government can take a singular or plural verb in British English (“The government is/are planning …”). Use tax as a noun (“pay tax”) or a verb (“tax the rich”). Tax evasion is illegal; tax avoidance uses legal methods to pay less. Afford is followed by a noun or to + verb: “afford a flat”, “afford to rent”.", sampleWords: ["public services", "public spending", "taxpayers’ money", "tax revenue", "allocate funds", "public debt"] },
+  { id: 28, code: "U28", title: "Success and Failure", group: "Units 21–30", totalWords: 22, warningTitle: "Succeed in + -ing & achieve success", warningBody: "Succeed is a verb (“She succeeded in passing the exam”); success is the noun; successful is the adjective. Do not say “succeed to do”. Fail is a verb (“He failed the test”), failure is the noun. Achieve a goal or result, but reach a place or a target: “achieve success”, not “reach success”.", sampleWords: ["achieve your goals", "hard work and determination", "perseverance", "natural talent", "a high achiever", "self-made"] },
+  { id: 29, code: "U29", title: "Travel and Transport", group: "Units 21–30", totalWords: 22, warningTitle: "Travel (uncountable) vs trip / journey", warningBody: "Travel is usually a verb or an uncountable noun (“air travel”, “I love travel”); use a trip or a journey for a single occasion: “a trip to Bukhara”, not “a travel to Bukhara”. Transport (British) and transportation (American) are both acceptable, but be consistent. We travel by car, bus or train, but on foot.", sampleWords: ["air travel", "budget airlines", "short-haul flights", "long-haul flights", "frequent flyers", "carbon emissions"] },
+  { id: 30, code: "U30", title: "Work", group: "Units 21–30", totalWords: 22, warningTitle: "Work (uncountable) vs job & apply for a job", warningBody: "Work is usually uncountable (“I have a lot of work”); use a job for a specific position: “I found a new job”, not “a new work”. Career means your long-term professional life, not a single job. Employer = the person or company that pays; employee = the person who is paid. Say “apply for a job”, not “apply a job”.", sampleWords: ["career path", "change careers", "a job for life", "job security", "a steady income", "job satisfaction"] },
 ];
 
 export const ALL_30_UNITS_META: UnitMetadata[] = RAW_30_UNITS_META.map((u) => ({
@@ -53,238 +54,38 @@ export const ALL_30_UNITS_META: UnitMetadata[] = RAW_30_UNITS_META.map((u) => ({
   hasFullContent: hasFullUnitContent(u.id),
 }));
 
-export const UNIT_1_VOCAB: VocabItem[] = [
-  { id: "v1", word: "ubiquitous", pos: "adjective", definition: "Seeming to be everywhere or in several places at the same time.", example: "Mobile video adverts have become increasingly ubiquitous across daily commutes.", collocation: "increasingly ubiquitous", warning: "Do not write 'more ubiquitous'. Use 'increasingly ubiquitous' or 'nearly ubiquitous'." },
-  { id: "v2", word: "intrusive", pos: "adjective", definition: "Noticeable in an unwelcome or disturbing way that interrupts privacy or focus.", example: "Viewers install blockers to escape intrusive pop-up campaigns.", collocation: "intrusive marketing", warning: "Pair with nouns like 'pop-ups', 'surveillance', or 'campaigns', not human moods." },
-  { id: "v3", word: "subliminal", pos: "adjective", definition: "Affecting the mind without conscious awareness; below the threshold of thought.", example: "Critics warn that subliminal cues shape teenage brand preferences.", collocation: "subliminal messaging", warning: "Pair with 'messaging' or 'advertising'. Never use as a verb." },
-  { id: "v4", word: "manipulate", pos: "verb", definition: "Control or influence a person or purchasing choice unfairly or cleverly.", example: "Bright mascots can manipulate young shoppers into pestering parents.", collocation: "manipulate consumers", warning: "Transitive verb: write 'manipulate consumers', never 'manipulate on consumers'." },
-  { id: "v5", word: "consumerism", pos: "noun", definition: "The preoccupation with buying increasing amounts of consumer goods.", example: "Aggressive holiday promotions fuel modern consumerism.", collocation: "fuel modern consumerism", warning: "Uncountable noun: never write 'a consumerism'." },
-  { id: "v6", word: "brand loyalty", pos: "noun phrase", definition: "The tendency of customers to buy from one company repeatedly.", example: "Transparent warranties cultivate lasting brand loyalty.", collocation: "cultivate brand loyalty", warning: "Use verbs 'build', 'foster', or 'cultivate', not 'make brand loyalty'." },
-  { id: "v7", word: "impulse buying", pos: "noun phrase", definition: "Buying items suddenly without planning in advance.", example: "Checkout displays are engineered to trigger impulse buying.", collocation: "curb impulse buying", warning: "Uncountable gerund phrase: write 'curb impulse buying'." },
-  { id: "v8", word: "endorsement", pos: "noun", definition: "Public approval or promotion of a product by a celebrity or influencer.", example: "Paid celebrity endorsements rarely disclose long-term product quality.", collocation: "celebrity endorsement", warning: "Countable noun: 'a paid endorsement' or 'influencer endorsements'." },
-  { id: "v9", word: "target audience", pos: "noun phrase", definition: "The specific demographic group at which a campaign or product is aimed.", example: "Toy manufacturers tailor bright packaging to a young target audience.", collocation: "narrow target audience", warning: "Write 'reach a target audience', never 'aim a target audience'." },
-  { id: "v10", word: "persuasive", pos: "adjective", definition: "Effective at convincing someone to believe or buy something.", example: "Persuasive storytelling often outweighs factual product specifications.", collocation: "persuasive intent", warning: "Noun form is 'persuasion' (uncountable); verb is 'persuade'." },
-  { id: "v11", word: "bombard", pos: "verb", definition: "Direct a continuous stream of messages or adverts at someone.", example: "Commuters are bombarded with digital billboards at every station.", collocation: "bombard viewers with", warning: "Always pair with preposition 'with': 'bombarded with adverts'." },
-  { id: "v12", word: "jingle", pos: "noun", definition: "A short, catchy tune or slogan used in broadcast advertising.", example: "Repetitive radio jingles linger in children's memory for weeks.", collocation: "catchy advertising jingle", warning: "Countable noun; reserve for audio/broadcast slogans." },
-  { id: "v13", word: "misleading", pos: "adjective", definition: "Giving the wrong idea or impression; deceptive.", example: "Regulators fined the airline for misleading environmental claims.", collocation: "misleading claims", warning: "Spell as one word ('misleading'), never 'miss-leading'." },
-  { id: "v14", word: "pester power", pos: "noun phrase", definition: "The ability of children to nag parents into buying advertised goods.", example: "Supermarket sweet aisles deliberately exploit pester power.", collocation: "exploit pester power", warning: "Uncountable idiomatic IELTS term; no article needed." },
-  { id: "v15", word: "product placement", pos: "noun phrase", definition: "Featuring branded goods inside films, shows, or influencer videos for a fee.", example: "Subtle product placement blurs the boundary between entertainment and marketing.", collocation: "covert product placement", warning: "Uncountable when referring to the practice as a whole." },
-  { id: "v16", word: "exaggerate", pos: "verb", definition: "Represent a benefit or result as larger or better than it really is.", example: "Cosmetic brands frequently exaggerate clinical trial percentages.", collocation: "wildly exaggerate benefits", warning: "Double 'g', single 'r': e-x-a-g-g-e-r-a-t-e." },
-  { id: "v17", word: "sceptical", pos: "adjective", definition: "Not easily convinced; having doubts or reservations.", example: "Older shoppers remain sceptical of influencer-sponsored reviews.", collocation: "deeply sceptical of", warning: "British IELTS spelling is 'sceptical' (US 'skeptical' also accepted if consistent)." },
-  { id: "v18", word: "commercialise", pos: "verb", definition: "Manage or exploit an activity primarily for financial profit.", example: "Traditional festivals have become heavily commercialised in major cities.", collocation: "heavily commercialised", warning: "Distinguish from 'advertise': commercialise means turning culture into profit." },
-  { id: "v19", word: "niche market", pos: "noun phrase", definition: "A small, specialised subset of consumers for a particular product.", example: "Podcast sponsorships allow software firms to reach a profitable niche market.", collocation: "capture a niche market", warning: "Countable: 'a niche market', never 'niche markets audience'." },
-  { id: "v20", word: "brand awareness", pos: "noun phrase", definition: "The extent to which consumers recognise a brand by name or logo.", example: "Stadium sponsorships raise global brand awareness overnight.", collocation: "raise brand awareness", warning: "Uncountable: 'high brand awareness', never 'a brand awareness'." },
-  { id: "v21", word: "word of mouth", pos: "noun phrase", definition: "Organic recommendations passed directly from person to person.", example: "Independent cafes still rely on word of mouth rather than paid ads.", collocation: "spread by word of mouth", warning: "Fixed phrase: 'by word of mouth', no hyphens required as a noun." },
-  { id: "v22", word: "regulatory oversight", pos: "noun phrase", definition: "Official monitoring and enforcement of rules by a public authority.", example: "Algorithmic ad targeting demands stricter regulatory oversight.", collocation: "strict regulatory oversight", warning: "Uncountable: write 'stricter regulatory oversight', not 'an oversight' (which means mistake!)." },
-];
+export const UNIT_1_VOCAB: VocabItem[] = UNIT_01_CONTENT.vocab;
 
 export function getUnitVocab(unitId: number): VocabItem[] {
   const full = getUnitFullContent(unitId);
   if (full) return full.vocab;
-  if (unitId === 1) return UNIT_1_VOCAB;
-  const u = ALL_30_UNITS_META.find((x) => x.id === unitId) ?? ALL_30_UNITS_META[0];
-  const topicLower = u.title.toLowerCase();
-
-  const primary: VocabItem[] = u.sampleWords.map((w, idx) => ({
-    id: `u${unitId}-v${idx + 1}`,
-    word: w,
-    pos: w.includes(" ") ? "phrase" : idx % 3 === 0 ? "noun" : idx % 3 === 1 ? "adjective" : "verb",
-    definition: `Key IELTS topic term in ${u.title}, used when explaining causes, impacts, and policy responses.`,
-    example: `Discussions about ${topicLower} often focus on ${w} when weighing long-term outcomes.`,
-    collocation: `${idx % 2 === 0 ? "address" : "consider"} ${w}`,
-    warning: u.warningBody,
-  }));
-
-  const academicCollocations = [
-    "policy framework",
-    "socioeconomic impact",
-    "long-term viability",
-    "public scrutiny",
-    "empirical evidence",
-    "systemic reform",
-    "unintended consequence",
-    "resource allocation",
-    "institutional support",
-    "sustainable threshold",
-    "behavioural shift",
-    "civic responsibility",
-    "disproportionate burden",
-    "measurable outcome",
-    "ethical boundary",
-    "global benchmark",
-  ];
-
-  for (let i = primary.length; i < 22; i++) {
-    const term = academicCollocations[i - primary.length] ?? `term ${i + 1}`;
-    primary.push({
-      id: `u${unitId}-v${i + 1}`,
-      word: term,
-      pos: "collocation",
-      definition: `Academic phrase commonly paired with ${u.title} arguments in IELTS essays and reading passages.`,
-      example: `Effective reforms in ${topicLower} rely on ${term} and transparent standards.`,
-      collocation: term,
-      warning: u.warningBody,
-    });
-  }
-
-  return primary;
+  return UNIT_1_VOCAB;
 }
 
 export function getUnitReadingPassage(unitId: number): UnitReadingPassage {
   const full = getUnitFullContent(unitId);
   if (full) return full.reading;
-  const unit = ALL_30_UNITS_META.find((x) => x.id === unitId) ?? ALL_30_UNITS_META[0];
-
-  if (unit.id === 1) {
-    return {
-      unitId: 1,
-      title: "Digital Persuasion & Consumer Habits",
-      paragraphs: [
-        [
-          { type: "text", text: "Across modern cities and mobile ecosystems, commercial promotions have become increasingly " },
-          { type: "word", wordId: "v1" },
-          { type: "text", text: " across public transit and streaming feeds. Critics argue that " },
-          { type: "word", wordId: "v2" },
-          { type: "text", text: " behavioural campaigns can " },
-          { type: "word", wordId: "v4" },
-          { type: "text", text: " young viewers and fuel modern " },
-          { type: "word", wordId: "v5" },
-          { type: "text", text: " long before teenagers earn an independent income." },
-        ],
-        [
-          { type: "text", text: "Furthermore, supermarket layouts and influencer sponsorships exploit " },
-          { type: "word", wordId: "v14" },
-          { type: "text", text: " while triggering unplanned " },
-          { type: "word", wordId: "v7" },
-          { type: "text", text: " through paid celebrity " },
-          { type: "word", wordId: "v8", displayText: "endorsements" },
-          { type: "text", text: ". Consequently, consumer advocates call for stricter " },
-          { type: "word", wordId: "v22" },
-          { type: "text", text: " rather than industry self-policing." },
-        ],
-      ],
-      modelSummary:
-        "Ubiquitous digital advertising now surrounds consumers on every screen. Critics contend that intrusive campaigns and celebrity endorsements manipulate young audiences into impulse buying, whereas defenders argue transparent marketing informs shoppers. Most analysts conclude that stricter regulatory oversight is required to protect minors.",
-    };
-  }
-
-  if (unit.id === 2) {
-    return {
-      unitId: 2,
-      title: "Demographic Shifts & Public Budgets",
-      paragraphs: [
-        [
-          { type: "text", text: "In many industrialised nations, rising " },
-          { type: "word", wordId: "u2-v1" },
-          { type: "text", text: " and declining birth rates are reshaping the national " },
-          { type: "word", wordId: "u2-v2" },
-          { type: "text", text: ". Economists warn that this rapid " },
-          { type: "word", wordId: "u2-v5" },
-          { type: "text", text: " shift places mounting " },
-          { type: "word", wordId: "u2-v3" },
-          { type: "text", text: " on healthcare and public infrastructure." },
-        ],
-        [
-          { type: "text", text: "As fewer working-age taxpayers contribute to state " },
-          { type: "word", wordId: "u2-v4", displayText: "pensions" },
-          { type: "text", text: ", governments must also expand affordable " },
-          { type: "word", wordId: "u2-v6" },
-          { type: "text", text: " services without overburdening younger households. Policymakers therefore debate raising retirement thresholds alongside a clearer " },
-          { type: "word", wordId: "u2-v7" },
-          { type: "text", text: "." },
-        ],
-      ],
-      modelSummary:
-        "Increasing longevity and falling fertility rates have elevated the dependency ratio across many countries. This demographic shift creates substantial fiscal strain on public pensions and eldercare systems, leading governments to reconsider retirement ages and long-term funding models.",
-    };
-  }
-
-  if (unit.id === 30) {
-    return {
-      unitId: 30,
-      title: "Modern Workplaces & Employee Retention",
-      paragraphs: [
-        [
-          { type: "text", text: "In competitive knowledge industries, chronic workplace " },
-          { type: "word", wordId: "u30-v1" },
-          { type: "text", text: " has prompted employers to rethink traditional office routines. Organisations that introduce flexible " },
-          { type: "word", wordId: "u30-v2" },
-          { type: "text", text: " often report stronger staff " },
-          { type: "word", wordId: "u30-v3" },
-          { type: "text", text: " and higher long-term productivity." },
-        ],
-        [
-          { type: "text", text: "While fair " },
-          { type: "word", wordId: "u30-v4" },
-          { type: "text", text: " remains decisive for skilled applicants, surveys show employees equally value a sustainable " },
-          { type: "word", wordId: "u30-v5" },
-          { type: "text", text: " and protection against sudden " },
-          { type: "word", wordId: "u30-v6" },
-          { type: "text", text: " during economic downturns." },
-        ],
-      ],
-      modelSummary:
-        "Rising workplace burnout has pushed employers to adopt hybrid schedules that support healthier work-life balance. Although fair remuneration continues to attract talent, job security against redundancy and flexible management now play an equally vital role in staff retention.",
-    };
-  }
-
-  // Units 3–29: topic-aligned passage strictly referencing ONLY this unit's own word IDs
-  const vocab = getUnitVocab(unit.id);
-  const w = (idx: number) => vocab[idx]?.id ?? `u${unit.id}-v1`;
-  const topicLower = unit.title.toLowerCase();
-
-  return {
-    unitId: unit.id,
-    title: `Contemporary Debates in ${unit.title}`,
-    paragraphs: [
-      [
-        { type: "text", text: `Recent policy debates in ${topicLower} frequently centre on ` },
-        { type: "word", wordId: w(0) },
-        { type: "text", text: " and how communities respond to " },
-        { type: "word", wordId: w(1) },
-        { type: "text", text: ". Researchers examining " },
-        { type: "word", wordId: w(2) },
-        { type: "text", text: " note that short-term decisions often overlook the wider " },
-        { type: "word", wordId: w(7) },
-        { type: "text", text: " on daily life." },
-      ],
-      [
-        { type: "text", text: `At the same time, public institutions discussing ` },
-        { type: "word", wordId: w(3) },
-        { type: "text", text: " must balance competing priorities around " },
-        { type: "word", wordId: w(4) },
-        { type: "text", text: " and " },
-        { type: "word", wordId: w(5) },
-        { type: "text", text: `. Most analysts conclude that durable progress in ${topicLower} depends on a transparent ` },
-        { type: "word", wordId: w(6) },
-        { type: "text", text: "." },
-      ],
-    ],
-    modelSummary: `Contemporary policy discussions in ${topicLower} examine how key challenges reshape daily life and public budgets. Experts contend that addressing structural pressures requires transparent governance, balanced resource allocation, and consistent long-term oversight.`,
-  };
+  return UNIT_01_CONTENT.reading;
 }
 
-export const UNIT_1_ESSAY_PHRASES = [
-  "ubiquitous",
-  "intrusive",
-  "manipulate",
-  "consumerism",
-  "impulse buying",
-  "brand loyalty",
-  "subliminal",
-  "endorsement",
-  "persuasive intent",
-  "regulatory oversight",
-  "target audience",
-  "on the other hand",
-];
+export const UNIT_1_ESSAY_PHRASES: string[] = UNIT_01_CONTENT.essayStudio.targetPhrases;
 
 export const COMMON_ESSAY_TRAPS: { pattern: RegExp; bad: string; fix: string; rule: string }[] = [
-  { pattern: /\bmore ubiquitous\b/i, bad: "more ubiquitous", fix: "increasingly ubiquitous", rule: "U01 WARNING: 'ubiquitous' is an absolute adjective." },
-  { pattern: /\bin the other hand\b/i, bad: "in the other hand", fix: "on the other hand", rule: "U10 Linker Trap: always 'on the other hand'." },
-  { pattern: /\bmanipulate on\b/i, bad: "manipulate on", fix: "manipulate [object]", rule: "U01 WARNING: 'manipulate' is transitive (no 'on')." },
-  { pattern: /\binformations\b/i, bad: "informations", fix: "information / pieces of information", rule: "U07 WARNING: 'information' is uncountable." },
-  { pattern: /\ba consumerism\b/i, bad: "a consumerism", fix: "modern consumerism", rule: "U01 WARNING: 'consumerism' is uncountable." },
-  { pattern: /\brote study\b/i, bad: "rote study", fix: "rote learning", rule: "U10 WARNING: fixed collocation is 'rote learning'." },
-  { pattern: /\bmitigate the environment\b/i, bad: "mitigate the environment", fix: "mitigate environmental damage", rule: "U12 WARNING: you mitigate harm/risk, not the environment." },
+  { pattern: /\b(an advertising|advertisings)\b/i, bad: "an advertising / advertisings", fix: "an advertisement / a lot of advertising", rule: "U01 WARNING: 'Advertising' is uncountable." },
+  { pattern: /\bold peoples\b/i, bad: "old peoples", fix: "older people / the elderly", rule: "U02 WARNING: 'People' is already plural." },
+  { pattern: /\baffordable housings\b/i, bad: "affordable housings", fix: "affordable housing", rule: "U03 WARNING: 'Housing' is uncountable." },
+  { pattern: /\bmake a shopping\b/i, bad: "make a shopping", fix: "do the shopping / go shopping", rule: "U05 WARNING: 'Shopping' is uncountable." },
+  { pattern: /\bdiscuss about\b/i, bad: "discuss about", fix: "discuss [topic]", rule: "U07 WARNING: 'Discuss' takes a direct object (no 'about')." },
+  { pattern: /\b(do|make) a crime\b/i, bad: "do / make a crime", fix: "commit a crime", rule: "U08 WARNING: Say 'commit a crime'." },
+  { pattern: /\bprotect the nature\b/i, bad: "protect the nature", fix: "protect nature / protect the environment", rule: "U12 WARNING: 'Nature' takes no article." },
+  { pattern: /\bliving in poor\b/i, bad: "living in poor", fix: "living in poverty", rule: "U17 WARNING: 'Poverty' is the noun; 'poor' is the adjective." },
+  { pattern: /\bin the history\b/i, bad: "in the history", fix: "in the past", rule: "U19 WARNING: Say 'in the past' for earlier times." },
+  { pattern: /\b(the )?news are\b/i, bad: "news are", fix: "the news is", rule: "U21 WARNING: 'News' is uncountable and takes a singular verb." },
+  { pattern: /\bpeople is\b/i, bad: "people is", fix: "people are", rule: "U22 WARNING: 'People' is plural." },
+  { pattern: /\binto the space\b/i, bad: "into the space", fix: "into space", rule: "U25 WARNING: 'Space' takes no article." },
+  { pattern: /\breach success\b/i, bad: "reach success", fix: "achieve success", rule: "U28 WARNING: Say 'achieve success'." },
+  { pattern: /\ba travel to\b/i, bad: "a travel to", fix: "a trip to / a journey to", rule: "U29 WARNING: 'Travel' is uncountable." },
+  { pattern: /\ba new work\b/i, bad: "a new work", fix: "a new job", rule: "U30 WARNING: 'Work' is uncountable; use 'a job'." },
+  { pattern: /\bapply a job\b/i, bad: "apply a job", fix: "apply for a job", rule: "U30 WARNING: Say 'apply for a job'." },
+  { pattern: /\bin the other hand\b/i, bad: "in the other hand", fix: "on the other hand", rule: "Linker trap: always 'on the other hand'." },
 ];

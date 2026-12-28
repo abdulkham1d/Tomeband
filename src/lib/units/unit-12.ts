@@ -1,404 +1,1121 @@
 import { UnitFullContent } from "./types";
 
 export const UNIT_12_CONTENT: UnitFullContent = {
-  unitId: 12,
-  code: "U12",
-  title: "Environment & Animals",
-  vocab: [
+  "unitId": 12,
+  "code": "U12",
+  "title": "Environment",
+  "topicsCovered": "Climate and pollution · Wildlife and extinction · Protecting the planet. Useful for Speaking Parts 1–3, Writing Task 2 and Reading.",
+  "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you.",
+  "vocab": [
     {
-      id: "u12-v1",
-      word: "biodiversity",
-      pos: "noun",
-      definition: "The variety and richness of plant, animal, and microbial life within an ecosystem or across the planet.",
-      example: "Wetland drainage has caused an alarming decline in coastal biodiversity.",
-      collocation: "preserve biodiversity",
-      warning: "Uncountable noun: write 'protect biodiversity', never 'a biodiversity' or 'biodiversities'.",
+      "id": "u12-v1",
+      "word": "endangered species",
+      "pos": "noun phrase",
+      "definition": "a type of animal or plant that may soon disappear",
+      "example": "The snow leopard is an endangered species.",
+      "collocation": "endangered species",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v2",
-      word: "ecosystem",
-      pos: "noun",
-      definition: "An interconnected biological community of organisms interacting with their physical surroundings.",
-      example: "Coral reefs sustain some of the most delicate marine ecosystems on Earth.",
-      collocation: "fragile ecosystem",
-      warning: "Countable noun: 'a fragile ecosystem' or 'tropical ecosystems'.",
+      "id": "u12-v2",
+      "word": "on the verge of extinction",
+      "pos": "adjective phrase",
+      "definition": "very close to disappearing completely",
+      "example": "Several species of frog are on the verge of extinction.",
+      "collocation": "on the verge of extinction",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v3",
-      word: "deforestation",
-      pos: "noun",
-      definition: "The large-scale clearing or permanent removal of forests for timber, farming, or urban expansion.",
-      example: "Satellite monitoring tracks illegal deforestation across tropical river basins.",
-      collocation: "halt deforestation",
-      warning: "Uncountable noun; use 'reforestation' for replanting cleared forests.",
+      "id": "u12-v3",
+      "word": "natural habitat",
+      "pos": "noun phrase",
+      "definition": "the place where an animal or plant normally lives",
+      "example": "Zoos cannot fully recreate an animal’s natural habitat.",
+      "collocation": "natural habitat",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v4",
-      word: "habitat fragmentation",
-      pos: "noun phrase",
-      definition: "The division of continuous natural territory into isolated patches by roads, farms, or cities.",
-      example: "Motorways create habitat fragmentation that prevents migratory mammals from breeding.",
-      collocation: "combat habitat fragmentation",
-      warning: "Uncountable phrase; pairs effectively with 'wildlife corridors' in essays.",
+      "id": "u12-v4",
+      "word": "deforestation",
+      "pos": "noun",
+      "definition": "the cutting down of large areas of forest",
+      "example": "Deforestation in the Amazon is a global concern.",
+      "collocation": "deforestation",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v5",
-      word: "poaching",
-      pos: "noun",
-      definition: "The illegal hunting, trapping, or harvesting of protected wild animals or plants.",
-      example: "Community ranger patrols have curbed ivory poaching across savannah reserves.",
-      collocation: "curb illegal poaching",
-      warning: "Uncountable gerund noun; use 'poacher' for the person committing the crime.",
+      "id": "u12-v5",
+      "word": "biodiversity",
+      "pos": "noun",
+      "definition": "the variety of plants and animals in an area",
+      "example": "Rainforests have the highest biodiversity on Earth.",
+      "collocation": "biodiversity",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v6",
-      word: "endangered species",
-      pos: "noun phrase",
-      definition: "A wild plant or animal population facing a high risk of disappearing from the wild.",
-      example: "International trade treaties restrict commercial exports of endangered species.",
-      collocation: "protect endangered species",
-      warning: "'Species' has the same form in singular and plural ('an endangered species', 'many endangered species').",
+      "id": "u12-v6",
+      "word": "ecosystem",
+      "pos": "noun",
+      "definition": "all the living things in an area and how they affect each other",
+      "example": "Plastic waste is damaging marine ecosystems.",
+      "collocation": "ecosystem",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v7",
-      word: "carbon footprint",
-      pos: "noun phrase",
-      definition: "The total volume of greenhouse gases emitted directly and indirectly by a person, firm, or product.",
-      example: "Shifting freight from lorries to electric rail slashes a company's carbon footprint.",
-      collocation: "shrink one's carbon footprint",
-      warning: "Countable: 'reduce your carbon footprint', never 'reduce carbon footprints' for a single person.",
+      "id": "u12-v7",
+      "word": "food chain",
+      "pos": "noun phrase",
+      "definition": "the series of living things in which each eats the one below it",
+      "example": "When bees disappear, the whole food chain is affected.",
+      "collocation": "food chain",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v8",
-      word: "mitigate",
-      pos: "verb",
-      definition: "Make a severe environmental threat, damage, or risk less intense or less harmful.",
-      example: "Mangrove restoration helps mitigate coastal storm surges during typhoons.",
-      collocation: "mitigate climate impacts",
-      warning: "Always takes a negative object ('mitigate damage/risk'), never a positive one.",
+      "id": "u12-v8",
+      "word": "climate change",
+      "pos": "noun phrase",
+      "definition": "long-term changes in the Earth’s temperature and weather",
+      "example": "Climate change is causing more extreme weather.",
+      "collocation": "climate change",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v9",
-      word: "conservation",
-      pos: "noun",
-      definition: "The planned protection, management, and restoration of wildlife and natural resources.",
-      example: "Marine conservation zones allow depleted fish stocks to recover naturally.",
-      collocation: "wildlife conservation",
-      warning: "Do not confuse with 'conversation' (talking) or 'conservatism' (political outlook).",
+      "id": "u12-v9",
+      "word": "greenhouse gas emissions",
+      "pos": "noun phrase",
+      "definition": "gases released into the air that trap heat",
+      "example": "Factories are major sources of greenhouse gas emissions.",
+      "collocation": "greenhouse gas emissions",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v10",
-      word: "renewable energy",
-      pos: "noun phrase",
-      definition: "Power generated from naturally replenished sources such as wind, sunlight, and geothermal heat.",
-      example: "Grid-scale battery storage makes renewable energy dependable even after sunset.",
-      collocation: "transition to renewable energy",
-      warning: "Uncountable phrase; use 'renewables' as an informal plural noun if needed.",
+      "id": "u12-v10",
+      "word": "fossil fuels",
+      "pos": "noun phrase",
+      "definition": "fuels such as coal, oil and gas",
+      "example": "Burning fossil fuels pollutes the air.",
+      "collocation": "fossil fuels",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v11",
-      word: "greenhouse gases",
-      pos: "noun phrase",
-      definition: "Atmospheric gases such as carbon dioxide and methane that trap solar heat near Earth's surface.",
-      example: "Industrial cement manufacturing releases substantial volumes of greenhouse gases.",
-      collocation: "curb greenhouse gases",
-      warning: "Typically plural ('greenhouse gas emissions' when used as a modifier).",
+      "id": "u12-v11",
+      "word": "renewable energy",
+      "pos": "noun phrase",
+      "definition": "energy from sources that do not run out, such as sun and wind",
+      "example": "The country plans to use 50% renewable energy by 2035.",
+      "collocation": "renewable energy",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v12",
-      word: "ecological balance",
-      pos: "noun phrase",
-      definition: "The dynamic stability between organisms and their environment within a healthy food web.",
-      example: "Removing apex predators can destabilise the entire ecological balance of a valley.",
-      collocation: "disrupt ecological balance",
-      warning: "Usually uncountable or singular with 'the' ('maintain the ecological balance').",
+      "id": "u12-v12",
+      "word": "carbon footprint",
+      "pos": "noun phrase",
+      "definition": "the amount of carbon dioxide a person or activity produces",
+      "example": "Flying less is the easiest way to reduce your carbon footprint.",
+      "collocation": "carbon footprint",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v13",
-      word: "captivity",
-      pos: "noun",
-      definition: "The condition of wild animals being confined in enclosures such as zoos or marine parks.",
-      example: "Large migratory mammals frequently display stress behaviours when kept in captivity.",
-      collocation: "bred in captivity",
-      warning: "Uncountable noun: write 'in captivity', never 'in a captivity'.",
+      "id": "u12-v13",
+      "word": "air pollution",
+      "pos": "noun phrase",
+      "definition": "harmful substances in the air",
+      "example": "Air pollution in big cities causes breathing problems.",
+      "collocation": "air pollution",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v14",
-      word: "rewilding",
-      pos: "noun",
-      definition: "Large-scale ecological restoration that allows natural processes and native wildlife to reclaim degraded land.",
-      example: "Rewilding upland moorlands has revived native bird populations and reduced downstream flooding.",
-      collocation: "urban rewilding",
-      warning: "Uncountable noun; pair with verbs like 'champion', 'fund', or 'expand'.",
+      "id": "u12-v14",
+      "word": "poaching",
+      "pos": "adjective",
+      "definition": "illegally hunting animals",
+      "example": "Poaching has reduced elephant numbers dramatically.",
+      "collocation": "poaching",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v15",
-      word: "biodegradable",
-      pos: "adjective",
-      definition: "Capable of being broken down safely and naturally by bacteria or living organisms.",
-      example: "Supermarkets replaced single-use plastic trays with certified biodegradable fibres.",
-      collocation: "biodegradable packaging",
-      warning: "Distinguish from 'recyclable' (reprocessed industrially) and 'compostable'.",
+      "id": "u12-v15",
+      "word": "conservation",
+      "pos": "noun",
+      "definition": "the protection of nature and wildlife",
+      "example": "Conservation projects have saved the giant panda.",
+      "collocation": "conservation",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v16",
-      word: "unsustainable",
-      pos: "adjective",
-      definition: "Unable to be continued at the present rate without exhausting resources or causing severe harm.",
-      example: "Groundwater pumping for thirsty cash crops has reached unsustainable levels.",
-      collocation: "unsustainable consumption",
-      warning: "Pair with 'rates', 'practices', 'harvesting', or 'growth'.",
+      "id": "u12-v16",
+      "word": "protected area",
+      "pos": "noun phrase",
+      "definition": "land where nature is protected by law",
+      "example": "Hunting is banned in protected areas.",
+      "collocation": "protected area",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v17",
-      word: "extinction",
-      pos: "noun",
-      definition: "The permanent disappearance of every living member of a species from the Earth.",
-      example: "Without strict fishing quotas, several shark species face imminent extinction.",
-      collocation: "on the brink of extinction",
-      warning: "Uncountable in general use ('threatened with extinction'); adjective is 'extinct'.",
+      "id": "u12-v17",
+      "word": "sustainable",
+      "pos": "adjective",
+      "definition": "able to continue without damaging the environment",
+      "example": "Sustainable fishing ensures there will be fish in the future.",
+      "collocation": "sustainable",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v18",
-      word: "invasive species",
-      pos: "noun phrase",
-      definition: "A non-native organism introduced into a region where it spreads rapidly and harms local wildlife.",
-      example: "Strict island biosecurity prevents invasive species from wiping out ground-nesting birds.",
-      collocation: "eradicate invasive species",
-      warning: "Remember 'species' never drops its final 's' even in the singular.",
+      "id": "u12-v18",
+      "word": "environmentally friendly",
+      "pos": "noun phrase",
+      "definition": "not harmful to the environment",
+      "example": "Electric buses are more environmentally friendly than diesel ones.",
+      "collocation": "environmentally friendly",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v19",
-      word: "animal welfare",
-      pos: "noun phrase",
-      definition: "The physical health, humane treatment, and psychological well-being of domesticated or captive animals.",
-      example: "Consumer pressure prompted supermarket chains to tighten farm animal welfare audits.",
-      collocation: "animal welfare standards",
-      warning: "Uncountable phrase; distinct from 'wildlife conservation', which targets wild populations.",
+      "id": "u12-v19",
+      "word": "recycle",
+      "pos": "verb",
+      "definition": "to treat used materials so they can be used again",
+      "example": "Most of our plastic is never recycled.",
+      "collocation": "recycle",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v20",
-      word: "soil erosion",
-      pos: "noun phrase",
-      definition: "The wearing away of fertile topsoil by wind, rainfall, or intensive farming.",
-      example: "Clearing hillside forests accelerates severe soil erosion during monsoon storms.",
-      collocation: "prevent soil erosion",
-      warning: "Uncountable phrase; verb form is 'erode'.",
+      "id": "u12-v20",
+      "word": "irreversible damage",
+      "pos": "noun phrase",
+      "definition": "harm that cannot be undone",
+      "example": "Mining has caused irreversible damage to the river.",
+      "collocation": "irreversible damage",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v21",
-      word: "carbon neutral",
-      pos: "adjective",
-      definition: "Achieving net-zero carbon emissions by cutting fossil fuel use and offsetting remaining output.",
-      example: "Several Nordic municipalities have pledged to become carbon neutral by 2035.",
-      collocation: "become carbon neutral",
-      warning: "Hyphenate before a noun ('a carbon-neutral grid'), leave open after a verb ('become carbon neutral').",
+      "id": "u12-v21",
+      "word": "raise awareness",
+      "pos": "verb phrase",
+      "definition": "to help people know and understand a problem",
+      "example": "The campaign aims to raise awareness of ocean plastic.",
+      "collocation": "raise awareness",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
     },
     {
-      id: "u12-v22",
-      word: "marine pollution",
-      pos: "noun phrase",
-      definition: "The contamination of oceans and coastal waters by plastics, oil spills, and agricultural runoff.",
-      example: "Microplastic fibres now account for an alarming proportion of global marine pollution.",
-      collocation: "curb marine pollution",
-      warning: "Uncountable noun phrase; pair with verbs 'curb', 'combat', or 'tackle'.",
-    },
+      "id": "u12-v22",
+      "word": "take action",
+      "pos": "verb phrase",
+      "definition": "to do something to solve a problem",
+      "example": "Governments must take action before it is too late.",
+      "collocation": "take action",
+      "warning": "Environment usually takes the when it means the natural world: “protect the environment”. Nature has no article: “protect nature”, not “protect the nature”. Extinct is an adjective (“The dodo is extinct”); extinction is the noun. An endangered species may disappear; a dangerous animal can hurt you."
+    }
   ],
-  reading: {
-    unitId: 12,
-    title: "Restoring Wildlife Corridors in a Warming Century",
-    paragraphs: [
+  "reading": {
+    "unitId": 12,
+    "title": "A Race Against Time",
+    "paragraphs": [
       [
-        { type: "text", text: "Rapid highway construction, urban sprawl, and tropical " },
-        { type: "word", wordId: "u12-v3" },
-        { type: "text", text: " have accelerated " },
-        { type: "word", wordId: "u12-v4" },
-        { type: "text", text: " across every inhabited continent. When forests and grasslands are carved into isolated pockets, " },
-        { type: "word", wordId: "u12-v6" },
-        { type: "text", text: " lose access to seasonal food sources and genetic diversity, pushing vulnerable populations closer to " },
-        { type: "word", wordId: "u12-v17" },
-        { type: "text", text: ". Meanwhile, unchecked agricultural runoff and discarded plastics intensify " },
-        { type: "word", wordId: "u12-v22" },
-        { type: "text", text: ", undermining the delicate " },
-        { type: "word", wordId: "u12-v12" },
-        { type: "text", text: " upon which coastal fisheries depend." },
+        {
+          "type": "text",
+          "text": "Scientists estimate that around one million plant and animal species are now threatened, more than at any other time in human history. From tigers and turtles to bees and coral reefs, the list of "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v1"
+        },
+        {
+          "type": "text",
+          "text": " grows longer every year, and some, like the Sumatran rhino, are "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v2"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
       ],
       [
-        { type: "text", text: "Encouragingly, ecologists and civil engineers are moving beyond isolated fenced reserves toward landscape-scale " },
-        { type: "word", wordId: "u12-v14" },
-        { type: "text", text: ". Vegetated overpasses across motorways, wetland buffers, and community-led " },
-        { type: "word", wordId: "u12-v9" },
-        { type: "text", text: " schemes reconnect migratory routes while helping " },
-        { type: "word", wordId: "u12-v8" },
-        { type: "text", text: " flood damage and " },
-        { type: "word", wordId: "u12-v20" },
-        { type: "text", text: ". Combined with faster adoption of " },
-        { type: "word", wordId: "u12-v10" },
-        { type: "text", text: " and stricter anti-" },
-        { type: "word", wordId: "u12-v5" },
-        { type: "text", text: " enforcement, connected habitats safeguard planetary " },
-        { type: "word", wordId: "u12-v1" },
-        { type: "text", text: " far more effectively than isolated zoos or emergency breeding programmes alone." },
+        {
+          "type": "text",
+          "text": "The main cause is the loss of "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v3"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v4",
+          "displayText": "Deforestation"
+        },
+        {
+          "type": "text",
+          "text": " to create farmland and cities destroys the homes of countless creatures, while "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v13"
+        },
+        {
+          "type": "text",
+          "text": " and plastic waste damage both land and ocean "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v6",
+          "displayText": "ecosystems"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v8",
+          "displayText": "Climate change"
+        },
+        {
+          "type": "text",
+          "text": ", driven by "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v9"
+        },
+        {
+          "type": "text",
+          "text": " from burning "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v10"
+        },
+        {
+          "type": "text",
+          "text": ", is making matters worse by changing temperatures faster than many species can adapt. In some regions, "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v14"
+        },
+        {
+          "type": "text",
+          "text": " remains a serious threat, as animals are killed for their horns, skins or meat."
+        }
       ],
+      [
+        {
+          "type": "text",
+          "text": "The loss of "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v5"
+        },
+        {
+          "type": "text",
+          "text": " matters to humans as well as animals. Every species plays a role in the "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v7"
+        },
+        {
+          "type": "text",
+          "text": ", and when one disappears, others may follow. Bees, for instance, pollinate many of the crops we eat, so their decline could threaten food supplies. Some scientists warn that we are causing "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v20"
+        },
+        {
+          "type": "text",
+          "text": " to systems that support all life on Earth."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Yet there is reason for hope. "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v15",
+          "displayText": "Conservation"
+        },
+        {
+          "type": "text",
+          "text": " programmes have brought several animals back from the brink, including the giant panda and the humpback whale. Expanding "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v16",
+          "displayText": "protected areas"
+        },
+        {
+          "type": "text",
+          "text": " gives wildlife space to recover, and many countries are investing heavily in "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v11"
+        },
+        {
+          "type": "text",
+          "text": " such as solar and wind power. Businesses are under growing pressure to adopt "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v17"
+        },
+        {
+          "type": "text",
+          "text": " practices, and consumers increasingly choose "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v18"
+        },
+        {
+          "type": "text",
+          "text": " products."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Individuals can also make a difference. People can reduce their "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v12"
+        },
+        {
+          "type": "text",
+          "text": " by using public transport, eating less meat and choosing to "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v19"
+        },
+        {
+          "type": "text",
+          "text": " rather than throw things away. Campaigners stress, however, that personal choices are not enough on their own. The key, they argue, is to "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v21"
+        },
+        {
+          "type": "text",
+          "text": " so that voters and consumers pressure governments and companies to "
+        },
+        {
+          "type": "word",
+          "wordId": "u12-v22"
+        },
+        {
+          "type": "text",
+          "text": " quickly, while there is still time."
+        }
+      ]
     ],
-    modelSummary:
-      "Deforestation, urban expansion, and marine pollution have intensified habitat fragmentation, destabilising ecological balance and pushing endangered species toward extinction. Conservationists increasingly champion landscape-scale rewilding, vegetated wildlife corridors, and renewable energy transitions to mitigate soil erosion and preserve biodiversity far more effectively than isolated fenced reserves.",
+    "modelSummary": "The article reports that around a million species are threatened, mainly because deforestation, pollution and climate change are destroying natural habitats, while poaching adds further pressure. The loss of biodiversity also threatens humans, for example through the decline of bees. However, conservation programmes, protected areas and renewable energy offer hope, and individuals can help by reducing their carbon footprint and pressuring governments to act."
   },
-  modelEssay: {
-    prompt:
-      "Some people argue that protecting wild animals and natural habitats is a luxury when millions of humans still live in poverty. To what extent do you agree or disagree?",
-    wordCount: 271,
-    band: "Band 8.0",
-    paragraphs: [
+  "modelEssay": {
+    "prompt": "Human activities have had a negative effect on plant and animal species. Some people think that it is too late to do anything about this problem. Others believe that effective measures can still be taken. Discuss both views and give your own opinion.",
+    "wordCount": 265,
+    "band": "Band 7.0–7.5",
+    "tip": "Notice the structure of a discuss both views essay: introduction (both views + your opinion) → Body 1 (the view you disagree with, explained fairly) → Body 2 (your view, with real examples) → conclusion. A similar question was reported by test-takers in June 2025.",
+    "paragraphs": [
       {
-        id: "intro",
-        label: "Introduction",
-        role: "Context & Thesis",
-        text: "When developing nations confront urgent shortages in clean water, clinics, and primary schools, wildlife conservation is occasionally dismissed as an indulgence reserved for wealthy states. I strongly disagree with this view, because human prosperity and healthy ecosystems are fundamentally inseparable rather than competing budgetary priorities.",
+        "id": "intro",
+        "label": "Introduction",
+        "role": "Paraphrase & Position",
+        "text": "There is no doubt that human behaviour has seriously harmed wildlife and plant life. Some argue that the damage can no longer be reversed, while others insist that there is still time to act. I side with the latter view, although I accept that urgent action is required."
       },
       {
-        id: "body1",
-        label: "Body 1",
-        role: "Ecological Foundations of Human Livelihoods",
-        text: "First, low-income communities are the populations most directly exposed to environmental collapse. Rural smallholders and coastal fishers depend on stable ecological balance for pollination, freshwater filtration, and predictable harvests. When unsustainable logging and deforestation strip hillsides, severe soil erosion ruins farmland and triggers lethal landslides, plunging vulnerable households deeper into destitution. Similarly, unchecked marine pollution and rising greenhouse gases devastate coral reefs that supply vital dietary protein across the tropics. Protecting biodiversity and arresting habitat fragmentation therefore safeguards the exact natural capital that keeps impoverished families fed and resilient.",
+        "id": "body1",
+        "label": "Body 1",
+        "role": "Body Paragraph 1",
+        "text": "Those who believe it is too late point to the scale of the problem. Deforestation and climate change have destroyed the natural habitat of countless animals, and thousands of species are already on the verge of extinction. Furthermore, some losses represent irreversible damage: once a species has disappeared, it cannot be brought back. Given how slowly governments have responded so far, it is easy to see why some people feel that efforts to save nature are too little, too late."
       },
       {
-        id: "body2",
-        label: "Body 2",
-        role: "Conservation as Economic Opportunity",
-        text: "Second, well-designed conservation programmes actively generate livelihoods rather than diverting funds from poverty relief. Critics often assume that shielding endangered species locks local residents out of productive land, yet community-based stewardship demonstrates the opposite. In Costa Rica and Namibia, payments for forest rewilding, anti-poaching ranger employment, and low-impact ecotourism have raised rural incomes while halving deforestation rates. Furthermore, investing in decentralised renewable energy and biodegradable agricultural inputs simultaneously shrinks national carbon footprints and lowers household fuel bills, proving that ecological protection can accelerate equitable human development.",
+        "id": "body2",
+        "label": "Body 2",
+        "role": "Body Paragraph 2",
+        "text": "However, I believe this view is unnecessarily pessimistic. History shows that conservation can work when it is properly funded. For example, the giant panda was removed from the list of endangered species after China expanded its protected areas and banned poaching. Similarly, the shift from fossil fuels to renewable energy is already reducing emissions in many countries. What is needed now is to apply these successful approaches on a much larger scale. Governments could create more nature reserves, while consumers could choose sustainable products. If such measures were adopted worldwide, much of the world’s biodiversity could still be saved."
       },
       {
-        id: "conclusion",
-        label: "Conclusion",
-        role: "Restated Verdict",
-        text: "In conclusion, portraying environmental stewardship and wildlife protection as an unaffordable luxury overlooks how deeply human survival and rural incomes rest upon intact living ecosystems. Integrating biodiversity conservation and climate mitigation with equitable local development is not a distraction from fighting poverty; it is an indispensable prerequisite for ending it durably.",
-      },
-    ],
+        "id": "conclusion",
+        "label": "Conclusion",
+        "role": "Summary & Final View",
+        "text": "In conclusion, although human activity has caused great harm, and some losses are permanent, I am convinced that it is not too late. Provided that governments and individuals take action now, many threatened species can still be protected."
+      }
+    ]
   },
-  breakdown: [
+  "breakdown": [
     {
-      id: "claim",
-      slot: "Topic Claim",
-      body1: "Impoverished communities rely most directly on intact ecosystems for food, water, and physical safety.",
-      body2: "Well-designed conservation policies generate local incomes and reinforce poverty reduction.",
+      "id": "row1",
+      "slot": "Main idea",
+      "body1": "The problem is so large that some people think nothing can be done.",
+      "body2": "This view is too negative, because conservation works."
     },
     {
-      id: "mechanism",
-      slot: "Causal Mechanism",
-      body1: "Deforestation, soil erosion, and marine pollution destroy natural capital, pushing rural families deeper into poverty.",
-      body2: "Community stewardship, ranger jobs, ecotourism, and renewable energy turn ecological care into steady livelihoods.",
+      "id": "row2",
+      "slot": "Reason 1 / Example 1",
+      "body1": "Habitats have been destroyed and many species are almost extinct.",
+      "body2": "The giant panda recovered thanks to protected areas and a ban on hunting."
     },
     {
-      id: "evidence",
-      slot: "Concrete Evidence",
-      body1: "Tropical coral reefs supplying dietary protein and hillside forests preventing agricultural landslides.",
-      body2: "Costa Rica and Namibia lifting rural incomes through forest rewilding payments and anti-poaching programmes.",
+      "id": "row3",
+      "slot": "Reason 2 / Example 2",
+      "body1": "Extinct species cannot be brought back, and governments have acted slowly.",
+      "body2": "Renewable energy is already reducing emissions."
     },
     {
-      id: "cohesion",
-      slot: "Cohesion Linker",
-      body1: "First, / Similarly, / Protecting biodiversity... therefore...",
-      body2: "Second, / Critics often assume... yet / Furthermore,",
-    },
+      "id": "row4",
+      "slot": "Solution",
+      "body1": "",
+      "body2": "Use successful methods worldwide: more reserves, sustainable products."
+    }
   ],
-  vocabMatrix: {
-    collocations: [
-      { band6: "stop cutting down trees", band8: "halt unsustainable deforestation", note: "Band 8.0 LR" },
-      { band6: "reduce climate harm", band8: "mitigate climate impacts", note: "Band 8.5 LR" },
-      { band6: "almost dying out forever", band8: "on the brink of extinction", note: "Band 8.0 LR" },
-      { band6: "damage nature's harmony", band8: "disrupt the ecological balance", note: "Band 8.0 LR" },
-      { band6: "cut pollution from travel", band8: "shrink national carbon footprints", note: "Band 8.0 LR" },
-      { band6: "break habitats into pieces", band8: "accelerate habitat fragmentation", note: "Band 8.5 LR" },
+  "bodySections": [
+    {
+      "heading": "Body Paragraph 1: why some think it is too late",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "The problem is so large that some people think nothing can be done."
+        },
+        {
+          "label": "Reason 1",
+          "answer": "Habitats have been destroyed and many species are almost extinct."
+        },
+        {
+          "label": "Reason 2",
+          "answer": "Extinct species cannot be brought back, and governments have acted slowly."
+        }
+      ]
+    },
+    {
+      "heading": "Body Paragraph 2: why it is not too late",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "This view is too negative, because conservation works."
+        },
+        {
+          "label": "Example 1",
+          "answer": "The giant panda recovered thanks to protected areas and a ban on hunting."
+        },
+        {
+          "label": "Example 2",
+          "answer": "Renewable energy is already reducing emissions."
+        },
+        {
+          "label": "Solution",
+          "answer": "Use successful methods worldwide: more reserves, sustainable products."
+        }
+      ]
+    }
+  ],
+  "vocabMatrix": {
+    "usage": [
+      {
+        "band6": "",
+        "band8": "deforestation / climate change",
+        "note": "The two main causes of habitat loss."
+      },
+      {
+        "band6": "",
+        "band8": "natural habitat",
+        "note": "Noun phrase; what has been destroyed."
+      },
+      {
+        "band6": "",
+        "band8": "on the verge of extinction",
+        "note": "Prepositional phrase; describes the seriousness of the problem."
+      },
+      {
+        "band6": "",
+        "band8": "irreversible damage",
+        "note": "Noun phrase; supports the “too late” view."
+      },
+      {
+        "band6": "",
+        "band8": "conservation / protected areas",
+        "note": "Nouns; evidence that action works."
+      },
+      {
+        "band6": "",
+        "band8": "endangered species / poaching",
+        "note": "Used in the panda example."
+      },
+      {
+        "band6": "",
+        "band8": "fossil fuels / renewable energy",
+        "note": "Opposites; the second example."
+      },
+      {
+        "band6": "",
+        "band8": "sustainable / biodiversity",
+        "note": "Part of the solution and its result."
+      },
+      {
+        "band6": "",
+        "band8": "take action",
+        "note": "Verb phrase; the final message."
+      }
     ],
-    usage: [
-      { band6: "illegal animal hunting", band8: "curb illegal poaching", note: "Word #5" },
-      { band6: "let wild land grow back", band8: "landscape-scale rewilding", note: "Word #14" },
-      { band6: "foreign harmful animals", band8: "eradicate invasive species", note: "Word #18" },
-      { band6: "keeping animals in cages", band8: "wild mammals bred in captivity", note: "Word #13" },
-      { band6: "zero net carbon cities", band8: "pledge to become carbon neutral", note: "Word #21" },
-      { band6: "kind treatment of farm animals", band8: "tighten animal welfare standards", note: "Word #19" },
+    "collocations": [
+      {
+        "band6": "",
+        "band8": "point to",
+        "note": "“Point to evidence” = mention it to support an argument."
+      },
+      {
+        "band6": "",
+        "band8": "so far",
+        "note": "Until now. Often used with the present perfect."
+      },
+      {
+        "band6": "",
+        "band8": "too little, too late",
+        "note": "A fixed expression for action that is not enough and comes too late."
+      },
+      {
+        "band6": "",
+        "band8": "unnecessarily pessimistic",
+        "note": "More negative than the facts justify. A polite way to disagree."
+      },
+      {
+        "band6": "",
+        "band8": "what is needed now",
+        "note": "Introduces a solution with emphasis."
+      }
     ],
-    linkers: [
-      { band6: "I completely disagree", band8: "I strongly disagree with this view, because...", note: "Thesis" },
-      { band6: "In the same way", band8: "Similarly, unchecked marine pollution devastates...", note: "Parallel" },
-      { band6: "So protecting nature helps", band8: "Protecting biodiversity therefore safeguards...", note: "Result" },
-      { band6: "People think it hurts jobs, but", band8: "Critics often assume that... yet evidence demonstrates...", note: "Rebuttal" },
-      { band6: "Also clean power helps", band8: "Furthermore, investing in decentralised renewable energy...", note: "Addition" },
-      { band6: "To finish", band8: "In conclusion, portraying environmental stewardship as a luxury...", note: "Closing" },
-    ],
+    "linkers": [
+      {
+        "band6": "",
+        "band8": "There is no doubt that …",
+        "note": "Strong opening statement."
+      },
+      {
+        "band6": "",
+        "band8": "Some argue that …, while others insist that …",
+        "note": "Presents both views."
+      },
+      {
+        "band6": "",
+        "band8": "I side with the latter view",
+        "note": "“The latter” = the second of two things."
+      },
+      {
+        "band6": "",
+        "band8": "Those who believe … point to …",
+        "note": "Introduces the evidence for the first view."
+      },
+      {
+        "band6": "",
+        "band8": "Given …, it is easy to see why …",
+        "note": "Shows understanding of the opposite view."
+      },
+      {
+        "band6": "",
+        "band8": "History shows that …",
+        "note": "Introduces historical evidence."
+      },
+      {
+        "band6": "",
+        "band8": "Similarly, …",
+        "note": "Adds a second example of the same kind."
+      },
+      {
+        "band6": "",
+        "band8": "Provided that …",
+        "note": "Means “only if”; adds a condition to your opinion."
+      }
+    ]
   },
-  essayStudio: {
-    prompt:
-      "Modern zoos claim to play an essential role in wildlife conservation, yet critics insist keeping animals in captivity is morally indefensible. Discuss both views and give your own opinion.",
-    plan: [
-      { step: "1. Introduction", detail: "Frame the ethical debate over captivity versus species protection and present your stance." },
-      { step: "2. Body 1 — Conservation & Education Case", detail: "Examine breeding programmes for endangered species on the brink of extinction and public awareness." },
-      { step: "3. Body 2 — Animal Welfare Critique", detail: "Evaluate psychological distress in captivity and why habitat protection and rewilding outperform cages." },
-      { step: "4. Conclusion", detail: "Conclude that entertainment zoos should transition into accredited sanctuaries focused strictly on conservation." },
+  "essayStudio": {
+    "prompt": "Some people believe that individuals can do little to improve the environment and that only governments and large companies can make a real difference. To what extent do you agree or disagree?",
+    "reuseTip": "This is an agree/disagree essay. A strong option is to partly agree: governments and companies have the biggest impact, but individuals still matter. Governments and companies: renewable energy, protected areas, laws on greenhouse gas emissions and deforestation, sustainable production. Individuals: carbon footprint, recycling, environmentally friendly products, raising awareness, voting and pressuring companies. Give a real example in at least one body paragraph, as the sample essay does with the giant panda.",
+    "plan": [
+      {
+        "step": "Introduction + position",
+        "detail": "Paraphrase. Position: partly agree; governments and companies have the most power, but individuals are not powerless."
+      },
+      {
+        "step": "Body 1: governments and companies",
+        "detail": "They control fossil fuels, renewable energy investment and laws on emissions and deforestation; one factory pollutes more than thousands of people."
+      },
+      {
+        "step": "Body 2: individuals",
+        "detail": "Small actions (recycling, smaller carbon footprint) add up; consumers who choose environmentally friendly products force companies to change; people can raise awareness and vote."
+      },
+      {
+        "step": "Conclusion",
+        "detail": "Restate: real change needs both, but large organisations must lead."
+      }
     ],
-    targetPhrases: [
-      "captivity",
-      "animal welfare",
-      "endangered species",
-      "extinction",
+    "targetPhrases": [
+      "deforestation",
+      "climate change",
+      "greenhouse gas emissions",
+      "fossil fuels",
+      "renewable energy",
+      "carbon footprint",
       "conservation",
-      "biodiversity",
-      "rewilding",
-      "habitat fragmentation",
-      "poaching",
-      "ecosystem",
-      "ecological balance",
-      "mitigate",
-    ],
+      "sustainable",
+      "environmentally friendly",
+      "recycle",
+      "raise awareness",
+      "take action"
+    ]
   },
-  drills: {
-    exA: [
-      { id: "q1", prompt: "mitigate", options: ["reduce severity", "accelerate growth", "ban completely"], answer: "reduce severity", wordId: "u12-v8" },
-      { id: "q2", prompt: "poaching", options: ["illegal hunting", "tree planting", "water filtering"], answer: "illegal hunting", wordId: "u12-v5" },
-      { id: "q3", prompt: "biodegradable", options: ["permanently toxic", "decomposed naturally", "mined underground"], answer: "decomposed naturally", wordId: "u12-v15" },
+  "drills": {
+    "exADefinitions": [
+      {
+        "letter": "A",
+        "text": "the place where an animal or plant normally lives"
+      },
+      {
+        "letter": "B",
+        "text": "the series of living things in which each eats the one below it"
+      },
+      {
+        "letter": "C",
+        "text": "to help people know and understand a problem"
+      },
+      {
+        "letter": "D",
+        "text": "all the living things in an area and how they affect each other"
+      },
+      {
+        "letter": "E",
+        "text": "illegally hunting animals"
+      },
+      {
+        "letter": "F",
+        "text": "harm that cannot be undone"
+      },
+      {
+        "letter": "G",
+        "text": "able to continue without damaging the environment"
+      },
+      {
+        "letter": "H",
+        "text": "a type of animal or plant that may soon disappear"
+      },
+      {
+        "letter": "I",
+        "text": "the amount of carbon dioxide a person or activity produces"
+      },
+      {
+        "letter": "J",
+        "text": "the variety of plants and animals in an area"
+      }
     ],
-    exBWordBox: ["habitat fragmentation", "soil erosion", "marine pollution"],
-    exB: [
-      { id: "b1", sentence: "Fenced motorways cause severe ________ for migratory mammals.", answer: "habitat fragmentation", wordId: "u12-v4" },
-      { id: "b2", sentence: "Clearing upland trees intensifies hillside ________ during seasonal storms.", answer: "soil erosion", wordId: "u12-v20" },
-      { id: "b3", sentence: "Discarded fishing nets and microplastics account for widespread ________.", answer: "marine pollution", wordId: "u12-v22" },
+    "exA": [
+      {
+        "id": "a1",
+        "prompt": "endangered species",
+        "answerLetter": "H",
+        "options": [
+          "the series of living things in which each eats the one below it",
+          "illegally hunting animals",
+          "the amount of carbon dioxide a person or activity produces",
+          "a type of animal or plant that may soon disappear"
+        ],
+        "answer": "a type of animal or plant that may soon disappear",
+        "wordId": "u12-v1"
+      },
+      {
+        "id": "a2",
+        "prompt": "natural habitat",
+        "answerLetter": "A",
+        "options": [
+          "able to continue without damaging the environment",
+          "the variety of plants and animals in an area",
+          "the place where an animal or plant normally lives",
+          "all the living things in an area and how they affect each other"
+        ],
+        "answer": "the place where an animal or plant normally lives",
+        "wordId": "u12-v3"
+      },
+      {
+        "id": "a3",
+        "prompt": "biodiversity",
+        "answerLetter": "J",
+        "options": [
+          "the place where an animal or plant normally lives",
+          "the variety of plants and animals in an area",
+          "all the living things in an area and how they affect each other",
+          "able to continue without damaging the environment"
+        ],
+        "answer": "the variety of plants and animals in an area",
+        "wordId": "u12-v5"
+      },
+      {
+        "id": "a4",
+        "prompt": "ecosystem",
+        "answerLetter": "D",
+        "options": [
+          "all the living things in an area and how they affect each other",
+          "harm that cannot be undone",
+          "the amount of carbon dioxide a person or activity produces",
+          "the series of living things in which each eats the one below it"
+        ],
+        "answer": "all the living things in an area and how they affect each other",
+        "wordId": "u12-v6"
+      },
+      {
+        "id": "a5",
+        "prompt": "food chain",
+        "answerLetter": "B",
+        "options": [
+          "able to continue without damaging the environment",
+          "the variety of plants and animals in an area",
+          "all the living things in an area and how they affect each other",
+          "the series of living things in which each eats the one below it"
+        ],
+        "answer": "the series of living things in which each eats the one below it",
+        "wordId": "u12-v7"
+      },
+      {
+        "id": "a6",
+        "prompt": "carbon footprint",
+        "answerLetter": "I",
+        "options": [
+          "the place where an animal or plant normally lives",
+          "all the living things in an area and how they affect each other",
+          "the amount of carbon dioxide a person or activity produces",
+          "able to continue without damaging the environment"
+        ],
+        "answer": "the amount of carbon dioxide a person or activity produces",
+        "wordId": "u12-v12"
+      },
+      {
+        "id": "a7",
+        "prompt": "poaching",
+        "answerLetter": "E",
+        "options": [
+          "harm that cannot be undone",
+          "illegally hunting animals",
+          "the amount of carbon dioxide a person or activity produces",
+          "the series of living things in which each eats the one below it"
+        ],
+        "answer": "illegally hunting animals",
+        "wordId": "u12-v14"
+      },
+      {
+        "id": "a8",
+        "prompt": "sustainable",
+        "answerLetter": "G",
+        "options": [
+          "able to continue without damaging the environment",
+          "the variety of plants and animals in an area",
+          "to help people know and understand a problem",
+          "harm that cannot be undone"
+        ],
+        "answer": "able to continue without damaging the environment",
+        "wordId": "u12-v17"
+      },
+      {
+        "id": "a9",
+        "prompt": "irreversible damage",
+        "answerLetter": "F",
+        "options": [
+          "the place where an animal or plant normally lives",
+          "all the living things in an area and how they affect each other",
+          "a type of animal or plant that may soon disappear",
+          "harm that cannot be undone"
+        ],
+        "answer": "harm that cannot be undone",
+        "wordId": "u12-v20"
+      },
+      {
+        "id": "a10",
+        "prompt": "raise awareness",
+        "answerLetter": "C",
+        "options": [
+          "harm that cannot be undone",
+          "the amount of carbon dioxide a person or activity produces",
+          "to help people know and understand a problem",
+          "the series of living things in which each eats the one below it"
+        ],
+        "answer": "to help people know and understand a problem",
+        "wordId": "u12-v21"
+      }
     ],
-    exC: [
-      { id: "c1", sentence: "Removing top predators can ____ the ecological balance of an entire valley.", options: ["disrupt", "poach", "erode", "offset"], answer: "disrupt", wordId: "u12-v12" },
-      { id: "c2", sentence: "Several northern cities aim to become ____ neutral before 2040.", options: ["carbon", "solar", "forest", "marine"], answer: "carbon", wordId: "u12-v21" },
-      { id: "c3", sentence: "Island customs inspectors work tirelessly to eradicate ____ species.", options: ["invasive", "biodegradable", "unsustainable", "captive"], answer: "invasive", wordId: "u12-v18" },
+    "exBWordBox": [
+      "air pollution",
+      "climate change",
+      "Deforestation",
+      "endangered species",
+      "environmentally friendly",
+      "fossil fuels",
+      "on the verge of extinction",
+      "protected area",
+      "renewable energy",
+      "take action"
     ],
-    exD: [
-      { id: "d1", sentence: "Overfishing has reached ________ levels in several coastal zones.", root: "SUSTAIN", answer: "unsustainable", wordId: "u12-v16" },
-      { id: "d2", sentence: "Marine ________ reserves allow depleted fish stocks to rebound.", root: "CONSERVE", answer: "conservation", wordId: "u12-v9" },
-      { id: "d3", sentence: "Without urgent intervention, several amphibians face ________.", root: "EXTINCT", answer: "extinction", wordId: "u12-v17" },
+    "exB": [
+      {
+        "id": "b1",
+        "sentence": "The tiger is on the list of ________.",
+        "answer": "endangered species",
+        "wordId": "u12-v1"
+      },
+      {
+        "id": "b2",
+        "sentence": "Several frog species are ________ because of a deadly disease.",
+        "answer": "on the verge of extinction",
+        "wordId": "u12-v2"
+      },
+      {
+        "id": "b3",
+        "sentence": "________ is destroying huge areas of rainforest every year.",
+        "answer": "Deforestation",
+        "wordId": "u12-v4"
+      },
+      {
+        "id": "b4",
+        "sentence": "Rising sea levels are one effect of ________.",
+        "answer": "climate change",
+        "wordId": "u12-v8"
+      },
+      {
+        "id": "b5",
+        "sentence": "Coal, oil and gas are examples of ________.",
+        "answer": "fossil fuels",
+        "wordId": "u12-v10"
+      },
+      {
+        "id": "b6",
+        "sentence": "Solar and wind power are forms of ________.",
+        "answer": "renewable energy",
+        "wordId": "u12-v11"
+      },
+      {
+        "id": "b7",
+        "sentence": "Traffic is the main cause of ________ in the city.",
+        "answer": "air pollution",
+        "wordId": "u12-v13"
+      },
+      {
+        "id": "b8",
+        "sentence": "Hunting is not allowed in a ________.",
+        "answer": "protected area",
+        "wordId": "u12-v16"
+      },
+      {
+        "id": "b9",
+        "sentence": "Bamboo straws are more ________ than plastic ones.",
+        "answer": "environmentally friendly",
+        "wordId": "u12-v18"
+      },
+      {
+        "id": "b10",
+        "sentence": "We must ________ now to protect the oceans.",
+        "answer": "take action",
+        "wordId": "u12-v22"
+      }
     ],
+    "exC": [
+      {
+        "id": "c1",
+        "sentence": "Animals are losing their natural ________ because of farming.",
+        "options": [
+          "habitat",
+          "habit",
+          "home"
+        ],
+        "answer": "habitat",
+        "wordId": "u12-v3"
+      },
+      {
+        "id": "c2",
+        "sentence": "Rainforests have extremely high ________.",
+        "options": [
+          "biodiversity",
+          "biology",
+          "bio-variety"
+        ],
+        "answer": "biodiversity"
+      },
+      {
+        "id": "c3",
+        "sentence": "Removing wolves can upset the whole food ________.",
+        "options": [
+          "chain",
+          "line",
+          "circle"
+        ],
+        "answer": "chain",
+        "wordId": "u12-v7"
+      },
+      {
+        "id": "c4",
+        "sentence": "Factories must cut greenhouse gas ________.",
+        "options": [
+          "emissions",
+          "missions",
+          "omissions"
+        ],
+        "answer": "emissions",
+        "wordId": "u12-v9"
+      },
+      {
+        "id": "c5",
+        "sentence": "Taking the train reduces your carbon ________.",
+        "options": [
+          "footprint",
+          "footstep",
+          "footmark"
+        ],
+        "answer": "footprint",
+        "wordId": "u12-v12"
+      },
+      {
+        "id": "c6",
+        "sentence": "Our town now recycles almost half ________ its waste.",
+        "options": [
+          "of",
+          "from",
+          "with"
+        ],
+        "answer": "of"
+      },
+      {
+        "id": "c7",
+        "sentence": "The campaign aims to ________ awareness of plastic pollution.",
+        "options": [
+          "raise",
+          "rise",
+          "arise"
+        ],
+        "answer": "raise",
+        "wordId": "u12-v21"
+      }
+    ],
+    "exD": [
+      {
+        "id": "d1",
+        "sentence": "Many people are worried about ________ problems.",
+        "root": "environment",
+        "answer": "environmental"
+      },
+      {
+        "id": "d2",
+        "sentence": "The dodo became ________ in the 17th century.",
+        "root": "extinction",
+        "answer": "extinct",
+        "wordId": "u12-v2"
+      },
+      {
+        "id": "d3",
+        "sentence": "The factory was fined for ________ the river.",
+        "root": "pollution",
+        "answer": "polluting",
+        "wordId": "u12-v13"
+      },
+      {
+        "id": "d4",
+        "sentence": "Wind farms provide ________ energy.",
+        "root": "renew",
+        "answer": "renewable",
+        "wordId": "u12-v11"
+      },
+      {
+        "id": "d5",
+        "sentence": "The ________ of the forest took only ten years.",
+        "root": "destroy",
+        "answer": "destruction"
+      },
+      {
+        "id": "d6",
+        "sentence": "We need to find ________ ways of producing food.",
+        "root": "sustain",
+        "answer": "sustainable",
+        "wordId": "u12-v17"
+      }
+    ]
   },
-  speaking: {
-    part1: [
-      "What everyday habits do you follow to shrink your personal carbon footprint?",
-      "Are there parks or nature reserves near your home where wildlife can thrive?",
-      "Which environmental challenge worries residents in your country most right now?",
+  "speaking": {
+    "part1Topic": "Nature and the environment",
+    "part1": [
+      "Do you like spending time in nature?",
+      "Is there much air pollution where you live?",
+      "Do you recycle at home?",
+      "What is your favourite wild animal?",
+      "Have you ever visited a national park?",
+      "Do you think you live in an environmentally friendly way?",
+      "Did you learn about the environment at school?",
+      "Would you like to live in the countryside?"
     ],
-    part2: {
-      title: "Describe a wild animal or natural habitat in your country that needs protection.",
-      bullets: [
-        "Where this species or ecosystem is located",
-        "What threats—such as habitat fragmentation or pollution—it faces",
-        "What conservation or rewilding measures could help it recover",
-      ],
+    "part1Models": [
+      {
+        "questionNum": 2,
+        "question": "Is there much air pollution where you live?",
+        "answer": "Unfortunately, yes, especially in winter, when many homes burn coal for heating. On some days you can actually see the smog. The city is planting more trees and introducing electric buses, so hopefully the air pollution will improve."
+      },
+      {
+        "questionNum": 3,
+        "question": "Do you recycle at home?",
+        "answer": "We try to. We separate plastic and paper, and there are special containers near our building. To be honest, though, I’m not sure how much actually gets recycled, so I also try to buy fewer things in plastic packaging."
+      },
+      {
+        "questionNum": 6,
+        "question": "Do you think you live in an environmentally friendly way?",
+        "answer": "Only partly. I use public transport and I rarely fly, which keeps my carbon footprint fairly low. But I know I buy too many clothes, and fast fashion is far from sustainable, so that’s something I need to work on."
+      }
+    ],
+    "part2": {
+      "title": "Describe a place of natural beauty that you have visited.",
+      "bullets": [
+        "where it is",
+        "when you went there",
+        "what you did there",
+        "and explain why you think it is beautiful."
+      ]
     },
-    part3: [
-      "Should governments prioritise renewable energy subsidies or stricter penalties for industrial greenhouse gases?",
-      "Can zoos justify keeping wild animals in captivity on conservation grounds?",
-      "How can wealthy nations assist developing countries in halting deforestation without slowing economic progress?",
+    "part2Model": "I’d like to describe the Chimgan mountains, about two hours’ drive from Tashkent. They’re part of a large protected area, and I went there with a group of friends last May.\n\nWe spent two days hiking along the mountain trails. In spring, the slopes are covered with wild tulips and other flowers, and the air is completely clean compared with the city. On the second day, a local guide took us to a viewpoint above the Charvak reservoir, and the colour of the water was an incredible turquoise.\n\nThe guide also told us a lot about the region’s biodiversity. Apparently, the mountains are home to rare animals, including the snow leopard, which is an endangered species. He explained how poaching used to be a big problem and how conservation rangers now patrol the area.\n\nI think it’s beautiful because it’s still so untouched. You can walk for hours and see no buildings at all. But it also made me realise how fragile places like this are. If tourism isn’t managed carefully, it could cause irreversible damage, so I came back much more aware of how important it is to protect them.",
+    "part3Tip": "Give an opinion + reason + example or contrast. Useful starters: “To some extent …”, “In my opinion …”, “That said, …”, “I’d argue that …”.",
+    "part3": [
+      "What are the biggest environmental problems in your country?",
+      "Is it too late to save endangered species?",
+      "Who is more responsible for protecting the environment: governments or individuals?",
+      "Should zoos exist?",
+      "How can children be taught to care about nature?",
+      "Will renewable energy replace fossil fuels completely?"
     ],
-    modelExcerpt:
-      "I do not think we can separate human welfare from ecological balance. When deforestation triggers soil erosion or marine pollution collapses local fisheries, low-income communities suffer first, which is why landscape-scale conservation and renewable energy should be treated as core development investments.",
-    discourseStarters: [
-      "From an ecological standpoint, human prosperity and biodiversity are...",
-      "While short-term industrial growth may seem attractive, unsustainable extraction...",
+    "part3Models": [
+      {
+        "questionNum": 1,
+        "question": "What are the biggest environmental problems in your country?",
+        "answer": "I’d say water shortages and air pollution. The drying of the Aral Sea is probably the best-known example of irreversible damage in our region. In big cities, traffic and coal heating make the air quality very poor in winter."
+      },
+      {
+        "questionNum": 3,
+        "question": "Who is more responsible for protecting the environment: governments or individuals?",
+        "answer": "Both, but governments have far more power. An individual can recycle and reduce their carbon footprint, but only governments can invest in renewable energy or ban deforestation. Individuals matter most when they raise awareness and pressure politicians to take action."
+      },
+      {
+        "questionNum": 4,
+        "question": "Should zoos exist?",
+        "answer": "I think modern zoos can play a useful role in conservation, especially breeding programmes for endangered species. However, many animals, like elephants, clearly suffer outside their natural habitat, so I’d prefer to see more money spent on protecting wild areas."
+      }
     ],
-  },
+    "modelExcerpt": "I’d say water shortages and air pollution. The drying of the Aral Sea is probably the best-known example of irreversible damage in our region. In big cities, traffic and coal heating make the air quality very poor in winter.",
+    "discourseStarters": [
+      "To some extent …",
+      "In my opinion …",
+      "That said, …",
+      "I’d argue that …"
+    ]
+  }
 };

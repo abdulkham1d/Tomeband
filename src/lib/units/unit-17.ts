@@ -1,415 +1,1114 @@
 import { UnitFullContent } from "./types";
 
 export const UNIT_17_CONTENT: UnitFullContent = {
-  unitId: 17,
-  code: "U17",
-  title: "Globalisation & Poverty",
-  vocab: [
+  "unitId": 17,
+  "code": "U17",
+  "title": "Globalisation and Poverty",
+  "topicsCovered": "Globalisation and trade · International cooperation · Poverty and inequality. Useful for Speaking Parts 1–3, Writing Task 2 and Reading.",
+  "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer.",
+  "vocab": [
     {
-      id: "u17-v1",
-      word: "multinational corporation",
-      pos: "noun phrase",
-      definition: "A large enterprise operating production facilities, offices, or retail networks across multiple countries.",
-      example: "Tax treaties often allow a multinational corporation to shift profits into low-tax jurisdictions.",
-      collocation: "regulate multinational corporations",
-      warning: "Countable noun phrase; avoid abbreviating to 'MNC' without writing the full term first."
+      "id": "u17-v1",
+      "word": "globalisation",
+      "pos": "noun",
+      "definition": "the process by which countries become more connected through trade and culture",
+      "example": "Globalisation has made foreign products available everywhere.",
+      "collocation": "globalisation",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v2",
-      word: "wealth disparity",
-      pos: "noun phrase",
-      definition: "A stark, structural gap in income, assets, and opportunity between affluent elites and poorer groups.",
-      example: "Unchecked capital mobility has widened wealth disparity both between nations and within megacities.",
-      collocation: "widen wealth disparity",
-      warning: "Can be uncountable ('growing wealth disparity') or countable ('regional wealth disparities')."
+      "id": "u17-v2",
+      "word": "interconnected",
+      "pos": "adjective",
+      "definition": "closely linked to each other",
+      "example": "Today’s economies are so interconnected that a crisis spreads quickly.",
+      "collocation": "interconnected",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v3",
-      word: "outsourcing",
-      pos: "noun",
-      definition: "Contracting manufacturing, software, or customer-service operations to lower-cost suppliers abroad.",
-      example: "Industrial outsourcing created factory jobs in coastal Asia while hollowing out older manufacturing towns.",
-      collocation: "offshore outsourcing",
-      warning: "Uncountable noun; verb is 'outsource' ('outsource assembly work to overseas plants')."
+      "id": "u17-v3",
+      "word": "multinational corporations",
+      "pos": "noun phrase",
+      "definition": "large companies that operate in many countries",
+      "example": "Multinational corporations employ millions of people worldwide.",
+      "collocation": "multinational corporations",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v4",
-      word: "poverty alleviation",
-      pos: "noun phrase",
-      definition: "Targeted economic and social interventions designed to lift households out of chronic deprivation.",
-      example: "Universal primary schooling and rural electrification remain proven engines of poverty alleviation.",
-      collocation: "sustainable poverty alleviation",
-      warning: "Uncountable policy term; pair with 'advance', 'accelerate', or 'achieve'."
+      "id": "u17-v4",
+      "word": "cross-border",
+      "pos": "noun",
+      "definition": "happening between different countries",
+      "example": "Cross-border trade has increased rapidly.",
+      "collocation": "cross-border",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v5",
-      word: "cultural homogenisation",
-      pos: "noun phrase",
-      definition: "The gradual flattening of local languages, architecture, and customs under dominant global consumer brands.",
-      example: "Identical shopping boulevards from Seoul to Madrid illustrate accelerating cultural homogenisation.",
-      collocation: "resist cultural homogenisation",
-      warning: "Uncountable noun phrase; British IELTS spelling uses '-isation' (US '-ization' also accepted if consistent)."
+      "id": "u17-v5",
+      "word": "on a global scale",
+      "pos": "noun phrase",
+      "definition": "affecting the whole world",
+      "example": "Climate change is a problem on a global scale.",
+      "collocation": "on a global scale",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v6",
-      word: "fair trade",
-      pos: "noun phrase",
-      definition: "An international trading partnership ensuring small-scale producers receive stable prices and safe working standards.",
-      example: "Certified fair trade cooperatives help coffee growers weather volatile global commodity markets.",
-      collocation: "fair trade certification",
-      warning: "Uncountable concept; do not confuse with 'free trade' (removal of tariffs and quotas)."
+      "id": "u17-v6",
+      "word": "global challenges",
+      "pos": "noun phrase",
+      "definition": "serious problems that affect the whole world",
+      "example": "Pandemics and climate change are global challenges.",
+      "collocation": "global challenges",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v7",
-      word: "economic interdependence",
-      pos: "noun phrase",
-      definition: "Mutual reliance among nations for raw materials, manufactured components, capital, and export markets.",
-      example: "Deep economic interdependence lowers consumer prices yet exposes supply chains to geopolitical shocks.",
-      collocation: "global economic interdependence",
-      warning: "Uncountable abstract phrase; avoid confusing with 'independence'."
+      "id": "u17-v7",
+      "word": "international cooperation",
+      "pos": "noun phrase",
+      "definition": "countries working together",
+      "example": "Ending the pandemic required international cooperation.",
+      "collocation": "international cooperation",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v8",
-      word: "foreign aid",
-      pos: "noun phrase",
-      definition: "Financial grants, emergency relief, or technical expertise transferred from wealthier states to developing countries.",
-      example: "Critics contend that poorly audited foreign aid can foster bureaucratic dependency instead of self-sufficiency.",
-      collocation: "bilateral foreign aid",
-      warning: "Uncountable noun phrase: write 'allocate foreign aid', never 'foreign aids'."
+      "id": "u17-v8",
+      "word": "tackle",
+      "pos": "verb",
+      "definition": "to make a serious effort to deal with a problem",
+      "example": "Governments must work together to tackle poverty.",
+      "collocation": "tackle",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v9",
-      word: "debt relief",
-      pos: "noun phrase",
-      definition: "The partial cancellation or restructuring of sovereign loans owed by low-income nations to foreign creditors.",
-      example: "Targeted debt relief frees national treasuries to fund clinics and clean-water pipelines.",
-      collocation: "negotiate debt relief",
-      warning: "Uncountable policy term; spell 'debt' with a silent 'b'."
+      "id": "u17-v9",
+      "word": "national sovereignty",
+      "pos": "noun phrase",
+      "definition": "a country’s right to govern itself without interference",
+      "example": "Some leaders fear that global agreements threaten national sovereignty.",
+      "collocation": "national sovereignty",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v10",
-      word: "brain drain",
-      pos: "noun phrase",
-      definition: "The large-scale emigration of doctors, engineers, and scientists from developing nations toward wealthier economies.",
-      example: "Chronic brain drain leaves public hospitals in low-income regions critically understaffed.",
-      collocation: "reverse the brain drain",
-      warning: "Usually singular with 'the' or no article; informal-sounding but fully accepted in IELTS economics essays."
+      "id": "u17-v10",
+      "word": "developing countries",
+      "pos": "noun phrase",
+      "definition": "poorer countries that are trying to build their economies",
+      "example": "Many developing countries depend on farming.",
+      "collocation": "developing countries",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v11",
-      word: "microfinance",
-      pos: "noun",
-      definition: "Small-scale collateral-free loans, savings accounts, and insurance extended to low-income entrepreneurs.",
-      example: "Community microfinance initiatives have enabled rural women to purchase looms and solar pumps.",
-      collocation: "accessible microfinance schemes",
-      warning: "Uncountable noun: write 'microfinance programmes', never 'a microfinance'."
+      "id": "u17-v11",
+      "word": "developed nations",
+      "pos": "noun phrase",
+      "definition": "rich countries with advanced economies",
+      "example": "Developed nations produce most of the world’s emissions.",
+      "collocation": "developed nations",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v12",
-      word: "protectionism",
-      pos: "noun",
-      definition: "Government trade policy that shields domestic industries from foreign competition using tariffs or import quotas.",
-      example: "Sudden waves of protectionism can spark retaliatory tariffs that raise everyday grocery prices.",
-      collocation: "economic protectionism",
-      warning: "Uncountable noun; adjective is 'protectionist' ('protectionist tariffs')."
+      "id": "u17-v12",
+      "word": "the gap between rich and poor",
+      "pos": "noun phrase",
+      "definition": "the difference in wealth between rich and poor people or countries",
+      "example": "The gap between rich and poor is growing in many countries.",
+      "collocation": "the gap between rich and poor",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v13",
-      word: "remittance",
-      pos: "noun",
-      definition: "Money earned by migrant workers abroad and sent home to support relatives and local communities.",
-      example: "Annual remittances now surpass official development grants in several South Asian economies.",
-      collocation: "migrant remittances",
-      warning: "Usually plural ('remittances') when referring to national financial inflows."
+      "id": "u17-v13",
+      "word": "extreme poverty",
+      "pos": "adjective phrase",
+      "definition": "having too little money for basic needs such as food and shelter",
+      "example": "Millions of people still live in extreme poverty.",
+      "collocation": "extreme poverty",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v14",
-      word: "marginalised",
-      pos: "adjective",
-      definition: "Pushed to the economic or political fringes of society with limited access to public services or voice.",
-      example: "Remote rural districts remain marginalised when infrastructure budgets favour coastal export hubs.",
-      collocation: "marginalised communities",
-      warning: "Use with nouns like 'groups', 'communities', or 'populations' (US spelling: 'marginalized')."
+      "id": "u17-v14",
+      "word": "living standards",
+      "pos": "noun phrase",
+      "definition": "the level of comfort and wealth people have",
+      "example": "Living standards have risen sharply in Asia.",
+      "collocation": "living standards",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v15",
-      word: "subsistence",
-      pos: "noun",
-      definition: "Producing barely enough food or income to survive day to day, with no surplus for savings.",
-      example: "Climate volatility pushes millions of subsistence farmers dangerously close to famine.",
-      collocation: "subsistence agriculture",
-      warning: "Uncountable noun often used as a modifier ('subsistence wages', 'subsistence farming')."
+      "id": "u17-v15",
+      "word": "economic growth",
+      "pos": "noun phrase",
+      "definition": "an increase in the wealth a country produces",
+      "example": "Trade is an important driver of economic growth.",
+      "collocation": "economic growth",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v16",
-      word: "tariff",
-      pos: "noun",
-      definition: "A customs duty or tax levied by a government on imported goods to raise revenue or protect local firms.",
-      example: "Eliminating punitive tariffs on processed African cocoa would boost value-added exports.",
-      collocation: "impose import tariffs",
-      warning: "Countable noun ('tariffs'); spell with one 'r' and double 'f': t-a-r-i-f-f."
+      "id": "u17-v16",
+      "word": "cheap labour",
+      "pos": "noun phrase",
+      "definition": "workers who are paid very low wages",
+      "example": "Factories moved abroad in search of cheap labour.",
+      "collocation": "cheap labour",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v17",
-      word: "exploitation",
-      pos: "noun",
-      definition: "Unfairly profiting from vulnerable workers or natural resources without equitable compensation.",
-      example: "Weak cross-border labour courts leave informal miners exposed to severe economic exploitation.",
-      collocation: "labour exploitation",
-      warning: "Uncountable noun; verb is 'exploit' ('exploit low-wage labour')."
+      "id": "u17-v17",
+      "word": "fair trade",
+      "pos": "noun phrase",
+      "definition": "a system in which producers in poor countries get a fair price",
+      "example": "Fair trade coffee guarantees farmers a minimum price.",
+      "collocation": "fair trade",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v18",
-      word: "social mobility",
-      pos: "noun phrase",
-      definition: "The realistic capacity of individuals or families to move upward into higher income brackets over time.",
-      example: "Affordable vocational training and public universities remain the strongest levers of social mobility.",
-      collocation: "upward social mobility",
-      warning: "Uncountable sociological term; pair with 'boost', 'stagnate', or 'enable'."
+      "id": "u17-v18",
+      "word": "foreign aid",
+      "pos": "noun phrase",
+      "definition": "money and help given by one country to another",
+      "example": "Foreign aid helped to rebuild schools after the earthquake.",
+      "collocation": "foreign aid",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v19",
-      word: "standard of living",
-      pos: "noun phrase",
-      definition: "The material comfort, housing quality, healthcare access, and purchasing power enjoyed by a population.",
-      example: "Export-led industrialisation lifted the average standard of living across East Asia within two generations.",
-      collocation: "raise the standard of living",
-      warning: "Singular phrase with 'the' or 'a': 'a higher standard of living', not 'standards of livings'."
+      "id": "u17-v19",
+      "word": "debt relief",
+      "pos": "noun phrase",
+      "definition": "cancelling or reducing the debts of poor countries",
+      "example": "Debt relief allows governments to spend more on health.",
+      "collocation": "debt relief",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v20",
-      word: "developing nation",
-      pos: "noun phrase",
-      definition: "A country with lower average per-capita income that is still expanding its industrial and social infrastructure.",
-      example: "Many developing nations rely heavily on raw commodity exports whose prices fluctuate sharply.",
-      collocation: "low-income developing nations",
-      warning: "Countable and neutral academic term; prefer over outdated labels like 'Third World'."
+      "id": "u17-v20",
+      "word": "humanitarian crisis",
+      "pos": "noun phrase",
+      "definition": "a situation in which many people suffer and need urgent help",
+      "example": "The war has caused a serious humanitarian crisis.",
+      "collocation": "humanitarian crisis",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v21",
-      word: "global supply chain",
-      pos: "noun phrase",
-      definition: "An interconnected international logistics system linking raw-material extractors, factories, ports, and consumers.",
-      example: "Port closures during global crises exposed the fragility of just-in-time global supply chains.",
-      collocation: "resilient global supply chains",
-      warning: "Countable noun phrase; pair with 'disrupt', 'diversify', or 'strengthen'."
+      "id": "u17-v21",
+      "word": "mass migration",
+      "pos": "noun phrase",
+      "definition": "the movement of large numbers of people to other countries",
+      "example": "Conflict and poverty can lead to mass migration.",
+      "collocation": "mass migration",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     },
     {
-      id: "u17-v22",
-      word: "absolute poverty",
-      pos: "noun phrase",
-      definition: "Severe deprivation in which household income falls below the minimum threshold needed for food, shelter, and clean water.",
-      example: "Despite impressive global gains, hundreds of millions still endure absolute poverty in conflict zones.",
-      collocation: "eradicate absolute poverty",
-      warning: "Uncountable economic term; contrasts with 'relative poverty' (falling far below national median income)."
+      "id": "u17-v22",
+      "word": "pandemic",
+      "pos": "noun",
+      "definition": "a disease that spreads over a whole country or the world",
+      "example": "The 2020 pandemic showed how connected the world is.",
+      "collocation": "pandemic",
+      "warning": "Poverty is the noun; poor is the adjective: say “people living in poverty”, not “people living in poor”. Economic relates to the economy (“economic growth”), while economical means saving money (“an economical car”). Develop has one “p”; developing countries are poorer, while developed countries are richer."
     }
   ],
-  reading: {
-    unitId: 17,
-    title: "Uneven Dividends of a Connected World",
-    paragraphs: [
+  "reading": {
+    "unitId": 17,
+    "title": "One World, Many Problems",
+    "paragraphs": [
       [
-        { type: "text", text: "Over the past four decades, deepening " },
-        { type: "word", wordId: "u17-v7" },
-        { type: "text", text: " has transformed world commerce at an unprecedented pace. Falling shipping costs and cross-border " },
-        { type: "word", wordId: "u17-v3" },
-        { type: "text", text: " integrated millions of rural workers into each " },
-        { type: "word", wordId: "u17-v21" },
-        { type: "text", text: ", helping lift vast Asian populations out of " },
-        { type: "word", wordId: "u17-v22" },
-        { type: "text", text: " and noticeably raising the everyday " },
-        { type: "word", wordId: "u17-v19" },
-        { type: "text", text: " across emerging manufacturing hubs." }
+        {
+          "type": "text",
+          "text": "Few forces have shaped the modern world as much as "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v1"
+        },
+        {
+          "type": "text",
+          "text": ". Over the past fifty years, "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v4"
+        },
+        {
+          "type": "text",
+          "text": " trade, travel and communication have made national economies deeply "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v2"
+        },
+        {
+          "type": "text",
+          "text": ". A smartphone may be designed in the United States, assembled in China from parts made in Korea and sold in Uzbekistan, all by "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v3"
+        },
+        {
+          "type": "text",
+          "text": " with offices on every continent."
+        }
       ],
       [
-        { type: "text", text: "Yet economists stress that the gains of globalisation have been sharply uneven. While every major " },
-        { type: "word", wordId: "u17-v1" },
-        { type: "text", text: " can relocate capital overnight in search of lower taxes, " },
-        { type: "word", wordId: "u17-v14" },
-        { type: "text", text: " regions dependent on " },
-        { type: "word", wordId: "u17-v15" },
-        { type: "text", text: " farming face steep foreign " },
-        { type: "word", wordId: "u17-v16", displayText: "tariffs" },
-        { type: "text", text: " whenever they attempt to export processed goods. Worse still, accelerating " },
-        { type: "word", wordId: "u17-v10" },
-        { type: "text", text: " drains trained nurses and engineers out of each " },
-        { type: "word", wordId: "u17-v20" },
-        { type: "text", text: ", widening internal " },
-        { type: "word", wordId: "u17-v2" },
-        { type: "text", text: " even as global trade volume hits record highs." }
+        {
+          "type": "text",
+          "text": "Supporters argue that this system has produced remarkable results. As factories moved to "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v10"
+        },
+        {
+          "type": "text",
+          "text": " in search of "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v16"
+        },
+        {
+          "type": "text",
+          "text": ", millions of people found new jobs, and "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v15"
+        },
+        {
+          "type": "text",
+          "text": " in Asia lifted hundreds of millions out of "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v13"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v14",
+          "displayText": "Living standards"
+        },
+        {
+          "type": "text",
+          "text": " have risen faster in the last few decades than at any time in history."
+        }
       ],
       [
-        { type: "text", text: "Development scholars increasingly argue that lasting " },
-        { type: "word", wordId: "u17-v4" },
-        { type: "text", text: " requires fairer rules rather than short-term charity. Combining sovereign " },
-        { type: "word", wordId: "u17-v9" },
-        { type: "text", text: " with verified " },
-        { type: "word", wordId: "u17-v6" },
-        { type: "text", text: " standards and local " },
-        { type: "word", wordId: "u17-v11" },
-        { type: "text", text: " empowers communities to build durable " },
-        { type: "word", wordId: "u17-v18" },
-        { type: "text", text: " without surrendering to " },
-        { type: "word", wordId: "u17-v17" },
-        { type: "text", text: "." }
+        {
+          "type": "text",
+          "text": "Critics point out that the benefits have not been shared equally. In many countries, "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v12"
+        },
+        {
+          "type": "text",
+          "text": " has widened, and workers in poor nations are often paid very little to produce goods for consumers in "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v11"
+        },
+        {
+          "type": "text",
+          "text": ". Movements such as "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v17"
+        },
+        {
+          "type": "text",
+          "text": " try to ensure that farmers and producers receive a reasonable price, but they still represent a small share of global trade."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Globalisation has also made problems travel faster. The 2020 "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v22"
+        },
+        {
+          "type": "text",
+          "text": " spread across the world in weeks, and a financial crisis in one country can quickly affect markets everywhere. Wars and disasters can create a "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v20"
+        },
+        {
+          "type": "text",
+          "text": " that leads to "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v21"
+        },
+        {
+          "type": "text",
+          "text": ", while climate change threatens every nation. Such "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v6"
+        },
+        {
+          "type": "text",
+          "text": " cannot be solved by any single government; they exist "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v5"
+        },
+        {
+          "type": "text",
+          "text": " and require "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v7"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Yet cooperation is difficult. Some leaders argue that international agreements threaten "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v9"
+        },
+        {
+          "type": "text",
+          "text": ", and rich countries are often reluctant to provide "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v18"
+        },
+        {
+          "type": "text",
+          "text": " or offer "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v19"
+        },
+        {
+          "type": "text",
+          "text": " to poorer ones. The question for the coming decades is whether nations can learn to "
+        },
+        {
+          "type": "word",
+          "wordId": "u17-v8"
+        },
+        {
+          "type": "text",
+          "text": " shared problems together, or whether each will try to protect only its own interests."
+        }
       ]
     ],
-    modelSummary:
-      "Economic interdependence and cross-border outsourcing have lifted millions out of absolute poverty and raised living standards in export-oriented hubs. Nevertheless, multinational tax mobility, unfair tariffs, and skilled brain drain continue to widen wealth disparity across marginalised developing nations. Scholars contend that durable poverty alleviation requires debt relief, fair trade norms, and accessible microfinance rather than charity alone."
+    "modelSummary": "The article explains that globalisation has made national economies deeply interconnected. Supporters say it has created economic growth and lifted millions out of extreme poverty, but critics argue that the gap between rich and poor has widened. Globalisation also spreads problems such as pandemics and financial crises, which require international cooperation, although concerns about sovereignty and reluctance to give aid make cooperation difficult."
   },
-  modelEssay: {
-    prompt: "Some people believe that wealthy countries should give more direct financial aid to poorer nations, while others argue that fairer international trade rules are more effective at reducing poverty. Discuss both views and give your own opinion.",
-    wordCount: 285,
-    band: "Band 8.0",
-    paragraphs: [
+  "modelEssay": {
+    "prompt": "Some people think that the most urgent problems in the world today can only be solved through international cooperation. To what extent do you agree or disagree?",
+    "wordCount": 264,
+    "band": "Band 7.0–7.5",
+    "tip": "Notice that the writer largely agrees but adds a limit. Body 1 gives the main argument with two examples; Body 2 adds the limitation. This is a common Band 7+ approach. This question was reported by test-takers in August 2025.",
+    "paragraphs": [
       {
-        id: "intro",
-        label: "Introduction",
-        role: "Context & Thesis",
-        text: "Persistent global wealth disparity has long prompted intense debate over how affluent nations can most effectively support sustainable economic development abroad. While direct foreign aid remains indispensable during acute humanitarian emergencies, I contend that reforming international trade rules delivers far more durable poverty alleviation and lasting institutional self-reliance for developing nations."
+        "id": "intro",
+        "label": "Introduction",
+        "role": "Paraphrase & Position",
+        "text": "It is often argued that the world’s most pressing problems can only be resolved if countries work together. I largely agree with this view, although I believe that national governments still have an important role to play."
       },
       {
-        id: "body1",
-        label: "Body 1",
-        role: "Role & Limits of Foreign Aid",
-        text: "Supporters of expanded financial aid rightly emphasise its immediate life-saving impact during crises. When severe droughts, regional conflicts, or pandemics push marginalised populations into absolute poverty, rapid donor grants fund clean drinking water, childhood vaccines, and emergency food supplies that commercial markets cannot deliver. Targeted assistance paired with sovereign debt relief has also enabled low-income governments to expand rural primary schooling and public clinics. Nevertheless, prolonged reliance on external grants carries well-documented flaws: funds can be eroded by weak local governance, tied to donor contractors, or withdrawn abruptly during political shifts, leaving recipient economies structurally dependent."
+        "id": "body1",
+        "label": "Body 1",
+        "role": "Body Paragraph 1",
+        "text": "The main reason why international cooperation is essential is that many modern problems do not respect borders. Climate change is the clearest example. Even if one country cut its emissions to zero, it would make little difference unless the largest polluters did the same. Similarly, the recent pandemic showed that a disease can spread across the world within weeks, so only coordinated action on vaccines and travel can control it. In an interconnected world, problems such as financial crises and mass migration also affect many nations at once, and it would be unrealistic to expect any single government to tackle them alone."
       },
       {
-        id: "body2",
-        label: "Body 2",
-        role: "Power of Fairer Trade Rules",
-        text: "By contrast, equitable trade reform addresses the underlying structural roots of stagnation. Under prevailing protectionism, wealthy blocs frequently impose steep tariffs on processed agricultural goods while importing raw crops cheaply, trapping developing nations inside low-margin subsistence exports. Removing these biased barriers, enforcing fair trade labour standards, and curbing profit-shifting by every multinational corporation would allow poorer countries to manufacture higher-value products, retain domestic tax revenue, and slow skilled brain drain. As East Asia's export-led transformation demonstrated, fair market access lifts the national standard of living and unlocks lasting upward social mobility far more reliably than charity."
+        "id": "body2",
+        "label": "Body 2",
+        "role": "Body Paragraph 2",
+        "text": "However, this does not mean that individual countries are powerless. Even when international agreements exist, they are put into practice by national governments. For instance, global climate targets only become meaningful when each country invests in renewable energy and passes its own laws. Moreover, some urgent problems, such as extreme poverty, depend heavily on local conditions. While foreign aid and debt relief can help, long-term change requires each government to fight corruption and invest in education. In other words, cooperation and national action go hand in hand."
       },
       {
-        id: "conclusion",
-        label: "Conclusion",
-        role: "Balanced Conclusion",
-        text: "In conclusion, emergency foreign aid should continue cushioning vulnerable regions against sudden shocks, yet external charity alone cannot close the global income divide. Dismantling biased tariffs and guaranteeing equitable participation across global supply chains remains the surest foundation for permanent poverty reduction."
+        "id": "conclusion",
+        "label": "Conclusion",
+        "role": "Summary & Final View",
+        "text": "In conclusion, I agree that the most serious global challenges cannot be solved without countries working together, since they exist on a global scale. Nevertheless, international cooperation will only succeed if national governments also take responsibility at home."
       }
     ]
   },
-  breakdown: [
+  "breakdown": [
     {
-      id: "claim",
-      slot: "Topic Claim",
-      body1: "Direct foreign aid saves lives during crises and funds essential services, but prolonged reliance fosters dependency.",
-      body2: "Fairer trade rules remove structural barriers so poorer nations can generate sustainable domestic wealth."
+      "id": "row1",
+      "slot": "Main idea",
+      "body1": "Many modern problems cross national borders.",
+      "body2": "Countries are not powerless; they must act too."
     },
     {
-      id: "mechanism",
-      slot: "Causal Mechanism",
-      body1: "Emergency grants supply water and vaccines rapidly, yet donor conditions and weak oversight weaken long-term autonomy.",
-      body2: "Cutting punitive tariffs on processed exports and curbing corporate tax avoidance lets states retain capital and skilled talent."
+      "id": "row2",
+      "slot": "Example 1 / Reason 1",
+      "body1": "Climate change: one country cutting emissions makes little difference alone.",
+      "body2": "International agreements only work when each country makes its own laws."
     },
     {
-      id: "evidence",
-      slot: "Concrete Evidence",
-      body1: "Debt relief freeing budgets for rural clinics versus aid programmes disrupted by shifting donor politics.",
-      body2: "Protectionist tariffs on processed agricultural goods contrasted with East Asia's export-led rise in living standards."
+      "id": "row3",
+      "slot": "Example 2 / Reason 2",
+      "body1": "The pandemic spread worldwide, so only coordinated action could control it.",
+      "body2": "Problems like poverty depend on local action, e.g. fighting corruption, education."
     },
     {
-      id: "cohesion",
-      slot: "Cohesion Linker",
-      body1: "Supporters of expanded financial aid rightly emphasise... / Nevertheless, long-term reliance...",
-      body2: "By contrast, equitable trade reform addresses... / As East Asia's export-led transformation demonstrated..."
+      "id": "row4",
+      "slot": "Conclusion of paragraph",
+      "body1": "No single government can deal with such problems alone.",
+      "body2": ""
     }
   ],
-  vocabMatrix: {
-    collocations: [
-      { band6: "end extreme poverty", band8: "eradicate chronic absolute poverty", note: "Band 8.0 LR" },
-      { band6: "gap between rich and poor", band8: "widening structural wealth disparity", note: "Band 8.0 LR" },
-      { band6: "high import taxes", band8: "punitive protectionist tariffs", note: "Band 8.5 LR" },
-      { band6: "cancelling poor country loans", band8: "targeted sovereign debt relief", note: "Band 8.5 LR" },
-      { band6: "moving up in society", band8: "unlock lasting upward social mobility", note: "Band 8.0 LR" },
-      { band6: "smart workers leaving home", band8: "curb skilled medical brain drain", note: "Band 8.0 LR" }
-    ],
-    usage: [
-      { band6: "big global companies", band8: "tax-mobile multinational corporations", note: "Word #1" },
-      { band6: "countries depending on each other", band8: "deep global economic interdependence", note: "Word #7" },
-      { band6: "all cities looking the same", band8: "accelerating cultural homogenisation", note: "Word #5" },
-      { band6: "poor ignored villages", band8: "economically marginalised rural communities", note: "Word #14" },
-      { band6: "farming just to survive", band8: "low-margin subsistence agriculture", note: "Word #15" },
-      { band6: "small loans for poor owners", band8: "accessible community microfinance schemes", note: "Word #11" }
-    ],
-    linkers: [
-      { band6: "On the opposite side, fair trade", band8: "By contrast, equitable trade reform tackles...", note: "Contrast" },
-      { band6: "Even though aid helps right now", band8: "While emergency grants remain indispensable during crises,", note: "Concession" },
-      { band6: "Still, depending on aid has problems", band8: "Nevertheless, prolonged reliance carries well-documented flaws:", note: "Qualification" },
-      { band6: "Like East Asia showed us", band8: "As East Asia's export-led transformation demonstrated,", note: "Exemplification" },
-      { band6: "Under current trade rules", band8: "Under prevailing protectionist regimes, wealthy blocs...", note: "Context" },
-      { band6: "Charity by itself is not enough", band8: "Yet external assistance alone cannot close the divide.", note: "Synthesis" }
-    ]
-  },
-  essayStudio: {
-    prompt: "Globalisation has made countries increasingly similar in their shops, entertainment, and architecture. Do the economic benefits of this trend outweigh the loss of local cultural identity?",
-    plan: [
-      { step: "1. Introduction", detail: "Introduce visible cultural homogenisation alongside trade integration and state a clear evaluative thesis." },
-      { step: "2. Body 1 — Economic Gains", detail: "Explain how global supply chains, outsourcing, and remittances raise living standards and cut absolute poverty." },
-      { step: "3. Body 2 — Cultural Cost & Safeguards", detail: "Assess threats to local languages and crafts, arguing targeted cultural subsidies can preserve identity alongside open trade." },
-      { step: "4. Conclusion", detail: "Conclude that material gains outweigh uniformity risks when paired with active heritage protection." }
-    ],
-    targetPhrases: [
-      "multinational corporation",
-      "cultural homogenisation",
-      "economic interdependence",
-      "outsourcing",
-      "global supply chain",
-      "standard of living",
-      "wealth disparity",
-      "absolute poverty",
-      "remittances",
-      "fair trade",
-      "marginalised",
-      "social mobility"
-    ]
-  },
-  drills: {
-    exA: [
-      { id: "u17-a1", prompt: "brain drain", options: ["emigration of skilled professionals to richer countries", "mental fatigue caused by factory overtime", "cuts in public university research budgets"], answer: "emigration of skilled professionals to richer countries", wordId: "u17-v10" },
-      { id: "u17-a2", prompt: "remittance", options: ["money sent home by migrant workers abroad", "a customs fee on imported luxury cars", "a loan cancelled by an international bank"], answer: "money sent home by migrant workers abroad", wordId: "u17-v13" },
-      { id: "u17-a3", prompt: "protectionism", options: ["shielding domestic firms through tariffs and quotas", "signing environmental treaties across borders", "providing micro-loans to rural artisans"], answer: "shielding domestic firms through tariffs and quotas", wordId: "u17-v12" }
-    ],
-    exBWordBox: ["wealth disparity", "debt relief", "cultural homogenisation"],
-    exB: [
-      { id: "u17-b1", sentence: "Identical global franchise streets across continents are a visible symptom of ________.", answer: "cultural homogenisation", wordId: "u17-v5" },
-      { id: "u17-b2", sentence: "Negotiating sovereign ________ enables low-income ministries to redirect funds toward rural schools.", answer: "debt relief", wordId: "u17-v9" },
-      { id: "u17-b3", sentence: "Progressive taxation and public education help narrow entrenched ________.", answer: "wealth disparity", wordId: "u17-v2" }
-    ],
-    exC: [
-      { id: "u17-c1", sentence: "Wealthy trading blocs sometimes ____ steep tariffs on processed agricultural imports.", options: ["impose", "put", "make", "force"], answer: "impose", wordId: "u17-v16" },
-      { id: "u17-c2", sentence: "Export-led industrialisation helped ____ the standard of living across coastal provinces.", options: ["raise", "rise", "grow", "climb"], answer: "raise", wordId: "u17-v19" },
-      { id: "u17-c3", sentence: "Rural electrification and literacy campaigns accelerate sustainable poverty ____.", options: ["alleviation", "softening", "clearing", "healing"], answer: "alleviation", wordId: "u17-v4" }
-    ],
-    exD: [
-      { id: "u17-d1", sentence: "Weak cross-border labour inspection leaves informal miners exposed to severe ________.", root: "EXPLOIT", answer: "exploitation", wordId: "u17-v17" },
-      { id: "u17-d2", sentence: "Remote highland communities remain economically ________ when highways bypass them.", root: "MARGIN", answer: "marginalised", wordId: "u17-v14" },
-      { id: "u17-d3", sentence: "Supply-chain shocks exposed the risks of excessive global ________.", root: "DEPEND", answer: "interdependence", wordId: "u17-v7" }
-    ]
-  },
-  speaking: {
-    part1: [
-      "How visible are international brands and multinational chains in your hometown?",
-      "Do you think buying fair trade products makes a meaningful difference to farmers?",
-      "Has globalisation made it easier for young people in your country to work abroad?"
-    ],
-    part2: {
-      title: "Describe a local business or traditional craft in your area that competes with global brands.",
-      bullets: [
-        "What product or service this local enterprise offers",
-        "How multinational competition or cultural homogenisation has affected it",
-        "Why supporting such independent producers matters for local communities"
+  "bodySections": [
+    {
+      "heading": "Body Paragraph 1: why cooperation is essential",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "Many modern problems cross national borders."
+        },
+        {
+          "label": "Example 1",
+          "answer": "Climate change: one country cutting emissions makes little difference alone."
+        },
+        {
+          "label": "Example 2",
+          "answer": "The pandemic spread worldwide, so only coordinated action could control it."
+        },
+        {
+          "label": "Conclusion of paragraph",
+          "answer": "No single government can deal with such problems alone."
+        }
       ]
     },
-    part3: [
-      "Has globalisation done more to reduce absolute poverty or to widen wealth disparity?",
-      "What can developing nations do to slow down the brain drain of doctors and engineers?",
-      "Should multinational corporations be legally accountable for labour conditions throughout their global supply chains?"
+    {
+      "heading": "Body Paragraph 2: the role of individual countries",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "Countries are not powerless; they must act too."
+        },
+        {
+          "label": "Reason 1",
+          "answer": "International agreements only work when each country makes its own laws."
+        },
+        {
+          "label": "Reason 2",
+          "answer": "Problems like poverty depend on local action, e.g. fighting corruption, education."
+        }
+      ]
+    }
+  ],
+  "vocabMatrix": {
+    "usage": [
+      {
+        "band6": "",
+        "band8": "international cooperation",
+        "note": "Noun phrase; paraphrases “countries working together”."
+      },
+      {
+        "band6": "",
+        "band8": "pandemic",
+        "note": "Noun; the second example of a global problem."
+      },
+      {
+        "band6": "",
+        "band8": "interconnected",
+        "note": "Adjective; explains why problems spread."
+      },
+      {
+        "band6": "",
+        "band8": "mass migration",
+        "note": "Noun phrase; another example of a cross-border problem."
+      },
+      {
+        "band6": "",
+        "band8": "tackle",
+        "note": "Verb; a strong synonym for “solve”."
+      },
+      {
+        "band6": "",
+        "band8": "extreme poverty",
+        "note": "Noun phrase; a problem that needs local action."
+      },
+      {
+        "band6": "",
+        "band8": "foreign aid / debt relief",
+        "note": "International solutions that are not enough on their own."
+      },
+      {
+        "band6": "",
+        "band8": "global challenges / on a global scale",
+        "note": "Used in the conclusion to summarise."
+      }
     ],
-    modelExcerpt:
-      "It's honestly a double-edged sword. Economic interdependence clearly pulled hundreds of millions out of absolute poverty and lifted the everyday standard of living in manufacturing cities, yet without fair trade rules and corporate tax reform, wealth disparity keeps widening for marginalised rural regions.",
-    discourseStarters: [
-      "Looking beyond headline trade figures, the core tension of globalisation is that...",
-      "While emergency foreign aid plays a vital humanitarian role, structural poverty alleviation ultimately depends on..."
+    "collocations": [
+      {
+        "band6": "",
+        "band8": "do not respect borders",
+        "note": "Spread between countries freely. A vivid way to make the main point."
+      },
+      {
+        "band6": "",
+        "band8": "make little difference",
+        "note": "Have very little effect."
+      },
+      {
+        "band6": "",
+        "band8": "affect many nations at once",
+        "note": "Shows the global scale of a problem."
+      },
+      {
+        "band6": "",
+        "band8": "go hand in hand",
+        "note": "Are closely connected and happen together."
+      },
+      {
+        "band6": "",
+        "band8": "have an important role to play",
+        "note": "Are still important in a situation."
+      }
+    ],
+    "linkers": [
+      {
+        "band6": "",
+        "band8": "I largely agree with this view, although …",
+        "note": "Agreement with a limit."
+      },
+      {
+        "band6": "",
+        "band8": "The main reason why … is that …",
+        "note": "Introduces the main argument."
+      },
+      {
+        "band6": "",
+        "band8": "Even if …, it would … unless …",
+        "note": "A complex conditional that shows strong reasoning."
+      },
+      {
+        "band6": "",
+        "band8": "Similarly, …",
+        "note": "Adds a second example."
+      },
+      {
+        "band6": "",
+        "band8": "It would be unrealistic to expect …",
+        "note": "Rejects an idea politely."
+      },
+      {
+        "band6": "",
+        "band8": "However, this does not mean that …",
+        "note": "Introduces a limitation."
+      },
+      {
+        "band6": "",
+        "band8": "For instance, …",
+        "note": "Gives an example."
+      },
+      {
+        "band6": "",
+        "band8": "In other words, …",
+        "note": "Restates the paragraph’s point simply."
+      }
+    ]
+  },
+  "essayStudio": {
+    "prompt": "The gap between rich and poor countries is becoming wider. What are the causes of this? What can be done to reduce the gap?",
+    "reuseTip": "This is a causes and solutions essay: one paragraph for causes and one for solutions. Causes: globalisation benefits developed nations and multinational corporations most, cheap labour, unfair trade rules, debt, corruption, conflict. Solutions: fair trade, foreign aid for education and health, debt relief, international cooperation, investment that creates economic growth. Reuse “The main reason why … is that …” and “In other words, …” from the sample essay.",
+    "plan": [
+      {
+        "step": "Introduction",
+        "detail": "Paraphrase. Outline: caused by unequal trade and debt; can be reduced through fairer trade and targeted aid."
+      },
+      {
+        "step": "Body 1: causes",
+        "detail": "Multinational corporations take profits to developed nations; workers in developing countries are cheap labour; poor countries pay huge debts instead of investing."
+      },
+      {
+        "step": "Body 2: solutions",
+        "detail": "Fair trade rules; debt relief; foreign aid focused on education and health to raise living standards; international cooperation against corruption."
+      },
+      {
+        "step": "Conclusion",
+        "detail": "Restate the causes and the most important solutions."
+      }
+    ],
+    "targetPhrases": [
+      "globalisation",
+      "multinational corporations",
+      "international cooperation",
+      "tackle",
+      "developing countries",
+      "developed nations",
+      "the gap between rich and poor",
+      "living standards",
+      "economic growth",
+      "cheap labour",
+      "fair trade",
+      "foreign aid",
+      "debt relief"
+    ]
+  },
+  "drills": {
+    "exADefinitions": [
+      {
+        "letter": "A",
+        "text": "workers who are paid very low wages"
+      },
+      {
+        "letter": "B",
+        "text": "a situation in which many people suffer and need urgent help"
+      },
+      {
+        "letter": "C",
+        "text": "the difference in wealth between rich and poor people or countries"
+      },
+      {
+        "letter": "D",
+        "text": "cancelling or reducing the debts of poor countries"
+      },
+      {
+        "letter": "E",
+        "text": "happening between different countries"
+      },
+      {
+        "letter": "F",
+        "text": "a country’s right to govern itself without interference"
+      },
+      {
+        "letter": "G",
+        "text": "affecting the whole world"
+      },
+      {
+        "letter": "H",
+        "text": "having too little money for basic needs such as food and shelter"
+      },
+      {
+        "letter": "I",
+        "text": "closely linked to each other"
+      },
+      {
+        "letter": "J",
+        "text": "a system in which producers in poor countries get a fair price"
+      }
+    ],
+    "exA": [
+      {
+        "id": "a1",
+        "prompt": "interconnected",
+        "answerLetter": "I",
+        "options": [
+          "a situation in which many people suffer and need urgent help",
+          "happening between different countries",
+          "having too little money for basic needs such as food and shelter",
+          "closely linked to each other"
+        ],
+        "answer": "closely linked to each other",
+        "wordId": "u17-v2"
+      },
+      {
+        "id": "a2",
+        "prompt": "cross-border",
+        "answerLetter": "E",
+        "options": [
+          "affecting the whole world",
+          "a system in which producers in poor countries get a fair price",
+          "happening between different countries",
+          "the difference in wealth between rich and poor people or countries"
+        ],
+        "answer": "happening between different countries",
+        "wordId": "u17-v4"
+      },
+      {
+        "id": "a3",
+        "prompt": "on a global scale",
+        "answerLetter": "G",
+        "options": [
+          "workers who are paid very low wages",
+          "affecting the whole world",
+          "cancelling or reducing the debts of poor countries",
+          "having too little money for basic needs such as food and shelter"
+        ],
+        "answer": "affecting the whole world",
+        "wordId": "u17-v5"
+      },
+      {
+        "id": "a4",
+        "prompt": "national sovereignty",
+        "answerLetter": "F",
+        "options": [
+          "a country’s right to govern itself without interference",
+          "happening between different countries",
+          "closely linked to each other",
+          "a situation in which many people suffer and need urgent help"
+        ],
+        "answer": "a country’s right to govern itself without interference",
+        "wordId": "u17-v9"
+      },
+      {
+        "id": "a5",
+        "prompt": "the gap between rich and poor",
+        "answerLetter": "C",
+        "options": [
+          "affecting the whole world",
+          "a system in which producers in poor countries get a fair price",
+          "cancelling or reducing the debts of poor countries",
+          "the difference in wealth between rich and poor people or countries"
+        ],
+        "answer": "the difference in wealth between rich and poor people or countries",
+        "wordId": "u17-v12"
+      },
+      {
+        "id": "a6",
+        "prompt": "extreme poverty",
+        "answerLetter": "H",
+        "options": [
+          "workers who are paid very low wages",
+          "cancelling or reducing the debts of poor countries",
+          "having too little money for basic needs such as food and shelter",
+          "affecting the whole world"
+        ],
+        "answer": "having too little money for basic needs such as food and shelter",
+        "wordId": "u17-v13"
+      },
+      {
+        "id": "a7",
+        "prompt": "cheap labour",
+        "answerLetter": "A",
+        "options": [
+          "a country’s right to govern itself without interference",
+          "workers who are paid very low wages",
+          "closely linked to each other",
+          "the difference in wealth between rich and poor people or countries"
+        ],
+        "answer": "workers who are paid very low wages",
+        "wordId": "u17-v16"
+      },
+      {
+        "id": "a8",
+        "prompt": "fair trade",
+        "answerLetter": "J",
+        "options": [
+          "a system in which producers in poor countries get a fair price",
+          "closely linked to each other",
+          "the difference in wealth between rich and poor people or countries",
+          "a country’s right to govern itself without interference"
+        ],
+        "answer": "a system in which producers in poor countries get a fair price",
+        "wordId": "u17-v17"
+      },
+      {
+        "id": "a9",
+        "prompt": "debt relief",
+        "answerLetter": "D",
+        "options": [
+          "workers who are paid very low wages",
+          "happening between different countries",
+          "having too little money for basic needs such as food and shelter",
+          "cancelling or reducing the debts of poor countries"
+        ],
+        "answer": "cancelling or reducing the debts of poor countries",
+        "wordId": "u17-v19"
+      },
+      {
+        "id": "a10",
+        "prompt": "humanitarian crisis",
+        "answerLetter": "B",
+        "options": [
+          "a country’s right to govern itself without interference",
+          "closely linked to each other",
+          "a situation in which many people suffer and need urgent help",
+          "the difference in wealth between rich and poor people or countries"
+        ],
+        "answer": "a situation in which many people suffer and need urgent help",
+        "wordId": "u17-v20"
+      }
+    ],
+    "exBWordBox": [
+      "developing countries",
+      "economic growth",
+      "foreign aid",
+      "global challenges",
+      "Globalisation",
+      "humanitarian crisis",
+      "international cooperation",
+      "Living standards",
+      "multinational corporations",
+      "tackle"
+    ],
+    "exB": [
+      {
+        "id": "b1",
+        "sentence": "________ has made it easy to buy products from all over the world.",
+        "answer": "Globalisation",
+        "wordId": "u17-v1"
+      },
+      {
+        "id": "b2",
+        "sentence": "Companies like Apple and Toyota are ________.",
+        "answer": "multinational corporations",
+        "wordId": "u17-v3"
+      },
+      {
+        "id": "b3",
+        "sentence": "Pandemics and climate change are examples of ________.",
+        "answer": "global challenges",
+        "wordId": "u17-v6"
+      },
+      {
+        "id": "b4",
+        "sentence": "Climate change can only be solved through ________.",
+        "answer": "international cooperation",
+        "wordId": "u17-v7"
+      },
+      {
+        "id": "b5",
+        "sentence": "The government has launched a plan to ________ unemployment.",
+        "answer": "tackle",
+        "wordId": "u17-v8"
+      },
+      {
+        "id": "b6",
+        "sentence": "Many ________ depend on exporting raw materials.",
+        "answer": "developing countries",
+        "wordId": "u17-v10"
+      },
+      {
+        "id": "b7",
+        "sentence": "________ have risen dramatically in China since the 1980s.",
+        "answer": "Living standards",
+        "wordId": "u17-v14"
+      },
+      {
+        "id": "b8",
+        "sentence": "The country has enjoyed rapid ________ thanks to tourism.",
+        "answer": "economic growth",
+        "wordId": "u17-v15"
+      },
+      {
+        "id": "b9",
+        "sentence": "The earthquake left the country dependent on ________.",
+        "answer": "foreign aid",
+        "wordId": "u17-v18"
+      },
+      {
+        "id": "b10",
+        "sentence": "The war caused a ________, with millions needing food and shelter.",
+        "answer": "humanitarian crisis",
+        "wordId": "u17-v20"
+      }
+    ],
+    "exC": [
+      {
+        "id": "c1",
+        "sentence": "The world economy is highly ________.",
+        "options": [
+          "interconnected",
+          "interconnecting",
+          "interconnection"
+        ],
+        "answer": "interconnected",
+        "wordId": "u17-v2"
+      },
+      {
+        "id": "c2",
+        "sentence": "Cross-________ trade has grown rapidly.",
+        "options": [
+          "border",
+          "boundary",
+          "line"
+        ],
+        "answer": "border",
+        "wordId": "u17-v4"
+      },
+      {
+        "id": "c3",
+        "sentence": "Pollution is a problem on a global ________.",
+        "options": [
+          "scale",
+          "size",
+          "level"
+        ],
+        "answer": "scale",
+        "wordId": "u17-v5"
+      },
+      {
+        "id": "c4",
+        "sentence": "Some politicians worry about national ________.",
+        "options": [
+          "sovereignty",
+          "sovereign",
+          "sovereigns"
+        ],
+        "answer": "sovereignty",
+        "wordId": "u17-v9"
+      },
+      {
+        "id": "c5",
+        "sentence": "Developed ________ should do more to help.",
+        "options": [
+          "nations",
+          "natives",
+          "nationals"
+        ],
+        "answer": "nations",
+        "wordId": "u17-v11"
+      },
+      {
+        "id": "c6",
+        "sentence": "Millions of people live in extreme ________.",
+        "options": [
+          "poverty",
+          "poor",
+          "poorness"
+        ],
+        "answer": "poverty",
+        "wordId": "u17-v13"
+      },
+      {
+        "id": "c7",
+        "sentence": "Fair ________ helps farmers earn a decent price.",
+        "options": [
+          "trade",
+          "trading",
+          "trader"
+        ],
+        "answer": "trade",
+        "wordId": "u17-v17"
+      }
+    ],
+    "exD": [
+      {
+        "id": "d1",
+        "sentence": "The ________ of the world economy began centuries ago.",
+        "root": "global",
+        "answer": "globalisation",
+        "wordId": "u17-v1"
+      },
+      {
+        "id": "d2",
+        "sentence": "Many people moved to the city for ________ reasons.",
+        "root": "economy",
+        "answer": "economic",
+        "wordId": "u17-v15"
+      },
+      {
+        "id": "d3",
+        "sentence": "The ________ between the two countries lasted for decades.",
+        "root": "cooperate",
+        "answer": "cooperation",
+        "wordId": "u17-v7"
+      },
+      {
+        "id": "d4",
+        "sentence": "The ________ in income between regions is huge.",
+        "root": "differ",
+        "answer": "difference"
+      },
+      {
+        "id": "d5",
+        "sentence": "Children from poor families are often ________ in their education.",
+        "root": "advantage",
+        "answer": "disadvantaged"
+      },
+      {
+        "id": "d6",
+        "sentence": "The country became ________ after discovering oil.",
+        "root": "wealth",
+        "answer": "wealthy"
+      }
+    ]
+  },
+  "speaking": {
+    "part1Topic": "Products from other countries",
+    "part1": [
+      "Do you often buy products made in other countries?",
+      "What foreign brands are popular in your country?",
+      "Have you ever lived or travelled abroad?",
+      "Do you think your country has changed because of foreign influence?",
+      "Do you like learning about other countries?",
+      "Would you like to work for an international company?",
+      "What do you know about other cultures from films or the internet?",
+      "Do you follow international news?"
+    ],
+    "part1Models": [
+      {
+        "questionNum": 1,
+        "question": "Do you often buy products made in other countries?",
+        "answer": "All the time, really. My phone, my laptop and most of my clothes were made abroad. That’s the reality of globalisation; it’s actually quite hard to find things that are entirely produced in one country."
+      },
+      {
+        "questionNum": 6,
+        "question": "Would you like to work for an international company?",
+        "answer": "Yes, I’d love to. Multinational corporations usually offer good training and the chance to work with people from different countries. I think that kind of experience is very valuable in such an interconnected world."
+      },
+      {
+        "questionNum": 8,
+        "question": "Do you follow international news?",
+        "answer": "Fairly regularly. I usually read the headlines in English every morning. I’m particularly interested in stories about global challenges like climate change, because they affect everyone, wherever they live."
+      }
+    ],
+    "part2": {
+      "title": "Describe an international organisation you know about.",
+      "bullets": [
+        "what the organisation is",
+        "what it does",
+        "how you know about it",
+        "and explain whether you think it does useful work."
+      ]
+    },
+    "part2Model": "I’d like to talk about UNICEF, the United Nations organisation that works to protect children around the world. It was set up after the Second World War, and it now operates in more than 190 countries.\n\nIt does a wide range of work. It provides vaccines, clean water and food in developing countries, helps children go to school, and responds quickly when there’s a humanitarian crisis, such as an earthquake or a war. For example, it helped thousands of families during the floods in Pakistan a few years ago.\n\nI first learned about it at school, when we organised a charity concert and sent the money to one of its education projects. Later, I read about its work during the pandemic, when it helped to deliver vaccines to poorer countries.\n\nI definitely think it does useful work. Without organisations like UNICEF, millions more children would live in extreme poverty or die from preventable diseases. Of course, it depends on donations and foreign aid, and it can’t solve every problem. But it’s a great example of how international cooperation can achieve things that individual countries can’t.",
+    "part3Tip": "Give an opinion + reason + example or contrast. Useful starters: “To some extent …”, “In my opinion …”, “That said, …”, “I’d argue that …”.",
+    "part3": [
+      "Has globalisation been good for your country?",
+      "Should rich countries help poor countries?",
+      "Why is it difficult for countries to work together?",
+      "Do multinational companies have too much power?",
+      "Will the gap between rich and poor countries get smaller?",
+      "What is the most serious global problem today?"
+    ],
+    "part3Models": [
+      {
+        "questionNum": 1,
+        "question": "Has globalisation been good for your country?",
+        "answer": "Mostly, yes. Foreign investment has created jobs and brought new technology, so living standards have improved. On the other hand, some local producers can’t compete with multinational corporations, so the benefits haven’t been shared equally."
+      },
+      {
+        "questionNum": 2,
+        "question": "Should rich countries help poor countries?",
+        "answer": "I believe they have a moral duty to. Many developed nations became rich partly by using resources from poorer regions. But I’d say debt relief and fair trade are more useful in the long term than simply giving money, because they help countries stand on their own feet."
+      },
+      {
+        "questionNum": 3,
+        "question": "Why is it difficult for countries to work together?",
+        "answer": "Mainly because every country has its own interests. Leaders worry about national sovereignty and about what their voters think. So even when everyone agrees that a problem exists on a global scale, they argue about who should pay to fix it."
+      }
+    ],
+    "modelExcerpt": "Mostly, yes. Foreign investment has created jobs and brought new technology, so living standards have improved. On the other hand, some local producers can’t compete with multinational corporations, so the benefits haven’t been shared equally.",
+    "discourseStarters": [
+      "To some extent …",
+      "In my opinion …",
+      "That said, …",
+      "I’d argue that …"
     ]
   }
 };

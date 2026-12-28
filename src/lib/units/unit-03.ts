@@ -1,406 +1,1111 @@
 import { UnitFullContent } from "./types";
 
 export const UNIT_03_CONTENT: UnitFullContent = {
-  unitId: 3,
-  code: "U03",
-  title: "Architecture & Housing",
-  vocab: [
+  "unitId": 3,
+  "code": "U03",
+  "title": "Architecture and Housing",
+  "topicsCovered": "Architecture and design · Urban planning · Housing. Useful for Speaking Parts 1–3, Writing Task 2 and Reading.",
+  "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”.",
+  "vocab": [
     {
-      id: "u3-v1",
-      word: "urban sprawl",
-      pos: "noun phrase",
-      definition: "The uncontrolled outward expansion of low-density housing into surrounding countryside.",
-      example: "Unchecked urban sprawl consumes fertile farmland and forces commuters into car dependency.",
-      collocation: "curb urban sprawl",
-      warning: "Uncountable noun phrase: write 'urban sprawl threatens', never 'an urban sprawl'.",
+      "id": "u3-v1",
+      "word": "urban planning",
+      "pos": "noun phrase",
+      "definition": "deciding how land in towns and cities is used and developed",
+      "example": "Good urban planning can reduce traffic and pollution.",
+      "collocation": "urban planning",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v2",
-      word: "high-density housing",
-      pos: "noun phrase",
-      definition: "Compact residential developments, such as apartment blocks, that house many residents per hectare.",
-      example: "Transit-oriented high-density housing makes frequent rail services financially viable.",
-      collocation: "well-designed high-density housing",
-      warning: "Hyphenate 'high-density' when placed directly before a noun.",
+      "id": "u3-v2",
+      "word": "residential area",
+      "pos": "noun phrase",
+      "definition": "a part of a town where people live",
+      "example": "The new school was built in a quiet residential area.",
+      "collocation": "residential area",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v3",
-      word: "architectural heritage",
-      pos: "noun phrase",
-      definition: "Historic buildings and streetscapes valued for their cultural, aesthetic, or craftsmanship significance.",
-      example: "Municipal conservation zones protect nineteenth-century architectural heritage from demolition.",
-      collocation: "preserve architectural heritage",
-      warning: "Uncountable: write 'preserve architectural heritage', never 'heritages'.",
+      "id": "u3-v3",
+      "word": "commercial district",
+      "pos": "noun phrase",
+      "definition": "a part of a city with many shops and offices",
+      "example": "Rents are highest in the commercial district.",
+      "collocation": "commercial district",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v4",
-      word: "gentrification",
-      pos: "noun",
-      definition: "The renovation of lower-income districts that raises property values and often displaces longtime residents.",
-      example: "Rapid gentrification transformed former dockland warehouses into unaffordable luxury flats.",
-      collocation: "rapid gentrification",
-      warning: "Uncountable noun; use neutrally to describe both physical renewal and social displacement.",
+      "id": "u3-v4",
+      "word": "mixed-use development",
+      "pos": "noun phrase",
+      "definition": "an area that combines homes, shops and offices",
+      "example": "Mixed-use developments keep streets busy day and night.",
+      "collocation": "mixed-use development",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v5",
-      word: "affordable housing",
-      pos: "noun phrase",
-      definition: "Residential accommodation priced so that low- and middle-income households can pay without financial distress.",
-      example: "Cities require mandatory quotas of affordable housing within every large private development.",
-      collocation: "shortage of affordable housing",
-      warning: "Uncountable: write 'a shortage of affordable housing', never 'affordable housings'.",
+      "id": "u3-v5",
+      "word": "urban sprawl",
+      "pos": "noun phrase",
+      "definition": "the uncontrolled spread of a city into the surrounding countryside",
+      "example": "Urban sprawl has swallowed many nearby villages.",
+      "collocation": "urban sprawl",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v6",
-      word: "eyesore",
-      pos: "noun",
-      definition: "A building or structure that looks conspicuously ugly or clashes sharply with its surroundings.",
-      example: "Many residents dismissed the windowless concrete tower as a blight and an eyesore.",
-      collocation: "a concrete eyesore",
-      warning: "Countable noun: always use an article ('an eyesore') or plural ('eyesores').",
+      "id": "u3-v6",
+      "word": "car-dependent",
+      "pos": "adjective",
+      "definition": "designed so that people need a car to do everything",
+      "example": "Many American suburbs are completely car-dependent.",
+      "collocation": "car-dependent",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v7",
-      word: "facade",
-      pos: "noun",
-      definition: "The front exterior face of a building, especially one displaying decorative or historic stonework.",
-      example: "Architects preserved the Victorian brick facade while rebuilding the interior to modern fire standards.",
-      collocation: "historic stone facade",
-      warning: "Standard IELTS spelling works without the cedilla ('facade'); countable noun.",
+      "id": "u3-v7",
+      "word": "within walking distance",
+      "pos": "noun phrase",
+      "definition": "close enough to walk to",
+      "example": "Everything I need is within walking distance of my flat.",
+      "collocation": "within walking distance",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v8",
-      word: "retrofitting",
-      pos: "noun",
-      definition: "Upgrading an existing structure with modern insulation, heating, or energy-saving technology.",
-      example: "Retrofitting draughty post-war flats cuts winter heating bills more rapidly than new construction.",
-      collocation: "thermal retrofitting",
-      warning: "Gerund/noun from 'retrofit'; refers strictly to upgrading older buildings, not new builds.",
+      "id": "u3-v8",
+      "word": "pedestrian-friendly",
+      "pos": "adjective",
+      "definition": "designed to be safe and pleasant for people on foot",
+      "example": "The old town has become more pedestrian-friendly.",
+      "collocation": "pedestrian-friendly",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v9",
-      word: "zoning laws",
-      pos: "noun phrase",
-      definition: "Local planning regulations specifying how land in particular districts may be built upon or used.",
-      example: "Strict single-family zoning laws often restrict the supply of modest flats near job centres.",
-      collocation: "relax restrictive zoning laws",
-      warning: "Usually plural in policy discussions ('zoning laws' or 'zoning regulations').",
+      "id": "u3-v9",
+      "word": "amenities",
+      "pos": "adjective",
+      "definition": "useful facilities such as shops, parks and clinics",
+      "example": "The neighbourhood has excellent amenities.",
+      "collocation": "amenities",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v10",
-      word: "vernacular architecture",
-      pos: "noun phrase",
-      definition: "Traditional local building styles shaped by regional climate, materials, and cultural practices.",
-      example: "Courtyard homes in desert towns illustrate how vernacular architecture cools rooms without electricity.",
-      collocation: "regional vernacular architecture",
-      warning: "Uncountable term; ideal for contrasting local identity with uniform glass skyscrapers.",
+      "id": "u3-v10",
+      "word": "green spaces",
+      "pos": "noun phrase",
+      "definition": "parks and gardens in a town",
+      "example": "Children need green spaces to play in.",
+      "collocation": "green spaces",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v11",
-      word: "mixed-use development",
-      pos: "noun phrase",
-      definition: "An urban project blending homes, shops, offices, and public amenities within walking distance.",
-      example: "Mixed-use developments keep city streets lively after office hours and shorten daily commutes.",
-      collocation: "vibrant mixed-use development",
-      warning: "Hyphenate 'mixed-use' before the noun; countable ('a mixed-use development').",
+      "id": "u3-v11",
+      "word": "densely populated",
+      "pos": "adjective phrase",
+      "definition": "having a lot of people living in a small area",
+      "example": "Hong Kong is one of the most densely populated places on Earth.",
+      "collocation": "densely populated",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v12",
-      word: "aesthetic appeal",
-      pos: "noun phrase",
-      definition: "The visual beauty and artistic quality of a building or streetscape.",
-      example: "Public civic centres should balance structural durability with enduring aesthetic appeal.",
-      collocation: "enduring aesthetic appeal",
-      warning: "Do not confuse 'aesthetic' (visual beauty) with 'ascetic' (strict self-denial).",
+      "id": "u3-v12",
+      "word": "housing shortage",
+      "pos": "noun phrase",
+      "definition": "a lack of homes for the people who need them",
+      "example": "The capital is facing a serious housing shortage.",
+      "collocation": "housing shortage",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v13",
-      word: "functionality",
-      pos: "noun",
-      definition: "The degree to which a building serves its practical everyday purpose efficiently and comfortably.",
-      example: "Prize-winning designs occasionally sacrifice acoustics and everyday functionality for dramatic shapes.",
-      collocation: "compromise everyday functionality",
-      warning: "Uncountable noun: write 'prioritise functionality', not 'a good functionality'.",
+      "id": "u3-v13",
+      "word": "high-rise building",
+      "pos": "noun phrase",
+      "definition": "a very tall building with many floors",
+      "example": "High-rise buildings now dominate the city centre.",
+      "collocation": "high-rise building",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v14",
-      word: "sustainable materials",
-      pos: "noun phrase",
-      definition: "Construction inputs, such as cross-laminated timber or recycled steel, that minimise ecological harm.",
-      example: "Building codes increasingly reward developers who substitute concrete with sustainable materials.",
-      collocation: "source sustainable materials",
-      warning: "Plural count phrase; specify concrete examples like timber or hempcrete in essays.",
+      "id": "u3-v14",
+      "word": "skyline",
+      "pos": "noun",
+      "definition": "the outline of buildings against the sky",
+      "example": "Tashkent’s skyline has changed dramatically in ten years.",
+      "collocation": "skyline",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v15",
-      word: "dilapidated",
-      pos: "adjective",
-      definition: "In a state of severe disrepair or decay due to age, weather, or prolonged neglect.",
-      example: "Councils can convert dilapidated textile mills into vibrant studios and social flats.",
-      collocation: "dilapidated historic structures",
-      warning: "Used only for buildings, vehicles, or furniture—never to describe people's health.",
+      "id": "u3-v15",
+      "word": "architectural heritage",
+      "pos": "noun phrase",
+      "definition": "old buildings that are important to a country’s history",
+      "example": "Bukhara’s architectural heritage attracts visitors from around the world.",
+      "collocation": "architectural heritage",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v16",
-      word: "green belt",
-      pos: "noun phrase",
-      definition: "A protected ring of undeveloped countryside around a city where building is tightly restricted.",
-      example: "Developers periodically lobby planners to release green belt land for suburban estates.",
-      collocation: "protect the green belt",
-      warning: "Countable ('a green belt' / 'the green belt'); avoid writing 'green zone belt'.",
+      "id": "u3-v16",
+      "word": "demolish",
+      "pos": "verb",
+      "definition": "to destroy a building completely",
+      "example": "The old cinema was demolished to make way for a shopping centre.",
+      "collocation": "demolish",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v17",
-      word: "thermal insulation",
-      pos: "noun phrase",
-      definition: "Materials installed in walls and roofs to slow heat transfer and maintain indoor comfort.",
-      example: "Poor thermal insulation forces low-income tenants to spend heavily on winter electricity.",
-      collocation: "effective thermal insulation",
-      warning: "Uncountable phrase; avoid spelling 'isolation' when you mean 'insulation'.",
+      "id": "u3-v17",
+      "word": "renovate",
+      "pos": "verb",
+      "definition": "to repair and improve an old building",
+      "example": "They renovated the old house instead of knocking it down.",
+      "collocation": "renovate",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v18",
-      word: "homogenisation",
-      pos: "noun",
-      definition: "The process by which distinct urban landscapes become increasingly uniform and indistinguishable.",
-      example: "Identical glass-and-steel towers have accelerated the architectural homogenisation of global capitals.",
-      collocation: "architectural homogenisation",
-      warning: "Uncountable noun; British spelling uses '-isation' (US '-ization' also accepted consistently).",
+      "id": "u3-v18",
+      "word": "eyesore",
+      "pos": "noun",
+      "definition": "something very ugly that spoils a view",
+      "example": "The abandoned factory is an eyesore.",
+      "collocation": "eyesore",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v19",
-      word: "civic pride",
-      pos: "noun phrase",
-      definition: "A shared sense of belonging and admiration that residents feel towards their town or public spaces.",
-      example: "Well-maintained public plazas and libraries foster lasting civic pride across generations.",
-      collocation: "foster civic pride",
-      warning: "Uncountable phrase; pairs with verbs 'foster', 'instil', or 'inspire'.",
+      "id": "u3-v19",
+      "word": "aesthetically pleasing",
+      "pos": "noun phrase",
+      "definition": "attractive to look at",
+      "example": "Modern buildings should be aesthetically pleasing as well as practical.",
+      "collocation": "aesthetically pleasing",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v20",
-      word: "property speculation",
-      pos: "noun phrase",
-      definition: "Buying real estate primarily to profit from rising market prices rather than to live in it.",
-      example: "Unregulated property speculation leaves luxury apartments empty while nurses cannot rent nearby.",
-      collocation: "curb property speculation",
-      warning: "Uncountable phrase; distinct from genuine long-term homeownership.",
+      "id": "u3-v20",
+      "word": "functional",
+      "pos": "adjective",
+      "definition": "practical and useful rather than decorative",
+      "example": "Soviet-era apartment blocks were designed to be functional.",
+      "collocation": "functional",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v21",
-      word: "adaptive reuse",
-      pos: "noun phrase",
-      definition: "Repurposing an obsolete or historic building for a new modern function instead of demolishing it.",
-      example: "Adaptive reuse turns former railway depots into sunlit food halls while cutting embodied carbon.",
-      collocation: "creative adaptive reuse",
-      warning: "Uncountable architectural term; strong Band 8 alternative to 'reusing old buildings'.",
+      "id": "u3-v21",
+      "word": "sustainable design",
+      "pos": "noun phrase",
+      "definition": "buildings designed to use little energy and harm the environment as little as possible",
+      "example": "Solar panels and natural ventilation are features of sustainable design.",
+      "collocation": "sustainable design",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
     },
     {
-      id: "u3-v22",
-      word: "skyline",
-      pos: "noun",
-      definition: "The distinctive silhouette formed by a city's buildings and towers against the horizon.",
-      example: "Planning committees debated whether the proposed skyscraper would dominate the cathedral skyline.",
-      collocation: "iconic city skyline",
-      warning: "Countable noun: write 'a city's skyline', not 'the skylines of a single city'.",
-    },
+      "id": "u3-v22",
+      "word": "sense of identity",
+      "pos": "noun phrase",
+      "definition": "the feeling of what makes a place special",
+      "example": "Traditional architecture gives a city its sense of identity.",
+      "collocation": "sense of identity",
+      "warning": "Architecture is the art or style of building; an architect is the person; architectural is the adjective. A building is countable (“three buildings”), but construction is usually uncountable. House is a building; housing is uncountable and means homes in general: “affordable housing”, not “affordable housings”."
+    }
   ],
-  reading: {
-    unitId: 3,
-    title: "Preserving Character in Rapidly Growing Cities",
-    paragraphs: [
+  "reading": {
+    "unitId": 3,
+    "title": "Designing the Cities of Tomorrow",
+    "paragraphs": [
       [
-        { type: "text", text: "As metropolitan populations swell at an unprecedented pace, municipal planners face a delicate tension between expanding " },
-        { type: "word", wordId: "u3-v5" },
-        { type: "text", text: " for working families and safeguarding irreplaceable local " },
-        { type: "word", wordId: "u3-v3" },
-        { type: "text", text: ". Allowing unchecked " },
-        { type: "word", wordId: "u3-v1" },
-        { type: "text", text: " to encroach upon the surrounding " },
-        { type: "word", wordId: "u3-v16" },
-        { type: "text", text: " lengthens daily commutes, raises municipal infrastructure costs, and fragments wildlife corridors. Conversely, clearing historic neighbourhoods to erect uniform glass towers fuels architectural " },
-        { type: "word", wordId: "u3-v18" },
-        { type: "text", text: " and triggers rapid " },
-        { type: "word", wordId: "u3-v4" },
-        { type: "text", text: " that steadily prices longtime residents and independent shopkeepers out of their own districts." },
+        {
+          "type": "text",
+          "text": "More than half of the world’s population now lives in cities, and the way those cities are designed affects everything from our health to our happiness. "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v1",
+          "displayText": "Urban planning"
+        },
+        {
+          "type": "text",
+          "text": ", the process of deciding what is built where, has therefore become one of the most important responsibilities of local governments."
+        }
       ],
       [
-        { type: "text", text: "Increasingly, progressive architects champion " },
-        { type: "word", wordId: "u3-v21" },
-        { type: "text", text: " and energy " },
-        { type: "word", wordId: "u3-v8" },
-        { type: "text", text: " as a sustainable middle path. By upgrading " },
-        { type: "word", wordId: "u3-v15" },
-        { type: "text", text: " industrial warehouses with superior " },
-        { type: "word", wordId: "u3-v17" },
-        { type: "text", text: " and carefully preserving each brick " },
-        { type: "word", wordId: "u3-v7" },
-        { type: "text", text: ", cities can deliver vibrant " },
-        { type: "word", wordId: "u3-v11", displayText: "mixed-use developments" },
-        { type: "text", text: " that respect regional " },
-        { type: "word", wordId: "u3-v10" },
-        { type: "text", text: " while fostering enduring " },
-        { type: "word", wordId: "u3-v19" },
-        { type: "text", text: " across generations." },
+        {
+          "type": "text",
+          "text": "For much of the twentieth century, planners separated different activities. Homes were placed in a quiet "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v2"
+        },
+        {
+          "type": "text",
+          "text": ", offices and shops in a "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v3"
+        },
+        {
+          "type": "text",
+          "text": ", and factories on the edge of town. This approach reduced noise and pollution near homes, but it also produced "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v5"
+        },
+        {
+          "type": "text",
+          "text": ", as cities spread outwards into the countryside. Many suburbs became "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v6"
+        },
+        {
+          "type": "text",
+          "text": ", with no shops or schools "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v7"
+        },
+        {
+          "type": "text",
+          "text": ", so residents had to drive for even the smallest errand."
+        }
       ],
+      [
+        {
+          "type": "text",
+          "text": "Today, many planners prefer "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v4"
+        },
+        {
+          "type": "text",
+          "text": ", in which apartments sit above cafés, offices and clinics. Supporters argue that such neighbourhoods are more "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v8"
+        },
+        {
+          "type": "text",
+          "text": ", reduce traffic and keep streets lively and safe. They also make better use of land in "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v11"
+        },
+        {
+          "type": "text",
+          "text": " cities, where a "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v12"
+        },
+        {
+          "type": "text",
+          "text": " is pushing prices beyond the reach of ordinary families. Planners stress, however, that good neighbourhoods also need "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v9"
+        },
+        {
+          "type": "text",
+          "text": " such as schools and clinics, as well as "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v10"
+        },
+        {
+          "type": "text",
+          "text": " where people can relax."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Architecture is changing too. In cities across Asia and the Middle East, the "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v14"
+        },
+        {
+          "type": "text",
+          "text": " is now dominated by glass towers, and every new "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v13"
+        },
+        {
+          "type": "text",
+          "text": " seems taller than the last. Critics complain that many look the same everywhere, and that cities lose their "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v22"
+        },
+        {
+          "type": "text",
+          "text": " when they "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v16"
+        },
+        {
+          "type": "text",
+          "text": " old neighbourhoods. Some modern buildings are designed purely to be "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v20"
+        },
+        {
+          "type": "text",
+          "text": ", and local residents may regard them as an "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v18"
+        },
+        {
+          "type": "text",
+          "text": ". Others are both practical and "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v19"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Increasingly, the best projects combine old and new. Instead of knocking down historic buildings, cities "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v17"
+        },
+        {
+          "type": "text",
+          "text": " them for modern uses, protecting their "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v15"
+        },
+        {
+          "type": "text",
+          "text": " while giving them a new life. At the same time, "
+        },
+        {
+          "type": "word",
+          "wordId": "u3-v21"
+        },
+        {
+          "type": "text",
+          "text": ", using solar power, natural light and recycled materials, is becoming standard practice. The cities of tomorrow may look very different from those of today, but the best of them will still feel like home."
+        }
+      ]
     ],
-    modelSummary:
-      "Growing cities must expand affordable housing for working households without causing unchecked urban sprawl or erasing historic architectural heritage. While uniform glass high-rises risk homogenisation and rapid gentrification, adaptive reuse and thermal retrofitting allow planners to transform dilapidated structures into vibrant mixed-use developments that conserve energy and sustain lasting civic pride.",
+    "modelSummary": "The article explains that urban planning affects people’s health and happiness. Separating homes from offices and shops produced quiet residential areas but also urban sprawl and car-dependent suburbs. Many planners now prefer mixed-use, pedestrian-friendly neighbourhoods. Modern high-rise buildings are changing city skylines, sometimes at the cost of local identity, but renovation and sustainable design offer ways to combine old and new."
   },
-  modelEssay: {
-    prompt:
-      "When designing new buildings, architects should focus solely on functionality rather than exterior appearance. To what extent do you agree or disagree?",
-    wordCount: 279,
-    band: "Band 8.0",
-    paragraphs: [
+  "modelEssay": {
+    "prompt": "In some cities, planners separate the areas where people live from the areas where they work, shop and go to school. Do the advantages of this outweigh the disadvantages?",
+    "wordCount": 257,
+    "band": "Band 7.0–7.5",
+    "tip": "Notice how the writer ends Body 2 with an alternative (mixed-use development) and a real-world example (Copenhagen, Singapore). Offering an alternative shows the examiner that your argument is well developed. This question was reported by test-takers in October 2025.",
+    "paragraphs": [
       {
-        id: "intro",
-        label: "Introduction",
-        role: "Context & Thesis",
-        text: "Rapid urbanisation and rising construction costs have intensified debate over whether new buildings should prioritise practical utility over outward beauty. While structural reliability and everyday usability are indispensable in any successful project, I strongly disagree that architects should treat aesthetic appeal as irrelevant to modern design.",
+        "id": "intro",
+        "label": "Introduction",
+        "role": "Paraphrase & Position",
+        "text": "Some cities are designed so that homes, offices, shops and schools are located in separate zones. While this approach has certain benefits, I believe that its disadvantages clearly outweigh them."
       },
       {
-        id: "body1",
-        label: "Body 1",
-        role: "Case for Functionality",
-        text: "Admittedly, practical functionality must form the non-negotiable foundation of responsible contemporary architecture. Homes, hospitals, and neighbourhood schools fail their daily occupants whenever sculptural flair takes precedence over natural daylight, acoustic comfort, or effective thermal insulation. In major cities confronting an acute shortage of affordable housing, extravagant ornamental features can sharply inflate construction budgets and delay essential mixed-use developments near transport hubs. Moreover, prioritising durable engineering, accessible floor plans, and sustainable materials such as cross-laminated timber ensures that high-density housing remains safe, energy-efficient, and economical for working households to heat and maintain over several decades.",
+        "id": "body1",
+        "label": "Body 1",
+        "role": "Body Paragraph 1",
+        "text": "There are some advantages to separating different activities. The main one is a better living environment. When factories, offices and busy shopping streets are kept away from homes, a residential area is usually quieter, cleaner and safer, particularly for families with young children. In addition, placing businesses together in a commercial district can be convenient for companies, because suppliers, clients and workers are concentrated in one place."
       },
       {
-        id: "body2",
-        label: "Body 2",
-        role: "Why Aesthetics Matter",
-        text: "Nevertheless, neglecting exterior design carries serious civic and psychological consequences for everyone who inhabits a city. Buildings define the shared public realm for generations, and featureless concrete eyesores quietly erode neighbourhood morale while accelerating the architectural homogenisation of global capitals. Conversely, thoughtful facades inspired by regional vernacular architecture foster lasting civic pride, encourage daily walking, and strengthen local cultural identity. Crucially, visual beauty and practical utility are rarely mutually exclusive: when planners embrace adaptive reuse—restoring dilapidated brick warehouses into sunlit apartments—or integrate planted balconies into contemporary skylines, visual elegance directly enhances mental wellbeing and passive energy performance.",
+        "id": "body2",
+        "label": "Body 2",
+        "role": "Body Paragraph 2",
+        "text": "However, the drawbacks of this model are more serious. Firstly, separation makes cities car-dependent. If shops, schools and workplaces are not within walking distance, residents must drive for almost every journey, which leads to traffic congestion, air pollution and long, stressful commutes. Secondly, separated zones contribute to urban sprawl, as cities spread outwards and consume valuable farmland. Thirdly, single-use areas often feel lifeless. Business districts are empty at night, and residential suburbs are quiet during the day, which can make both less safe and less sociable. By contrast, mixed-use development, where apartments sit above shops and offices, creates pedestrian-friendly neighbourhoods with amenities close to home. This is why many modern planners, from Copenhagen to Singapore, are now moving away from strict separation."
       },
       {
-        id: "conclusion",
-        label: "Conclusion",
-        role: "Restated Position",
-        text: "In conclusion, although practical performance, safety, and affordability must anchor every architectural brief, exterior appearance profoundly shapes how urban communities feel and flourish over time. Great architecture therefore harmonises everyday functionality with enduring aesthetic appeal rather than sacrificing one for the other.",
-      },
-    ],
+        "id": "conclusion",
+        "label": "Conclusion",
+        "role": "Summary & Final View",
+        "text": "In conclusion, although separating homes from other activities can create peaceful residential areas, I believe its disadvantages, especially car dependence and urban sprawl, are far greater. Mixed-use neighbourhoods offer a better model for the cities of the future."
+      }
+    ]
   },
-  breakdown: [
+  "breakdown": [
     {
-      id: "claim",
-      slot: "Topic Claim",
-      body1: "Practical functionality and energy performance must anchor every architectural project.",
-      body2: "Ignoring exterior appearance harms civic pride and accelerates urban homogenisation.",
+      "id": "row1",
+      "slot": "Main idea",
+      "body1": "Separation has some benefits.",
+      "body2": "The drawbacks are more serious."
     },
     {
-      id: "mechanism",
-      slot: "Causal Mechanism",
-      body1: "Prioritising daylight, thermal insulation, and sustainable materials keeps dense housing liveable and affordable.",
-      body2: "Thoughtful facades and greenery shape shared public space and elevate residents' psychological wellbeing.",
+      "id": "row2",
+      "slot": "Reason 1 / Problem 1",
+      "body1": "Homes are quieter, cleaner and safer, especially for families.",
+      "body2": "People need cars for everything, causing traffic, pollution and long commutes."
     },
     {
-      id: "evidence",
-      slot: "Concrete Evidence",
-      body1: "Cross-laminated timber in high-density housing lowering long-term maintenance and heating expenses.",
-      body2: "Adaptive reuse of dilapidated brick warehouses and planted balconies uniting visual elegance with utility.",
+      "id": "row3",
+      "slot": "Reason 2 / Problem 2",
+      "body1": "Businesses benefit from being close to each other.",
+      "body2": "Cities spread into farmland."
     },
     {
-      id: "cohesion",
-      slot: "Cohesion Linker",
-      body1: "Admittedly, / Moreover,",
-      body2: "Nevertheless, / Conversely, / Crucially,",
+      "id": "row4",
+      "slot": "Problem 3",
+      "body1": "",
+      "body2": "Single-use areas feel empty, less safe and less sociable."
     },
+    {
+      "id": "row5",
+      "slot": "Alternative",
+      "body1": "",
+      "body2": "Mixed-use neighbourhoods, as in Copenhagen and Singapore."
+    }
   ],
-  vocabMatrix: {
-    collocations: [
-      { band6: "stop cities spreading out", band8: "curb unchecked urban sprawl", note: "Band 8.0 LR" },
-      { band6: "save old buildings", band8: "preserve architectural heritage", note: "Band 8.0 LR" },
-      { band6: "make old flats warmer", band8: "thermal retrofitting of older stock", note: "Band 8.5 LR" },
-      { band6: "ugly concrete building", band8: "a featureless concrete eyesore", note: "Band 7.5 LR" },
-      { band6: "local building style", band8: "regional vernacular architecture", note: "Band 8.5 LR" },
-      { band6: "proud of their city", band8: "foster lasting civic pride", note: "Band 8.0 LR" },
+  "bodySections": [
+    {
+      "heading": "Body Paragraph 1: the advantages",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "Separation has some benefits."
+        },
+        {
+          "label": "Reason 1",
+          "answer": "Homes are quieter, cleaner and safer, especially for families."
+        },
+        {
+          "label": "Reason 2",
+          "answer": "Businesses benefit from being close to each other."
+        }
+      ]
+    },
+    {
+      "heading": "Body Paragraph 2: the disadvantages",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "The drawbacks are more serious."
+        },
+        {
+          "label": "Problem 1",
+          "answer": "People need cars for everything, causing traffic, pollution and long commutes."
+        },
+        {
+          "label": "Problem 2",
+          "answer": "Cities spread into farmland."
+        },
+        {
+          "label": "Problem 3",
+          "answer": "Single-use areas feel empty, less safe and less sociable."
+        },
+        {
+          "label": "Alternative",
+          "answer": "Mixed-use neighbourhoods, as in Copenhagen and Singapore."
+        }
+      ]
+    }
+  ],
+  "vocabMatrix": {
+    "usage": [
+      {
+        "band6": "",
+        "band8": "residential area / commercial district",
+        "note": "The two types of zones in separated cities."
+      },
+      {
+        "band6": "",
+        "band8": "car-dependent / within walking distance",
+        "note": "The first disadvantage."
+      },
+      {
+        "band6": "",
+        "band8": "urban sprawl",
+        "note": "Noun phrase; the second disadvantage."
+      },
+      {
+        "band6": "",
+        "band8": "mixed-use development",
+        "note": "Noun phrase; the alternative model."
+      },
+      {
+        "band6": "",
+        "band8": "pedestrian-friendly / amenities",
+        "note": "The benefits of the alternative."
+      }
     ],
-    usage: [
-      { band6: "cheap houses for families", band8: "a shortage of affordable housing", note: "Word #5" },
-      { band6: "cities all look the same", band8: "architectural homogenisation of global cities", note: "Word #18" },
-      { band6: "reuse an old factory", band8: "embrace creative adaptive reuse", note: "Word #21" },
-      { band6: "homes and shops together", band8: "vibrant mixed-use developments", note: "Word #11" },
-      { band6: "run-down old warehouse", band8: "dilapidated historic structures", note: "Word #15" },
-      { band6: "investors buying empty flats", band8: "unregulated property speculation", note: "Word #20" },
+    "collocations": [
+      {
+        "band6": "",
+        "band8": "are located in",
+        "note": "A formal way to say “are in” for places and buildings."
+      },
+      {
+        "band6": "",
+        "band8": "be convenient for",
+        "note": "Be easy and suitable for someone."
+      },
+      {
+        "band6": "",
+        "band8": "are concentrated in",
+        "note": "Are all in the same small area."
+      },
+      {
+        "band6": "",
+        "band8": "consume",
+        "note": "Use up a resource such as land, energy or water."
+      },
+      {
+        "band6": "",
+        "band8": "feel lifeless",
+        "note": "Seem empty and dull."
+      },
+      {
+        "band6": "",
+        "band8": "moving away from",
+        "note": "Gradually stopping a practice."
+      }
     ],
-    linkers: [
-      { band6: "I agree a bit that", band8: "Admittedly, practical functionality must form...", note: "Concession" },
-      { band6: "On the opposite side", band8: "Conversely, thoughtful facades inspired by...", note: "Direct Contrast" },
-      { band6: "Most importantly", band8: "Crucially, beauty and utility are not...", note: "Emphasis" },
-      { band6: "However, bad design causes", band8: "Nevertheless, neglecting exterior design carries...", note: "Rebuttal" },
-      { band6: "Also, green building helps", band8: "Moreover, prioritising durable engineering ensures...", note: "Addition" },
-      { band6: "To finish, both matter", band8: "Great architecture therefore harmonises...", note: "Synthesis" },
-    ],
+    "linkers": [
+      {
+        "band6": "",
+        "band8": "While …, I believe that its disadvantages clearly outweigh …",
+        "note": "Answers the question directly."
+      },
+      {
+        "band6": "",
+        "band8": "There are some advantages to …",
+        "note": "Opens the weaker side."
+      },
+      {
+        "band6": "",
+        "band8": "When …, …",
+        "note": "Explains a result in a particular situation."
+      },
+      {
+        "band6": "",
+        "band8": "However, the drawbacks of this model are more serious.",
+        "note": "Turns to the stronger side."
+      },
+      {
+        "band6": "",
+        "band8": "If …, …, which leads to …",
+        "note": "Shows a chain of causes and effects."
+      },
+      {
+        "band6": "",
+        "band8": "By contrast, …",
+        "note": "Introduces the alternative model."
+      },
+      {
+        "band6": "",
+        "band8": "This is why …",
+        "note": "Draws a conclusion from evidence."
+      },
+      {
+        "band6": "",
+        "band8": "… offer a better model for …",
+        "note": "Ends with a recommendation."
+      }
+    ]
   },
-  essayStudio: {
-    prompt:
-      "Many historic city centres are losing their traditional character as old buildings are demolished for modern skyscrapers. Should governments strictly preserve historic buildings or allow cities to modernise freely?",
-    plan: [
-      { step: "1. Introduction", detail: "Outline the clash between architectural heritage and urban growth; propose selective preservation with adaptive reuse." },
-      { step: "2. Body 1 — Value of Preservation", detail: "Vernacular architecture protects civic pride, tourism, and historical continuity against homogenisation." },
-      { step: "3. Body 2 — Need for Modern Density", detail: "Growing cities require high-density housing and relaxed zoning laws; adaptive reuse bridges both goals." },
-      { step: "4. Conclusion", detail: "Conclude that heritage facades and sustainable modernisation should coexist rather than compete." },
+  "essayStudio": {
+    "prompt": "Some people think that old buildings in city centres should be preserved, while others believe they should be replaced with modern buildings. Discuss both views and give your own opinion.",
+    "reuseTip": "This is a discuss both views essay: one paragraph for each view, with a clear opinion. Preserve: architectural heritage, sense of identity, tourism, renovate rather than demolish, aesthetically pleasing. Replace: housing shortage, densely populated cities need high-rise buildings, old buildings may be unsafe or an eyesore, modern sustainable design saves energy. Offer a balanced alternative, as the sample essay does (for example, renovate old buildings for modern use).",
+    "plan": [
+      {
+        "step": "Introduction + opinion",
+        "detail": "Paraphrase both views. Opinion: historic buildings should be preserved, but less important ones can be replaced."
+      },
+      {
+        "step": "Body 1: replace",
+        "detail": "Densely populated cities face a housing shortage; high-rise buildings use land efficiently; modern sustainable design saves energy; some old buildings are unsafe."
+      },
+      {
+        "step": "Body 2: preserve",
+        "detail": "Architectural heritage gives a city its sense of identity; historic centres attract tourists; old buildings can be renovated for modern uses."
+      },
+      {
+        "step": "Conclusion",
+        "detail": "Restate; protect important buildings and build modern ones on the edges of historic centres."
+      }
     ],
-    targetPhrases: [
-      "architectural heritage",
-      "high-density housing",
-      "gentrification",
-      "affordable housing",
-      "facade",
-      "retrofitting",
-      "zoning laws",
-      "vernacular architecture",
-      "homogenisation",
-      "civic pride",
-      "adaptive reuse",
+    "targetPhrases": [
+      "densely populated",
+      "housing shortage",
+      "high-rise building",
       "skyline",
-    ],
+      "architectural heritage",
+      "demolish",
+      "renovate",
+      "eyesore",
+      "aesthetically pleasing",
+      "functional",
+      "sustainable design",
+      "sense of identity"
+    ]
   },
-  drills: {
-    exA: [
-      { id: "u3-q1", prompt: "eyesore", options: ["visually ugly building", "historic cathedral", "public courtyard"], answer: "visually ugly building", wordId: "u3-v6" },
-      { id: "u3-q2", prompt: "dilapidated", options: ["newly insulated", "severely decayed", "centrally located"], answer: "severely decayed", wordId: "u3-v15" },
-      { id: "u3-q3", prompt: "adaptive reuse", options: ["demolishing old homes", "repurposing historic structures", "expanding suburban roads"], answer: "repurposing historic structures", wordId: "u3-v21" },
+  "drills": {
+    "exADefinitions": [
+      {
+        "letter": "A",
+        "text": "deciding how land in towns and cities is used and developed"
+      },
+      {
+        "letter": "B",
+        "text": "designed so that people need a car to do everything"
+      },
+      {
+        "letter": "C",
+        "text": "attractive to look at"
+      },
+      {
+        "letter": "D",
+        "text": "the uncontrolled spread of a city into the surrounding countryside"
+      },
+      {
+        "letter": "E",
+        "text": "having a lot of people living in a small area"
+      },
+      {
+        "letter": "F",
+        "text": "something very ugly that spoils a view"
+      },
+      {
+        "letter": "G",
+        "text": "the outline of buildings against the sky"
+      },
+      {
+        "letter": "H",
+        "text": "the feeling of what makes a place special"
+      },
+      {
+        "letter": "I",
+        "text": "useful facilities such as shops, parks and clinics"
+      },
+      {
+        "letter": "J",
+        "text": "an area that combines homes, shops and offices"
+      }
     ],
-    exBWordBox: ["urban sprawl", "thermal insulation", "property speculation"],
-    exB: [
-      { id: "u3-b1", sentence: "Strict green-belt policies are designed to curb unchecked ________.", answer: "urban sprawl", wordId: "u3-v1" },
-      { id: "u3-b2", sentence: "Upgrading ________ in older flats sharply lowers winter heating costs.", answer: "thermal insulation", wordId: "u3-v17" },
-      { id: "u3-b3", sentence: "Empty luxury towers often signal rampant ________ rather than genuine demand.", answer: "property speculation", wordId: "u3-v20" },
+    "exA": [
+      {
+        "id": "a1",
+        "prompt": "urban planning",
+        "answerLetter": "A",
+        "options": [
+          "attractive to look at",
+          "something very ugly that spoils a view",
+          "useful facilities such as shops, parks and clinics",
+          "deciding how land in towns and cities is used and developed"
+        ],
+        "answer": "deciding how land in towns and cities is used and developed",
+        "wordId": "u3-v1"
+      },
+      {
+        "id": "a2",
+        "prompt": "mixed-use development",
+        "answerLetter": "J",
+        "options": [
+          "something very ugly that spoils a view",
+          "useful facilities such as shops, parks and clinics",
+          "an area that combines homes, shops and offices",
+          "attractive to look at"
+        ],
+        "answer": "an area that combines homes, shops and offices",
+        "wordId": "u3-v4"
+      },
+      {
+        "id": "a3",
+        "prompt": "urban sprawl",
+        "answerLetter": "D",
+        "options": [
+          "deciding how land in towns and cities is used and developed",
+          "the uncontrolled spread of a city into the surrounding countryside",
+          "having a lot of people living in a small area",
+          "the feeling of what makes a place special"
+        ],
+        "answer": "the uncontrolled spread of a city into the surrounding countryside",
+        "wordId": "u3-v5"
+      },
+      {
+        "id": "a4",
+        "prompt": "car-dependent",
+        "answerLetter": "B",
+        "options": [
+          "designed so that people need a car to do everything",
+          "something very ugly that spoils a view",
+          "useful facilities such as shops, parks and clinics",
+          "attractive to look at"
+        ],
+        "answer": "designed so that people need a car to do everything",
+        "wordId": "u3-v6"
+      },
+      {
+        "id": "a5",
+        "prompt": "amenities",
+        "answerLetter": "I",
+        "options": [
+          "something very ugly that spoils a view",
+          "an area that combines homes, shops and offices",
+          "attractive to look at",
+          "useful facilities such as shops, parks and clinics"
+        ],
+        "answer": "useful facilities such as shops, parks and clinics",
+        "wordId": "u3-v9"
+      },
+      {
+        "id": "a6",
+        "prompt": "densely populated",
+        "answerLetter": "E",
+        "options": [
+          "deciding how land in towns and cities is used and developed",
+          "the uncontrolled spread of a city into the surrounding countryside",
+          "having a lot of people living in a small area",
+          "the feeling of what makes a place special"
+        ],
+        "answer": "having a lot of people living in a small area",
+        "wordId": "u3-v11"
+      },
+      {
+        "id": "a7",
+        "prompt": "skyline",
+        "answerLetter": "G",
+        "options": [
+          "having a lot of people living in a small area",
+          "the outline of buildings against the sky",
+          "useful facilities such as shops, parks and clinics",
+          "designed so that people need a car to do everything"
+        ],
+        "answer": "the outline of buildings against the sky",
+        "wordId": "u3-v14"
+      },
+      {
+        "id": "a8",
+        "prompt": "eyesore",
+        "answerLetter": "F",
+        "options": [
+          "something very ugly that spoils a view",
+          "an area that combines homes, shops and offices",
+          "attractive to look at",
+          "the outline of buildings against the sky"
+        ],
+        "answer": "something very ugly that spoils a view",
+        "wordId": "u3-v18"
+      },
+      {
+        "id": "a9",
+        "prompt": "aesthetically pleasing",
+        "answerLetter": "C",
+        "options": [
+          "deciding how land in towns and cities is used and developed",
+          "having a lot of people living in a small area",
+          "the feeling of what makes a place special",
+          "attractive to look at"
+        ],
+        "answer": "attractive to look at",
+        "wordId": "u3-v19"
+      },
+      {
+        "id": "a10",
+        "prompt": "sense of identity",
+        "answerLetter": "H",
+        "options": [
+          "having a lot of people living in a small area",
+          "useful facilities such as shops, parks and clinics",
+          "the feeling of what makes a place special",
+          "designed so that people need a car to do everything"
+        ],
+        "answer": "the feeling of what makes a place special",
+        "wordId": "u3-v22"
+      }
     ],
-    exC: [
-      { id: "u3-c1", sentence: "Municipal grants help ____ nineteenth-century architectural heritage.", options: ["preserve", "build", "invent", "make"], answer: "preserve", wordId: "u3-v3" },
-      { id: "u3-c2", sentence: "Well-maintained public squares ____ lasting civic pride.", options: ["foster", "push", "cause", "do"], answer: "foster", wordId: "u3-v19" },
-      { id: "u3-c3", sentence: "Planners should ____ restrictive zoning laws near major rail stations.", options: ["relax", "melt", "drop", "break"], answer: "relax", wordId: "u3-v9" },
+    "exBWordBox": [
+      "commercial district",
+      "demolish",
+      "functional",
+      "green spaces",
+      "high-rise building",
+      "housing shortage",
+      "pedestrian-friendly",
+      "renovate",
+      "residential area",
+      "within walking distance"
     ],
-    exD: [
-      { id: "u3-d1", sentence: "Identical glass towers have accelerated urban ________.", root: "HOMOGENEOUS", answer: "homogenisation", wordId: "u3-v18" },
-      { id: "u3-d2", sentence: "Rapid ________ displaced many longtime tenants from the harbour district.", root: "GENTRIFY", answer: "gentrification", wordId: "u3-v4" },
-      { id: "u3-d3", sentence: "Dramatic roofs should never compromise everyday ________.", root: "FUNCTION", answer: "functionality", wordId: "u3-v13" },
+    "exB": [
+      {
+        "id": "b1",
+        "sentence": "The new school will be built in a quiet ________.",
+        "answer": "residential area",
+        "wordId": "u3-v2"
+      },
+      {
+        "id": "b2",
+        "sentence": "Most banks and offices are in the ________.",
+        "answer": "commercial district",
+        "wordId": "u3-v3"
+      },
+      {
+        "id": "b3",
+        "sentence": "I love living here: the metro and the market are ________.",
+        "answer": "within walking distance",
+        "wordId": "u3-v7"
+      },
+      {
+        "id": "b4",
+        "sentence": "The city centre has become more ________ since cars were banned.",
+        "answer": "pedestrian-friendly",
+        "wordId": "u3-v8"
+      },
+      {
+        "id": "b5",
+        "sentence": "Parks and other ________ improve residents’ quality of life.",
+        "answer": "green spaces",
+        "wordId": "u3-v10"
+      },
+      {
+        "id": "b6",
+        "sentence": "The capital faces a ________, so rents are rising fast.",
+        "answer": "housing shortage",
+        "wordId": "u3-v12"
+      },
+      {
+        "id": "b7",
+        "sentence": "A new 50-storey ________ is being built downtown.",
+        "answer": "high-rise building",
+        "wordId": "u3-v13"
+      },
+      {
+        "id": "b8",
+        "sentence": "The city council plans to ________ the old market and build a car park.",
+        "answer": "demolish",
+        "wordId": "u3-v16"
+      },
+      {
+        "id": "b9",
+        "sentence": "Instead of knocking it down, they decided to ________ the old school.",
+        "answer": "renovate",
+        "wordId": "u3-v17"
+      },
+      {
+        "id": "b10",
+        "sentence": "Many Soviet-era blocks were designed to be ________ rather than beautiful.",
+        "answer": "functional",
+        "wordId": "u3-v20"
+      }
     ],
+    "exC": [
+      {
+        "id": "c1",
+        "sentence": "Good urban ________ can reduce traffic.",
+        "options": [
+          "planning",
+          "plan",
+          "planner"
+        ],
+        "answer": "planning",
+        "wordId": "u3-v1"
+      },
+      {
+        "id": "c2",
+        "sentence": "Uncontrolled urban ________ has swallowed many villages.",
+        "options": [
+          "sprawl",
+          "spread",
+          "stretch"
+        ],
+        "answer": "sprawl",
+        "wordId": "u3-v5"
+      },
+      {
+        "id": "c3",
+        "sentence": "Many suburbs are completely car-________.",
+        "options": [
+          "dependent",
+          "depending",
+          "dependence"
+        ],
+        "answer": "dependent",
+        "wordId": "u3-v6"
+      },
+      {
+        "id": "c4",
+        "sentence": "The new neighbourhood has excellent ________.",
+        "options": [
+          "amenities",
+          "amenity",
+          "amenitys"
+        ],
+        "answer": "amenities",
+        "wordId": "u3-v9"
+      },
+      {
+        "id": "c5",
+        "sentence": "The abandoned factory is an ________.",
+        "options": [
+          "eyesore",
+          "eye-pain",
+          "eyesight"
+        ],
+        "answer": "eyesore"
+      },
+      {
+        "id": "c6",
+        "sentence": "The building is both practical and aesthetically ________.",
+        "options": [
+          "pleasing",
+          "pleased",
+          "pleasure"
+        ],
+        "answer": "pleasing",
+        "wordId": "u3-v19"
+      },
+      {
+        "id": "c7",
+        "sentence": "Solar panels are a key feature of sustainable ________.",
+        "options": [
+          "design",
+          "designer",
+          "designing"
+        ],
+        "answer": "design",
+        "wordId": "u3-v21"
+      }
+    ],
+    "exD": [
+      {
+        "id": "d1",
+        "sentence": "She works as an ________ for a large firm.",
+        "root": "architecture",
+        "answer": "architect"
+      },
+      {
+        "id": "d2",
+        "sentence": "The city is famous for its ________ beauty.",
+        "root": "architect",
+        "answer": "architectural",
+        "wordId": "u3-v15"
+      },
+      {
+        "id": "d3",
+        "sentence": "The ________ of the new bridge took three years.",
+        "root": "construct",
+        "answer": "construction"
+      },
+      {
+        "id": "d4",
+        "sentence": "Most people in the city live in rented ________.",
+        "root": "accommodate",
+        "answer": "accommodation"
+      },
+      {
+        "id": "d5",
+        "sentence": "The old palace is a very ________ building.",
+        "root": "impress",
+        "answer": "impressive"
+      },
+      {
+        "id": "d6",
+        "sentence": "The tower was ________ by a famous British architect.",
+        "root": "design",
+        "answer": "designed",
+        "wordId": "u3-v21"
+      }
+    ]
   },
-  speaking: {
-    part1: [
-      "Do you prefer living in an apartment block or a detached house?",
-      "Are there many historic buildings left in your hometown?",
-      "What single architectural feature makes a home feel comfortable to you?",
+  "speaking": {
+    "part1Topic": "Your home and buildings",
+    "part1": [
+      "Do you live in a house or an apartment?",
+      "What do you like about the area where you live?",
+      "Is there a building in your city that you like?",
+      "Are there many tall buildings in your city?",
+      "Has your city changed much in recent years?",
+      "Would you prefer to live in an old building or a modern one?",
+      "What would your dream home look like?",
+      "Are there enough parks in your city?"
     ],
-    part2: {
-      title: "Describe a notable building or public space in your city that you admire.",
-      bullets: [
-        "Where it is located and what its facade looks like",
-        "Whether it reflects vernacular architecture or contemporary design",
-        "How it balances aesthetic appeal with everyday functionality",
-      ],
+    "part1Models": [
+      {
+        "questionNum": 2,
+        "question": "What do you like about the area where you live?",
+        "answer": "Mainly that it’s so convenient. The metro, a supermarket and a small park are all within walking distance, so I rarely need a car. It’s also a quiet residential area, even though it’s close to the centre."
+      },
+      {
+        "questionNum": 5,
+        "question": "Has your city changed much in recent years?",
+        "answer": "Enormously. Ten years ago, the skyline was mostly low Soviet-era blocks. Now there are dozens of glass towers and new business centres. Some of them are aesthetically pleasing, but a few are, honestly, a bit of an eyesore."
+      },
+      {
+        "questionNum": 6,
+        "question": "Would you prefer to live in an old building or a modern one?",
+        "answer": "Probably a renovated old building. Old houses often have more character, with high ceilings and thick walls that stay cool in summer. But I’d want modern heating and insulation, so a mixture of old and new would be ideal."
+      }
+    ],
+    "part2": {
+      "title": "Describe a building you find attractive.",
+      "bullets": [
+        "where it is",
+        "what it looks like",
+        "what it is used for",
+        "and explain why you find it attractive."
+      ]
     },
-    part3: [
-      "Should local councils spend public funds retrofitting old buildings instead of demolishing them?",
-      "How does high-density housing affect residents' sense of community compared with suburban living?",
-      "Why do many modern cities suffer from architectural homogenisation?",
+    "part2Model": "I’d like to talk about the Kukeldash Madrasa in Tashkent, which is near the Chorsu Bazaar in the old part of the city. It was built in the sixteenth century, and it’s one of the oldest surviving buildings in the capital.\n\nIt’s a large brick building with a huge entrance arch decorated with blue and turquoise tiles, and two small domes on either side. Inside, there’s a courtyard surrounded by small rooms where students used to live and study.\n\nFor centuries, it was an Islamic school, and it still has an educational function today. Over the years, it has been renovated several times, carefully, so that its original style has been preserved.\n\nI find it attractive for several reasons. First, the tilework is incredibly detailed; you could look at it for hours. Second, it shows the city’s architectural heritage and gives the area a strong sense of identity, especially next to the busy modern bazaar. And finally, it’s a reminder that buildings can be both functional and beautiful. Compared with many new office blocks, which all look the same, it feels unique.",
+    "part3Tip": "Give an opinion + reason + example or contrast. Useful starters: “To some extent …”, “In my opinion …”, “That said, …”, “I’d argue that …”.",
+    "part3": [
+      "Should old buildings be preserved or replaced?",
+      "Why do many modern buildings look the same?",
+      "Is it better to live in a city centre or in the suburbs?",
+      "How can cities solve the housing shortage?",
+      "Should all new buildings be environmentally friendly?",
+      "How important are parks and green spaces in cities?"
     ],
-    modelExcerpt:
-      "I strongly favour adaptive reuse over demolition whenever a building's structure remains sound. Restoring a historic brick facade while retrofitting the interior with modern thermal insulation preserves civic pride and avoids huge carbon emissions.",
-    discourseStarters: [
-      "From an urban-planning perspective, cities have to strike a balance between...",
-      "While modern skyscrapers maximise floor space, preserving vernacular architecture...",
+    "part3Models": [
+      {
+        "questionNum": 1,
+        "question": "Should old buildings be preserved or replaced?",
+        "answer": "Important ones should definitely be preserved, because they form a city’s architectural heritage. But I don’t think every old building is worth saving. If it’s unsafe or of no historical value, it may be better to demolish it and build something that meets modern needs."
+      },
+      {
+        "questionNum": 4,
+        "question": "How can cities solve the housing shortage?",
+        "answer": "There’s no single solution. Building high-rise buildings can provide many homes on a small piece of land, but they need to come with schools, clinics and other amenities. Governments could also renovate empty older buildings and turn them into flats."
+      },
+      {
+        "questionNum": 6,
+        "question": "How important are parks and green spaces in cities?",
+        "answer": "Extremely important. In densely populated cities, green spaces are where people relax, exercise and meet their neighbours. They also reduce heat and pollution. Without them, even the most modern city would be an unpleasant place to live."
+      }
     ],
-  },
+    "modelExcerpt": "Important ones should definitely be preserved, because they form a city’s architectural heritage. But I don’t think every old building is worth saving. If it’s unsafe or of no historical value, it may be better to demolish it and build something that meets modern needs.",
+    "discourseStarters": [
+      "To some extent …",
+      "In my opinion …",
+      "That said, …",
+      "I’d argue that …"
+    ]
+  }
 };

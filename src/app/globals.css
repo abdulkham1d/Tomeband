@@ -135,6 +135,8 @@ textarea {
 }
 [data-theme="dark"] .bg-\[\#ede8df\],
 [data-theme="dark"] .bg-\[\#f2ebe0\],
+[data-theme="dark"] .bg-\[\#f3eee5\],
+[data-theme="dark"] .bg-\[\#f4efe7\],
 [data-theme="dark"] .bg-\[\#f5f1ea\] {
   background-color: var(--bg-surface);
 }

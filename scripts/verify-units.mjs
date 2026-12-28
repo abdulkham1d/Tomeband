@@ -142,9 +142,9 @@ for (const file of selectedFiles) {
           }
         }
       }
-      if (linkedWords < 6) errors.push(`${tag}: reading links only ${linkedWords} words (need >= 6)`);
-      if (countWords(readingPlain) < 100) {
-        errors.push(`${tag}: reading passage too short (${countWords(readingPlain)} words, need >= 100)`);
+      if (linkedWords < 22) errors.push(`${tag}: reading links only ${linkedWords} words (need >= 22)`);
+      if (countWords(readingPlain) < 250) {
+        errors.push(`${tag}: reading passage too short (${countWords(readingPlain)} words, need >= 250)`);
       }
       if (!u.reading.modelSummary || countWords(u.reading.modelSummary) < 35) {
         errors.push(`${tag}: reading modelSummary too short`);
@@ -158,14 +158,19 @@ for (const file of selectedFiles) {
     }
   }
 
-  // 3. Model essay: 4 paragraphs, 260-300 words
-  if (!u.modelEssay || !Array.isArray(u.modelEssay.paragraphs) || u.modelEssay.paragraphs.length !== 4) {
-    errors.push(`${tag}: modelEssay must have 4 paragraphs`);
+  // 3. Model essay: 4-5 paragraphs, 230-320 words (authentic PDF Task 2 essays)
+  if (
+    !u.modelEssay ||
+    !Array.isArray(u.modelEssay.paragraphs) ||
+    u.modelEssay.paragraphs.length < 4 ||
+    u.modelEssay.paragraphs.length > 5
+  ) {
+    errors.push(`${tag}: modelEssay must have 4 or 5 paragraphs`);
   } else {
     const essayText = u.modelEssay.paragraphs.map((p) => p.text).join(" ");
     const actualWords = countWords(essayText);
-    if (actualWords < 260 || actualWords > 300) {
-      errors.push(`${tag}: modelEssay word count is ${actualWords} (must be 260-300)`);
+    if (actualWords < 230 || actualWords > 320) {
+      errors.push(`${tag}: modelEssay word count is ${actualWords} (must be 230-320)`);
     }
     const eKey = essayText.trim().toLowerCase();
     if (seenEssays.has(eKey)) {
@@ -181,38 +186,43 @@ for (const file of selectedFiles) {
     }
   }
 
-  // 4. Breakdown: 4 rows
-  if (!Array.isArray(u.breakdown) || u.breakdown.length !== 4) {
-    errors.push(`${tag}: breakdown must have 4 rows`);
+  // 4. Breakdown: 2-3 authentic PDF body paragraph sections
+  if (!Array.isArray(u.bodySections) || u.bodySections.length < 2 || u.bodySections.length > 3) {
+    errors.push(`${tag}: bodySections must have 2 or 3 body paragraphs`);
   }
 
-  // 5. VocabMatrix: 18 upgrades (6+6+6)
+  // 5. VocabMatrix: authentic PDF A/B/C tables
   const colLen = u.vocabMatrix?.collocations?.length ?? 0;
   const useLen = u.vocabMatrix?.usage?.length ?? 0;
   const lnkLen = u.vocabMatrix?.linkers?.length ?? 0;
-  if (colLen !== 6 || useLen !== 6 || lnkLen !== 6) {
-    errors.push(`${tag}: vocabMatrix must have 6+6+6=18 upgrades (got ${colLen}+${useLen}+${lnkLen})`);
+  if (colLen < 3 || useLen < 5 || lnkLen < 3) {
+    errors.push(`${tag}: vocabMatrix has too few rows (usage=${useLen}, collocations=${colLen}, linkers=${lnkLen})`);
   }
 
-  // 6. Essay Studio
-  if (!u.essayStudio?.prompt || (u.essayStudio.plan?.length ?? 0) !== 4 || (u.essayStudio.targetPhrases?.length ?? 0) !== 12) {
-    errors.push(`${tag}: essayStudio must have prompt, 4-step plan, and 12 targetPhrases`);
+  // 6. Essay Studio: prompt, 4-step model plan, and 10+ targetPhrases
+  if (
+    !u.essayStudio?.prompt ||
+    (u.essayStudio.plan?.length ?? 0) !== 4 ||
+    (u.essayStudio.targetPhrases?.length ?? 0) < 10
+  ) {
+    errors.push(`${tag}: essayStudio must have prompt, 4-step plan, and >=10 targetPhrases`);
   }
 
-  // 7. Drills: 12 questions (3+3+3+3), 1 exact correct answer each
+  // 7. Drills: 33 authentic PDF questions (10 Ex A + 10 Ex B + 7 Ex C + 6 Ex D)
   const d = u.drills;
-  if (!d || d.exA?.length !== 3 || d.exB?.length !== 3 || d.exC?.length !== 3 || d.exD?.length !== 3) {
-    errors.push(`${tag}: drills must have 3+3+3+3 = 12 questions`);
+  if (!d || d.exA?.length !== 10 || d.exB?.length !== 10 || d.exC?.length !== 7 || d.exD?.length !== 6) {
+    errors.push(`${tag}: drills must have 10+10+7+6 = 33 questions`);
   } else {
+    if (!Array.isArray(d.exADefinitions) || d.exADefinitions.length !== 10) {
+      errors.push(`${tag}: exADefinitions must have 10 definitions A-J`);
+    }
     for (const q of d.exA) {
-      const uniq = new Set(q.options);
-      const matches = q.options.filter((o) => o === q.answer).length;
-      if (uniq.size !== q.options.length || matches !== 1) {
-        errors.push(`${tag}: exA ${q.id} must have unique options and exactly 1 matching answer`);
+      if (!q.answerLetter || !q.answer) {
+        errors.push(`${tag}: exA ${q.id} missing answerLetter or answer`);
       }
     }
-    if (!Array.isArray(d.exBWordBox) || new Set(d.exBWordBox).size !== 3) {
-      errors.push(`${tag}: exBWordBox must have 3 unique answers`);
+    if (!Array.isArray(d.exBWordBox) || new Set(d.exBWordBox).size !== 10) {
+      errors.push(`${tag}: exBWordBox must have 10 unique phrases`);
     }
     for (const q of d.exB) {
       if (!d.exBWordBox.includes(q.answer)) {
@@ -227,24 +237,25 @@ for (const file of selectedFiles) {
       }
     }
     for (const q of d.exD) {
-      if (!q.root || !q.answer || q.answer.includes(" ")) {
-        errors.push(`${tag}: exD ${q.id} must have root and single-word answer`);
+      if (!q.root || !q.answer) {
+        errors.push(`${tag}: exD ${q.id} must have root and answer`);
       }
     }
   }
 
-  // 8. Speaking Parts 1-3
+  // 8. Speaking Parts 1-3 (8 Part 1 Qs + 3 models, Part 2 cue card + model, 6 Part 3 Qs + 3 models)
   const s = u.speaking;
   if (
     !s ||
-    s.part1?.length !== 3 ||
+    s.part1?.length !== 8 ||
+    (s.part1Models?.length ?? 0) !== 3 ||
     !s.part2?.title ||
-    s.part2?.bullets?.length !== 3 ||
-    s.part3?.length !== 3 ||
-    !s.modelExcerpt ||
-    s.discourseStarters?.length < 2
+    (s.part2?.bullets?.length ?? 0) < 3 ||
+    !s.part2Model ||
+    s.part3?.length !== 6 ||
+    (s.part3Models?.length ?? 0) !== 3
   ) {
-    errors.push(`${tag}: speaking must have 3 Part 1 Qs, Part 2 cue card (title + 3 bullets), 3 Part 3 Qs, modelExcerpt, and >=2 discourseStarters`);
+    errors.push(`${tag}: speaking must have 8 Part 1 Qs + 3 models, Part 2 cue card + model, and 6 Part 3 Qs + 3 models`);
   } else {
     const cKey = s.part2.title.trim().toLowerCase();
     if (seenCueCards.has(cKey)) {

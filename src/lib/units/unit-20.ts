@@ -1,408 +1,1106 @@
 import { UnitFullContent } from "./types";
 
 export const UNIT_20_CONTENT: UnitFullContent = {
-  unitId: 20,
-  code: "U20",
-  title: "Language",
-  vocab: [
+  "unitId": 20,
+  "code": "U20",
+  "title": "Language",
+  "topicsCovered": "Learning foreign languages · English as a global language · Minority languages. Useful for Speaking Parts 1–3, Writing Task 2 and Reading.",
+  "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”.",
+  "vocab": [
     {
-      id: "u20-v1",
-      word: "lingua franca",
-      pos: "noun phrase",
-      definition: "A shared language adopted for communication between speakers of different native languages.",
-      example: "English functions as the primary lingua franca in international aviation and academic publishing.",
-      collocation: "global lingua franca",
-      warning: "Use the singular article: 'a lingua franca' or 'the global lingua franca', never 'lingua francas' in formal essays unless necessary.",
+      "id": "u20-v1",
+      "word": "mother tongue",
+      "pos": "noun phrase",
+      "definition": "the first language you learned as a child",
+      "example": "My mother tongue is Uzbek, but I also speak Russian.",
+      "collocation": "mother tongue",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v2",
-      word: "linguistic diversity",
-      pos: "noun phrase",
-      definition: "The variety of distinct languages and speech traditions existing within a region or across the world.",
-      example: "Urban migration has both enriched and complicated linguistic diversity across major port cities.",
-      collocation: "safeguard linguistic diversity",
-      warning: "Uncountable phrase: write 'linguistic diversity is declining', never 'a linguistic diversity'.",
+      "id": "u20-v2",
+      "word": "native speaker",
+      "pos": "noun phrase",
+      "definition": "someone who has spoken a language since birth",
+      "example": "Even native speakers make grammar mistakes.",
+      "collocation": "native speaker",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v3",
-      word: "endangered language",
-      pos: "noun phrase",
-      definition: "A language at serious risk of disappearing because younger generations no longer learn or speak it.",
-      example: "Field linguists are recording folk songs to document endangered languages in remote mountain valleys.",
-      collocation: "document an endangered language",
-      warning: "Countable: use 'an endangered language' or plural 'endangered languages'.",
+      "id": "u20-v3",
+      "word": "bilingual",
+      "pos": "adjective",
+      "definition": "able to speak two languages equally well",
+      "example": "Children raised in bilingual families switch languages easily.",
+      "collocation": "bilingual",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v4",
-      word: "bilingualism",
-      pos: "noun",
-      definition: "The ability to understand and communicate effectively in two different languages.",
-      example: "Early bilingualism strengthens executive attention and helps pupils switch between complex tasks.",
-      collocation: "promote early bilingualism",
-      warning: "Uncountable abstract noun; use 'bilingual' as the adjective ('bilingual pupils').",
+      "id": "u20-v4",
+      "word": "fluent",
+      "pos": "adjective",
+      "definition": "able to speak a language easily and well",
+      "example": "She became fluent in Korean after two years in Seoul.",
+      "collocation": "fluent",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v5",
-      word: "mother tongue",
-      pos: "noun phrase",
-      definition: "The first language a person acquires naturally during early childhood at home.",
-      example: "Children who build literacy in their mother tongue often acquire a second language more accurately.",
-      collocation: "retain one's mother tongue",
-      warning: "Avoid writing 'mother language' in IELTS; 'mother tongue' or 'native language' is idiomatic.",
+      "id": "u20-v5",
+      "word": "acquire a language",
+      "pos": "verb phrase",
+      "definition": "to learn a language naturally, especially as a child",
+      "example": "Young children acquire languages through play.",
+      "collocation": "acquire a language",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v6",
-      word: "dialect",
-      pos: "noun",
-      definition: "A regional or social form of a language with distinctive pronunciation, grammar, and vocabulary.",
-      example: "National television broadcasts gradually softened stark differences among rural dialects.",
-      collocation: "regional dialect",
-      warning: "Distinguish from 'accent': an accent involves only pronunciation, whereas a dialect also includes grammar and words.",
+      "id": "u20-v6",
+      "word": "at an early age",
+      "pos": "noun phrase",
+      "definition": "when someone is very young",
+      "example": "Children who start music at an early age often become talented players.",
+      "collocation": "at an early age",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v7",
-      word: "cultural heritage",
-      pos: "noun phrase",
-      definition: "The inherited traditions, knowledge, stories, and artistic practices passed down by a community.",
-      example: "Indigenous place names encode centuries of ecological wisdom and cultural heritage.",
-      collocation: "intangible cultural heritage",
-      warning: "Uncountable noun phrase: write 'preserve cultural heritage', never 'cultural heritages'.",
+      "id": "u20-v7",
+      "word": "native-like accent",
+      "pos": "noun phrase",
+      "definition": "pronunciation that sounds like a native speaker’s",
+      "example": "Few adult learners develop a native-like accent.",
+      "collocation": "native-like accent",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v8",
-      word: "language extinction",
-      pos: "noun phrase",
-      definition: "The permanent disappearance of a language when its last fluent speakers pass away.",
-      example: "Economic marginalisation accelerates language extinction faster than official school bans alone.",
-      collocation: "halt language extinction",
-      warning: "Uncountable process noun; pairs strongly with 'accelerate', 'prevent', or 'halt'.",
+      "id": "u20-v8",
+      "word": "immersion",
+      "pos": "noun",
+      "definition": "learning by living in a place where the language is spoken",
+      "example": "Immersion is the fastest way to improve your speaking.",
+      "collocation": "immersion",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v9",
-      word: "vernacular",
-      pos: "noun",
-      definition: "The everyday spoken language or local speech variety used by ordinary people in a specific area.",
-      example: "Public health leaflets translated into the local vernacular reached rural clinics far more effectively.",
-      collocation: "local vernacular",
-      warning: "Usually preceded by 'the': 'written in the local vernacular'.",
+      "id": "u20-v9",
+      "word": "cognitive benefits",
+      "pos": "noun phrase",
+      "definition": "positive effects on thinking and memory",
+      "example": "Learning languages has cognitive benefits for older people.",
+      "collocation": "cognitive benefits",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v10",
-      word: "revitalise",
-      pos: "verb",
-      definition: "Restore vitality, active use, and social prestige to a declining language or tradition.",
-      example: "Community radio stations and immersion nurseries helped revitalise Welsh across younger cohorts.",
-      collocation: "revitalise minority languages",
-      warning: "British IELTS spelling uses '-ise' ('revitalise'); keep UK or US spelling consistent throughout.",
+      "id": "u20-v10",
+      "word": "a working knowledge of",
+      "pos": "noun phrase",
+      "definition": "enough knowledge to use something in practice",
+      "example": "The job requires a working knowledge of English.",
+      "collocation": "a working knowledge of",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v11",
-      word: "idiomatic",
-      pos: "adjective",
-      definition: "Using natural, native-like expressions whose meaning cannot always be deduced from individual words.",
-      example: "Machine translators still struggle to render idiomatic humour without flattening its tone.",
-      collocation: "idiomatic expression",
-      warning: "Do not confuse with 'idiotic'; double-check the spelling i-d-i-o-m-a-t-i-c.",
+      "id": "u20-v11",
+      "word": "career prospects",
+      "pos": "noun phrase",
+      "definition": "chances of success and promotion at work",
+      "example": "Speaking English greatly improves your career prospects.",
+      "collocation": "career prospects",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v12",
-      word: "fluency",
-      pos: "noun",
-      definition: "The capacity to speak or write a language smoothly, accurately, and without hesitant strain.",
-      example: "Workplace immersion develops conversational fluency far faster than rote vocabulary drills.",
-      collocation: "achieve near-native fluency",
-      warning: "Uncountable: write 'develop fluency in Spanish', never 'a good fluency'.",
+      "id": "u20-v12",
+      "word": "qualified teachers",
+      "pos": "noun phrase",
+      "definition": "teachers with the necessary training and certificates",
+      "example": "Rural schools often lack qualified teachers.",
+      "collocation": "qualified teachers",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v13",
-      word: "cognitive flexibility",
-      pos: "noun phrase",
-      definition: "The mental ability to shift smoothly between different concepts, rules, or perspectives.",
-      example: "Managing two grammatical systems from childhood appears to nurture lasting cognitive flexibility.",
-      collocation: "enhance cognitive flexibility",
-      warning: "Uncountable phrase; ideal for Task 2 essays on bilingual education.",
+      "id": "u20-v13",
+      "word": "overloaded timetable",
+      "pos": "noun phrase",
+      "definition": "a school schedule with too many subjects",
+      "example": "Pupils already struggle with an overloaded timetable.",
+      "collocation": "overloaded timetable",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v14",
-      word: "assimilate",
-      pos: "verb",
-      definition: "Absorb or adapt into the language and customs of a dominant social group.",
-      example: "Second-generation migrants frequently assimilate linguistically to gain equal access to higher education.",
-      collocation: "assimilate into the mainstream",
-      warning: "Use with 'into': 'assimilate into a dominant culture', not 'assimilate with'.",
+      "id": "u20-v14",
+      "word": "global language",
+      "pos": "noun phrase",
+      "definition": "a language used around the world",
+      "example": "English has become the global language of business.",
+      "collocation": "global language",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v15",
-      word: "code-switching",
-      pos: "noun",
-      definition: "The practice of alternating between two languages or speech registers within a single conversation.",
-      example: "Multilingual teenagers use code-switching effortlessly to signal solidarity with friends.",
-      collocation: "fluid code-switching",
-      warning: "Uncountable gerund noun; hyphenated in standard academic writing.",
+      "id": "u20-v15",
+      "word": "lingua franca",
+      "pos": "noun phrase",
+      "definition": "a common language used by people with different first languages",
+      "example": "English is the lingua franca of international science.",
+      "collocation": "lingua franca",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v16",
-      word: "oral tradition",
-      pos: "noun phrase",
-      definition: "Historical accounts, poetry, and community laws transmitted verbally across generations without written records.",
-      example: "When an unwritten tongue vanishes, an entire oral tradition of botanical and astronomical lore disappears.",
-      collocation: "rich oral tradition",
-      warning: "Can be countable ('an oral tradition') or uncountable ('preserved through oral tradition').",
+      "id": "u20-v16",
+      "word": "language barrier",
+      "pos": "noun phrase",
+      "definition": "a difficulty in communicating because people speak different languages",
+      "example": "The language barrier made the trip difficult.",
+      "collocation": "language barrier",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v17",
-      word: "immersion",
-      pos: "noun",
-      definition: "A teaching or living method in which learners are surrounded almost exclusively by the target language.",
-      example: "Dual-language immersion programmes allow pupils to master academic subjects alongside a second tongue.",
-      collocation: "language immersion programme",
-      warning: "Uncountable: write 'through total immersion', not 'an immersion of language'.",
+      "id": "u20-v17",
+      "word": "cross-cultural communication",
+      "pos": "noun phrase",
+      "definition": "communication between people from different cultures",
+      "example": "Business schools teach cross-cultural communication.",
+      "collocation": "cross-cultural communication",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v18",
-      word: "translation accuracy",
-      pos: "noun phrase",
-      definition: "The degree to which a translated text faithfully conveys the original meaning, register, and intent.",
-      example: "Legal treaties and medical briefings require human verification to guarantee translation accuracy.",
-      collocation: "ensure translation accuracy",
-      warning: "Uncountable phrase; avoid pluralising 'accuracy'.",
+      "id": "u20-v18",
+      "word": "minority language",
+      "pos": "noun phrase",
+      "definition": "a language spoken by a small group in a country",
+      "example": "Karakalpak is a minority language in Uzbekistan.",
+      "collocation": "minority language",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v19",
-      word: "nuance",
-      pos: "noun",
-      definition: "A subtle shade of meaning, emotional tone, or cultural implication in speech or writing.",
-      example: "Automated translation apps frequently overlook diplomatic nuance during high-stakes negotiations.",
-      collocation: "subtle cultural nuance",
-      warning: "Countable when referring to specific subtleties ('the nuances of tone') and uncountable in general.",
+      "id": "u20-v19",
+      "word": "endangered language",
+      "pos": "noun phrase",
+      "definition": "a language that may soon have no speakers",
+      "example": "Hundreds of endangered languages have fewer than 100 speakers.",
+      "collocation": "endangered language",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v20",
-      word: "monolingual",
-      pos: "adjective",
-      definition: "Speaking, using, or written in only one language.",
-      example: "Graduates raised in monolingual education systems may face stiffer competition in global diplomacy.",
-      collocation: "monolingual curriculum",
-      warning: "Contrast directly with 'bilingual' and 'multilingual' in comparative paragraphs.",
+      "id": "u20-v20",
+      "word": "linguistic diversity",
+      "pos": "noun phrase",
+      "definition": "the existence of many different languages",
+      "example": "Papua New Guinea has amazing linguistic diversity.",
+      "collocation": "linguistic diversity",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v21",
-      word: "lexicon",
-      pos: "noun",
-      definition: "The complete stock of words and fixed expressions belonging to a language or specialised field.",
-      example: "Digital communication has rapidly expanded the everyday lexicon with technical borrowings.",
-      collocation: "specialised lexicon",
-      warning: "Formal academic synonym for 'vocabulary'; countable ('a rich lexicon').",
+      "id": "u20-v21",
+      "word": "dialect",
+      "pos": "noun",
+      "definition": "a form of a language spoken in a particular region",
+      "example": "The Khorezm dialect sounds very different from Tashkent Uzbek.",
+      "collocation": "dialect",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
     },
     {
-      id: "u20-v22",
-      word: "preserve",
-      pos: "verb",
-      definition: "Protect a language, custom, or archive from loss, decay, or neglect.",
-      example: "Digital audio repositories help scholars preserve threatened speech communities for future learners.",
-      collocation: "preserve endangered tongues",
-      warning: "Do not confuse with 'reserve' (book/set aside) or 'conserve' (mostly natural resources).",
-    },
+      "id": "u20-v22",
+      "word": "translation software",
+      "pos": "noun phrase",
+      "definition": "computer programs that translate between languages",
+      "example": "Translation software has improved dramatically.",
+      "collocation": "translation software",
+      "warning": "Speak a language (“She speaks French”), but talk to a person. Say “learn English”, not “study on English”. Language is countable: “two languages”. Fluent is an adjective (“fluent English”), fluently the adverb (“speaks fluently”) and fluency the noun. Native describes the speaker, not the language: “a native speaker of English”, not “English native language”."
+    }
   ],
-  reading: {
-    unitId: 20,
-    title: "Vanishing Voices in a Connected World",
-    paragraphs: [
+  "reading": {
+    "unitId": 20,
+    "title": "Speaking to the World",
+    "paragraphs": [
       [
-        { type: "text", text: "As international commerce and digital platforms expand, English has consolidated its status as the dominant global " },
-        { type: "word", wordId: "u20-v1" },
-        { type: "text", text: ", enabling researchers and entrepreneurs from distant continents to collaborate with minimal friction. Yet sociolinguists warn that this rapid convergence threatens global " },
-        { type: "word", wordId: "u20-v2" },
-        { type: "text", text: ". Across rural regions, families eager for upward mobility often encourage children to " },
-        { type: "word", wordId: "u20-v14" },
-        { type: "text", text: " into national majority tongues, leaving hundreds of regional " },
-        { type: "word", wordId: "u20-v6", displayText: "dialects" },
-        { type: "text", text: " and indigenous idioms with few youthful speakers. Without deliberate intervention, every " },
-        { type: "word", wordId: "u20-v3" },
-        { type: "text", text: " risks sliding towards irreversible " },
-        { type: "word", wordId: "u20-v8" },
-        { type: "text", text: " within two generations." },
+        {
+          "type": "text",
+          "text": "More than half of the world’s population speaks at least two languages. In many countries, children grow up "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v3"
+        },
+        {
+          "type": "text",
+          "text": ", using one language at home and another at school, while millions of adults learn a foreign language for work, study or travel. Few skills open as many doors."
+        }
       ],
       [
-        { type: "text", text: "Far from representing a mere nostalgic loss, the disappearance of a local " },
-        { type: "word", wordId: "u20-v9" },
-        { type: "text", text: " erases irreplaceable " },
-        { type: "word", wordId: "u20-v7" },
-        { type: "text", text: " stored inside its " },
-        { type: "word", wordId: "u20-v16" },
-        { type: "text", text: " and specialised " },
-        { type: "word", wordId: "u20-v21" },
-        { type: "text", text: " for medicinal plants and seasonal weather. Encouragingly, evidence from New Zealand and Wales shows that bilingual " },
-        { type: "word", wordId: "u20-v17" },
-        { type: "text", text: " schools can " },
-        { type: "word", wordId: "u20-v10" },
-        { type: "text", text: " minority speech while strengthening pupils' " },
-        { type: "word", wordId: "u20-v13" },
-        { type: "text", text: ". By funding community archives and valuing the " },
-        { type: "word", wordId: "u20-v5" },
-        { type: "text", text: " alongside international languages, governments can " },
-        { type: "word", wordId: "u20-v22" },
-        { type: "text", text: " ancestral voices without sacrificing global opportunity." },
+        {
+          "type": "text",
+          "text": "Research shows that the brain is particularly good at learning languages "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v6"
+        },
+        {
+          "type": "text",
+          "text": ". Young children "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v5"
+        },
+        {
+          "type": "text",
+          "text": " through play and repetition, much as they learned their "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v1"
+        },
+        {
+          "type": "text",
+          "text": ", and they are more likely to develop a "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v7"
+        },
+        {
+          "type": "text",
+          "text": ". For this reason, many countries now introduce foreign languages in primary school. Critics, however, warn that young pupils already have an "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v13"
+        },
+        {
+          "type": "text",
+          "text": ", and that there are not enough "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v12"
+        },
+        {
+          "type": "text",
+          "text": " to make early lessons effective."
+        }
       ],
+      [
+        {
+          "type": "text",
+          "text": "Adults can still become "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v4"
+        },
+        {
+          "type": "text",
+          "text": ", of course. "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v8",
+          "displayText": "Immersion"
+        },
+        {
+          "type": "text",
+          "text": ", living and working in a country where the language is spoken, remains the fastest method, but online lessons and apps have made learning cheaper and more flexible than ever. Even a "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v10",
+          "displayText": "working knowledge of"
+        },
+        {
+          "type": "text",
+          "text": " a second language can improve "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v11"
+        },
+        {
+          "type": "text",
+          "text": ", and studies suggest it brings "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v9"
+        },
+        {
+          "type": "text",
+          "text": ", such as better memory and concentration, that last into old age."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "English plays a special role. It has become the "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v14"
+        },
+        {
+          "type": "text",
+          "text": " of business, science and the internet, and it serves as a "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v15"
+        },
+        {
+          "type": "text",
+          "text": " between people who share no other language. When an Uzbek engineer meets a Brazilian colleague, they will almost certainly speak English, even though neither is a "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v2"
+        },
+        {
+          "type": "text",
+          "text": ". This helps to break down the "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v16"
+        },
+        {
+          "type": "text",
+          "text": " and supports "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v17"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "The rise of English has a cost, however. Linguists estimate that around half of the world’s 7,000 languages are "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v19",
+          "displayText": "endangered languages"
+        },
+        {
+          "type": "text",
+          "text": ", and one disappears roughly every two weeks. When a "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v18"
+        },
+        {
+          "type": "text",
+          "text": " or a local "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v21"
+        },
+        {
+          "type": "text",
+          "text": " is lost, a unique way of seeing the world disappears with it, reducing the planet’s "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v20"
+        },
+        {
+          "type": "text",
+          "text": ". Some believe that "
+        },
+        {
+          "type": "word",
+          "wordId": "u20-v22"
+        },
+        {
+          "type": "text",
+          "text": " will soon make learning languages unnecessary. Others argue that a machine can translate words, but not the culture that lies behind them."
+        }
+      ]
     ],
-    modelSummary:
-      "The global dominance of English as a lingua franca simplifies cross-border cooperation but accelerates language extinction as younger generations assimilate into major tongues. Losing minority vernaculars destroys intangible cultural heritage and oral traditions. However, bilingual immersion schools demonstrate that states can revitalise endangered languages while equipping students with cognitive flexibility.",
+    "modelSummary": "The article explains that many people are bilingual and that children acquire languages most easily at an early age, although schools may lack qualified teachers and timetables are already full. Adults can still become fluent through immersion, gaining career and cognitive benefits. English has become a global lingua franca that reduces the language barrier, but many minority languages are endangered, threatening linguistic diversity."
   },
-  modelEssay: {
-    prompt:
-      "Every year several languages die out. Some people think this is not important because life will be easier if there are fewer languages in the world. To what extent do you agree or disagree?",
-    wordCount: 272,
-    band: "Band 8.0",
-    paragraphs: [
+  "modelEssay": {
+    "prompt": "Some people think that children should begin learning a foreign language at primary school rather than at secondary school. Do the advantages of this outweigh the disadvantages?",
+    "wordCount": 265,
+    "band": "Band 7.0–7.5",
+    "tip": "Notice the structure of an advantages vs disadvantages essay: say which side is stronger in the introduction → Body 1 (the weaker side) → Body 2 (the stronger side, with more reasons) → conclusion with “On balance”. Questions about the best age to learn languages are frequently reported in the exam.",
+    "paragraphs": [
       {
-        id: "intro",
-        label: "Introduction",
-        role: "Context & Thesis",
-        text: "In an era of rapid globalisation, hundreds of minority tongues are disappearing each century while a handful of international languages dominate trade and scholarship. Although a shared lingua franca undoubtedly streamlines cross-border cooperation, I strongly disagree with the view that language extinction is inconsequential, because every vanishing tongue represents an irreplaceable loss of human knowledge and cultural identity.",
+        "id": "intro",
+        "label": "Introduction",
+        "role": "Paraphrase & Position",
+        "text": "In many countries, there is debate about the ideal age to start learning a foreign language. Although introducing languages at primary school has some drawbacks, I believe the advantages are far greater."
       },
       {
-        id: "body1",
-        label: "Body 1",
-        role: "Cultural & Ecological Knowledge",
-        text: "First, preserving linguistic diversity safeguards intangible cultural heritage that cannot be replicated in translation. Each endangered language carries a specialised lexicon shaped by centuries of local observation, from botanical classifications in Amazonian rainforests to seasonal navigation terms in Pacific island communities. When younger speakers assimilate exclusively into majority tongues, rich oral traditions, proverbs, and historical nuances vanish alongside the last fluent elders. Even sophisticated digital translators fail to capture idiomatic subtlety, meaning that allowing a local vernacular to disappear permanently narrows the collective memory and intellectual breadth of humanity.",
+        "id": "body1",
+        "label": "Body 1",
+        "role": "Body Paragraph 1",
+        "text": "The main disadvantage is practical. Many primary schools lack qualified teachers who can teach a foreign language well, especially in rural areas. If lessons are taught badly, children may pick up poor pronunciation or lose interest in the subject altogether. Furthermore, young pupils already have an overloaded timetable, and some educators worry that time spent on a foreign language will be taken away from essential subjects such as reading, writing and mathematics in their mother tongue. For these reasons, some parents prefer to wait until secondary school."
       },
       {
-        id: "body2",
-        label: "Body 2",
-        role: "False Choice & Bilingual Benefits",
-        text: "Second, the argument that fewer languages make daily life easier rests on a false dichotomy between global connectivity and local preservation. Citizens do not need to abandon their mother tongue to participate in international commerce or science. Research on early bilingualism consistently demonstrates that mastering two speech systems enhances cognitive flexibility and academic problem-solving rather than impeding progress. Countries such as Wales and New Zealand have shown that state-funded immersion schools and community broadcasts can revitalise minority languages while students simultaneously achieve high fluency in English.",
+        "id": "body2",
+        "label": "Body 2",
+        "role": "Body Paragraph 2",
+        "text": "Despite these concerns, the benefits of early learning are considerable. Firstly, young children acquire a language more naturally than teenagers. They learn through songs, games and repetition, and they are much more likely to develop a native-like accent if they start at an early age. Secondly, research suggests that learning a second language brings cognitive benefits, improving memory and problem-solving skills that support performance in other subjects. Finally, starting early gives children more years of study, so that by the time they finish school, many can become genuinely fluent. In today’s world, where English serves as a global language, this can significantly improve their future career prospects."
       },
       {
-        id: "conclusion",
-        label: "Conclusion",
-        role: "Restated Position",
-        text: "In conclusion, while global communication benefits from widely spoken bridge languages, treating language death as harmless overlooks profound cultural and intellectual costs. Governments should therefore invest in bilingual education and digital documentation to preserve endangered tongues alongside international fluency.",
-      },
-    ],
+        "id": "conclusion",
+        "label": "Conclusion",
+        "role": "Summary & Final View",
+        "text": "In conclusion, while a shortage of trained teachers and a busy timetable present real challenges, these can be solved with investment and planning. On balance, the advantages of learning a foreign language at primary school clearly outweigh the disadvantages."
+      }
+    ]
   },
-  breakdown: [
+  "breakdown": [
     {
-      id: "claim",
-      slot: "Topic Claim",
-      body1: "Preserving linguistic diversity protects irreplaceable cultural and ecological knowledge.",
-      body2: "Global efficiency and minority language preservation are complementary rather than mutually exclusive.",
+      "id": "row1",
+      "slot": "Main idea",
+      "body1": "The main problems are practical.",
+      "body2": "The benefits are much greater."
     },
     {
-      id: "mechanism",
-      slot: "Causal Mechanism",
-      body1: "Assimilation severs transmission of specialised lexicons, oral traditions, and untranslatable nuance.",
-      body2: "Bilingual immersion equips learners with cognitive flexibility while maintaining fluency in global languages.",
+      "id": "row2",
+      "slot": "Problem 1 / Reason 1",
+      "body1": "Not enough trained teachers, so children may learn badly or lose interest.",
+      "body2": "Children learn naturally through games and develop better pronunciation."
     },
     {
-      id: "evidence",
-      slot: "Concrete Evidence",
-      body1: "Amazonian botanical terms and Pacific navigation vocabularies lost when elders pass away.",
-      body2: "State-funded Welsh and Maori immersion schools sustaining minority speech alongside English fluency.",
+      "id": "row3",
+      "slot": "Problem 2 / Reason 2",
+      "body1": "Busy timetables: less time for reading, writing and maths.",
+      "body2": "Language learning improves memory and problem-solving."
     },
     {
-      id: "cohesion",
-      slot: "Cohesion Linker",
-      body1: "First, / When younger speakers assimilate...",
-      body2: "Second, / Citizens do not need to abandon...",
-    },
+      "id": "row4",
+      "slot": "Reason 3",
+      "body1": "",
+      "body2": "More years of study lead to fluency and better job prospects."
+    }
   ],
-  vocabMatrix: {
-    collocations: [
-      { band6: "one common world language", band8: "a dominant global lingua franca", note: "Band 8.0 LR" },
-      { band6: "stop languages from dying", band8: "halt language extinction", note: "Band 8.0 LR" },
-      { band6: "keep many languages alive", band8: "safeguard linguistic diversity", note: "Band 8.0 LR" },
-      { band6: "bring back a small language", band8: "revitalise minority languages", note: "Band 8.5 LR" },
-      { band6: "better flexible thinking", band8: "enhance cognitive flexibility", note: "Band 8.5 LR" },
-      { band6: "protect old spoken stories", band8: "preserve a rich oral tradition", note: "Band 8.0 LR" },
+  "bodySections": [
+    {
+      "heading": "Body Paragraph 1: the disadvantages",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "The main problems are practical."
+        },
+        {
+          "label": "Problem 1",
+          "answer": "Not enough trained teachers, so children may learn badly or lose interest."
+        },
+        {
+          "label": "Problem 2",
+          "answer": "Busy timetables: less time for reading, writing and maths."
+        }
+      ]
+    },
+    {
+      "heading": "Body Paragraph 2: the advantages",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "The benefits are much greater."
+        },
+        {
+          "label": "Reason 1",
+          "answer": "Children learn naturally through games and develop better pronunciation."
+        },
+        {
+          "label": "Reason 2",
+          "answer": "Language learning improves memory and problem-solving."
+        },
+        {
+          "label": "Reason 3",
+          "answer": "More years of study lead to fluency and better job prospects."
+        }
+      ]
+    }
+  ],
+  "vocabMatrix": {
+    "usage": [
+      {
+        "band6": "",
+        "band8": "qualified teachers",
+        "note": "Noun phrase; the first disadvantage."
+      },
+      {
+        "band6": "",
+        "band8": "overloaded timetable",
+        "note": "Noun phrase; the second disadvantage."
+      },
+      {
+        "band6": "",
+        "band8": "mother tongue",
+        "note": "Noun phrase; contrasts the first language with the foreign one."
+      },
+      {
+        "band6": "",
+        "band8": "acquire a language",
+        "note": "Verb phrase; describes natural learning by children."
+      },
+      {
+        "band6": "",
+        "band8": "native-like accent / at an early age",
+        "note": "The pronunciation advantage."
+      },
+      {
+        "band6": "",
+        "band8": "cognitive benefits",
+        "note": "Noun phrase; the second advantage."
+      },
+      {
+        "band6": "",
+        "band8": "fluent / global language / career prospects",
+        "note": "The long-term advantage."
+      }
     ],
-    usage: [
-      { band6: "first home language", band8: "retain one's mother tongue", note: "Word #5" },
-      { band6: "local country speech", band8: "distinct regional dialects", note: "Word #6" },
-      { band6: "small hidden meanings", band8: "subtle cultural nuances", note: "Word #19" },
-      { band6: "only knowing one language", band8: "a monolingual curriculum", note: "Word #20" },
-      { band6: "switch between two tongues", band8: "fluid code-switching in speech", note: "Word #15" },
-      { band6: "special word list", band8: "a specialised ecological lexicon", note: "Word #21" },
+    "collocations": [
+      {
+        "band6": "",
+        "band8": "pick up",
+        "note": "To learn something without trying hard, often a habit or skill."
+      },
+      {
+        "band6": "",
+        "band8": "will be taken away from",
+        "note": "Will be removed from (time or money)."
+      },
+      {
+        "band6": "",
+        "band8": "are considerable",
+        "note": "Are large and important."
+      },
+      {
+        "band6": "",
+        "band8": "significantly improve",
+        "note": "Improve a lot. A strong adverb + verb collocation."
+      },
+      {
+        "band6": "",
+        "band8": "present real challenges",
+        "note": "Cause genuine difficulties."
+      }
     ],
-    linkers: [
-      { band6: "This idea is wrong because", band8: "This argument rests on a false dichotomy between...", note: "Rebuttal" },
-      { band6: "Even good computers cannot", band8: "Even sophisticated translators fail to capture...", note: "Concession" },
-      { band6: "Also, studies show", band8: "Research on early bilingualism consistently demonstrates...", note: "Evidence" },
-      { band6: "Because of this loss", band8: "Consequently, allowing a vernacular to vanish narrows...", note: "Result" },
-      { band6: "Even though English helps", band8: "Although a shared lingua franca streamlines trade,", note: "Contrast" },
-      { band6: "So governments should pay", band8: "Governments should therefore invest in bilingual education", note: "Policy" },
-    ],
+    "linkers": [
+      {
+        "band6": "",
+        "band8": "Although … has some drawbacks, I believe the advantages are far greater.",
+        "note": "Answers the question directly in the introduction."
+      },
+      {
+        "band6": "",
+        "band8": "The main disadvantage is …",
+        "note": "Opens Body 1."
+      },
+      {
+        "band6": "",
+        "band8": "If …, … may …",
+        "note": "Shows a possible negative result."
+      },
+      {
+        "band6": "",
+        "band8": "Despite these concerns, …",
+        "note": "Turns from disadvantages to advantages."
+      },
+      {
+        "band6": "",
+        "band8": "Firstly, … Secondly, … Finally, …",
+        "note": "Order three advantages."
+      },
+      {
+        "band6": "",
+        "band8": "…, so that …",
+        "note": "Shows purpose or result."
+      },
+      {
+        "band6": "",
+        "band8": "In today’s world, where …",
+        "note": "Gives a modern context."
+      },
+      {
+        "band6": "",
+        "band8": "On balance, …",
+        "note": "Gives the final judgement after weighing both sides."
+      }
+    ]
   },
-  essayStudio: {
-    prompt:
-      "Artificial intelligence translation tools will soon make learning foreign languages unnecessary. To what extent do you agree or disagree?",
-    plan: [
-      { step: "1. Introduction", detail: "Acknowledge rapid translation tech advances and state why human language learning stays vital." },
-      { step: "2. Body 1 — Limits of Automation", detail: "Explain why software misses idiomatic nuance, cultural context, and translation accuracy in diplomacy." },
-      { step: "3. Body 2 — Human & Cognitive Gains", detail: "Show how bilingualism builds cognitive flexibility, empathy, and genuine cross-cultural trust." },
-      { step: "4. Conclusion", detail: "Conclude that translation apps are helpful aids rather than replacements for human fluency." },
+  "essayStudio": {
+    "prompt": "English is now used as a global language, and some people think that in the future, many minority languages will disappear. Is this a positive or negative development?",
+    "reuseTip": "This is a positive or negative development essay. Choose your view and explain the other side briefly first. Positive: a lingua franca removes the language barrier, helps cross-cultural communication, business and science, translation software. Negative: loss of linguistic diversity, endangered languages and dialects carry culture and identity, mother tongue linked to family and history. Use the same structure as the sample: the weaker side first, the stronger side second, then “On balance”.",
+    "plan": [
+      {
+        "step": "Introduction + view",
+        "detail": "Paraphrase. View: mainly negative, despite the clear benefits of a global language."
+      },
+      {
+        "step": "Body 1: positive side",
+        "detail": "English as a lingua franca removes the language barrier; supports cross-cultural communication in business and science."
+      },
+      {
+        "step": "Body 2: negative side",
+        "detail": "Endangered languages and dialects carry unique culture; loss of linguistic diversity; people lose connection with their mother tongue and history."
+      },
+      {
+        "step": "Conclusion",
+        "detail": "On balance negative; people should learn English but also protect minority languages."
+      }
     ],
-    targetPhrases: [
-      "lingua franca",
-      "bilingualism",
+    "targetPhrases": [
       "mother tongue",
-      "idiomatic",
-      "fluency",
-      "cognitive flexibility",
-      "translation accuracy",
-      "nuance",
-      "monolingual",
-      "lexicon",
-      "immersion",
-      "cultural heritage",
-    ],
+      "bilingual",
+      "global language",
+      "lingua franca",
+      "language barrier",
+      "cross-cultural communication",
+      "minority language",
+      "endangered language",
+      "linguistic diversity",
+      "dialect",
+      "translation software",
+      "career prospects"
+    ]
   },
-  drills: {
-    exA: [
-      { id: "q1", prompt: "lingua franca", options: ["shared bridge language", "ancient alphabet", "written dictionary"], answer: "shared bridge language", wordId: "u20-v1" },
-      { id: "q2", prompt: "vernacular", options: ["formal legal code", "everyday local speech", "foreign loanword"], answer: "everyday local speech", wordId: "u20-v9" },
-      { id: "q3", prompt: "nuance", options: ["loud accent", "subtle shade of meaning", "grammar error"], answer: "subtle shade of meaning", wordId: "u20-v19" },
+  "drills": {
+    "exADefinitions": [
+      {
+        "letter": "A",
+        "text": "learning by living in a place where the language is spoken"
+      },
+      {
+        "letter": "B",
+        "text": "a school schedule with too many subjects"
+      },
+      {
+        "letter": "C",
+        "text": "able to speak a language easily and well"
+      },
+      {
+        "letter": "D",
+        "text": "enough knowledge to use something in practice"
+      },
+      {
+        "letter": "E",
+        "text": "a language that may soon have no speakers"
+      },
+      {
+        "letter": "F",
+        "text": "able to speak two languages equally well"
+      },
+      {
+        "letter": "G",
+        "text": "the existence of many different languages"
+      },
+      {
+        "letter": "H",
+        "text": "pronunciation that sounds like a native speaker’s"
+      },
+      {
+        "letter": "I",
+        "text": "a common language used by people with different first languages"
+      },
+      {
+        "letter": "J",
+        "text": "positive effects on thinking and memory"
+      }
     ],
-    exBWordBox: ["linguistic diversity", "oral tradition", "cognitive flexibility"],
-    exB: [
-      { id: "b1", sentence: "State-funded bilingual schools help safeguard ________ across multi-ethnic regions.", answer: "linguistic diversity", wordId: "u20-v2" },
-      { id: "b2", sentence: "Managing two grammatical systems from childhood strengthens ________.", answer: "cognitive flexibility", wordId: "u20-v13" },
-      { id: "b3", sentence: "Much of the community's medicinal knowledge survives exclusively through ________.", answer: "oral tradition", wordId: "u20-v16" },
+    "exA": [
+      {
+        "id": "a1",
+        "prompt": "bilingual",
+        "answerLetter": "F",
+        "options": [
+          "a school schedule with too many subjects",
+          "a language that may soon have no speakers",
+          "a common language used by people with different first languages",
+          "able to speak two languages equally well"
+        ],
+        "answer": "able to speak two languages equally well",
+        "wordId": "u20-v3"
+      },
+      {
+        "id": "a2",
+        "prompt": "fluent",
+        "answerLetter": "C",
+        "options": [
+          "the existence of many different languages",
+          "positive effects on thinking and memory",
+          "able to speak a language easily and well",
+          "enough knowledge to use something in practice"
+        ],
+        "answer": "able to speak a language easily and well",
+        "wordId": "u20-v4"
+      },
+      {
+        "id": "a3",
+        "prompt": "native-like accent",
+        "answerLetter": "H",
+        "options": [
+          "learning by living in a place where the language is spoken",
+          "pronunciation that sounds like a native speaker’s",
+          "enough knowledge to use something in practice",
+          "the existence of many different languages"
+        ],
+        "answer": "pronunciation that sounds like a native speaker’s",
+        "wordId": "u20-v7"
+      },
+      {
+        "id": "a4",
+        "prompt": "immersion",
+        "answerLetter": "A",
+        "options": [
+          "learning by living in a place where the language is spoken",
+          "able to speak two languages equally well",
+          "a common language used by people with different first languages",
+          "able to speak a language easily and well"
+        ],
+        "answer": "learning by living in a place where the language is spoken",
+        "wordId": "u20-v8"
+      },
+      {
+        "id": "a5",
+        "prompt": "cognitive benefits",
+        "answerLetter": "J",
+        "options": [
+          "able to speak two languages equally well",
+          "a common language used by people with different first languages",
+          "able to speak a language easily and well",
+          "positive effects on thinking and memory"
+        ],
+        "answer": "positive effects on thinking and memory",
+        "wordId": "u20-v9"
+      },
+      {
+        "id": "a6",
+        "prompt": "a working knowledge of",
+        "answerLetter": "D",
+        "options": [
+          "learning by living in a place where the language is spoken",
+          "a language that may soon have no speakers",
+          "enough knowledge to use something in practice",
+          "pronunciation that sounds like a native speaker’s"
+        ],
+        "answer": "enough knowledge to use something in practice",
+        "wordId": "u20-v10"
+      },
+      {
+        "id": "a7",
+        "prompt": "overloaded timetable",
+        "answerLetter": "B",
+        "options": [
+          "able to speak two languages equally well",
+          "a school schedule with too many subjects",
+          "a common language used by people with different first languages",
+          "able to speak a language easily and well"
+        ],
+        "answer": "a school schedule with too many subjects",
+        "wordId": "u20-v13"
+      },
+      {
+        "id": "a8",
+        "prompt": "lingua franca",
+        "answerLetter": "I",
+        "options": [
+          "a common language used by people with different first languages",
+          "positive effects on thinking and memory",
+          "able to speak a language easily and well",
+          "able to speak two languages equally well"
+        ],
+        "answer": "a common language used by people with different first languages",
+        "wordId": "u20-v15"
+      },
+      {
+        "id": "a9",
+        "prompt": "endangered language",
+        "answerLetter": "E",
+        "options": [
+          "learning by living in a place where the language is spoken",
+          "enough knowledge to use something in practice",
+          "pronunciation that sounds like a native speaker’s",
+          "a language that may soon have no speakers"
+        ],
+        "answer": "a language that may soon have no speakers",
+        "wordId": "u20-v19"
+      },
+      {
+        "id": "a10",
+        "prompt": "linguistic diversity",
+        "answerLetter": "G",
+        "options": [
+          "a language that may soon have no speakers",
+          "a common language used by people with different first languages",
+          "the existence of many different languages",
+          "a school schedule with too many subjects"
+        ],
+        "answer": "the existence of many different languages",
+        "wordId": "u20-v20"
+      }
     ],
-    exC: [
-      { id: "c1", sentence: "Community radio programmes can help ____ endangered minority languages.", options: ["revitalise", "do", "make", "push"], answer: "revitalise", wordId: "u20-v10" },
-      { id: "c2", sentence: "Young migrants often ____ into the majority language within a generation.", options: ["assimilate", "combine", "connect", "collect"], answer: "assimilate", wordId: "u20-v14" },
-      { id: "c3", sentence: "Dual-language ____ programmes accelerate natural classroom fluency.", options: ["immersion", "dipping", "submerging", "filling"], answer: "immersion", wordId: "u20-v17" },
+    "exBWordBox": [
+      "acquire a language",
+      "career prospects",
+      "global language",
+      "language barrier",
+      "minority language",
+      "mother tongue",
+      "native speaker",
+      "native-like accent",
+      "qualified teachers",
+      "Translation software"
     ],
-    exD: [
-      { id: "d1", sentence: "Early ________ offers measurable advantages in executive attention.", root: "BILINGUAL", answer: "bilingualism", wordId: "u20-v4" },
-      { id: "d2", sentence: "Automated tools frequently misread ________ expressions in literature.", root: "IDIOM", answer: "idiomatic", wordId: "u20-v11" },
-      { id: "d3", sentence: "Digital archives aim to prevent permanent language ________.", root: "EXTINCT", answer: "extinction", wordId: "u20-v8" },
+    "exB": [
+      {
+        "id": "b1",
+        "sentence": "Her ________ is Kazakh, but she studied in Russian.",
+        "answer": "mother tongue",
+        "wordId": "u20-v1"
+      },
+      {
+        "id": "b2",
+        "sentence": "Even a ________ of English can find IELTS difficult.",
+        "answer": "native speaker",
+        "wordId": "u20-v2"
+      },
+      {
+        "id": "b3",
+        "sentence": "Children ________ more easily than adults.",
+        "answer": "acquire a language",
+        "wordId": "u20-v5"
+      },
+      {
+        "id": "b4",
+        "sentence": "Most adults never develop a ________ in a foreign language.",
+        "answer": "native-like accent",
+        "wordId": "u20-v7"
+      },
+      {
+        "id": "b5",
+        "sentence": "Learning Chinese will improve your ________ in international trade.",
+        "answer": "career prospects",
+        "wordId": "u20-v11"
+      },
+      {
+        "id": "b6",
+        "sentence": "Many villages struggle to find ________ for English.",
+        "answer": "qualified teachers",
+        "wordId": "u20-v12"
+      },
+      {
+        "id": "b7",
+        "sentence": "English is considered the ________ of the internet.",
+        "answer": "global language",
+        "wordId": "u20-v14"
+      },
+      {
+        "id": "b8",
+        "sentence": "The ________ made it hard to ask for directions.",
+        "answer": "language barrier",
+        "wordId": "u20-v16"
+      },
+      {
+        "id": "b9",
+        "sentence": "Karakalpak is a ________ spoken in the north-west of Uzbekistan.",
+        "answer": "minority language",
+        "wordId": "u20-v18"
+      },
+      {
+        "id": "b10",
+        "sentence": "________ is useful, but it cannot replace human interpreters.",
+        "answer": "Translation software",
+        "wordId": "u20-v22"
+      }
     ],
+    "exC": [
+      {
+        "id": "c1",
+        "sentence": "Her parents are from different countries, so she is ________.",
+        "options": [
+          "bilingual",
+          "bilingually",
+          "bilingualism"
+        ],
+        "answer": "bilingual"
+      },
+      {
+        "id": "c2",
+        "sentence": "He speaks Turkish ________.",
+        "options": [
+          "fluently",
+          "fluent",
+          "fluency"
+        ],
+        "answer": "fluently"
+      },
+      {
+        "id": "c3",
+        "sentence": "The best way to learn is through total ________.",
+        "options": [
+          "immersion",
+          "immersive",
+          "immerse"
+        ],
+        "answer": "immersion"
+      },
+      {
+        "id": "c4",
+        "sentence": "The job requires a working knowledge ________ Excel.",
+        "options": [
+          "of",
+          "in",
+          "about"
+        ],
+        "answer": "of",
+        "wordId": "u20-v10"
+      },
+      {
+        "id": "c5",
+        "sentence": "English is the lingua ________ of aviation.",
+        "options": [
+          "franca",
+          "franka",
+          "frank"
+        ],
+        "answer": "franca",
+        "wordId": "u20-v15"
+      },
+      {
+        "id": "c6",
+        "sentence": "Children should start learning languages at an early ________.",
+        "options": [
+          "age",
+          "ages",
+          "aged"
+        ],
+        "answer": "age",
+        "wordId": "u20-v6"
+      },
+      {
+        "id": "c7",
+        "sentence": "People from the north speak a different ________.",
+        "options": [
+          "dialect",
+          "dialogue",
+          "diet"
+        ],
+        "answer": "dialect"
+      }
+    ],
+    "exD": [
+      {
+        "id": "d1",
+        "sentence": "She has excellent ________ in English.",
+        "root": "fluent",
+        "answer": "fluency",
+        "wordId": "u20-v4"
+      },
+      {
+        "id": "d2",
+        "sentence": "His ________ is very clear and easy to understand.",
+        "root": "pronounce",
+        "answer": "pronunciation"
+      },
+      {
+        "id": "d3",
+        "sentence": "The book has been ________ into forty languages.",
+        "root": "translation",
+        "answer": "translated",
+        "wordId": "u20-v22"
+      },
+      {
+        "id": "d4",
+        "sentence": "Many ________ say Arabic is the hardest language to learn.",
+        "root": "linguistic",
+        "answer": "linguists",
+        "wordId": "u20-v20"
+      },
+      {
+        "id": "d5",
+        "sentence": "The two languages are very ________ in grammar.",
+        "root": "similarity",
+        "answer": "similar"
+      },
+      {
+        "id": "d6",
+        "sentence": "Uzbek and Turkish are ________ related languages.",
+        "root": "close",
+        "answer": "closely"
+      }
+    ]
   },
-  speaking: {
-    part1: [
-      "How many languages do people commonly speak in your hometown?",
-      "At what age did you begin learning a foreign language at school?",
-      "Do you find it easier to learn vocabulary through reading or everyday conversation?",
+  "speaking": {
+    "part1Topic": "Languages",
+    "part1": [
+      "How many languages can you speak?",
+      "When did you start learning English?",
+      "What do you find most difficult about learning English?",
+      "Would you like to learn another language?",
+      "Do you think it is important to learn a foreign language?",
+      "How do you practise your English?",
+      "Is your mother tongue difficult for foreigners to learn?",
+      "Do people in your country speak different dialects?"
     ],
-    part2: {
-      title: "Describe a foreign language you would like to learn in the future.",
-      bullets: [
-        "Which language it is and where it is spoken",
-        "How you would build fluency through immersion or study",
-        "Why mastering its cultural nuances appeals to you",
-      ],
+    "part1Models": [
+      {
+        "questionNum": 1,
+        "question": "How many languages can you speak?",
+        "answer": "Three, more or less. Uzbek is my mother tongue, and I’m fluent in Russian because I grew up hearing it everywhere. English is my third language. I also have a working knowledge of Turkish from watching series, but I wouldn’t call myself a speaker."
+      },
+      {
+        "questionNum": 3,
+        "question": "What do you find most difficult about learning English?",
+        "answer": "Definitely pronunciation, especially sounds like “th”, which don’t exist in Uzbek. I don’t aim for a native-like accent, though; I just want to be clear and easy to understand."
+      },
+      {
+        "questionNum": 6,
+        "question": "How do you practise your English?",
+        "answer": "Mostly through podcasts and films without subtitles. I’d love to try immersion by studying abroad for a year, but until then, I also have an online speaking partner from Brazil. English is the only language we share, so it works as a lingua franca for us."
+      }
+    ],
+    "part2": {
+      "title": "Describe a time when you had difficulty communicating in a foreign language.",
+      "bullets": [
+        "where you were",
+        "who you were trying to communicate with",
+        "what the problem was",
+        "and explain how you solved the problem."
+      ]
     },
-    part3: [
-      "Should governments spend public taxes to revitalise endangered languages with very few speakers?",
-      "In what ways does learning a second language alter how a person thinks?",
-      "Will instant translation devices eventually eliminate the need for a global lingua franca?",
+    "part2Model": "I’d like to describe a situation that happened when I travelled to Japan for a conference about two years ago.\n\nOn my second day, I wanted to buy medicine for a bad cold. I went into a small pharmacy near my hotel, but the pharmacist, an elderly woman, didn’t speak any English, and of course I didn’t speak any Japanese. It was the first time I had really felt the language barrier.\n\nI tried to explain my symptoms with gestures, pretending to cough and touching my forehead, but she looked confused. At one point she offered me something that turned out to be cough sweets for children, which made us both laugh.\n\nIn the end, I solved the problem with translation software on my phone. I typed my symptoms, and the app translated them into Japanese. She read the screen, nodded, and gave me exactly what I needed. It wasn’t a perfect conversation, but it worked. The experience taught me two things: first, that technology can be incredibly helpful, and second, that even a few basic phrases in the local language would have made a big difference. Since then, I always learn some key phrases before I travel.",
+    "part3Tip": "Give an opinion + reason + example or contrast. Useful starters: “To some extent …”, “In my opinion …”, “That said, …”, “I’d argue that …”.",
+    "part3": [
+      "Why do so many people learn English?",
+      "What is the best age to start learning a foreign language?",
+      "Will translation software make language learning unnecessary?",
+      "Should governments protect minority languages?",
+      "Is it better to learn a language in a classroom or abroad?",
+      "Why do some people find learning languages easier than others?"
     ],
-    modelExcerpt:
-      "Personally, I believe investing in endangered languages is well worth the modest public expense. Every regional dialect preserves an oral tradition and specialised lexicon that simply cannot survive inside a monolingual society, and bilingual immersion proves students can master both heritage and global tongues.",
-    discourseStarters: [
-      "From a cultural perspective, allowing a vernacular to vanish...",
-      "Rather than treating bilingualism as a barrier to efficiency...",
+    "part3Models": [
+      {
+        "questionNum": 1,
+        "question": "Why do so many people learn English?",
+        "answer": "Because it’s become the global language of business, science and the internet. For many people, it’s directly linked to career prospects. It’s also the lingua franca when people from different countries meet, so it’s almost essential for travel."
+      },
+      {
+        "questionNum": 3,
+        "question": "Will translation software make language learning unnecessary?",
+        "answer": "I don’t think so. Translation software is great for simple situations, but it can’t capture humour, emotion or culture. Besides, learning a language has cognitive benefits and builds real relationships, which a machine can’t replace."
+      },
+      {
+        "questionNum": 4,
+        "question": "Should governments protect minority languages?",
+        "answer": "Yes, I believe they should. A minority language carries a community’s history and way of thinking. If it becomes an endangered language and disappears, we lose part of our linguistic diversity forever. Schools and media in those languages can help keep them alive."
+      }
     ],
-  },
+    "modelExcerpt": "Because it’s become the global language of business, science and the internet. For many people, it’s directly linked to career prospects. It’s also the lingua franca when people from different countries meet, so it’s almost essential for travel.",
+    "discourseStarters": [
+      "To some extent …",
+      "In my opinion …",
+      "That said, …",
+      "I’d argue that …"
+    ]
+  }
 };

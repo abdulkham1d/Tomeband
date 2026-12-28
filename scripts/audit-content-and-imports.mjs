@@ -138,8 +138,8 @@ for (let id = 1; id <= 30; id++) {
   });
 
   const exBAnswers = new Set(d.exB.map((q) => q.answer));
-  if (exBAnswers.size !== 3) {
-    contentIssues.push(`${tag} exB: answers are not 3 distinct items`);
+  if (exBAnswers.size !== d.exB.length) {
+    contentIssues.push(`${tag} exB: answers are not ${d.exB.length} distinct items`);
   }
   d.exB.forEach((q) => {
     if (!q.sentence.includes("____")) contentIssues.push(`${tag} exB ${q.id}: sentence missing blank`);
@@ -148,7 +148,7 @@ for (let id = 1; id <= 30; id++) {
 
   d.exC.forEach((q) => {
     if (!q.sentence.includes("____")) contentIssues.push(`${tag} exC ${q.id}: sentence missing blank`);
-    if (q.options.length !== 4) contentIssues.push(`${tag} exC ${q.id}: expected 4 options, got ${q.options.length}`);
+    if (q.options.length !== 3) contentIssues.push(`${tag} exC ${q.id}: expected 3 options, got ${q.options.length}`);
     if (q.wordId && !vocabIds.has(q.wordId)) contentIssues.push(`${tag} exC ${q.id}: invalid wordId "${q.wordId}"`);
   });
 

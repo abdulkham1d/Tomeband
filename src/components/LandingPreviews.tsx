@@ -129,7 +129,7 @@ export function HeroSessionPreview() {
         </div>
 
         <div className="grid gap-4 text-[16px] sm:text-[17px] leading-[1.7] text-[#1a1917]">
-          {passage?.paragraphs.map((segments, pIdx) => (
+          {passage?.paragraphs.slice(0, 2).map((segments, pIdx) => (
             <p key={pIdx}>
               {segments.map((seg, sIdx) => {
                 if (seg.type === "text") {
@@ -196,11 +196,11 @@ export function EightStepExplorer() {
   // Step 2 reading word state
   const passage = useMemo(() => getUnitReadingPassage(1), []);
   const vocabById = useMemo(() => new Map(UNIT_1_VOCAB.map((v) => [v.id, v])), []);
-  const [readWord, setReadWord] = useState<VocabItem>(UNIT_1_VOCAB[3]); // manipulate
+  const [readWord, setReadWord] = useState<VocabItem>(UNIT_1_VOCAB[10] ?? UNIT_1_VOCAB[0]); // be bombarded with
 
   // Step 6 writing sheet sample
   const [essayPreview, setEssayPreview] = useState(
-    "Commercial promotions have become increasingly ubiquitous on mobile feeds. Critics argue that intrusive targeting can manipulate young audiences into impulse buying."
+    "Companies often use celebrity endorsement to create a false need. As a result, young people are bombarded with adverts and fall into impulse buying."
   );
 
   // Step 7 real drill preview
@@ -465,18 +465,20 @@ export function EightStepExplorer() {
             {activePartId === "p5" && (
               <div className="grid gap-4">
                 <div className="border-b border-[#ece6dd] pb-3">
-                  <h3 className="text-[20px] font-semibold">Step 5 · Word Upgrades</h3>
+                  <h3 className="text-[20px] font-semibold">Step 5 · Vocabulary Breakdown</h3>
                 </div>
                 <div className="divide-y divide-[#ece6dd]">
-                  {UNIT_1_VOCAB_MATRIX.collocations.slice(0, 4).map((item) => (
-                    <div key={item.band8} className="py-3.5 flex flex-wrap items-baseline justify-between gap-2">
-                      <div>
-                        <span className="text-[15px] line-through text-[#78736c] mr-2.5">
-                          {item.band6}
-                        </span>
-                        <span className="text-[18px] font-medium text-[#1a1917]">{item.band8}</span>
+                  {UNIT_1_VOCAB_MATRIX.usage.slice(0, 4).map((item) => (
+                    <div key={item.band8} className="py-3.5 grid gap-1">
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        {item.band6 && (
+                          <span className="text-[15px] line-through text-[#78736c]">
+                            {item.band6}
+                          </span>
+                        )}
+                        <span className="text-[18px] font-semibold text-[#1a1917]">{item.band8}</span>
                       </div>
-                      <span className="text-[14px] text-[#1f6b3a] font-medium">{item.note}</span>
+                      <span className="text-[15px] text-[#5c5852] leading-[1.55]">{item.note}</span>
                     </div>
                   ))}
                 </div>
@@ -527,7 +529,7 @@ export function EightStepExplorer() {
                   <h3 className="text-[20px] font-semibold">Step 7 · Matching Drill (Exercise A)</h3>
                 </div>
                 <div className="divide-y divide-[#ece6dd]">
-                  {UNIT_1_DRILLS.exA.map((q, idx) => {
+                  {UNIT_1_DRILLS.exA.slice(0, 3).map((q, idx) => {
                     const picked = drillAnswers[q.id];
                     const right = picked === q.answer;
                     return (
@@ -610,7 +612,11 @@ export function YourDaySection() {
   const [demoMinutes, setDemoMinutes] = useState(45);
   const [reviewFlipped, setReviewFlipped] = useState(false);
 
-  const reviewCard = UNIT_1_VOCAB[2]; // subliminal
+  const reviewCard = UNIT_1_VOCAB[2]; // brand awareness
+  const maskedReviewExample = reviewCard.example.replace(
+    new RegExp(reviewCard.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"),
+    "________"
+  );
   const demoUnitsPerWeek = Number(((5 * demoMinutes) / 120).toFixed(1));
   const task1Min = Math.round(demoMinutes * 0.45);
   const task2Min = demoMinutes - task1Min;
@@ -724,7 +730,7 @@ export function YourDaySection() {
               <p className="text-[16px] leading-[1.6] text-[#5c5852]">{reviewCard.definition}</p>
             ) : (
               <p className="text-[16px] leading-[1.6] text-[#5c5852]">
-                &ldquo;Critics warn that ________ cues shape teenage brand preferences.&rdquo;
+                &ldquo;{maskedReviewExample}&rdquo;
               </p>
             )}
           </button>

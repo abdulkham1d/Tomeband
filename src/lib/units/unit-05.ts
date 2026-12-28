@@ -1,410 +1,1110 @@
 import { UnitFullContent } from "./types";
 
 export const UNIT_05_CONTENT: UnitFullContent = {
-  unitId: 5,
-  code: "U05",
-  title: "Business & Economy",
-  vocab: [
+  "unitId": 5,
+  "code": "U05",
+  "title": "Business and Shopping",
+  "topicsCovered": "Online and high-street shopping · Small businesses and the economy · Managing money. Useful for Speaking Parts 1–3, Writing Task 2 and Reading.",
+  "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”.",
+  "vocab": [
     {
-      id: "u5-v1",
-      word: "corporate social responsibility",
-      pos: "noun phrase",
-      definition: "A company's voluntary commitment to operate ethically and contribute to environmental and community welfare.",
-      example: "Investors increasingly evaluate firms on corporate social responsibility alongside quarterly profits.",
-      collocation: "embrace corporate social responsibility",
-      warning: "Uncountable phrase; write out in full on first mention before using 'CSR'.",
+      "id": "u5-v1",
+      "word": "e-commerce",
+      "pos": "noun",
+      "definition": "buying and selling goods on the internet",
+      "example": "E-commerce has grown rapidly since the pandemic.",
+      "collocation": "e-commerce",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v2",
-      word: "entrepreneurship",
-      pos: "noun",
-      definition: "The initiative of founding, financing, and scaling an innovative commercial venture while assuming financial risk.",
-      example: "Accessible micro-loans can stimulate youth entrepreneurship in rural provinces.",
-      collocation: "foster entrepreneurship",
-      warning: "Uncountable noun; the person is an 'entrepreneur' (note the '-eur' ending).",
+      "id": "u5-v2",
+      "word": "online retailers",
+      "pos": "noun phrase",
+      "definition": "companies that sell goods on the internet",
+      "example": "Online retailers can offer lower prices than shops.",
+      "collocation": "online retailers",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v3",
-      word: "monopoly",
-      pos: "noun",
-      definition: "Exclusive control by a single enterprise over the supply or trade of a product or service.",
-      example: "Antitrust authorities intervened to prevent a regional telecoms monopoly from inflating tariffs.",
-      collocation: "hold a virtual monopoly",
-      warning: "Countable noun ('a monopoly on/over'); verb form is 'monopolise'.",
+      "id": "u5-v3",
+      "word": "bricks-and-mortar stores",
+      "pos": "noun phrase",
+      "definition": "traditional shops in real buildings",
+      "example": "Many bricks-and-mortar stores have closed in recent years.",
+      "collocation": "bricks-and-mortar stores",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v4",
-      word: "supply chain",
-      pos: "noun phrase",
-      definition: "The interconnected network of raw-material producers, factories, shippers, and retailers delivering a product.",
-      example: "Port closures exposed how vulnerable global supply chains are to regional disruptions.",
-      collocation: "disrupt global supply chains",
-      warning: "Countable phrase; pairs well with 'resilient', 'transparent', and 'disrupt'.",
+      "id": "u5-v4",
+      "word": "the high street",
+      "pos": "noun phrase",
+      "definition": "the main shopping street of a town",
+      "example": "The high street is full of empty shops.",
+      "collocation": "the high street",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v5",
-      word: "inflation",
-      pos: "noun",
-      definition: "A sustained general rise in prices across an economy that erodes the purchasing power of money.",
-      example: "Persistent food inflation disproportionately squeezes low-wage households.",
-      collocation: "curb runaway inflation",
-      warning: "Uncountable noun: write 'rising inflation', never 'an inflation' or 'inflations'.",
+      "id": "u5-v5",
+      "word": "independent shops",
+      "pos": "noun phrase",
+      "definition": "small shops not owned by a large chain",
+      "example": "Independent shops give a town its character.",
+      "collocation": "independent shops",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v6",
-      word: "profit margin",
-      pos: "noun phrase",
-      definition: "The percentage of sales revenue a business retains as earnings after subtracting production costs.",
-      example: "Independent bookshops operate on razor-thin profit margins compared with online platforms.",
-      collocation: "razor-thin profit margin",
-      warning: "Countable phrase; avoid confusing with 'revenue' (total sales before costs).",
+      "id": "u5-v6",
+      "word": "small businesses",
+      "pos": "noun phrase",
+      "definition": "companies with few employees, often owned by one person or family",
+      "example": "Small businesses employ millions of people.",
+      "collocation": "small businesses",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v7",
-      word: "recession",
-      pos: "noun",
-      definition: "A period of temporary economic contraction marked by falling output, weaker demand, and rising unemployment.",
-      example: "During a prolonged recession, small hospitality firms struggle to service fixed bank loans.",
-      collocation: "trigger a deep recession",
-      warning: "Countable ('a recession'); more moderate than a 'depression'.",
+      "id": "u5-v7",
+      "word": "go out of business",
+      "pos": "verb phrase",
+      "definition": "to close because a company is not making enough money",
+      "example": "The bookshop went out of business last year.",
+      "collocation": "go out of business",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v8",
-      word: "multinational corporation",
-      pos: "noun phrase",
-      definition: "A large enterprise that owns production facilities, subsidiaries, or offices across several countries.",
-      example: "Multinational corporations bring advanced logistics yet sometimes shift profits to low-tax jurisdictions.",
-      collocation: "regulate multinational corporations",
-      warning: "Countable phrase; avoids informal abbreviations like 'MNCs' unless defined first.",
+      "id": "u5-v8",
+      "word": "job losses",
+      "pos": "noun phrase",
+      "definition": "situations in which people lose their jobs",
+      "example": "The factory closure led to hundreds of job losses.",
+      "collocation": "job losses",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v9",
-      word: "economic disparity",
-      pos: "noun phrase",
-      definition: "A pronounced gap in income, wealth, or commercial opportunity between regions or social groups.",
-      example: "Concentrating tech investment in capital cities widens regional economic disparity.",
-      collocation: "widen economic disparity",
-      warning: "Can be uncountable or countable ('stark economic disparities').",
+      "id": "u5-v9",
+      "word": "consumer spending",
+      "pos": "noun phrase",
+      "definition": "the money that people spend on goods and services",
+      "example": "Consumer spending rises before the holidays.",
+      "collocation": "consumer spending",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v10",
-      word: "fiscal stimulus",
-      pos: "noun phrase",
-      definition: "Government spending increases or targeted tax cuts designed to revive sluggish economic activity.",
-      example: "Targeted fiscal stimulus on green transport created thousands of apprenticeships after the downturn.",
-      collocation: "deploy fiscal stimulus",
-      warning: "Distinguish 'fiscal policy' (government taxes/spending) from 'monetary policy' (central-bank interest rates).",
+      "id": "u5-v10",
+      "word": "home delivery",
+      "pos": "noun phrase",
+      "definition": "bringing goods to a customer’s home",
+      "example": "Most supermarkets now offer home delivery.",
+      "collocation": "home delivery",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v11",
-      word: "deregulation",
-      pos: "noun",
-      definition: "The removal or simplification of state rules governing how private industries operate.",
-      example: "Airline deregulation lowered fares on busy routes but left remote towns with fewer flights.",
-      collocation: "financial deregulation",
-      warning: "Uncountable noun: write 'market deregulation', never 'a deregulation'.",
+      "id": "u5-v11",
+      "word": "compare prices",
+      "pos": "verb phrase",
+      "definition": "to check prices in different places to find the cheapest",
+      "example": "Apps make it easy to compare prices.",
+      "collocation": "compare prices",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v12",
-      word: "outsourcing",
-      pos: "noun",
-      definition: "Contracting specific business operations or manufacturing tasks to external suppliers, often abroad.",
-      example: "Aggressive outsourcing reduced unit costs while hollowing out regional manufacturing skills.",
-      collocation: "overseas outsourcing",
-      warning: "Uncountable gerund noun; verb is 'outsource' ('outsource customer support').",
+      "id": "u5-v12",
+      "word": "a wider range of products",
+      "pos": "noun phrase",
+      "definition": "more choice of goods",
+      "example": "Online stores offer a wider range of products than local shops.",
+      "collocation": "a wider range of products",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v13",
-      word: "stakeholder",
-      pos: "noun",
-      definition: "Any party affected by a firm's decisions, including employees, suppliers, customers, and local residents.",
-      example: "Responsible boards consult community stakeholders before closing a long-standing factory.",
-      collocation: "key stakeholders",
-      warning: "Do not confuse 'stakeholder' (anyone affected) with 'shareholder' (equity owner).",
+      "id": "u5-v13",
+      "word": "customer reviews",
+      "pos": "noun phrase",
+      "definition": "opinions written by people who have bought a product",
+      "example": "I always read customer reviews before buying electronics.",
+      "collocation": "customer reviews",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v14",
-      word: "capital investment",
-      pos: "noun phrase",
-      definition: "Funds spent on long-term productive assets such as machinery, laboratories, or digital infrastructure.",
-      example: "Sustained capital investment in clean grids boosts industrial productivity over decades.",
-      collocation: "attract capital investment",
-      warning: "Uncountable in general sense; distinct from routine operating expenses.",
+      "id": "u5-v14",
+      "word": "shopping experience",
+      "pos": "noun phrase",
+      "definition": "how enjoyable or easy it is to shop somewhere",
+      "example": "Friendly staff improve the shopping experience.",
+      "collocation": "shopping experience",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v15",
-      word: "bankruptcy",
-      pos: "noun",
-      definition: "The legal status of an individual or company unable to repay outstanding debts.",
-      example: "Abrupt energy price spikes pushed dozens of family-run bakeries into bankruptcy.",
-      collocation: "file for bankruptcy",
-      warning: "Use 'declare' or 'file for bankruptcy'; adjective form is 'bankrupt'.",
+      "id": "u5-v15",
+      "word": "a bargain",
+      "pos": "noun phrase",
+      "definition": "something bought for less than its usual price",
+      "example": "This coat was a real bargain at half price.",
+      "collocation": "a bargain",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v16",
-      word: "tax evasion",
-      pos: "noun phrase",
-      definition: "The illegal concealment of income or profits to avoid paying legally owed taxes.",
-      example: "Coordinated international audits are vital to stamp out corporate tax evasion.",
-      collocation: "combat tax evasion",
-      warning: "Distinguish illegal 'tax evasion' from legal (though controversial) 'tax avoidance'.",
+      "id": "u5-v16",
+      "word": "digital payments",
+      "pos": "noun phrase",
+      "definition": "paying with cards, phones or apps instead of cash",
+      "example": "Digital payments have made shopping faster.",
+      "collocation": "digital payments",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v17",
-      word: "productivity",
-      pos: "noun",
-      definition: "The efficiency with which labour, capital, and technology convert inputs into valuable goods or services.",
-      example: "Automating repetitive invoicing lifted office productivity without extending working hours.",
-      collocation: "boost labour productivity",
-      warning: "Uncountable noun: write 'higher productivity', never 'a good productivity'.",
+      "id": "u5-v17",
+      "word": "online fraud",
+      "pos": "noun phrase",
+      "definition": "crime in which people are cheated on the internet",
+      "example": "Online fraud costs consumers billions every year.",
+      "collocation": "online fraud",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v18",
-      word: "purchasing power",
-      pos: "noun phrase",
-      definition: "The real quantity of goods and services that a unit of currency or household income can buy.",
-      example: "Stagnant wages combined with rising rents rapidly erode young workers' purchasing power.",
-      collocation: "erode purchasing power",
-      warning: "Uncountable phrase; pairs smoothly with 'erode', 'preserve', or 'strengthen'.",
+      "id": "u5-v18",
+      "word": "packaging waste",
+      "pos": "noun phrase",
+      "definition": "boxes, plastic and paper thrown away after delivery",
+      "example": "Online shopping creates a huge amount of packaging waste.",
+      "collocation": "packaging waste",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v19",
-      word: "ethical consumerism",
-      pos: "noun phrase",
-      definition: "The practice of purchasing goods produced under fair labour and environmentally responsible standards.",
-      example: "Growing ethical consumerism has compelled major coffee chains to publish supplier audits.",
-      collocation: "rise of ethical consumerism",
-      warning: "Uncountable phrase; ideal contrast with pure price-driven shopping.",
+      "id": "u5-v19",
+      "word": "live within your means",
+      "pos": "verb phrase",
+      "definition": "to spend no more money than you earn",
+      "example": "It is important to live within your means.",
+      "collocation": "live within your means",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v20",
-      word: "market saturation",
-      pos: "noun phrase",
-      definition: "A stage where nearly every potential customer already owns a product, limiting further sales growth.",
-      example: "Facing domestic market saturation, appliance makers expanded into emerging Southeast Asian cities.",
-      collocation: "reach market saturation",
-      warning: "Uncountable noun phrase; pairs with verbs 'reach' or 'approach'.",
+      "id": "u5-v20",
+      "word": "get into debt",
+      "pos": "verb phrase",
+      "definition": "to owe money that you cannot easily pay back",
+      "example": "Many students get into debt with credit cards.",
+      "collocation": "get into debt",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v21",
-      word: "lucrative",
-      pos: "adjective",
-      definition: "Producing substantial financial profit or high commercial returns.",
-      example: "Renewable battery recycling has evolved from a niche experiment into a lucrative industry.",
-      collocation: "a lucrative market",
-      warning: "Always describes activities, contracts, or markets—never people (do not write 'a lucrative man').",
+      "id": "u5-v21",
+      "word": "save up",
+      "pos": "verb phrase",
+      "definition": "to keep money over time to buy something",
+      "example": "I am saving up for a new laptop.",
+      "collocation": "save up",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
     },
     {
-      id: "u5-v22",
-      word: "small and medium-sized enterprises",
-      pos: "noun phrase",
-      definition: "Independent businesses operating below national headcount and turnover thresholds, forming the backbone of local employment.",
-      example: "Streamlined licensing rules help small and medium-sized enterprises compete fairly with retail giants.",
-      collocation: "support small and medium-sized enterprises",
-      warning: "Plural phrase; define in full before abbreviating to 'SMEs' in Task 2 essays.",
-    },
+      "id": "u5-v22",
+      "word": "financial literacy",
+      "pos": "noun phrase",
+      "definition": "the knowledge needed to manage money well",
+      "example": "Schools should teach financial literacy.",
+      "collocation": "financial literacy",
+      "warning": "Economic relates to the economy (“economic growth”); economical means not wasting money (“an economical car”). Money is uncountable: “a lot of money”, not “many moneys”. We spend money on things and spend time doing things. Shopping is uncountable: say “do the shopping” or “go shopping”, not “make a shopping”."
+    }
   ],
-  reading: {
-    unitId: 5,
-    title: "Rethinking Profit in an Interconnected Economy",
-    paragraphs: [
+  "reading": {
+    "unitId": 5,
+    "title": "The Changing Face of Shopping",
+    "paragraphs": [
       [
-        { type: "text", text: "For much of the late twentieth century, corporate strategy treated shareholder returns as the sole yardstick of success. Global " },
-        { type: "word", wordId: "u5-v8", displayText: "multinational corporations" },
-        { type: "text", text: " pursued aggressive " },
-        { type: "word", wordId: "u5-v12" },
-        { type: "text", text: " and financial " },
-        { type: "word", wordId: "u5-v11" },
-        { type: "text", text: " to widen each " },
-        { type: "word", wordId: "u5-v6" },
-        { type: "text", text: ". Yet recent shocks have revealed the hidden fragility of stretched " },
-        { type: "word", wordId: "u5-v4", displayText: "supply chains" },
-        { type: "text", text: ", while unchecked regional " },
-        { type: "word", wordId: "u5-v9" },
-        { type: "text", text: " and persistent " },
-        { type: "word", wordId: "u5-v5" },
-        { type: "text", text: " have steadily eroded ordinary families' " },
-        { type: "word", wordId: "u5-v18" },
-        { type: "text", text: "." },
+        {
+          "type": "text",
+          "text": "Twenty years ago, buying a new pair of shoes meant a trip to "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v4"
+        },
+        {
+          "type": "text",
+          "text": ". Today, it can mean a few taps on a phone. "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v1",
+          "displayText": "E-commerce"
+        },
+        {
+          "type": "text",
+          "text": " has grown at an extraordinary rate, and in many countries, "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v2"
+        },
+        {
+          "type": "text",
+          "text": " now account for a large share of "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v9"
+        },
+        {
+          "type": "text",
+          "text": ". During the pandemic, when shops were closed, even people who had never bought anything online began to rely on "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v10"
+        },
+        {
+          "type": "text",
+          "text": "."
+        }
       ],
       [
-        { type: "text", text: "Consequently, economists and business leaders increasingly advocate broader accountability towards employees, communities, and environmental " },
-        { type: "word", wordId: "u5-v13", displayText: "stakeholders" },
-        { type: "text", text: ". Far from undermining profitability, genuine " },
-        { type: "word", wordId: "u5-v1" },
-        { type: "text", text: " aligns well with rising " },
-        { type: "word", wordId: "u5-v19" },
-        { type: "text", text: " and attracts patient " },
-        { type: "word", wordId: "u5-v14" },
-        { type: "text", text: ". Meanwhile, policies that curb dominant " },
-        { type: "word", wordId: "u5-v3", displayText: "monopolies" },
-        { type: "text", text: " and nurture local " },
-        { type: "word", wordId: "u5-v2" },
-        { type: "text", text: " strengthen " },
-        { type: "word", wordId: "u5-v22" },
-        { type: "text", text: ", creating economies that weather any future " },
-        { type: "word", wordId: "u5-v7" },
-        { type: "text", text: " far more resiliently." },
+        {
+          "type": "text",
+          "text": "For consumers, the advantages are clear. Online shopping is available at any hour, and it is easy to "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v11"
+        },
+        {
+          "type": "text",
+          "text": " and find "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v15"
+        },
+        {
+          "type": "text",
+          "text": ". Websites offer "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v12"
+        },
+        {
+          "type": "text",
+          "text": " than any shop could display, and "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v13"
+        },
+        {
+          "type": "text",
+          "text": " help shoppers to avoid poor-quality goods. "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v16",
+          "displayText": "Digital payments"
+        },
+        {
+          "type": "text",
+          "text": " have made the process even faster, while marketplaces allow "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v6"
+        },
+        {
+          "type": "text",
+          "text": " to reach customers across the country without paying expensive rents."
+        }
       ],
+      [
+        {
+          "type": "text",
+          "text": "However, these changes have a cost. Many "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v3"
+        },
+        {
+          "type": "text",
+          "text": " have struggled to compete, and "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v5"
+        },
+        {
+          "type": "text",
+          "text": " in particular often "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v7"
+        },
+        {
+          "type": "text",
+          "text": ", leading to "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v8"
+        },
+        {
+          "type": "text",
+          "text": " and empty high streets. Critics argue that town centres lose their character and their role as places where people meet. Online shopping also generates large amounts of "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v18"
+        },
+        {
+          "type": "text",
+          "text": " and delivery traffic, and "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v17"
+        },
+        {
+          "type": "text",
+          "text": " remains a serious risk, especially for older users."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Some shops are fighting back by improving the "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v14"
+        },
+        {
+          "type": "text",
+          "text": ". Cafés, events and expert advice give customers reasons to visit in person, and many retailers now combine physical stores with online services, allowing customers to order online and collect in store."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Easier shopping has also changed how people manage money. When spending requires only a click, it is easy to buy things on impulse and "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v20"
+        },
+        {
+          "type": "text",
+          "text": ", particularly with “buy now, pay later” schemes. Financial advisers stress the importance of learning to "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v19"
+        },
+        {
+          "type": "text",
+          "text": " and to "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v21"
+        },
+        {
+          "type": "text",
+          "text": " for large purchases. For this reason, many experts believe that "
+        },
+        {
+          "type": "word",
+          "wordId": "u5-v22"
+        },
+        {
+          "type": "text",
+          "text": " should be taught in schools, so that young people can enjoy the convenience of modern shopping without losing control of their finances."
+        }
+      ]
     ],
-    modelSummary:
-      "Chasing short-term profit margins through market deregulation and overseas outsourcing has left global supply chains vulnerable while widening regional economic disparity and eroding purchasing power. Modern economists argue that embracing corporate social responsibility, protecting wider stakeholders, curbing monopolies, and supporting small and medium-sized enterprises build stronger, fairer, and more resilient economies.",
+    "modelSummary": "The article explains that e-commerce has grown rapidly, giving consumers convenience, lower prices, wider choice and customer reviews, while helping small businesses reach new customers. However, many traditional shops have closed, causing job losses and empty high streets, and online shopping creates packaging waste and fraud risks. Easy spending can also lead to debt, so financial literacy is increasingly important."
   },
-  modelEssay: {
-    prompt:
-      "As well as making money, businesses also have social responsibilities. To what extent do you agree or disagree?",
-    wordCount: 276,
-    band: "Band 8.0",
-    paragraphs: [
+  "modelEssay": {
+    "prompt": "More and more people are shopping online rather than in shops. Is this a positive or negative development?",
+    "wordCount": 266,
+    "band": "Band 7.0–7.5",
+    "tip": "Notice that a positive or negative development essay is organised just like an advantages/disadvantages essay: the weaker side first, the stronger side second. The writer also includes a local example (Uzbek craftspeople) to make the argument more convincing. Questions about online shopping are frequently reported in the exam.",
+    "paragraphs": [
       {
-        id: "intro",
-        label: "Introduction",
-        role: "Context & Thesis",
-        text: "Generating sustainable revenue is undeniably essential for any private enterprise to survive, pay staff, and fund innovation. Nevertheless, because modern companies rely heavily on public infrastructure, skilled citizens, and natural ecosystems, I strongly agree that businesses carry substantial social responsibilities that extend well beyond maximising quarterly profit margins.",
+        "id": "intro",
+        "label": "Introduction",
+        "role": "Paraphrase & Position",
+        "text": "In recent years, online shopping has grown at a remarkable pace, and many people now buy most of their goods on the internet. Although this trend has drawbacks, I believe it is, on the whole, a positive development for consumers."
       },
       {
-        id: "body1",
-        label: "Body 1",
-        role: "Public Impact & Accountability",
-        text: "First, commercial operations exert profound effects on wider community stakeholders that unregulated markets alone fail to price accurately. When powerful multinational corporations prioritise short-term earnings through aggressive overseas outsourcing, precarious low-wage contracting, or opaque cross-border tax evasion, they deepen regional economic disparity and erode the public revenues required for schools, clinics, and transport. Conversely, firms that embrace genuine corporate social responsibility—paying living wages, transparently auditing global supply chains for safe working conditions, and investing in cleaner industrial production—mitigate social harm while honouring the communities whose labour and infrastructure enable them to operate securely.",
+        "id": "body1",
+        "label": "Body 1",
+        "role": "Body Paragraph 1",
+        "text": "It must be admitted that the growth of e-commerce has negative consequences. The most visible is its impact on the high street. As customers move online, many bricks-and-mortar stores, particularly independent shops, go out of business, resulting in job losses and empty town centres. In addition, online shopping creates large amounts of packaging waste and increases delivery traffic. There is also the risk of online fraud, which affects inexperienced users in particular."
       },
       {
-        id: "body2",
-        label: "Body 2",
-        role: "Long-Term Commercial Resilience",
-        text: "Second, fulfilling broader social obligations strengthens long-term business viability rather than threatening financial success. In an era of rising ethical consumerism, discerning shoppers and institutional investors routinely scrutinise environmental records and workplace fairness before committing patient capital investment. Companies that treat employees with respect and invest in training experience lower staff turnover and higher labour productivity, whereas enterprises exposed for river pollution or exploitative labour suffer severe reputational damage that can wipe out lucrative contracts overnight. Even small and medium-sized enterprises cultivate resilient neighbourhood loyalty when they sponsor local apprenticeships or eliminate wasteful single-use packaging.",
+        "id": "body2",
+        "label": "Body 2",
+        "role": "Body Paragraph 2",
+        "text": "Nevertheless, the benefits for consumers are more significant. Firstly, online shopping offers unmatched convenience. People can buy almost anything at any time of day, which is especially valuable for busy workers, parents and people with disabilities who find it difficult to visit shops. Secondly, it gives consumers more control over their spending. Since it is easy to compare prices and read customer reviews, shoppers can find a bargain and avoid poor-quality goods. Finally, online platforms open up opportunities for small businesses, which can sell to customers across the country without paying high rents. For example, many craftspeople in Uzbekistan now sell their products to buyers abroad through online marketplaces."
       },
       {
-        id: "conclusion",
-        label: "Conclusion",
-        role: "Restated Position",
-        text: "In conclusion, although healthy profitability remains the indispensable engine of private entrepreneurship, businesses never function in isolation from the societies they serve. Combining disciplined commercial management with transparent ethical accountability protects vulnerable communities while securing durable prosperity for companies themselves.",
-      },
-    ],
+        "id": "conclusion",
+        "label": "Conclusion",
+        "role": "Summary & Final View",
+        "text": "In conclusion, although online shopping has harmed some traditional shops and created environmental problems, I believe its convenience, lower prices and opportunities for small businesses make it a positive development overall. However, governments should take steps to reduce packaging waste and protect consumers from fraud."
+      }
+    ]
   },
-  breakdown: [
+  "breakdown": [
     {
-      id: "claim",
-      slot: "Topic Claim",
-      body1: "Commercial activities deeply affect wider stakeholders and public systems beyond shareholders.",
-      body2: "Socially responsible practices enhance long-term commercial resilience and competitiveness.",
+      "id": "row1",
+      "slot": "Main idea",
+      "body1": "Online shopping has negative consequences.",
+      "body2": "The benefits for consumers are greater."
     },
     {
-      id: "mechanism",
-      slot: "Causal Mechanism",
-      body1: "Aggressive outsourcing and tax evasion deepen economic disparity and starve essential civic budgets.",
-      body2: "Ethical consumerism and fair labour policies raise productivity, retain talent, and protect brand trust.",
+      "id": "row2",
+      "slot": "Problem 1 / Reason 1",
+      "body1": "Traditional shops close, causing job losses and empty town centres.",
+      "body2": "Convenience, especially for busy people and people with disabilities."
     },
     {
-      id: "evidence",
-      slot: "Concrete Evidence",
-      body1: "Auditing supply chains, paying living wages, and adopting cleaner production to curb social harm.",
-      body2: "Small and medium-sized enterprises earning neighbourhood loyalty through local apprenticeships and waste reduction.",
+      "id": "row3",
+      "slot": "Problem 2 / Reason 2",
+      "body1": "More packaging waste and delivery traffic.",
+      "body2": "Easy to compare prices and read reviews, so shoppers save money."
     },
     {
-      id: "cohesion",
-      slot: "Cohesion Linker",
-      body1: "First, / Conversely, firms that embrace...",
-      body2: "Second, / whereas enterprises exposed for... / Even small and medium-sized enterprises...",
-    },
+      "id": "row4",
+      "slot": "Problem 3 / Reason 3",
+      "body1": "Risk of online fraud, especially for inexperienced users.",
+      "body2": "Small businesses can reach customers everywhere, e.g. Uzbek craftspeople."
+    }
   ],
-  vocabMatrix: {
-    collocations: [
-      { band6: "very small profits", band8: "razor-thin profit margins", note: "Band 8.0 LR" },
-      { band6: "stop illegal tax tricks", band8: "stamp out corporate tax evasion", note: "Band 8.5 LR" },
-      { band6: "fair business duties", band8: "embrace corporate social responsibility", note: "Band 8.0 LR" },
-      { band6: "reduce money value", band8: "erode household purchasing power", note: "Band 8.0 LR" },
-      { band6: "make workers more efficient", band8: "boost labour productivity", note: "Band 7.5 LR" },
-      { band6: "one giant controlling firm", band8: "hold a virtual monopoly", note: "Band 8.0 LR" },
-    ],
-    usage: [
-      { band6: "gap between rich and poor areas", band8: "regional economic disparity", note: "Word #9" },
-      { band6: "buying from fair brands", band8: "rising ethical consumerism", note: "Word #19" },
-      { band6: "people affected by a firm", band8: "wider community stakeholders", note: "Word #13" },
-      { band6: "very profitable contracts", band8: "lucrative commercial contracts", note: "Word #21" },
-      { band6: "government spending boost", band8: "targeted fiscal stimulus", note: "Word #10" },
-      { band6: "small local businesses", band8: "small and medium-sized enterprises", note: "Word #22" },
-    ],
-    linkers: [
-      { band6: "Sure, making money matters", band8: "Generating sustainable revenue is undeniably essential", note: "Concession" },
-      { band6: "Still, companies depend on society", band8: "Nevertheless, because modern companies rely heavily on...", note: "Pivot" },
-      { band6: "On the opposite hand", band8: "Conversely, firms that embrace social responsibility...", note: "Contrast" },
-      { band6: "While bad firms lose deals", band8: "whereas enterprises exposed for pollution suffer...", note: "Clausal Contrast" },
-      { band6: "Even smaller shops benefit", band8: "Even small and medium-sized enterprises gain...", note: "Amplification" },
-      { band6: "In short, profit and ethics fit", band8: "Combining commercial discipline with ethical accountability...", note: "Synthesis" },
-    ],
-  },
-  essayStudio: {
-    prompt:
-      "Large multinational retail chains are replacing independent local shops in many towns. Do the advantages of this trend outweigh the disadvantages?",
-    plan: [
-      { step: "1. Introduction", detail: "Recognise lower prices and convenience from chains, yet argue the long-term local drawbacks outweigh gains." },
-      { step: "2. Body 1 — Consumer Benefits", detail: "Efficient supply chains and economies of scale ease inflation pressure and protect purchasing power." },
-      { step: "3. Body 2 — Economic & Community Costs", detail: "Market dominance pushes small and medium-sized enterprises into bankruptcy, curbing entrepreneurship and creating local monopolies." },
-      { step: "4. Conclusion", detail: "Recommend balanced planning rules and fair competition oversight to preserve diverse high streets." },
-    ],
-    targetPhrases: [
-      "multinational corporation",
-      "small and medium-sized enterprises",
-      "monopoly",
-      "supply chain",
-      "profit margin",
-      "purchasing power",
-      "entrepreneurship",
-      "bankruptcy",
-      "economic disparity",
-      "stakeholder",
-      "ethical consumerism",
-      "corporate social responsibility",
-    ],
-  },
-  drills: {
-    exA: [
-      { id: "u5-q1", prompt: "lucrative", options: ["highly profitable", "temporarily bankrupt", "heavily taxed"], answer: "highly profitable", wordId: "u5-v21" },
-      { id: "u5-q2", prompt: "monopoly", options: ["small family enterprise", "single-firm market control", "overseas factory network"], answer: "single-firm market control", wordId: "u5-v3" },
-      { id: "u5-q3", prompt: "stakeholder", options: ["any affected party", "central bank governor", "government tax auditor"], answer: "any affected party", wordId: "u5-v13" },
-    ],
-    exBWordBox: ["fiscal stimulus", "purchasing power", "market saturation"],
-    exB: [
-      { id: "u5-b1", sentence: "Persistent food inflation rapidly erodes working families' ________.", answer: "purchasing power", wordId: "u5-v18" },
-      { id: "u5-b2", sentence: "Governments often deploy targeted ________ to lift demand during a downturn.", answer: "fiscal stimulus", wordId: "u5-v10" },
-      { id: "u5-b3", sentence: "Approaching domestic ________ prompted electronics brands to enter emerging markets.", answer: "market saturation", wordId: "u5-v20" },
-    ],
-    exC: [
-      { id: "u5-c1", sentence: "Port strikes can severely ____ global manufacturing supply chains.", options: ["disrupt", "cancel", "shrink", "drop"], answer: "disrupt", wordId: "u5-v4" },
-      { id: "u5-c2", sentence: "Micro-loans and mentoring programmes help ____ youth entrepreneurship.", options: ["foster", "do", "rise", "push"], answer: "foster", wordId: "u5-v2" },
-      { id: "u5-c3", sentence: "Sudden rent hikes forced several independent cafes to ____ for bankruptcy.", options: ["file", "sign", "write", "enter"], answer: "file", wordId: "u5-v15" },
-    ],
-    exD: [
-      { id: "u5-d1", sentence: "Airline ________ reduced fares on major routes but cut rural flights.", root: "REGULATE", answer: "deregulation", wordId: "u5-v11" },
-      { id: "u5-d2", sentence: "Automating routine invoices raised office ________ across the department.", root: "PRODUCE", answer: "productivity", wordId: "u5-v17" },
-      { id: "u5-d3", sentence: "Unchecked ________ hollowed out several regional textile towns.", root: "OUTSOURCE", answer: "outsourcing", wordId: "u5-v12" },
-    ],
-  },
-  speaking: {
-    part1: [
-      "Do you prefer shopping at independent local stores or large retail chains?",
-      "Would you ever consider starting your own small business in the future?",
-      "How closely do you pay attention to rising prices in your everyday spending?",
-    ],
-    part2: {
-      title: "Describe a successful local business or entrepreneur that you admire.",
-      bullets: [
-        "What goods or services the business provides",
-        "How it stands out from multinational corporations or larger rivals",
-        "Whether it demonstrates strong corporate social responsibility",
-      ],
+  "bodySections": [
+    {
+      "heading": "Body Paragraph 1: the negative side",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "Online shopping has negative consequences."
+        },
+        {
+          "label": "Problem 1",
+          "answer": "Traditional shops close, causing job losses and empty town centres."
+        },
+        {
+          "label": "Problem 2",
+          "answer": "More packaging waste and delivery traffic."
+        },
+        {
+          "label": "Problem 3",
+          "answer": "Risk of online fraud, especially for inexperienced users."
+        }
+      ]
     },
-    part3: [
-      "Should governments intervene more aggressively to prevent technology monopolies?",
-      "How does ethical consumerism influence the behaviour of large corporations?",
-      "Why are small and medium-sized enterprises vital for a healthy national economy?",
+    {
+      "heading": "Body Paragraph 2: the positive side",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "The benefits for consumers are greater."
+        },
+        {
+          "label": "Reason 1",
+          "answer": "Convenience, especially for busy people and people with disabilities."
+        },
+        {
+          "label": "Reason 2",
+          "answer": "Easy to compare prices and read reviews, so shoppers save money."
+        },
+        {
+          "label": "Reason 3",
+          "answer": "Small businesses can reach customers everywhere, e.g. Uzbek craftspeople."
+        }
+      ]
+    }
+  ],
+  "vocabMatrix": {
+    "usage": [
+      {
+        "band6": "",
+        "band8": "e-commerce",
+        "note": "Noun; a formal word for online shopping."
+      },
+      {
+        "band6": "",
+        "band8": "the high street / bricks-and-mortar stores / independent shops",
+        "note": "Describe traditional shopping."
+      },
+      {
+        "band6": "",
+        "band8": "go out of business / job losses",
+        "note": "The first negative effect."
+      },
+      {
+        "band6": "",
+        "band8": "packaging waste",
+        "note": "Noun phrase; the environmental problem."
+      },
+      {
+        "band6": "",
+        "band8": "online fraud",
+        "note": "Noun phrase; the safety problem."
+      },
+      {
+        "band6": "",
+        "band8": "compare prices / customer reviews / a bargain",
+        "note": "The second benefit."
+      },
+      {
+        "band6": "",
+        "band8": "small businesses",
+        "note": "Noun phrase; the third benefit."
+      }
     ],
-    modelExcerpt:
-      "I think independent enterprises are crucial because they circulate money within local neighbourhoods and prevent any single multinational corporation from forming a monopoly. When shoppers practise ethical consumerism, small businesses with fair supply chains can genuinely thrive.",
-    discourseStarters: [
-      "From a macroeconomic standpoint, sustainable growth depends on balancing...",
-      "While multinational firms deliver efficient supply chains, local enterprises...",
+    "collocations": [
+      {
+        "band6": "",
+        "band8": "at a remarkable pace",
+        "note": "Very quickly. Good for describing trends."
+      },
+      {
+        "band6": "",
+        "band8": "offers unmatched convenience",
+        "note": "“Unmatched” = better than anything else."
+      },
+      {
+        "band6": "",
+        "band8": "more control over",
+        "note": "“Control over something” = the power to decide about it."
+      },
+      {
+        "band6": "",
+        "band8": "open up opportunities for",
+        "note": "Create new chances for someone."
+      },
+      {
+        "band6": "",
+        "band8": "take steps to",
+        "note": "Take action to achieve something."
+      }
     ],
+    "linkers": [
+      {
+        "band6": "",
+        "band8": "Although …, I believe it is, on the whole, a positive development",
+        "note": "Answers the question directly."
+      },
+      {
+        "band6": "",
+        "band8": "It must be admitted that …",
+        "note": "Formal concession."
+      },
+      {
+        "band6": "",
+        "band8": "The most visible is …",
+        "note": "Introduces the most obvious problem."
+      },
+      {
+        "band6": "",
+        "band8": "…, resulting in …",
+        "note": "Shows a result with an -ing phrase."
+      },
+      {
+        "band6": "",
+        "band8": "There is also the risk of …",
+        "note": "Adds a further problem."
+      },
+      {
+        "band6": "",
+        "band8": "Nevertheless, the benefits … are more significant.",
+        "note": "Turns to the stronger side."
+      },
+      {
+        "band6": "",
+        "band8": "Since …, …",
+        "note": "“Since” = because."
+      },
+      {
+        "band6": "",
+        "band8": "For example, …",
+        "note": "Introduces a specific example."
+      }
+    ]
   },
+  "essayStudio": {
+    "prompt": "Small local shops are closing in many towns because of large supermarkets and online shopping. What problems does this cause? What can be done to solve them?",
+    "reuseTip": "This is a problems and solutions essay: one paragraph for problems and one for solutions. Problems: independent shops go out of business, job losses, empty high streets, towns lose their character and meeting places, less personal service. Solutions: lower business taxes and rents for small businesses, markets and events on the high street, shops improve the shopping experience and sell online too, people choose to buy locally. Reuse “resulting in …” and “take steps to …” from the sample essay.",
+    "plan": [
+      {
+        "step": "Introduction",
+        "detail": "Paraphrase. Outline: the closures cause economic and social problems, but local authorities and shop owners can act."
+      },
+      {
+        "step": "Body 1: problems",
+        "detail": "Independent shops go out of business, causing job losses; empty high streets; towns lose meeting places and character."
+      },
+      {
+        "step": "Body 2: solutions",
+        "detail": "Lower rents and taxes for small businesses; councils organise markets and events; shops improve the shopping experience and add online services."
+      },
+      {
+        "step": "Conclusion",
+        "detail": "Restate the problems and the most effective solutions."
+      }
+    ],
+    "targetPhrases": [
+      "e-commerce",
+      "online retailers",
+      "bricks-and-mortar stores",
+      "the high street",
+      "independent shops",
+      "small businesses",
+      "go out of business",
+      "job losses",
+      "consumer spending",
+      "shopping experience",
+      "home delivery",
+      "a wider range of products"
+    ]
+  },
+  "drills": {
+    "exADefinitions": [
+      {
+        "letter": "A",
+        "text": "to owe money that you cannot easily pay back"
+      },
+      {
+        "letter": "B",
+        "text": "traditional shops in real buildings"
+      },
+      {
+        "letter": "C",
+        "text": "something bought for less than its usual price"
+      },
+      {
+        "letter": "D",
+        "text": "buying and selling goods on the internet"
+      },
+      {
+        "letter": "E",
+        "text": "to close because a company is not making enough money"
+      },
+      {
+        "letter": "F",
+        "text": "opinions written by people who have bought a product"
+      },
+      {
+        "letter": "G",
+        "text": "the money that people spend on goods and services"
+      },
+      {
+        "letter": "H",
+        "text": "crime in which people are cheated on the internet"
+      },
+      {
+        "letter": "I",
+        "text": "small shops not owned by a large chain"
+      },
+      {
+        "letter": "J",
+        "text": "the knowledge needed to manage money well"
+      }
+    ],
+    "exA": [
+      {
+        "id": "a1",
+        "prompt": "e-commerce",
+        "answerLetter": "D",
+        "options": [
+          "traditional shops in real buildings",
+          "opinions written by people who have bought a product",
+          "small shops not owned by a large chain",
+          "buying and selling goods on the internet"
+        ],
+        "answer": "buying and selling goods on the internet",
+        "wordId": "u5-v1"
+      },
+      {
+        "id": "a2",
+        "prompt": "bricks-and-mortar stores",
+        "answerLetter": "B",
+        "options": [
+          "the money that people spend on goods and services",
+          "the knowledge needed to manage money well",
+          "traditional shops in real buildings",
+          "buying and selling goods on the internet"
+        ],
+        "answer": "traditional shops in real buildings",
+        "wordId": "u5-v3"
+      },
+      {
+        "id": "a3",
+        "prompt": "independent shops",
+        "answerLetter": "I",
+        "options": [
+          "to owe money that you cannot easily pay back",
+          "small shops not owned by a large chain",
+          "buying and selling goods on the internet",
+          "the money that people spend on goods and services"
+        ],
+        "answer": "small shops not owned by a large chain",
+        "wordId": "u5-v5"
+      },
+      {
+        "id": "a4",
+        "prompt": "go out of business",
+        "answerLetter": "E",
+        "options": [
+          "to close because a company is not making enough money",
+          "opinions written by people who have bought a product",
+          "small shops not owned by a large chain",
+          "traditional shops in real buildings"
+        ],
+        "answer": "to close because a company is not making enough money",
+        "wordId": "u5-v7"
+      },
+      {
+        "id": "a5",
+        "prompt": "consumer spending",
+        "answerLetter": "G",
+        "options": [
+          "opinions written by people who have bought a product",
+          "the knowledge needed to manage money well",
+          "something bought for less than its usual price",
+          "the money that people spend on goods and services"
+        ],
+        "answer": "the money that people spend on goods and services",
+        "wordId": "u5-v9"
+      },
+      {
+        "id": "a6",
+        "prompt": "customer reviews",
+        "answerLetter": "F",
+        "options": [
+          "to owe money that you cannot easily pay back",
+          "buying and selling goods on the internet",
+          "opinions written by people who have bought a product",
+          "crime in which people are cheated on the internet"
+        ],
+        "answer": "opinions written by people who have bought a product",
+        "wordId": "u5-v13"
+      },
+      {
+        "id": "a7",
+        "prompt": "a bargain",
+        "answerLetter": "C",
+        "options": [
+          "opinions written by people who have bought a product",
+          "something bought for less than its usual price",
+          "small shops not owned by a large chain",
+          "traditional shops in real buildings"
+        ],
+        "answer": "something bought for less than its usual price",
+        "wordId": "u5-v15"
+      },
+      {
+        "id": "a8",
+        "prompt": "online fraud",
+        "answerLetter": "H",
+        "options": [
+          "crime in which people are cheated on the internet",
+          "the knowledge needed to manage money well",
+          "something bought for less than its usual price",
+          "opinions written by people who have bought a product"
+        ],
+        "answer": "crime in which people are cheated on the internet",
+        "wordId": "u5-v17"
+      },
+      {
+        "id": "a9",
+        "prompt": "get into debt",
+        "answerLetter": "A",
+        "options": [
+          "traditional shops in real buildings",
+          "to close because a company is not making enough money",
+          "crime in which people are cheated on the internet",
+          "to owe money that you cannot easily pay back"
+        ],
+        "answer": "to owe money that you cannot easily pay back",
+        "wordId": "u5-v20"
+      },
+      {
+        "id": "a10",
+        "prompt": "financial literacy",
+        "answerLetter": "J",
+        "options": [
+          "to close because a company is not making enough money",
+          "crime in which people are cheated on the internet",
+          "the knowledge needed to manage money well",
+          "traditional shops in real buildings"
+        ],
+        "answer": "the knowledge needed to manage money well",
+        "wordId": "u5-v22"
+      }
+    ],
+    "exBWordBox": [
+      "a wider range of products",
+      "compare prices",
+      "digital payments",
+      "home delivery",
+      "job losses",
+      "online retailers",
+      "saving up",
+      "shopping experience",
+      "Small businesses",
+      "the high street"
+    ],
+    "exB": [
+      {
+        "id": "b1",
+        "sentence": "Amazon and Alibaba are the biggest ________ in the world.",
+        "answer": "online retailers",
+        "wordId": "u5-v2"
+      },
+      {
+        "id": "b2",
+        "sentence": "There used to be ten bookshops on ________, but now there are none.",
+        "answer": "the high street",
+        "wordId": "u5-v4"
+      },
+      {
+        "id": "b3",
+        "sentence": "________ employ more people than large corporations in many countries.",
+        "answer": "Small businesses",
+        "wordId": "u5-v6"
+      },
+      {
+        "id": "b4",
+        "sentence": "The closure of the factory caused hundreds of ________.",
+        "answer": "job losses",
+        "wordId": "u5-v8"
+      },
+      {
+        "id": "b5",
+        "sentence": "The supermarket offers free ________ for orders over 200,000 sum.",
+        "answer": "home delivery",
+        "wordId": "u5-v10"
+      },
+      {
+        "id": "b6",
+        "sentence": "Price comparison websites help shoppers ________.",
+        "answer": "compare prices",
+        "wordId": "u5-v11"
+      },
+      {
+        "id": "b7",
+        "sentence": "Online stores usually offer ________ than local shops.",
+        "answer": "a wider range of products",
+        "wordId": "u5-v12"
+      },
+      {
+        "id": "b8",
+        "sentence": "The new café and music events have improved the ________ at the mall.",
+        "answer": "shopping experience",
+        "wordId": "u5-v14"
+      },
+      {
+        "id": "b9",
+        "sentence": "Cash is used less and less as ________ become more popular.",
+        "answer": "digital payments",
+        "wordId": "u5-v16"
+      },
+      {
+        "id": "b10",
+        "sentence": "I am ________ for a trip to Europe next summer.",
+        "answer": "saving up",
+        "wordId": "u5-v21"
+      }
+    ],
+    "exC": [
+      {
+        "id": "c1",
+        "sentence": "Online ________ can offer lower prices than shops.",
+        "options": [
+          "retailers",
+          "retails",
+          "retailing"
+        ],
+        "answer": "retailers",
+        "wordId": "u5-v2"
+      },
+      {
+        "id": "c2",
+        "sentence": "Many traditional bricks-and-________ stores have closed.",
+        "options": [
+          "mortar",
+          "cement",
+          "walls"
+        ],
+        "answer": "mortar",
+        "wordId": "u5-v3"
+      },
+      {
+        "id": "c3",
+        "sentence": "The small café went out ________ business last year.",
+        "options": [
+          "of",
+          "from",
+          "off"
+        ],
+        "answer": "of",
+        "wordId": "u5-v7"
+      },
+      {
+        "id": "c4",
+        "sentence": "Consumer ________ increases before the holidays.",
+        "options": [
+          "spending",
+          "spends",
+          "spent"
+        ],
+        "answer": "spending",
+        "wordId": "u5-v9"
+      },
+      {
+        "id": "c5",
+        "sentence": "I always read customer ________ before buying.",
+        "options": [
+          "reviews",
+          "views",
+          "reports"
+        ],
+        "answer": "reviews",
+        "wordId": "u5-v13"
+      },
+      {
+        "id": "c6",
+        "sentence": "It is important to live within your ________.",
+        "options": [
+          "means",
+          "meanings",
+          "money"
+        ],
+        "answer": "means",
+        "wordId": "u5-v19"
+      },
+      {
+        "id": "c7",
+        "sentence": "Many students get ________ debt with credit cards.",
+        "options": [
+          "into",
+          "in",
+          "on"
+        ],
+        "answer": "into",
+        "wordId": "u5-v20"
+      }
+    ],
+    "exD": [
+      {
+        "id": "d1",
+        "sentence": "The country’s ________ grew by 6% last year.",
+        "root": "economic",
+        "answer": "economy"
+      },
+      {
+        "id": "d2",
+        "sentence": "This car is very ________ and uses little fuel.",
+        "root": "economy",
+        "answer": "economical"
+      },
+      {
+        "id": "d3",
+        "sentence": "She works as a ________ for a big supermarket chain.",
+        "root": "manage",
+        "answer": "manager"
+      },
+      {
+        "id": "d4",
+        "sentence": "The company made a large ________ this year.",
+        "root": "profitable",
+        "answer": "profit"
+      },
+      {
+        "id": "d5",
+        "sentence": "Online shopping is very ________ for busy people.",
+        "root": "convenience",
+        "answer": "convenient"
+      },
+      {
+        "id": "d6",
+        "sentence": "The new shopping centre has been very ________.",
+        "root": "success",
+        "answer": "successful"
+      }
+    ]
+  },
+  "speaking": {
+    "part1Topic": "Shopping",
+    "part1": [
+      "Do you enjoy shopping?",
+      "Do you prefer shopping online or in shops?",
+      "What was the last thing you bought online?",
+      "Are there any small local shops you like?",
+      "Do you usually compare prices before you buy something?",
+      "Do you prefer paying by cash or by card?",
+      "Are you good at saving money?",
+      "Did you get pocket money as a child?"
+    ],
+    "part1Models": [
+      {
+        "questionNum": 2,
+        "question": "Do you prefer shopping online or in shops?",
+        "answer": "It depends on what I’m buying. For electronics and books, I shop online because I can compare prices and read customer reviews. But for clothes and food, I prefer bricks-and-mortar stores, because I like to see and touch things before I buy them."
+      },
+      {
+        "questionNum": 4,
+        "question": "Are there any small local shops you like?",
+        "answer": "Yes, there’s a tiny bakery near my house run by an elderly couple. Their bread is much better than the supermarket’s. I try to buy from them regularly, because I’d hate to see them go out of business like several other independent shops in our area."
+      },
+      {
+        "questionNum": 7,
+        "question": "Are you good at saving money?",
+        "answer": "I’m getting better. I used to spend everything I earned, but now I try to live within my means and save up a little every month. I use a banking app that automatically moves a small amount into a savings account."
+      }
+    ],
+    "part2": {
+      "title": "Describe a shop or market you like to visit.",
+      "bullets": [
+        "where it is",
+        "what it sells",
+        "how often you go there",
+        "and explain why you like it."
+      ]
+    },
+    "part2Model": "I’d like to describe Chorsu Bazaar, the huge traditional market in the old part of Tashkent, under a large blue dome.\n\nIt sells almost everything you can imagine: fresh fruit and vegetables, spices, nuts, bread, meat and dairy products, and outside the main building, there are stalls selling clothes, pottery and souvenirs. Many of the sellers are farmers who bring their produce from the surrounding regions.\n\nI go there about twice a month, usually on Saturday mornings with my mother. We buy most of our fruit and spices there, because they’re fresher than in the supermarket and often cheaper too, especially if you’re good at bargaining.\n\nI like it for several reasons. First, the shopping experience is completely different from a supermarket. It’s noisy and colourful, sellers invite you to taste everything, and you can always find a bargain. Second, buying there supports small businesses and local farmers rather than big chains. And finally, it’s a place full of life and tradition. In a world where so much shopping happens through online retailers, I think it’s important to keep places like this alive.",
+    "part3Tip": "Give an opinion + reason + example or contrast. Useful starters: “To some extent …”, “In my opinion …”, “That said, …”, “I’d argue that …”.",
+    "part3": [
+      "Why has online shopping become so popular?",
+      "Will traditional shops disappear in the future?",
+      "Should governments help small businesses?",
+      "Why do some people spend more money than they can afford?",
+      "Should schools teach children how to manage money?",
+      "Is it better to pay by cash or by card?"
+    ],
+    "part3Models": [
+      {
+        "questionNum": 1,
+        "question": "Why has online shopping become so popular?",
+        "answer": "Mainly because of convenience and choice. You can shop at any time, compare prices in seconds and get home delivery. Online stores also offer a wider range of products than any local shop could, which is especially important for people in small towns."
+      },
+      {
+        "questionNum": 2,
+        "question": "Will traditional shops disappear in the future?",
+        "answer": "I don’t think they’ll disappear completely, but many will change. Shops that only sell products will struggle, but those that offer a good shopping experience, like expert advice or a café, will survive. People still enjoy going out and seeing things in person."
+      },
+      {
+        "questionNum": 5,
+        "question": "Should schools teach children how to manage money?",
+        "answer": "Absolutely. Many young people leave school without any financial literacy, so they don’t understand interest rates or how easy it is to get into debt. Teaching them to budget and save up would protect them from serious problems later in life."
+      }
+    ],
+    "modelExcerpt": "Mainly because of convenience and choice. You can shop at any time, compare prices in seconds and get home delivery. Online stores also offer a wider range of products than any local shop could, which is especially important for people in small towns.",
+    "discourseStarters": [
+      "To some extent …",
+      "In my opinion …",
+      "That said, …",
+      "I’d argue that …"
+    ]
+  }
 };

@@ -1,404 +1,1119 @@
 import { UnitFullContent } from "./types";
 
 export const UNIT_09_CONTENT: UnitFullContent = {
-  unitId: 9,
-  code: "U09",
-  title: "Culture & Traditions",
-  vocab: [
+  "unitId": 9,
+  "code": "U09",
+  "title": "Culture and Traditions",
+  "topicsCovered": "Customs and traditions · Festivals and celebrations · Cultural identity. Useful for Speaking Parts 1–3, Writing Task 2 and Reading.",
+  "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person.",
+  "vocab": [
     {
-      id: "u9-v1",
-      word: "cultural heritage",
-      pos: "noun phrase",
-      definition: "Monuments, artefacts, customs, and expressions inherited from past generations.",
-      example: "Municipal grants protect architectural landmarks and rural cultural heritage.",
-      collocation: "safeguard cultural heritage",
-      warning: "Uncountable phrase: never write 'a cultural heritage' in general statements.",
+      "id": "u9-v1",
+      "word": "custom",
+      "pos": "noun",
+      "definition": "a traditional way of behaving in a society",
+      "example": "It is a custom in many countries to remove your shoes before entering a home.",
+      "collocation": "custom",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v2",
-      word: "homogenisation",
-      pos: "noun",
-      definition: "The process by which diverse local cultures become increasingly uniform and indistinguishable.",
-      example: "Global retail chains have accelerated the cultural homogenisation of historic high streets.",
-      collocation: "cultural homogenisation",
-      warning: "Uncountable noun; UK spelling 'homogenisation' and US 'homogenization' are both accepted if consistent.",
+      "id": "u9-v2",
+      "word": "tradition",
+      "pos": "noun",
+      "definition": "a belief or practice that has existed for a long time",
+      "example": "Cooking a special dish for the new year is a family tradition.",
+      "collocation": "tradition",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v3",
-      word: "indigenous",
-      pos: "adjective",
-      definition: "Originating or occurring naturally in a particular region; native to a place.",
-      example: "Indigenous artisans preserve weaving techniques passed down across centuries.",
-      collocation: "indigenous communities",
-      warning: "Always followed by a noun or used predicatively with 'to': 'indigenous to the highlands'.",
+      "id": "u9-v3",
+      "word": "cultural identity",
+      "pos": "noun phrase",
+      "definition": "the feeling of belonging to a particular culture",
+      "example": "Language is a key part of a nation’s cultural identity.",
+      "collocation": "cultural identity",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v4",
-      word: "ritual",
-      pos: "noun",
-      definition: "A prescribed ceremony or customary sequence of actions performed on significant occasions.",
-      example: "Seasonal harvest rituals reinforce solidarity across extended village families.",
-      collocation: "age-old rituals",
-      warning: "Countable noun; also functions as an adjective ('ritual music').",
+      "id": "u9-v4",
+      "word": "sense of belonging",
+      "pos": "noun phrase",
+      "definition": "the feeling of being accepted as part of a group",
+      "example": "Local festivals give residents a strong sense of belonging.",
+      "collocation": "sense of belonging",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v5",
-      word: "assimilation",
-      pos: "noun",
-      definition: "The process whereby minority groups gradually adopt the language and customs of a dominant culture.",
-      example: "Rapid urban assimilation can erode minority languages within two generations.",
-      collocation: "cultural assimilation",
-      warning: "Distinguish from 'integration', which preserves distinct cultural identities alongside shared civic life.",
+      "id": "u9-v5",
+      "word": "deeply rooted",
+      "pos": "noun phrase",
+      "definition": "firmly established and difficult to change",
+      "example": "Respect for older people is deeply rooted in our culture.",
+      "collocation": "deeply rooted",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v6",
-      word: "multiculturalism",
-      pos: "noun",
-      definition: "The coexistence and active recognition of multiple distinct cultural traditions within one society.",
-      example: "Public arts festivals celebrate urban multiculturalism through food, music, and theatre.",
-      collocation: "embrace multiculturalism",
-      warning: "Uncountable noun; adjective form is 'multicultural'.",
+      "id": "u9-v6",
+      "word": "pass down",
+      "pos": "verb phrase",
+      "definition": "to give knowledge or customs to younger generations",
+      "example": "My grandmother passed down her recipes to my mother.",
+      "collocation": "pass down",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v7",
-      word: "folklore",
-      pos: "noun",
-      definition: "Traditional stories, proverbs, ballads, and beliefs transmitted orally within a community.",
-      example: "Regional folklore often encodes practical ecological knowledge about local seasons.",
-      collocation: "rich local folklore",
-      warning: "Uncountable noun: write 'tales from folklore', never 'folklores'.",
+      "id": "u9-v7",
+      "word": "die out",
+      "pos": "verb phrase",
+      "definition": "to become less common and finally disappear",
+      "example": "Many traditional crafts are dying out.",
+      "collocation": "die out",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v8",
-      word: "preservation",
-      pos: "noun",
-      definition: "The deliberate effort to maintain historic structures, crafts, or customs in their authentic state.",
-      example: "Digital archives play a vital role in the preservation of endangered oral poetry.",
-      collocation: "heritage preservation",
-      warning: "Uncountable; follow with 'of': 'preservation of traditional crafts'.",
+      "id": "u9-v8",
+      "word": "revive",
+      "pos": "verb",
+      "definition": "to make something popular or active again",
+      "example": "The town has revived its old spring festival.",
+      "collocation": "revive",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v9",
-      word: "customary",
-      pos: "adjective",
-      definition: "According to the established practices or conventions of a particular community.",
-      example: "It is customary in many households to remove outdoor footwear at the threshold.",
-      collocation: "customary hospitality",
-      warning: "Do not confuse with 'custom' (tailor-made) or 'customer' (buyer).",
+      "id": "u9-v9",
+      "word": "preserve",
+      "pos": "verb",
+      "definition": "to keep something in its original state",
+      "example": "Museums help to preserve local customs and costumes.",
+      "collocation": "preserve",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v10",
-      word: "intangible heritage",
-      pos: "noun phrase",
-      definition: "Living cultural traditions such as dance, cuisine, craftsmanship, and oral epics rather than physical buildings.",
-      example: "UNESCO recognises calligraphy and folk polyphony as vital intangible heritage.",
-      collocation: "protect intangible heritage",
-      warning: "Contrast with 'tangible heritage' (monuments, manuscripts, and artefacts).",
+      "id": "u9-v10",
+      "word": "festive atmosphere",
+      "pos": "noun phrase",
+      "definition": "a happy, lively feeling during a celebration",
+      "example": "Lights and music created a festive atmosphere in the square.",
+      "collocation": "festive atmosphere",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v11",
-      word: "dialect",
-      pos: "noun",
-      definition: "A regional or social variety of a language with distinct pronunciation, vocabulary, and grammar.",
-      example: "Bilingual broadcasts help younger generations retain their grandparents' regional dialect.",
-      collocation: "regional dialect",
-      warning: "Differs from 'accent', which refers solely to pronunciation rather than grammar and lexicon.",
+      "id": "u9-v11",
+      "word": "mark an occasion",
+      "pos": "verb phrase",
+      "definition": "to celebrate or show that an event is important",
+      "example": "We planted a tree to mark the occasion of my sister’s birth.",
+      "collocation": "mark an occasion",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v12",
-      word: "ceremonial",
-      pos: "adjective",
-      definition: "Relating to or used for formal public or religious occasions.",
-      example: "Hand-embroidered ceremonial garments are still worn during lunar new year processions.",
-      collocation: "ceremonial attire",
-      warning: "Adjective only (except rare plural noun); use 'ceremony' for the event itself.",
+      "id": "u9-v12",
+      "word": "family gathering",
+      "pos": "noun phrase",
+      "definition": "an event at which members of a family meet",
+      "example": "Navruz is a time for large family gatherings.",
+      "collocation": "family gathering",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v13",
-      word: "cosmopolitan",
-      pos: "adjective",
-      definition: "Containing or shaped by people and cultural influences from many parts of the world.",
-      example: "Port cities have long been cosmopolitan hubs of culinary and artistic exchange.",
-      collocation: "cosmopolitan metropolis",
-      warning: "Applies to cities, populations, and outlooks, not to isolated rural artefacts.",
+      "id": "u9-v13",
+      "word": "national holiday",
+      "pos": "noun phrase",
+      "definition": "a day when most people do not work, to celebrate an event",
+      "example": "Independence Day is a national holiday in many countries.",
+      "collocation": "national holiday",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v14",
-      word: "ancestral",
-      pos: "adjective",
-      definition: "Belonging to, inherited from, or associated with forebears from earlier generations.",
-      example: "Families travel hundreds of kilometres to visit ancestral shrines during autumn festivals.",
-      collocation: "ancestral traditions",
-      warning: "Adjective derived from 'ancestor'; do not misspell as 'ansestral'.",
+      "id": "u9-v14",
+      "word": "commercialisation",
+      "pos": "noun",
+      "definition": "the process of turning something into a way of making money",
+      "example": "The commercialisation of festivals has made them very expensive.",
+      "collocation": "commercialisation",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v15",
-      word: "vernacular",
-      pos: "noun",
-      definition: "The everyday native language or local architectural style spoken or built by ordinary people.",
-      example: "Courtyard townhouses exemplify the climate-adapted vernacular of Mediterranean towns.",
-      collocation: "local vernacular",
-      warning: "Can serve as a noun ('in the vernacular') or adjective ('vernacular architecture').",
+      "id": "u9-v15",
+      "word": "Western influence",
+      "pos": "noun phrase",
+      "definition": "the effect of European and North American culture",
+      "example": "Western influence can be seen in the clothes young people wear.",
+      "collocation": "Western influence",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v16",
-      word: "cultural appropriation",
-      pos: "noun phrase",
-      definition: "The unacknowledged or commercially exploitative adoption of elements from a minority culture.",
-      example: "Designers face criticism for cultural appropriation when sacred motifs are sold without credit.",
-      collocation: "accused of cultural appropriation",
-      warning: "Distinguish from 'cultural exchange', which implies mutual consent and attribution.",
+      "id": "u9-v16",
+      "word": "cultural diversity",
+      "pos": "noun phrase",
+      "definition": "the existence of many different cultures together",
+      "example": "Big cities often celebrate their cultural diversity.",
+      "collocation": "cultural diversity",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v17",
-      word: "stewardship",
-      pos: "noun",
-      definition: "Responsible long-term care and guardianship of shared cultural or natural assets.",
-      example: "Community museums foster local stewardship over archaeological treasures.",
-      collocation: "responsible stewardship",
-      warning: "Uncountable noun; pair with 'over' or 'of' ('stewardship of historic sites').",
+      "id": "u9-v17",
+      "word": "multicultural",
+      "pos": "adjective",
+      "definition": "including people of many different cultures",
+      "example": "London is one of the most multicultural cities in the world.",
+      "collocation": "multicultural",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v18",
-      word: "revitalise",
-      pos: "verb",
-      definition: "Imbue a declining craft, language, or neighbourhood with renewed energy and relevance.",
-      example: "Apprenticeship stipends can revitalise endangered ceramic and woodworking guilds.",
-      collocation: "revitalise endangered languages",
-      warning: "Transitive verb: write 'revitalise traditions', never 'revitalise to traditions'.",
+      "id": "u9-v18",
+      "word": "cultural exchange",
+      "pos": "noun phrase",
+      "definition": "sharing ideas and customs between different cultures",
+      "example": "Student exchange programmes encourage cultural exchange.",
+      "collocation": "cultural exchange",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v19",
-      word: "etiquette",
-      pos: "noun",
-      definition: "The conventional code of polite behaviour observed in social or professional settings.",
-      example: "Understanding dining etiquette prevents unintended offence during international negotiations.",
-      collocation: "social etiquette",
-      warning: "Uncountable noun: write 'rules of etiquette', never 'an etiquette'.",
+      "id": "u9-v19",
+      "word": "ritual",
+      "pos": "noun",
+      "definition": "a set of actions that is always done in the same way",
+      "example": "Lighting candles is an important ritual in many celebrations.",
+      "collocation": "ritual",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v20",
-      word: "authenticity",
-      pos: "noun",
-      definition: "The quality of being genuine, historically rooted, and faithful to local origins.",
-      example: "Mass souvenir production often compromises the authenticity of regional handicrafts.",
-      collocation: "preserve authenticity",
-      warning: "Uncountable noun; adjective is 'authentic'.",
+      "id": "u9-v20",
+      "word": "observe",
+      "pos": "verb",
+      "definition": "to follow a custom or celebrate a special day",
+      "example": "Many families still observe the tradition of fasting.",
+      "collocation": "observe",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v21",
-      word: "diaspora",
-      pos: "noun",
-      definition: "A dispersed population living outside its ancestral homeland while retaining cultural ties.",
-      example: "Diaspora communities frequently sustain traditional festivals and culinary heritage abroad.",
-      collocation: "diaspora communities",
-      warning: "Often used with a singular article ('the diaspora') or as a noun modifier ('diaspora literature').",
+      "id": "u9-v21",
+      "word": "bring people together",
+      "pos": "verb phrase",
+      "definition": "to make people meet, cooperate or feel united",
+      "example": "Sport and music festivals bring people together.",
+      "collocation": "bring people together",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
     },
     {
-      id: "u9-v22",
-      word: "cross-cultural",
-      pos: "adjective",
-      definition: "Involving comparison, interaction, or collaboration between two or more distinct cultures.",
-      example: "University exchange schemes cultivate empathy and cross-cultural fluency.",
-      collocation: "cross-cultural dialogue",
-      warning: "Always hyphenate before a noun ('cross-cultural understanding').",
-    },
+      "id": "u9-v22",
+      "word": "old-fashioned",
+      "pos": "adjective",
+      "definition": "no longer modern or popular",
+      "example": "Some teenagers think traditional dances are old-fashioned.",
+      "collocation": "old-fashioned",
+      "warning": "Custom and tradition are close in meaning, but a custom is usually a habit of behaviour (shaking hands), while a tradition is passed down over a long time (a festival, a recipe). Do not confuse customs (traditions) with Customs (the place at an airport where bags are checked). We celebrate an event or holiday, but we congratulate a person."
+    }
   ],
-  reading: {
-    unitId: 9,
-    title: "Safeguarding Living Traditions in an Interconnected World",
-    paragraphs: [
+  "reading": {
+    "unitId": 9,
+    "title": "Keeping Traditions Alive",
+    "paragraphs": [
       [
-        { type: "text", text: "As global streaming platforms, multinational franchises, and English-language commerce expand into every corner of urban life, anthropologists warn of accelerating cultural " },
-        { type: "word", wordId: "u9-v2" },
-        { type: "text", text: ". Historic neighbourhoods that once showcased distinct " },
-        { type: "word", wordId: "u9-v15" },
-        { type: "text", text: " architecture and artisanal markets increasingly resemble interchangeable shopping corridors. Younger urban residents often experience subtle " },
-        { type: "word", wordId: "u9-v5" },
-        { type: "text", text: " into globalised consumer norms, gradually losing fluency in their grandparents' regional " },
-        { type: "word", wordId: "u9-v11" },
-        { type: "text", text: " and forgetting the seasonal " },
-        { type: "word", wordId: "u9-v4", displayText: "rituals" },
-        { type: "text", text: " that anchored community identity for centuries." },
+        {
+          "type": "text",
+          "text": "Every culture has its own way to "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v11"
+        },
+        {
+          "type": "text",
+          "text": ". In Uzbekistan, Navruz fills the streets with music and sumalak; in China, red lanterns hang everywhere for the Spring Festival; in Mexico, families build colourful altars for the Day of the Dead. Each "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v1"
+        },
+        {
+          "type": "text",
+          "text": " reflects centuries of history, and each "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v2"
+        },
+        {
+          "type": "text",
+          "text": " helps people to understand who they are."
+        }
       ],
       [
-        { type: "text", text: "Yet globalisation does not inevitably erase local expression. Across many " },
-        { type: "word", wordId: "u9-v13" },
-        { type: "text", text: " cities, grassroots archives and " },
-        { type: "word", wordId: "u9-v21" },
-        { type: "text", text: " associations use digital recording tools to " },
-        { type: "word", wordId: "u9-v18" },
-        { type: "text", text: " endangered " },
-        { type: "word", wordId: "u9-v7" },
-        { type: "text", text: " and musical crafts. When governments fund community-led " },
-        { type: "word", wordId: "u9-v17" },
-        { type: "text", text: " rather than turning sacred practices into staged spectacles, both monuments and " },
-        { type: "word", wordId: "u9-v10" },
-        { type: "text", text: " can thrive alongside " },
-        { type: "word", wordId: "u9-v22" },
-        { type: "text", text: " creativity without sacrificing their historical " },
-        { type: "word", wordId: "u9-v20" },
-        { type: "text", text: "." },
+        {
+          "type": "text",
+          "text": "Celebrations matter because they shape our "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v3"
+        },
+        {
+          "type": "text",
+          "text": ". When families "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v20"
+        },
+        {
+          "type": "text",
+          "text": " the same "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v19"
+        },
+        {
+          "type": "text",
+          "text": " every year, children learn where they come from, and the whole community gains a "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v4"
+        },
+        {
+          "type": "text",
+          "text": ". A "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v12"
+        },
+        {
+          "type": "text",
+          "text": " during a "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v13"
+        },
+        {
+          "type": "text",
+          "text": " is often the only time when three or four generations sit at the same table. In this way, festivals "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v21"
+        },
+        {
+          "type": "text",
+          "text": " in a way that ordinary life rarely does."
+        }
       ],
+      [
+        {
+          "type": "text",
+          "text": "Yet many traditions are under pressure. Young people who grow up online are exposed to global trends, and some regard local customs as "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v22"
+        },
+        {
+          "type": "text",
+          "text": ". "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v15"
+        },
+        {
+          "type": "text",
+          "text": " has spread holidays such as Halloween and Valentine’s Day to countries where they were unknown a generation ago. At the same time, the "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v14"
+        },
+        {
+          "type": "text",
+          "text": " of celebrations means that shops, rather than families, now decide how many festivals look. Critics complain that the "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v10"
+        },
+        {
+          "type": "text",
+          "text": " has been replaced by advertising and shopping lists."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "If nothing is done, some practices may "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v7"
+        },
+        {
+          "type": "text",
+          "text": " altogether. When older people no longer "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v6"
+        },
+        {
+          "type": "text",
+          "text": " songs, recipes and crafts, the knowledge disappears with them. Fortunately, there are signs of hope. Many towns have managed to "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v8"
+        },
+        {
+          "type": "text",
+          "text": " forgotten festivals, and schools increasingly teach children about local history. Governments and museums are also working to "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v9"
+        },
+        {
+          "type": "text",
+          "text": " traditions that are still "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v5"
+        },
+        {
+          "type": "text",
+          "text": " in rural areas."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Openness to other cultures need not be a threat, however. In "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v17"
+        },
+        {
+          "type": "text",
+          "text": " cities, people celebrate each other’s festivals, and "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v18"
+        },
+        {
+          "type": "text",
+          "text": " often makes traditions richer rather than weaker. The challenge for the modern world is to enjoy "
+        },
+        {
+          "type": "word",
+          "wordId": "u9-v16"
+        },
+        {
+          "type": "text",
+          "text": " without losing the customs that make each community unique."
+        }
+      ]
     ],
-    modelSummary:
-      "Globalised commerce and digital media have intensified cultural homogenisation, steadily threatening regional dialects, vernacular spaces, and ancestral rituals. Nevertheless, cosmopolitan cities and diaspora networks are increasingly leveraging digital archives and community-led stewardship to revitalise folklore and intangible heritage while maintaining historical authenticity alongside vibrant cross-cultural exchange.",
+    "modelSummary": "The article explains that traditions and festivals shape cultural identity and give communities a sense of belonging by bringing families together. However, many traditions are under pressure from Western influence and commercialisation, and some may die out if they are not passed down. Some towns have revived old festivals, and the article concludes that cultural diversity can be enjoyed without losing local customs."
   },
-  modelEssay: {
-    prompt:
-      "Globalisation is causing traditional customs and regional languages to disappear. Should governments invest public funds to preserve local cultural heritage?",
-    wordCount: 273,
-    band: "Band 8.0",
-    paragraphs: [
+  "modelEssay": {
+    "prompt": "In many countries, traditional festivals and celebrations are becoming less important. Why is this happening? Is this a positive or negative development?",
+    "wordCount": 262,
+    "band": "Band 7.0–7.5",
+    "tip": "Notice the structure of a two-part question (causes + positive/negative): introduction (paraphrase + clear answer to both parts) → Body 1 (two reasons) → Body 2 (one advantage, then the more important disadvantages) → conclusion that answers both parts again. Questions about traditions losing importance are frequently reported in the exam.",
+    "paragraphs": [
       {
-        id: "intro",
-        label: "Introduction",
-        role: "Context & Thesis",
-        text: "Unprecedented global connectivity has brought undeniable economic mobility, yet it has also accelerated cultural homogenisation and placed countless regional tongues at risk of extinction. Although some fiscal conservatives argue that traditions should survive solely through private interest, I firmly believe governments have a vital obligation to fund heritage preservation.",
+        "id": "intro",
+        "label": "Introduction",
+        "role": "Paraphrase & Position",
+        "text": "In recent decades, traditional festivals appear to have lost much of their significance in many parts of the world. This essay will examine the reasons for this trend and argue that, overall, it is a negative development."
       },
       {
-        id: "body1",
-        label: "Body 1",
-        role: "Identity & Living Knowledge",
-        text: "First, local languages and ancestral customs represent irreplaceable repositories of human knowledge and social cohesion. Regional dialects, indigenous folklore, and customary ecological practices encode centuries of adaptation to local climates and landscapes; once lost, that insight can never be reconstructed. Moreover, tangible monuments and intangible heritage give communities a grounded sense of belonging amid rapid urban assimilation. When public schools incorporate bilingual immersion and regional crafts alongside international curricula, young people develop both cosmopolitan confidence and respect for their roots, strengthening civic pride across generations.",
+        "id": "body1",
+        "label": "Body 1",
+        "role": "Body Paragraph 1",
+        "text": "There are two main reasons why traditional celebrations are declining. The first is globalisation. Western influence, spread through films and social media, has made international holidays such as Halloween popular among young people, who may regard their own customs as old-fashioned. The second reason is the commercialisation of festivals. When shops and advertisers turn celebrations into shopping events, the original meaning is lost, and many people begin to see festivals simply as a time to buy things. As a result, fewer families take part in the traditional activities."
       },
       {
-        id: "body2",
-        label: "Body 2",
-        role: "Economic & Civic Returns",
-        text: "Second, strategic state investment in heritage generates measurable cultural and economic dividends rather than acting as a drain on public budgets. Critics contend that taxpayers' money is better spent exclusively on healthcare or infrastructure, yet neglected cultural assets erode national distinctiveness and tourism appeal. Wales and New Zealand offer compelling evidence: sustained state funding for Welsh and Maori broadcasting, signage, and community stewardship has successfully revitalised endangered languages while boosting creative industries and authentic cultural tourism. Crucially, public subsidies protect small craft guilds from commercial pressures that would otherwise dilute authenticity into mass-produced souvenirs.",
+        "id": "body2",
+        "label": "Body 2",
+        "role": "Body Paragraph 2",
+        "text": "Admittedly, this trend has some benefits. Learning about other cultures’ festivals encourages cultural exchange and tolerance, which is valuable in an increasingly multicultural world. However, the drawbacks are far more serious. Traditions are a key part of a nation’s cultural identity, and once they die out, they are very difficult to revive. Moreover, festivals bring people together: a family gathering during a national holiday gives children a sense of belonging and strengthens ties between generations. If these occasions disappear, communities are likely to become more fragmented and lonely."
       },
       {
-        id: "conclusion",
-        label: "Conclusion",
-        role: "Restated Position",
-        text: "In conclusion, leaving fragile regional customs and minority languages entirely to commercial market forces guarantees their steady disappearance. Targeted, transparent public investment safeguards living collective identity, sustains local craftsmanship, enriches cross-cultural diversity, and ensures future generations inherit far more than a single uniform global culture.",
-      },
-    ],
+        "id": "conclusion",
+        "label": "Conclusion",
+        "role": "Summary & Final View",
+        "text": "In conclusion, traditional celebrations are declining mainly because of global culture and commercial pressure. Although exposure to other cultures has some advantages, I believe the loss of local traditions is a negative development, so families and schools should work harder to pass down these customs to the next generation."
+      }
+    ]
   },
-  breakdown: [
+  "breakdown": [
     {
-      id: "claim",
-      slot: "Topic Claim",
-      body1: "Regional languages and ancestral customs preserve unique collective knowledge and social belonging.",
-      body2: "State heritage funding delivers measurable cultural revitalisation and economic returns.",
+      "id": "row1",
+      "slot": "Main idea",
+      "body1": "Two main reasons explain the decline.",
+      "body2": "There is one benefit, but the disadvantages are much greater."
     },
     {
-      id: "mechanism",
-      slot: "Causal Mechanism",
-      body1: "Bilingual schooling and craft education counter urban assimilation and anchor civic identity.",
-      body2: "Public subsidies shield living traditions from commercial dilution while supporting creative tourism.",
+      "id": "row2",
+      "slot": "Reason 1 / Benefit",
+      "body1": "Global (Western) culture makes young people prefer international holidays and see local customs as old-fashioned.",
+      "body2": "Learning about other cultures’ festivals encourages tolerance."
     },
     {
-      id: "evidence",
-      slot: "Concrete Evidence",
-      body1: "Indigenous folklore and dialects encoding centuries of local ecological adaptation.",
-      body2: "Welsh and Maori public broadcasting and signage programmes revitalising endangered languages.",
+      "id": "row3",
+      "slot": "Reason 2 / Drawback 1",
+      "body1": "Festivals have become commercial, so people see them as shopping events.",
+      "body2": "Traditions are part of national identity and are hard to bring back once lost."
     },
     {
-      id: "cohesion",
-      slot: "Cohesion Linker",
-      body1: "First, / Moreover, / When public schools incorporate...",
-      body2: "Second, / Critics contend that... yet / Crucially,",
-    },
+      "id": "row4",
+      "slot": "Drawback 2",
+      "body1": "",
+      "body2": "Festivals unite families and communities; without them, people become lonelier."
+    }
   ],
-  vocabMatrix: {
-    collocations: [
-      { band6: "everything becomes the same", band8: "accelerating cultural homogenisation", note: "Band 8.5 LR" },
-      { band6: "protect old traditions", band8: "safeguard intangible heritage", note: "Band 8.0 LR" },
-      { band6: "bring dying languages back", band8: "revitalise endangered languages", note: "Band 8.0 LR" },
-      { band6: "care for historic sites", band8: "community-led stewardship", note: "Band 8.5 LR" },
-      { band6: "keep traditions real", band8: "preserve historical authenticity", note: "Band 8.0 LR" },
-      { band6: "talk between different cultures", band8: "cross-cultural dialogue", note: "Band 7.5 LR" },
-    ],
-    usage: [
-      { band6: "native people's stories", band8: "indigenous folklore", note: "Word #3 & #7" },
-      { band6: "old family habits", band8: "ancestral rituals", note: "Word #14 & #4" },
-      { band6: "local way of speaking", band8: "a regional dialect", note: "Word #11" },
-      { band6: "polite social rules", band8: "customary dining etiquette", note: "Word #9 & #19" },
-      { band6: "international big city", band8: "a cosmopolitan metropolis", note: "Word #13" },
-      { band6: "copying culture unfairly", band8: "commercial cultural appropriation", note: "Word #16" },
-    ],
-    linkers: [
-      { band6: "Some people disagree", band8: "Although fiscal conservatives argue that...", note: "Concession" },
-      { band6: "First of all", band8: "First, from an identity and knowledge standpoint,", note: "Ordering" },
-      { band6: "Also, it gives pride", band8: "Moreover, tangible and intangible heritage foster...", note: "Addition" },
-      { band6: "Good examples are", band8: "Wales and New Zealand offer compelling evidence:", note: "Example" },
-      { band6: "Most importantly", band8: "Crucially, public subsidies shield craft guilds...", note: "Emphasis" },
-      { band6: "In the end", band8: "In conclusion, leaving fragile traditions to market forces...", note: "Closing" },
-    ],
-  },
-  essayStudio: {
-    prompt:
-      "International tourism helps preserve historic customs and monuments, yet some argue it turns authentic local traditions into commercial performances. Discuss both views and give your opinion.",
-    plan: [
-      { step: "1. Introduction", detail: "Acknowledge the dual impact of global tourism on heritage and present a balanced thesis." },
-      { step: "2. Body 1 — Preservation Benefits", detail: "Explain how visitor revenue finances monument preservation and sustains local craft guilds." },
-      { step: "3. Body 2 — Commercialisation Risk", detail: "Examine how staged ceremonial shows erode authenticity and risk cultural appropriation." },
-      { step: "4. Conclusion", detail: "Recommend community-led stewardship so tourism supports living culture rather than distorting it." },
-    ],
-    targetPhrases: [
-      "cultural heritage",
-      "intangible heritage",
-      "authenticity",
-      "ceremonial",
-      "stewardship",
-      "preservation",
-      "homogenisation",
-      "indigenous",
-      "cultural appropriation",
-      "cross-cultural",
-      "revitalise",
-      "vernacular",
-    ],
-  },
-  drills: {
-    exA: [
-      { id: "q1", prompt: "indigenous", options: ["native", "temporary", "imported"], answer: "native", wordId: "u9-v3" },
-      { id: "q2", prompt: "cosmopolitan", options: ["isolated", "internationally diverse", "strictly rural"], answer: "internationally diverse", wordId: "u9-v13" },
-      { id: "q3", prompt: "etiquette", options: ["polite convention", "legal statute", "trade tariff"], answer: "polite convention", wordId: "u9-v19" },
-    ],
-    exBWordBox: ["homogenisation", "intangible heritage", "diaspora"],
-    exB: [
-      { id: "b1", sentence: "Identical global shopping chains have accelerated urban cultural ________.", answer: "homogenisation", wordId: "u9-v2" },
-      { id: "b2", sentence: "Oral epics and traditional dance are protected as living ________.", answer: "intangible heritage", wordId: "u9-v10" },
-      { id: "b3", sentence: "Members of the overseas ________ organised an annual lantern festival.", answer: "diaspora", wordId: "u9-v21" },
-    ],
-    exC: [
-      { id: "c1", sentence: "Public broadcasting grants helped ____ the endangered coastal dialect.", options: ["revitalise", "assimilate", "appropriate", "erode"], answer: "revitalise", wordId: "u9-v18" },
-      { id: "c2", sentence: "Municipal museums encourage responsible ____ over ancient artefacts.", options: ["stewardship", "homogenisation", "etiquette", "folklore"], answer: "stewardship", wordId: "u9-v17" },
-      { id: "c3", sentence: "It is ____ to present tea to elders before anyone else begins.", options: ["customary", "ceremonial", "cosmopolitan", "ancestral"], answer: "customary", wordId: "u9-v9" },
-    ],
-    exD: [
-      { id: "d1", sentence: "Mass souvenir factories threaten the ________ of handmade pottery.", root: "AUTHENTIC", answer: "authenticity", wordId: "u9-v20" },
-      { id: "d2", sentence: "Digital archives aid the ________ of rare folk recordings.", root: "PRESERVE", answer: "preservation", wordId: "u9-v8" },
-      { id: "d3", sentence: "Families gather annually at ________ shrines to honour forebears.", root: "ANCESTOR", answer: "ancestral", wordId: "u9-v14" },
-    ],
-  },
-  speaking: {
-    part1: [
-      "Which traditional festival or seasonal ritual do people enjoy most in your hometown?",
-      "Are regional dialects still widely spoken by younger generations in your country?",
-      "What everyday etiquette rule surprises foreign visitors to your region?",
-    ],
-    part2: {
-      title: "Describe a traditional craft, performance, or ceremony from your culture.",
-      bullets: [
-        "What historical or ancestral origins it has",
-        "How people participate in or observe it today",
-        "Why you believe its preservation and authenticity matter",
-      ],
+  "bodySections": [
+    {
+      "heading": "Body Paragraph 1: why festivals are less important",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "Two main reasons explain the decline."
+        },
+        {
+          "label": "Reason 1",
+          "answer": "Global (Western) culture makes young people prefer international holidays and see local customs as old-fashioned."
+        },
+        {
+          "label": "Reason 2",
+          "answer": "Festivals have become commercial, so people see them as shopping events."
+        }
+      ]
     },
-    part3: [
-      "Does globalisation inevitably lead to cultural homogenisation, or can it foster cross-cultural creativity?",
-      "Who should take primary responsibility for preserving intangible heritage—governments or local communities?",
-      "How can societies encourage multiculturalism without forcing minority groups into full assimilation?",
+    {
+      "heading": "Body Paragraph 2: a positive or negative development?",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "There is one benefit, but the disadvantages are much greater."
+        },
+        {
+          "label": "Benefit",
+          "answer": "Learning about other cultures’ festivals encourages tolerance."
+        },
+        {
+          "label": "Drawback 1",
+          "answer": "Traditions are part of national identity and are hard to bring back once lost."
+        },
+        {
+          "label": "Drawback 2",
+          "answer": "Festivals unite families and communities; without them, people become lonelier."
+        }
+      ]
+    }
+  ],
+  "vocabMatrix": {
+    "usage": [
+      {
+        "band6": "",
+        "band8": "Western influence",
+        "note": "Noun phrase; the first reason for the decline."
+      },
+      {
+        "band6": "",
+        "band8": "old-fashioned",
+        "note": "Adjective; how young people see local customs."
+      },
+      {
+        "band6": "",
+        "band8": "commercialisation",
+        "note": "Noun; the second reason."
+      },
+      {
+        "band6": "",
+        "band8": "cultural exchange / multicultural",
+        "note": "The positive side of the trend."
+      },
+      {
+        "band6": "",
+        "band8": "cultural identity",
+        "note": "Noun phrase; why traditions matter."
+      },
+      {
+        "band6": "",
+        "band8": "die out / revive",
+        "note": "Opposite verbs used together for a strong contrast."
+      },
+      {
+        "band6": "",
+        "band8": "bring people together",
+        "note": "Verb phrase; the social value of festivals."
+      },
+      {
+        "band6": "",
+        "band8": "family gathering / sense of belonging",
+        "note": "Noun phrases; an example and a result."
+      },
+      {
+        "band6": "",
+        "band8": "pass down",
+        "note": "Phrasal verb; the solution in the conclusion."
+      }
     ],
-    modelExcerpt:
-      "I think living traditions survive best when communities themselves hold stewardship over them. While global media certainly accelerates cultural homogenisation, public investment in bilingual education and local folklore can revitalise regional dialects without isolating young people from a cosmopolitan world.",
-    discourseStarters: [
-      "From a cultural preservation perspective, there is a fine line between...",
-      "While globalisation undeniably accelerates homogenisation, digital tools...",
+    "collocations": [
+      {
+        "band6": "",
+        "band8": "appear to have lost",
+        "note": "A cautious way to describe a trend. Shows a careful academic tone."
+      },
+      {
+        "band6": "",
+        "band8": "turn … into",
+        "note": "“Turn A into B” = change A so that it becomes B."
+      },
+      {
+        "band6": "",
+        "band8": "strengthens ties",
+        "note": "Makes relationships closer. A good alternative to “strengthen relationships”."
+      },
+      {
+        "band6": "",
+        "band8": "are likely to",
+        "note": "Shows a probable result without overstating it."
+      },
+      {
+        "band6": "",
+        "band8": "a negative development",
+        "note": "Repeats the language of the question to answer it directly."
+      }
     ],
+    "linkers": [
+      {
+        "band6": "",
+        "band8": "This essay will examine … and argue that …",
+        "note": "Answers both parts of the question in the introduction."
+      },
+      {
+        "band6": "",
+        "band8": "There are two main reasons why …",
+        "note": "Opens the causes paragraph clearly."
+      },
+      {
+        "band6": "",
+        "band8": "The first is … / The second reason is …",
+        "note": "Orders the causes."
+      },
+      {
+        "band6": "",
+        "band8": "When …, …",
+        "note": "Explains a cause and its result in one sentence."
+      },
+      {
+        "band6": "",
+        "band8": "Admittedly, this trend has some benefits.",
+        "note": "Concedes the other side briefly."
+      },
+      {
+        "band6": "",
+        "band8": "However, the drawbacks are far more serious.",
+        "note": "Turns to your main argument and makes your view clear."
+      },
+      {
+        "band6": "",
+        "band8": "If …, … are likely to …",
+        "note": "Predicts a consequence."
+      },
+      {
+        "band6": "",
+        "band8": "In conclusion, … mainly because of …",
+        "note": "Summarises the causes."
+      },
+      {
+        "band6": "",
+        "band8": "Although …, I believe …",
+        "note": "Restates the opinion with a concession."
+      }
+    ]
   },
+  "essayStudio": {
+    "prompt": "Some people think that in the modern world, it is no longer necessary to preserve traditional customs and ways of life. To what extent do you agree or disagree?",
+    "reuseTip": "This is an agree/disagree essay: decide your position (for example, strongly disagree) and keep it clear in every paragraph. Arguments for preserving customs: cultural identity, sense of belonging, family gatherings, knowledge passed down, festivals bring people together. Arguments against: some customs are old-fashioned or unfair, modern life is multicultural, cultural exchange creates new traditions. You can concede one point (some customs should change) and then explain why most traditions should be preserved.",
+    "plan": [
+      {
+        "step": "Introduction + position",
+        "detail": "Paraphrase: some say traditional customs no longer need to be preserved. Position: disagree; most customs should be kept, though some may change."
+      },
+      {
+        "step": "Body 1: concession",
+        "detail": "Some customs are old-fashioned or expensive; in multicultural societies, cultural exchange creates new traditions."
+      },
+      {
+        "step": "Body 2: main argument",
+        "detail": "Customs form cultural identity and a sense of belonging; once they die out, knowledge is lost; family gatherings bring generations together."
+      },
+      {
+        "step": "Conclusion",
+        "detail": "Restate: traditions should be preserved and passed down, while unfair ones can be adapted."
+      }
+    ],
+    "targetPhrases": [
+      "custom",
+      "tradition",
+      "cultural identity",
+      "sense of belonging",
+      "deeply rooted",
+      "pass down",
+      "die out",
+      "preserve",
+      "family gathering",
+      "cultural diversity",
+      "multicultural",
+      "cultural exchange",
+      "bring people together",
+      "old-fashioned"
+    ]
+  },
+  "drills": {
+    "exADefinitions": [
+      {
+        "letter": "A",
+        "text": "to make something popular or active again"
+      },
+      {
+        "letter": "B",
+        "text": "sharing ideas and customs between different cultures"
+      },
+      {
+        "letter": "C",
+        "text": "firmly established and difficult to change"
+      },
+      {
+        "letter": "D",
+        "text": "the process of turning something into a way of making money"
+      },
+      {
+        "letter": "E",
+        "text": "to follow a custom or celebrate a special day"
+      },
+      {
+        "letter": "F",
+        "text": "the feeling of belonging to a particular culture"
+      },
+      {
+        "letter": "G",
+        "text": "a traditional way of behaving in a society"
+      },
+      {
+        "letter": "H",
+        "text": "to become less common and finally disappear"
+      },
+      {
+        "letter": "I",
+        "text": "a set of actions that is always done in the same way"
+      },
+      {
+        "letter": "J",
+        "text": "to celebrate or show that an event is important"
+      }
+    ],
+    "exA": [
+      {
+        "id": "a1",
+        "prompt": "custom",
+        "answerLetter": "G",
+        "options": [
+          "sharing ideas and customs between different cultures",
+          "to follow a custom or celebrate a special day",
+          "a set of actions that is always done in the same way",
+          "a traditional way of behaving in a society"
+        ],
+        "answer": "a traditional way of behaving in a society",
+        "wordId": "u9-v1"
+      },
+      {
+        "id": "a2",
+        "prompt": "cultural identity",
+        "answerLetter": "F",
+        "options": [
+          "a traditional way of behaving in a society",
+          "to celebrate or show that an event is important",
+          "the feeling of belonging to a particular culture",
+          "firmly established and difficult to change"
+        ],
+        "answer": "the feeling of belonging to a particular culture",
+        "wordId": "u9-v3"
+      },
+      {
+        "id": "a3",
+        "prompt": "deeply rooted",
+        "answerLetter": "C",
+        "options": [
+          "to make something popular or active again",
+          "firmly established and difficult to change",
+          "to follow a custom or celebrate a special day",
+          "to become less common and finally disappear"
+        ],
+        "answer": "firmly established and difficult to change",
+        "wordId": "u9-v5"
+      },
+      {
+        "id": "a4",
+        "prompt": "die out",
+        "answerLetter": "H",
+        "options": [
+          "to become less common and finally disappear",
+          "to follow a custom or celebrate a special day",
+          "a set of actions that is always done in the same way",
+          "sharing ideas and customs between different cultures"
+        ],
+        "answer": "to become less common and finally disappear",
+        "wordId": "u9-v7"
+      },
+      {
+        "id": "a5",
+        "prompt": "revive",
+        "answerLetter": "A",
+        "options": [
+          "a traditional way of behaving in a society",
+          "to celebrate or show that an event is important",
+          "the process of turning something into a way of making money",
+          "to make something popular or active again"
+        ],
+        "answer": "to make something popular or active again",
+        "wordId": "u9-v8"
+      },
+      {
+        "id": "a6",
+        "prompt": "mark an occasion",
+        "answerLetter": "J",
+        "options": [
+          "to make something popular or active again",
+          "the process of turning something into a way of making money",
+          "to celebrate or show that an event is important",
+          "a traditional way of behaving in a society"
+        ],
+        "answer": "to celebrate or show that an event is important",
+        "wordId": "u9-v11"
+      },
+      {
+        "id": "a7",
+        "prompt": "commercialisation",
+        "answerLetter": "D",
+        "options": [
+          "the feeling of belonging to a particular culture",
+          "the process of turning something into a way of making money",
+          "a set of actions that is always done in the same way",
+          "sharing ideas and customs between different cultures"
+        ],
+        "answer": "the process of turning something into a way of making money",
+        "wordId": "u9-v14"
+      },
+      {
+        "id": "a8",
+        "prompt": "cultural exchange",
+        "answerLetter": "B",
+        "options": [
+          "sharing ideas and customs between different cultures",
+          "to celebrate or show that an event is important",
+          "the process of turning something into a way of making money",
+          "a traditional way of behaving in a society"
+        ],
+        "answer": "sharing ideas and customs between different cultures",
+        "wordId": "u9-v18"
+      },
+      {
+        "id": "a9",
+        "prompt": "ritual",
+        "answerLetter": "I",
+        "options": [
+          "to make something popular or active again",
+          "the process of turning something into a way of making money",
+          "a traditional way of behaving in a society",
+          "a set of actions that is always done in the same way"
+        ],
+        "answer": "a set of actions that is always done in the same way",
+        "wordId": "u9-v19"
+      },
+      {
+        "id": "a10",
+        "prompt": "observe",
+        "answerLetter": "E",
+        "options": [
+          "the feeling of belonging to a particular culture",
+          "a set of actions that is always done in the same way",
+          "to follow a custom or celebrate a special day",
+          "sharing ideas and customs between different cultures"
+        ],
+        "answer": "to follow a custom or celebrate a special day",
+        "wordId": "u9-v20"
+      }
+    ],
+    "exBWordBox": [
+      "cultural diversity",
+      "family gathering",
+      "festive atmosphere",
+      "multicultural",
+      "national holiday",
+      "old-fashioned",
+      "pass down",
+      "sense of belonging",
+      "tradition",
+      "Western influence"
+    ],
+    "exB": [
+      {
+        "id": "b1",
+        "sentence": "It is a family ________ to visit my grandparents every New Year.",
+        "answer": "tradition",
+        "wordId": "u9-v2"
+      },
+      {
+        "id": "b2",
+        "sentence": "Joining the local football club gave him a strong ________.",
+        "answer": "sense of belonging",
+        "wordId": "u9-v4"
+      },
+      {
+        "id": "b3",
+        "sentence": "Grandparents ________ stories and songs to their grandchildren.",
+        "answer": "pass down",
+        "wordId": "u9-v6"
+      },
+      {
+        "id": "b4",
+        "sentence": "Lights, music and laughter created a wonderful ________.",
+        "answer": "festive atmosphere",
+        "wordId": "u9-v10"
+      },
+      {
+        "id": "b5",
+        "sentence": "Our whole family meets every year for a big ________.",
+        "answer": "family gathering",
+        "wordId": "u9-v12"
+      },
+      {
+        "id": "b6",
+        "sentence": "Banks and schools are closed on a ________.",
+        "answer": "national holiday",
+        "wordId": "u9-v13"
+      },
+      {
+        "id": "b7",
+        "sentence": "Teenagers today often follow fashion trends shaped by ________.",
+        "answer": "Western influence",
+        "wordId": "u9-v15"
+      },
+      {
+        "id": "b8",
+        "sentence": "The city’s food markets reflect its ________.",
+        "answer": "cultural diversity",
+        "wordId": "u9-v16"
+      },
+      {
+        "id": "b9",
+        "sentence": "Toronto is a ________ city where over 200 languages are spoken.",
+        "answer": "multicultural",
+        "wordId": "u9-v17"
+      },
+      {
+        "id": "b10",
+        "sentence": "My parents’ wedding photos look very ________ now.",
+        "answer": "old-fashioned",
+        "wordId": "u9-v22"
+      }
+    ],
+    "exC": [
+      {
+        "id": "c1",
+        "sentence": "Many old crafts are dying ________.",
+        "options": [
+          "out",
+          "off",
+          "away"
+        ],
+        "answer": "out"
+      },
+      {
+        "id": "c2",
+        "sentence": "The village decided to ________ its harvest festival.",
+        "options": [
+          "revive",
+          "revise",
+          "review"
+        ],
+        "answer": "revive"
+      },
+      {
+        "id": "c3",
+        "sentence": "Respect for elders is deeply ________ in our culture.",
+        "options": [
+          "rooted",
+          "planted",
+          "grown"
+        ],
+        "answer": "rooted",
+        "wordId": "u9-v5"
+      },
+      {
+        "id": "c4",
+        "sentence": "We threw a party to ________ the occasion.",
+        "options": [
+          "mark",
+          "make",
+          "sign"
+        ],
+        "answer": "mark",
+        "wordId": "u9-v11"
+      },
+      {
+        "id": "c5",
+        "sentence": "Some families still ________ the custom of fasting.",
+        "options": [
+          "observe",
+          "watch",
+          "notice"
+        ],
+        "answer": "observe"
+      },
+      {
+        "id": "c6",
+        "sentence": "The ________ of holidays worries many people.",
+        "options": [
+          "commercialisation",
+          "commercial",
+          "commerce"
+        ],
+        "answer": "commercialisation"
+      },
+      {
+        "id": "c7",
+        "sentence": "Festivals help to bring people ________.",
+        "options": [
+          "together",
+          "along",
+          "about"
+        ],
+        "answer": "together",
+        "wordId": "u9-v21"
+      }
+    ],
+    "exD": [
+      {
+        "id": "d1",
+        "sentence": "They wore ________ costumes for the parade.",
+        "root": "tradition",
+        "answer": "traditional",
+        "wordId": "u9-v2"
+      },
+      {
+        "id": "d2",
+        "sentence": "Navruz is a time of ________ across Central Asia.",
+        "root": "celebrate",
+        "answer": "celebration"
+      },
+      {
+        "id": "d3",
+        "sentence": "The festival shows the ________ of the region’s culture.",
+        "root": "rich",
+        "answer": "richness"
+      },
+      {
+        "id": "d4",
+        "sentence": "Many young people are ________ in learning about their history.",
+        "root": "interest",
+        "answer": "interested"
+      },
+      {
+        "id": "d5",
+        "sentence": "The ________ of the old castle cost millions.",
+        "root": "preserve",
+        "answer": "preservation",
+        "wordId": "u9-v9"
+      },
+      {
+        "id": "d6",
+        "sentence": "Some customs vary ________ from village to village.",
+        "root": "consider",
+        "answer": "considerably"
+      }
+    ]
+  },
+  "speaking": {
+    "part1Topic": "Celebrations",
+    "part1": [
+      "What is the most important festival in your country?",
+      "How do you usually celebrate your birthday?",
+      "Do you prefer big celebrations or small ones?",
+      "What did you enjoy about festivals when you were a child?",
+      "Do you give gifts during celebrations?",
+      "Is there a festival from another country that you would like to experience?",
+      "Do young people in your country still enjoy traditional festivals?",
+      "Have celebrations changed since you were a child?"
+    ],
+    "part1Models": [
+      {
+        "questionNum": 1,
+        "question": "What is the most important festival in your country?",
+        "answer": "Definitely Navruz, which marks the arrival of spring. There’s a wonderful festive atmosphere everywhere, and families cook sumalak together, which can take all night. For me, it’s the holiday that best reflects our cultural identity."
+      },
+      {
+        "questionNum": 3,
+        "question": "Do you prefer big celebrations or small ones?",
+        "answer": "I prefer small ones, to be honest. A quiet dinner with close friends feels more personal than a big party. Large events are fun, but I usually spend the whole time making small talk instead of really talking to people."
+      },
+      {
+        "questionNum": 8,
+        "question": "Have celebrations changed since you were a child?",
+        "answer": "Yes, quite a lot. There’s much more commercialisation now; shops start selling decorations weeks in advance. On the positive side, more young people take part in cultural exchange, so they celebrate festivals from other countries as well."
+      }
+    ],
+    "part2": {
+      "title": "Describe a traditional celebration in your country that you enjoy.",
+      "bullets": [
+        "what the celebration is",
+        "when it takes place",
+        "what people do during it",
+        "and explain why you enjoy it."
+      ]
+    },
+    "part2Model": "I’m going to talk about Navruz, the celebration of the spring equinox, which takes place every year on the 21st of March. It’s a national holiday in Uzbekistan, and it’s deeply rooted in the history of the whole region, going back thousands of years.\n\nPreparations start several days before. Families clean their homes thoroughly, and women from the neighbourhood gather to cook sumalak, a sweet dish made from sprouted wheat. It has to be stirred all night, so people take turns, singing songs and telling stories. It’s a ritual that has been passed down from generation to generation.\n\nOn the day itself, there are concerts, traditional games and markets in every city, and most people visit relatives for a big family gathering. Children often wear traditional clothes, and you hear music everywhere.\n\nI enjoy it for several reasons. Firstly, it brings people together: neighbours who rarely speak during the year spend the whole night cooking side by side. Secondly, it gives me a real sense of belonging. And finally, I simply love the festive atmosphere after a long winter. It feels like a fresh start for everyone.",
+    "part3Tip": "Give an opinion + reason + example or contrast. Useful starters: “To some extent …”, “In my opinion …”, “That said, …”, “I’d argue that …”.",
+    "part3": [
+      "Why are traditional festivals important?",
+      "Are traditional celebrations losing their meaning?",
+      "Should governments spend money on public celebrations?",
+      "How do festivals help tourism?",
+      "Is it good that people celebrate festivals from other countries?",
+      "How can young people be encouraged to take part in traditions?"
+    ],
+    "part3Models": [
+      {
+        "questionNum": 1,
+        "question": "Why are traditional festivals important?",
+        "answer": "Mainly because they protect a nation’s cultural identity. Festivals are one of the few times when knowledge about food, music and customs is actively passed down to young people. Without them, a lot of that knowledge would simply die out."
+      },
+      {
+        "questionNum": 2,
+        "question": "Are traditional celebrations losing their meaning?",
+        "answer": "To some extent, yes. The commercialisation of holidays means that for many people, they’re mostly about shopping. That said, I don’t think the meaning has disappeared completely; in smaller towns especially, people still observe the old customs very seriously."
+      },
+      {
+        "questionNum": 5,
+        "question": "Is it good that people celebrate festivals from other countries?",
+        "answer": "On the whole, I think it’s positive. It encourages cultural exchange and tolerance, which matters in an increasingly multicultural world. The only danger is if foreign festivals replace local ones completely rather than existing alongside them."
+      }
+    ],
+    "modelExcerpt": "Mainly because they protect a nation’s cultural identity. Festivals are one of the few times when knowledge about food, music and customs is actively passed down to young people. Without them, a lot of that knowledge would simply die out.",
+    "discourseStarters": [
+      "To some extent …",
+      "In my opinion …",
+      "That said, …",
+      "I’d argue that …"
+    ]
+  }
 };

@@ -152,8 +152,8 @@ export function SessionPartRenderer({
     setShowModelSummary(false);
     setReadParaIds([]);
     setRevealedBreakIds([]);
-    setMatrixTab("collocations");
-    setVisitedMatrixTabs(["collocations"]);
+    setMatrixTab("usage");
+    setVisitedMatrixTabs(["usage"]);
     setShowEssayPlan(false);
     setDrillTab("A");
     setSpkTab(2);
@@ -168,8 +168,8 @@ export function SessionPartRenderer({
   const [revealedBreakIds, setRevealedBreakIds] = useState<string[]>([]);
 
   // P5 local UI state
-  const [matrixTab, setMatrixTab] = useState<"collocations" | "usage" | "linkers">("collocations");
-  const [visitedMatrixTabs, setVisitedMatrixTabs] = useState<string[]>(["collocations"]);
+  const [matrixTab, setMatrixTab] = useState<"collocations" | "usage" | "linkers">("usage");
+  const [visitedMatrixTabs, setVisitedMatrixTabs] = useState<string[]>(["usage"]);
 
   // P6 local UI state (essayDraft persists in unitsProgress)
   const [showEssayPlan, setShowEssayPlan] = useState(false);
@@ -249,15 +249,36 @@ export function SessionPartRenderer({
   const drillStats = useMemo(() => {
     const drills = fullContent?.drills;
     if (!drills) {
-      return { aAnswered: 0, bAnswered: 0, cAnswered: 0, dAnswered: 0, answered: 0, correct: 0 };
+      return {
+        aAnswered: 0,
+        bAnswered: 0,
+        cAnswered: 0,
+        dAnswered: 0,
+        aTotal: 0,
+        bTotal: 0,
+        cTotal: 0,
+        dTotal: 0,
+        total: 0,
+        answered: 0,
+        correct: 0,
+      };
     }
+    const aTotal = drills.exA.length;
+    const bTotal = drills.exB.length;
+    const cTotal = drills.exC.length;
+    const dTotal = drills.exD.length;
+    const total = aTotal + bTotal + cTotal + dTotal;
+
     const aAnswered = drills.exA.filter((q) => Boolean(exA[q.id])).length;
     const bAnswered = drills.exB.filter((q) => Boolean(exB[q.id])).length;
     const cAnswered = drills.exC.filter((q) => Boolean(exC[q.id])).length;
     const dAnswered = drills.exD.filter((q) => (exD[q.id] ?? "").trim().length > 0).length;
     const answered = aAnswered + bAnswered + cAnswered + dAnswered;
 
-    const aCorrect = drills.exA.filter((q) => exA[q.id] === q.answer).length;
+    const aCorrect = drills.exA.filter((q) => {
+      const expected = q.answerLetter ?? q.answer;
+      return exA[q.id] === expected || exA[q.id] === q.answer;
+    }).length;
     const bCorrect = drills.exB.filter((q) => exB[q.id] === q.answer).length;
     const cCorrect = drills.exC.filter((q) => exC[q.id] === q.answer).length;
     const dCorrect = drills.exD.filter(
@@ -269,6 +290,11 @@ export function SessionPartRenderer({
       bAnswered,
       cAnswered,
       dAnswered,
+      aTotal,
+      bTotal,
+      cTotal,
+      dTotal,
+      total,
       answered,
       correct: aCorrect + bCorrect + cCorrect + dCorrect,
     };
@@ -308,21 +334,24 @@ export function SessionPartRenderer({
           : `Read and check off ${readParaIds.length}/${totalParas} paragraphs`,
       });
     } else if (partId === "p4" && fullContent) {
-      const totalRows = fullContent.breakdown.length;
+      const totalRows =
+        fullContent.bodySections && fullContent.bodySections.length > 0
+          ? fullContent.bodySections.length
+          : fullContent.breakdown.length;
       const ready = revealedBreakIds.length >= totalRows;
       onStatusChange("p4", {
         ready,
         hint: ready
-          ? `All ${totalRows} paragraph mechanisms reviewed`
-          : `Open all ${totalRows} breakdown notes (${revealedBreakIds.length}/${totalRows})`,
+          ? `All ${totalRows} body paragraph breakdowns reviewed`
+          : `Open all ${totalRows} breakdown sections (${revealedBreakIds.length}/${totalRows})`,
       });
     } else if (partId === "p5") {
       const ready = savedUpgradeCount >= 2 || visitedMatrixTabs.length >= 3;
       onStatusChange("p5", {
         ready,
         hint: ready
-          ? "Vocabulary upgrades reviewed"
-          : `Browse all 3 tabs (${visitedMatrixTabs.length}/3) or save 2 upgrades (${savedUpgradeCount}/2)`,
+          ? "Vocabulary breakdown reviewed"
+          : `Browse all 3 tabs (${visitedMatrixTabs.length}/3) or save 2 expressions (${savedUpgradeCount}/2)`,
       });
     } else if (partId === "p6") {
       const ready = essayWords >= 250 && essayTraps.length === 0;
@@ -335,14 +364,15 @@ export function SessionPartRenderer({
           : `Write at least 250 words (${essayWords}/250)`,
       });
     } else if (partId === "p7") {
-      const ready = drillsGraded && drillStats.answered === 12;
+      const total = Math.max(1, drillStats.total);
+      const ready = drillsGraded && drillStats.answered === total;
       onStatusChange("p7", {
         ready,
         hint: ready
-          ? `Graded ${drillStats.correct}/12 — ready to mark done`
-          : drillStats.answered < 12
-          ? `Answer all 4 drills (${drillStats.answered}/12) then grade`
-          : "Click Grade All 4 Drills to finish",
+          ? `Graded ${drillStats.correct}/${total} — ready to mark done`
+          : drillStats.answered < total
+          ? `Answer all 4 drills (${drillStats.answered}/${total}) then grade`
+          : "Click Grade Drills to finish",
       });
     } else if (partId === "p8") {
       const ready = unitProg.speakingPracticed || visitedSpkTabs.length >= 3;
@@ -368,6 +398,7 @@ export function SessionPartRenderer({
     drillsGraded,
     drillStats.answered,
     drillStats.correct,
+    drillStats.total,
     unitProg.speakingPracticed,
     visitedSpkTabs.length,
     onStatusChange,
@@ -774,6 +805,12 @@ export function SessionPartRenderer({
             );
           })}
         </div>
+
+        {modelEssay.tip && (
+          <p className="text-[16px] leading-[1.65] text-[#5c5852] pl-4 border-l-2 border-[#1f6b3a]">
+            <strong className="font-semibold text-[#1a1917]">Tip:</strong> {modelEssay.tip}
+          </p>
+        )}
       </article>
     );
   }
@@ -782,6 +819,59 @@ export function SessionPartRenderer({
   // P4 — PARAGRAPH BREAKDOWN
   // =========================================================================
   if (partId === "p4" && fullContent) {
+    const bodySections = fullContent.bodySections;
+    if (bodySections && bodySections.length > 0) {
+      return (
+        <div className="grid gap-7">
+          <header className="border-b border-[#e6dfd4] pb-4">
+            <h2 className="text-[26px] font-semibold tracking-[-0.02em] text-[#1a1917]">
+              What Does Each Body Paragraph Include?
+            </h2>
+            <p className="text-[16px] text-[#5c5852] mt-1">
+              Think of each body paragraph&apos;s main idea and supporting points, then open the model breakdown.
+            </p>
+          </header>
+
+          <div className="divide-y divide-[#e6dfd4]">
+            {bodySections.map((sec, idx) => {
+              const secId = `body-sec-${idx + 1}`;
+              const open = revealedBreakIds.includes(secId);
+              return (
+                <div key={secId} className="py-5 grid gap-4">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setRevealedBreakIds((prev) =>
+                        prev.includes(secId) ? prev : [...prev, secId]
+                      )
+                    }
+                    className="w-full text-left flex items-center justify-between gap-4 cursor-pointer min-h-[44px]"
+                  >
+                    <span className="text-[19px] font-semibold text-[#1a1917] leading-snug">
+                      {sec.heading}
+                    </span>
+                    <span className="text-[14px] font-medium text-[#1f6b3a] shrink-0">
+                      {open ? "Reviewed" : "Reveal model notes"}
+                    </span>
+                  </button>
+                  {open && (
+                    <dl className="grid gap-3 pt-1 pl-4 border-l-2 border-[#1f6b3a]/40 text-[17px] leading-[1.65]">
+                      {sec.rows.map((r) => (
+                        <div key={`${secId}-${r.label}`} className="grid gap-0.5">
+                          <dt className="text-[14px] font-semibold text-[#1f6b3a]">{r.label}</dt>
+                          <dd className="text-[#1a1917]">{r.answer}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="grid gap-7">
         <header className="border-b border-[#e6dfd4] pb-4">
@@ -833,7 +923,7 @@ export function SessionPartRenderer({
   }
 
   // =========================================================================
-  // P5 — VOCAB UPGRADES
+  // P5 — VOCABULARY BREAKDOWN OF THE ESSAY
   // =========================================================================
   if (partId === "p5" && fullContent) {
     const rows = fullContent.vocabMatrix[matrixTab];
@@ -842,18 +932,18 @@ export function SessionPartRenderer({
         <header className="border-b border-[#e6dfd4] pb-4 grid gap-4">
           <div>
             <h2 className="text-[26px] font-semibold tracking-[-0.02em] text-[#1a1917]">
-              Vocabulary Upgrades
+              Vocabulary Breakdown of the Essay
             </h2>
             <p className="text-[16px] text-[#5c5852] mt-1">
-              Replace Band 6 phrasing with precise Band 8 expressions and save any you want to review.
+              Study how the sample essay uses topic words, collocations, and linkers, and save expressions to review.
             </p>
           </div>
-          <div className="inline-flex bg-[#ede8df] p-1 rounded-xl self-start">
+          <div className="flex flex-wrap bg-[#ede8df] p-1 rounded-xl self-start gap-1">
             {(
               [
-                ["collocations", "Collocations"],
-                ["usage", "Word-list usage"],
-                ["linkers", "Linkers"],
+                ["usage", "A. Word-list usage"],
+                ["collocations", "B. Collocations & paraphrases"],
+                ["linkers", "C. Linking & position"],
               ] as const
             ).map(([key, label]) => (
               <button
@@ -863,7 +953,7 @@ export function SessionPartRenderer({
                   setMatrixTab(key);
                   setVisitedMatrixTabs((prev) => (prev.includes(key) ? prev : [...prev, key]));
                 }}
-                className={`min-h-[36px] px-4 rounded-lg text-[14px] font-medium cursor-pointer transition-colors ${
+                className={`min-h-[38px] px-3.5 rounded-lg text-[14px] font-medium cursor-pointer transition-colors ${
                   matrixTab === key
                     ? "bg-white text-[#1a1917] shadow-xs"
                     : "text-[#5c5852] hover:text-[#1a1917]"
@@ -876,20 +966,22 @@ export function SessionPartRenderer({
         </header>
 
         <div className="divide-y divide-[#e6dfd4]">
-          {rows.map((item) => {
-            const qId = `p5-${item.band8}`;
+          {rows.map((item, idx) => {
+            const qId = `p5-u${unitId}-${item.band8}`;
             const saved = config.prioritizedWordIds.includes(qId);
             return (
               <div
-                key={item.band8}
+                key={`${matrixTab}-${idx}-${item.band8}`}
                 className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="grid gap-1">
-                  <span className="text-[15px] line-through text-[#78736c]">{item.band6}</span>
-                  <span className="text-[19px] font-medium text-[#1a1917] leading-snug">
+                  {item.band6 && (
+                    <span className="text-[15px] line-through text-[#78736c]">{item.band6}</span>
+                  )}
+                  <span className="text-[19px] font-semibold text-[#1a1917] leading-snug">
                     {item.band8}
                   </span>
-                  <span className="text-[14px] text-[#5c5852]">{item.note}</span>
+                  <span className="text-[15px] leading-[1.6] text-[#5c5852]">{item.note}</span>
                 </div>
                 <motion.button
                   type="button"
@@ -919,7 +1011,7 @@ export function SessionPartRenderer({
     const studio = fullContent.essayStudio;
     return (
       <div className="grid gap-6">
-        <header className="grid gap-2">
+        <header className="grid gap-2.5">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h2 className="text-[26px] font-semibold tracking-[-0.02em] text-[#1a1917]">
               Essay Writing Sheet
@@ -933,21 +1025,26 @@ export function SessionPartRenderer({
                 onClick={() => setShowEssayPlan((p) => !p)}
                 className="text-[var(--accent-primary)] font-medium hover:underline cursor-pointer"
               >
-                {showEssayPlan ? "Hide outline" : "4-step outline"}
+                {showEssayPlan ? "Hide model plan" : "Model plan"}
               </button>
             </div>
           </div>
-          <p className="text-[18px] leading-[1.65] text-[#5c5852]">
+          <p className="text-[18px] leading-[1.65] text-[#1a1917] font-medium">
             {studio.prompt}
           </p>
+          {studio.reuseTip && (
+            <p className="text-[15px] leading-[1.65] text-[#5c5852] pl-3.5 border-l-2 border-[#e2dcd2]">
+              <strong className="text-[#1a1917]">How to reuse this unit:</strong> {studio.reuseTip}
+            </p>
+          )}
         </header>
 
         {showEssayPlan && (
           <div className="border-t border-b border-[#e6dfd4] py-4 grid sm:grid-cols-2 gap-4 text-[15px] leading-[1.6]">
             {studio.plan.map((item) => (
               <div key={item.step}>
-                <div className="font-semibold text-[#1a1917]">{item.step}</div>
-                <div className="text-[#5c5852]">{item.detail}</div>
+                <div className="font-semibold text-[#1f6b3a]">{item.step}</div>
+                <div className="text-[#1a1917] mt-0.5">{item.detail}</div>
               </div>
             ))}
           </div>
@@ -975,9 +1072,9 @@ export function SessionPartRenderer({
         )}
 
         <div className="grid gap-2.5 pt-2">
-          <div className="flex items-center justify-between text-[14px] text-[#5c5852]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[14px] text-[#5c5852]">
             <span>
-              Target phrases used:{" "}
+              Phrases used (aim for at least 8):{" "}
               <RollingCounter
                 value={`${detectedPhrases.length}/${targetPhrases.length}`}
                 className="font-semibold text-[#1a1917]"
@@ -1008,36 +1105,50 @@ export function SessionPartRenderer({
   }
 
   // =========================================================================
-  // P7 — 4 AUTO-GRADABLE VOCABULARY DRILLS (PERSIST ACROSS REFRESH)
+  // P7 — 4 AUTO-GRADABLE VOCABULARY DRILLS (ALL 33 PDF QUESTIONS)
   // =========================================================================
   if (partId === "p7" && fullContent) {
     const unitDrills = fullContent.drills;
+    const totalDrills = drillStats.total;
     const tabs = [
-      { id: "A" as const, label: "Ex A · Matching", count: drillStats.aAnswered },
-      { id: "B" as const, label: "Ex B · Gap Fill", count: drillStats.bAnswered },
-      { id: "C" as const, label: "Ex C · Collocation", count: drillStats.cAnswered },
-      { id: "D" as const, label: "Ex D · Word Form", count: drillStats.dAnswered },
+      { id: "A" as const, label: "Ex A · Matching", count: drillStats.aAnswered, total: drillStats.aTotal },
+      { id: "B" as const, label: "Ex B · Gap Fill", count: drillStats.bAnswered, total: drillStats.bTotal },
+      { id: "C" as const, label: "Ex C · Word Choice", count: drillStats.cAnswered, total: drillStats.cTotal },
+      { id: "D" as const, label: "Ex D · Word Form", count: drillStats.dAnswered, total: drillStats.dTotal },
     ];
 
     const handleGrade = () => {
-      updateDrillAnswers(unitId, { graded: true, score: drillStats.correct, total: 12 });
+      updateDrillAnswers(unitId, { graded: true, score: drillStats.correct, total: totalDrills });
       const missedIds: string[] = [];
       unitDrills.exA.forEach((q) => {
-        if (exA[q.id] !== q.answer && q.wordId) missedIds.push(q.wordId);
+        const expected = q.answerLetter ?? q.answer;
+        if (exA[q.id] && exA[q.id] !== expected && exA[q.id] !== q.answer && q.wordId) {
+          missedIds.push(q.wordId);
+        }
       });
       unitDrills.exB.forEach((q) => {
-        if (exB[q.id] !== q.answer && q.wordId) missedIds.push(q.wordId);
+        if (exB[q.id] && exB[q.id] !== q.answer && q.wordId) missedIds.push(q.wordId);
       });
       unitDrills.exC.forEach((q) => {
-        if (exC[q.id] !== q.answer && q.wordId) missedIds.push(q.wordId);
+        if (exC[q.id] && exC[q.id] !== q.answer && q.wordId) missedIds.push(q.wordId);
       });
       unitDrills.exD.forEach((q) => {
-        if ((exD[q.id] ?? "").trim().toLowerCase() !== q.answer.toLowerCase() && q.wordId) {
+        if (
+          (exD[q.id] ?? "").trim().length > 0 &&
+          (exD[q.id] ?? "").trim().toLowerCase() !== q.answer.toLowerCase() &&
+          q.wordId
+        ) {
           missedIds.push(q.wordId);
         }
       });
       Array.from(new Set(missedIds)).forEach((wid) => recordWordReview(unitId, wid, 1));
     };
+
+    const usedExALetters = new Set(Object.values(exA).filter(Boolean));
+    const usedExBWords = new Set(Object.values(exB).filter(Boolean));
+    const defByLetter = new Map(
+      (unitDrills.exADefinitions ?? []).map((d) => [d.letter, d.text])
+    );
 
     return (
       <div className="grid gap-7">
@@ -1045,14 +1156,18 @@ export function SessionPartRenderer({
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <div>
               <h2 className="text-[26px] font-semibold tracking-[-0.02em] text-[#1a1917]">
-                Vocabulary Drills
+                Vocabulary Exercises
               </h2>
               <p className="text-[16px] text-[#5c5852] mt-1">
-                Complete all four short exercises, then grade your answers. Your answers save automatically.
+                Complete all four workbook exercises, then check your answers. Missed words automatically enter Review.
               </p>
             </div>
             <span className="text-[15px] font-medium text-[#5c5852]">
-              Answered <RollingCounter value={`${drillStats.answered}/12`} className="text-[#1a1917] font-semibold" />
+              Answered{" "}
+              <RollingCounter
+                value={`${drillStats.answered}/${totalDrills}`}
+                className="text-[#1a1917] font-semibold"
+              />
             </span>
           </div>
 
@@ -1070,105 +1185,226 @@ export function SessionPartRenderer({
                 }`}
               >
                 <span>{t.label}</span>
-                <span className="tabular-nums-ios opacity-80">{t.count}/3</span>
+                <span className="tabular-nums-ios opacity-80">
+                  {t.count}/{t.total}
+                </span>
               </motion.button>
             ))}
           </div>
         </header>
 
         {drillTab === "A" && (
-          <div className="divide-y divide-[#e6dfd4]">
-            {unitDrills.exA.map((q, idx) => {
-              const chosen = exA[q.id];
-              const isCorrect = drillsGraded && chosen === q.answer;
-              const isWrong = drillsGraded && chosen && chosen !== q.answer;
-              return (
-                <div key={q.id} className="py-5 grid gap-3">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-[19px] font-semibold text-[#1a1917]">
-                      {idx + 1}. {q.prompt}
-                    </span>
-                    {drillsGraded && (
-                      <span className={`text-[14px] font-medium ${isCorrect ? "text-[#1f6b3a]" : "text-[#8a4f0e]"}`}>
-                        {isCorrect ? "Correct" : `Answer: ${q.answer}`}
-                      </span>
-                    )}
+          <div className="grid gap-6">
+            {unitDrills.exADefinitions && unitDrills.exADefinitions.length > 0 ? (
+              <>
+                <div className="rounded-2xl bg-[#faf7f2] border border-[#e6dfd4] p-5 grid gap-3">
+                  <div className="text-[14px] font-semibold text-[#1f6b3a]">
+                    Definitions Bank (A–J)
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    {q.options.map((opt) => (
-                      <motion.button
-                        key={opt}
-                        type="button"
-                        whileTap={tapMotion}
-                        onClick={() =>
-                          updateDrillAnswers(unitId, {
-                            exA: { ...exA, [q.id]: opt },
-                            graded: false,
-                          })
-                        }
-                        className={`min-h-[42px] px-4 rounded-xl text-[16px] font-medium border cursor-pointer transition-colors ${
-                          chosen === opt
-                            ? isWrong
-                              ? "bg-[#f5e7d8] border-[#8a4f0e] text-[#1a1917]"
-                              : "bg-[#1f6b3a] border-[#1f6b3a] text-white"
-                            : "bg-white border-[#e2dcd2] text-[#1a1917] hover:border-[#1f6b3a]"
-                        }`}
-                      >
-                        {opt}
-                      </motion.button>
-                    ))}
-                  </div>
+                  <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-[15px] leading-[1.55]">
+                    {unitDrills.exADefinitions.map((d) => {
+                      const used = usedExALetters.has(d.letter);
+                      return (
+                        <div
+                          key={d.letter}
+                          className={`flex gap-2 transition-opacity ${
+                            used ? "opacity-55" : "opacity-100"
+                          }`}
+                        >
+                          <dt className="font-semibold text-[#1f6b3a] shrink-0">{d.letter}.</dt>
+                          <dd className="text-[#1a1917]">{d.text}</dd>
+                        </div>
+                      );
+                    })}
+                  </dl>
                 </div>
-              );
-            })}
+
+                <div className="divide-y divide-[#e6dfd4]">
+                  {unitDrills.exA.map((q, idx) => {
+                    const chosen = exA[q.id];
+                    const expected = q.answerLetter ?? q.answer;
+                    const isCorrect = drillsGraded && (chosen === expected || chosen === q.answer);
+                    const isWrong = drillsGraded && chosen && !isCorrect;
+                    const selectedDefText = chosen ? defByLetter.get(chosen) : undefined;
+                    return (
+                      <div key={q.id} className="py-4 grid gap-2.5">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <span className="text-[18px] font-semibold text-[#1a1917]">
+                            {idx + 1}. {q.prompt}
+                          </span>
+                          {drillsGraded && chosen && (
+                            <span
+                              className={`text-[14px] font-medium ${
+                                isCorrect ? "text-[#1f6b3a]" : "text-[#8a4f0e]"
+                              }`}
+                            >
+                              {isCorrect ? `Correct (${expected})` : `Answer: ${expected}`}
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {unitDrills.exADefinitions!.map((d) => {
+                            const active = chosen === d.letter;
+                            const takenElsewhere = !active && usedExALetters.has(d.letter);
+                            return (
+                              <motion.button
+                                key={d.letter}
+                                type="button"
+                                whileTap={tapMotion}
+                                aria-label={`Match ${q.prompt} to definition ${d.letter}`}
+                                onClick={() =>
+                                  updateDrillAnswers(unitId, {
+                                    exA: { ...exA, [q.id]: d.letter },
+                                    graded: false,
+                                  })
+                                }
+                                className={`min-h-[44px] min-w-[44px] px-3 rounded-xl text-[15px] font-semibold border cursor-pointer transition-colors ${
+                                  active
+                                    ? isWrong
+                                      ? "bg-[#f5e7d8] border-[#8a4f0e] text-[#1a1917]"
+                                      : "bg-[#1f6b3a] border-[#1f6b3a] text-white"
+                                    : takenElsewhere
+                                    ? "bg-[#f4efe7] border-[#e6dfd4] text-[#8b857c] hover:border-[#1f6b3a]"
+                                    : "bg-white border-[#e2dcd2] text-[#1a1917] hover:border-[#1f6b3a]"
+                                }`}
+                              >
+                                {d.letter}
+                              </motion.button>
+                            );
+                          })}
+                        </div>
+                        {selectedDefText && (
+                          <p className="text-[14px] text-[#5c5852]">
+                            <strong className="text-[#1a1917]">{chosen}.</strong> {selectedDefText}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </>
+            ) : (
+              <div className="divide-y divide-[#e6dfd4]">
+                {unitDrills.exA.map((q, idx) => {
+                  const chosen = exA[q.id];
+                  const isCorrect = drillsGraded && chosen === q.answer;
+                  const isWrong = drillsGraded && chosen && chosen !== q.answer;
+                  return (
+                    <div key={q.id} className="py-5 grid gap-3">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className="text-[19px] font-semibold text-[#1a1917]">
+                          {idx + 1}. {q.prompt}
+                        </span>
+                        {drillsGraded && (
+                          <span className={`text-[14px] font-medium ${isCorrect ? "text-[#1f6b3a]" : "text-[#8a4f0e]"}`}>
+                            {isCorrect ? "Correct" : `Answer: ${q.answer}`}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {q.options.map((opt) => (
+                          <motion.button
+                            key={opt}
+                            type="button"
+                            whileTap={tapMotion}
+                            onClick={() =>
+                              updateDrillAnswers(unitId, {
+                                exA: { ...exA, [q.id]: opt },
+                                graded: false,
+                              })
+                            }
+                            className={`min-h-[42px] px-4 rounded-xl text-[16px] font-medium border cursor-pointer transition-colors ${
+                              chosen === opt
+                                ? isWrong
+                                  ? "bg-[#f5e7d8] border-[#8a4f0e] text-[#1a1917]"
+                                  : "bg-[#1f6b3a] border-[#1f6b3a] text-white"
+                                : "bg-white border-[#e2dcd2] text-[#1a1917] hover:border-[#1f6b3a]"
+                            }`}
+                          >
+                            {opt}
+                          </motion.button>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
 
         {drillTab === "B" && (
-          <div className="divide-y divide-[#e6dfd4]">
-            {unitDrills.exB.map((q, idx) => {
-              const chosen = exB[q.id];
-              const isCorrect = drillsGraded && chosen === q.answer;
-              const isWrong = drillsGraded && chosen && chosen !== q.answer;
-              return (
-                <div key={q.id} className="py-5 grid gap-3">
-                  <div className="flex items-baseline justify-between gap-3">
+          <div className="grid gap-5">
+            <div className="rounded-2xl bg-[#faf7f2] border border-[#e6dfd4] p-5 grid gap-2.5">
+              <div className="text-[14px] font-semibold text-[#1f6b3a]">Word Box</div>
+              <div className="flex flex-wrap gap-2">
+                {unitDrills.exBWordBox.map((word) => {
+                  const used = usedExBWords.has(word);
+                  return (
+                    <span
+                      key={word}
+                      className={`px-3 py-1 rounded-full text-[14px] font-medium transition-colors ${
+                        used
+                          ? "bg-[#e3efe7] text-[#1f6b3a] line-through opacity-75"
+                          : "bg-white border border-[#e2dcd2] text-[#1a1917]"
+                      }`}
+                    >
+                      {word}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="divide-y divide-[#e6dfd4]">
+              {unitDrills.exB.map((q, idx) => {
+                const chosen = exB[q.id] ?? "";
+                const isCorrect = drillsGraded && chosen === q.answer;
+                const isWrong = drillsGraded && Boolean(chosen) && chosen !== q.answer;
+                return (
+                  <div key={q.id} className="py-4 grid gap-2.5">
                     <p className="text-[18px] leading-[1.7] text-[#1a1917]">
                       {idx + 1}. {q.sentence}
                     </p>
-                    {drillsGraded && (
-                      <span className={`text-[14px] font-medium shrink-0 ${isCorrect ? "text-[#1f6b3a]" : "text-[#8a4f0e]"}`}>
-                        {isCorrect ? "Correct" : q.answer}
-                      </span>
-                    )}
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {unitDrills.exBWordBox.map((opt) => (
-                      <motion.button
-                        key={opt}
-                        type="button"
-                        whileTap={tapMotion}
-                        onClick={() =>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <select
+                        value={chosen}
+                        aria-label={`Word box choice for sentence ${idx + 1}`}
+                        onChange={(e) =>
                           updateDrillAnswers(unitId, {
-                            exB: { ...exB, [q.id]: opt },
+                            exB: { ...exB, [q.id]: e.target.value },
                             graded: false,
                           })
                         }
-                        className={`min-h-[42px] px-4 rounded-xl text-[15px] font-medium border cursor-pointer transition-colors ${
-                          chosen === opt
-                            ? isWrong
-                              ? "bg-[#f5e7d8] border-[#8a4f0e] text-[#1a1917]"
-                              : "bg-[#1f6b3a] border-[#1f6b3a] text-white"
-                            : "bg-white border-[#e2dcd2] text-[#1a1917] hover:border-[#1f6b3a]"
+                        className={`min-h-[44px] w-full sm:w-[320px] rounded-xl border px-3.5 text-[16px] outline-none cursor-pointer transition-colors ${
+                          isWrong
+                            ? "bg-[#f5e7d8] border-[#8a4f0e] text-[#1a1917]"
+                            : isCorrect
+                            ? "bg-[#e3efe7] border-[#1f6b3a] text-[#1a1917]"
+                            : "bg-white border-[#e2dcd2] text-[#1a1917] focus:border-[#1f6b3a]"
                         }`}
                       >
-                        {opt}
-                      </motion.button>
-                    ))}
+                        <option value="">Choose from Word Box...</option>
+                        {unitDrills.exBWordBox.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                      {drillsGraded && chosen && (
+                        <span
+                          className={`text-[14px] font-medium shrink-0 ${
+                            isCorrect ? "text-[#1f6b3a]" : "text-[#8a4f0e]"
+                          }`}
+                        >
+                          {isCorrect ? "Correct" : `Answer: ${q.answer}`}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         )}
 
@@ -1184,9 +1420,9 @@ export function SessionPartRenderer({
                     <p className="text-[18px] leading-[1.7] text-[#1a1917]">
                       {idx + 1}. {q.sentence}
                     </p>
-                    {drillsGraded && (
+                    {drillsGraded && chosen && (
                       <span className={`text-[14px] font-medium shrink-0 ${isCorrect ? "text-[#1f6b3a]" : "text-[#8a4f0e]"}`}>
-                        {isCorrect ? "Correct" : q.answer}
+                        {isCorrect ? "Correct" : `Answer: ${q.answer}`}
                       </span>
                     )}
                   </div>
@@ -1202,7 +1438,7 @@ export function SessionPartRenderer({
                             graded: false,
                           })
                         }
-                        className={`min-h-[42px] px-4 rounded-xl text-[16px] font-medium border cursor-pointer transition-colors ${
+                        className={`min-h-[44px] px-4 rounded-xl text-[16px] font-medium border cursor-pointer transition-colors ${
                           chosen === opt
                             ? isWrong
                               ? "bg-[#f5e7d8] border-[#8a4f0e] text-[#1a1917]"
@@ -1240,11 +1476,11 @@ export function SessionPartRenderer({
                           graded: false,
                         })
                       }
-                      placeholder="Type academic form..."
+                      placeholder="Type word form..."
                       aria-label={`Word form for ${q.root}`}
                       className="min-h-[44px] w-full sm:w-[260px] rounded-xl bg-white border border-[#e2dcd2] px-4 text-[17px] text-[#1a1917] outline-none focus:border-[#1f6b3a]"
                     />
-                    {drillsGraded && (
+                    {drillsGraded && val.trim().length > 0 && (
                       <span className={`text-[15px] font-medium ${isCorrect ? "text-[#1f6b3a]" : "text-[#8a4f0e]"}`}>
                         {isCorrect ? "Correct" : `Expected: ${q.answer}`}
                       </span>
@@ -1260,27 +1496,27 @@ export function SessionPartRenderer({
           {drillsGraded ? (
             <div className="text-[18px] font-semibold text-[#1a1917]">
               Score:{" "}
-              <RollingCounter value={`${drillStats.correct}/12`} className="text-[#1f6b3a]" />{" "}
+              <RollingCounter value={`${drillStats.correct}/${totalDrills}`} className="text-[#1f6b3a]" />{" "}
               <span className="text-[15px] font-normal text-[#5c5852]">
-                ({Math.round((drillStats.correct / 12) * 100)}%)
+                ({Math.round((drillStats.correct / Math.max(1, totalDrills)) * 100)}%)
               </span>
             </div>
           ) : (
             <span className="text-[15px] text-[#5c5852]">
-              {drillStats.answered < 12
-                ? `Finish all 4 exercises (${drillStats.answered}/12) to grade.`
-                : "All 12 answers ready."}
+              {drillStats.answered < totalDrills
+                ? `Answered ${drillStats.answered}/${totalDrills} — you can check now or finish all 4 exercises.`
+                : `All ${totalDrills} answers ready.`}
             </span>
           )}
 
           <motion.button
             type="button"
             whileTap={tapMotion}
-            disabled={drillStats.answered < 12}
+            disabled={drillStats.answered === 0}
             onClick={handleGrade}
             className="min-h-[44px] px-5 rounded-xl bg-[#1f6b3a] text-white text-[15px] font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-opacity"
           >
-            {drillsGraded ? "Re-grade Drills" : "Grade All 4 Drills"}
+            {drillsGraded ? "Re-check Answers" : "Check Answers"}
           </motion.button>
         </div>
       </div>
@@ -1288,10 +1524,14 @@ export function SessionPartRenderer({
   }
 
   // =========================================================================
-  // P8 — SPEAKING AS AN AUTHENTIC PHYSICAL CUE CARD
+  // P8 — SPEAKING PARTS 1, 2 & 3 (AUTHENTIC PDF QUESTIONS & MODEL ANSWERS)
   // =========================================================================
   if (!fullContent) return null;
   const speaking = fullContent.speaking;
+  const part2Paragraphs = (speaking.part2Model || speaking.modelExcerpt)
+    .split(/\n\n+/)
+    .filter(Boolean);
+
   return (
     <div className="grid gap-7">
       <header className="border-b border-[#e6dfd4] pb-4 flex flex-wrap items-center justify-between gap-3">
@@ -1300,7 +1540,9 @@ export function SessionPartRenderer({
             Speaking Practice
           </h2>
           <p className="text-[16px] text-[#5c5852] mt-1">
-            Work through the cue card aloud with natural pacing.
+            {spkTab === 1 && speaking.part1Topic
+              ? `Part 1 interview · Topic: ${speaking.part1Topic}`
+              : "Practise aloud, then inspect how word-list phrases are used in the model answers."}
           </p>
         </div>
         <div className="inline-flex bg-[#ede8df] p-1 rounded-xl">
@@ -1439,28 +1681,75 @@ export function SessionPartRenderer({
       )}
 
       {spkTab === 3 && (
-        <ol className="divide-y divide-[#e6dfd4] text-[19px] leading-[1.7] text-[#1a1917]">
-          {speaking.part3.map((q, idx) => (
-            <li key={q} className="py-4">
-              <span className="text-[#5c5852] mr-2 tabular-nums-ios">{idx + 1}.</span>
-              {q}
-            </li>
-          ))}
-        </ol>
+        <div className="grid gap-5">
+          {speaking.part3Tip && (
+            <p className="text-[15px] leading-[1.6] text-[#5c5852] pl-3.5 border-l-2 border-[#1f6b3a]">
+              <strong className="text-[#1a1917]">Tip:</strong> {speaking.part3Tip}
+            </p>
+          )}
+          <ol className="divide-y divide-[#e6dfd4] text-[19px] leading-[1.7] text-[#1a1917]">
+            {speaking.part3.map((q, idx) => (
+              <li key={q} className="py-4">
+                <span className="text-[#5c5852] mr-2 tabular-nums-ios">{idx + 1}.</span>
+                {q}
+              </li>
+            ))}
+          </ol>
+        </div>
       )}
 
-      <div className="grid gap-3 pt-1">
+      <div className="grid gap-4 pt-1">
         <button
           type="button"
           onClick={() => setShowSpkModel((m) => !m)}
           className="text-[15px] font-medium text-[var(--accent-primary)] hover:underline justify-self-start cursor-pointer"
         >
-          {showSpkModel ? "Hide Band 8 model response" : "Show Band 8 model response"}
+          {showSpkModel
+            ? `Hide Part ${spkTab} model answer${spkTab === 2 ? "" : "s"}`
+            : `Show Part ${spkTab} model answer${spkTab === 2 ? "" : "s"}`}
         </button>
-        {showSpkModel && (
-          <p className="font-reading text-[17px] leading-[1.7] text-[var(--ink-muted)] pl-4 border-l-2 border-[var(--accent-primary)]">
-            &ldquo;{speaking.modelExcerpt}&rdquo;
-          </p>
+
+        {showSpkModel && spkTab === 1 && (
+          <div className="grid gap-5 pl-4 border-l-2 border-[var(--accent-primary)]">
+            {(speaking.part1Models ?? []).map((m) => (
+              <div key={`p1m-${m.questionNum}`} className="grid gap-1">
+                <div className="text-[14px] font-semibold text-[var(--accent-primary)]">
+                  Q{m.questionNum} · {m.question}
+                </div>
+                <p className="font-reading text-[17px] leading-[1.7] text-[var(--ink-primary)]">
+                  {m.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {showSpkModel && spkTab === 2 && (
+          <div className="grid gap-4 pl-4 border-l-2 border-[var(--accent-primary)]">
+            {part2Paragraphs.map((para, i) => (
+              <p
+                key={`p2m-${i}`}
+                className="font-reading text-[17px] leading-[1.75] text-[var(--ink-primary)]"
+              >
+                {para}
+              </p>
+            ))}
+          </div>
+        )}
+
+        {showSpkModel && spkTab === 3 && (
+          <div className="grid gap-5 pl-4 border-l-2 border-[var(--accent-primary)]">
+            {(speaking.part3Models ?? []).map((m) => (
+              <div key={`p3m-${m.questionNum}`} className="grid gap-1">
+                <div className="text-[14px] font-semibold text-[var(--accent-primary)]">
+                  Q{m.questionNum} · {m.question}
+                </div>
+                <p className="font-reading text-[17px] leading-[1.7] text-[var(--ink-primary)]">
+                  {m.answer}
+                </p>
+              </div>
+            ))}
+          </div>
         )}
       </div>
     </div>

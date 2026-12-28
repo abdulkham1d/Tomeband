@@ -1,408 +1,1132 @@
 import { UnitFullContent } from "./types";
 
 export const UNIT_07_CONTENT: UnitFullContent = {
-  unitId: 7,
-  code: "U07",
-  title: "Communication",
-  vocab: [
+  "unitId": 7,
+  "code": "U07",
+  "title": "Communication",
+  "topicsCovered": "Face-to-face and online communication · The generation gap · Communication skills. Useful for Speaking Parts 1– 3, Writing Task 2 and Reading.",
+  "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time.",
+  "vocab": [
     {
-      id: "u7-v1",
-      word: "interpersonal",
-      pos: "adjective",
-      definition: "Relating to direct social exchange, rapport, and mutual understanding between individuals.",
-      example: "Text-only remote work can gradually dull everyday interpersonal warmth among colleagues.",
-      collocation: "interpersonal rapport",
-      warning: "Always used before a noun ('interpersonal skills'), never as an adverb.",
+      "id": "u7-v1",
+      "word": "face-to-face",
+      "pos": "noun",
+      "definition": "meeting or talking in person, not by phone or online",
+      "example": "Some problems are easier to solve face-to-face than by email.",
+      "collocation": "face-to-face",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v2",
-      word: "non-verbal cues",
-      pos: "noun phrase",
-      definition: "Unspoken signals such as facial expressions, posture, eye contact, and vocal tone that convey meaning.",
-      example: "Brief email threads omit vital non-verbal cues, causing harmless remarks to sound blunt.",
-      collocation: "read non-verbal cues",
-      warning: "Usually plural ('non-verbal cues'); hyphenate 'non-verbal' in British IELTS prose.",
+      "id": "u7-v2",
+      "word": "keep in touch",
+      "pos": "verb phrase",
+      "definition": "to continue to communicate with someone",
+      "example": "Messaging apps make it easy to keep in touch with old classmates.",
+      "collocation": "keep in touch",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v3",
-      word: "articulate",
-      pos: "verb",
-      definition: "Express a nuanced idea, policy, or feeling clearly and coherently in speech or writing.",
-      example: "Public health advisers must articulate complex risks without alarming ordinary citizens.",
-      collocation: "articulate complex ideas",
-      warning: "Also an adjective ('an articulate spokesperson') with a shorter final syllable.",
+      "id": "u7-v3",
+      "word": "body language",
+      "pos": "noun phrase",
+      "definition": "the movements and positions of your body that show your feelings",
+      "example": "His body language showed that he was nervous.",
+      "collocation": "body language",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v4",
-      word: "misinterpretation",
-      pos: "noun",
-      definition: "An inaccurate understanding of a statement, gesture, or written message.",
-      example: "Sarcasm in workplace chat channels frequently invites costly misinterpretation.",
-      collocation: "prone to misinterpretation",
-      warning: "Can be uncountable ('risk of misinterpretation') or countable ('a serious misinterpretation').",
+      "id": "u7-v4",
+      "word": "tone of voice",
+      "pos": "noun phrase",
+      "definition": "the way your voice sounds, showing your mood or attitude",
+      "example": "She said “fine”, but her tone of voice told a different story.",
+      "collocation": "tone of voice",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v5",
-      word: "instant messaging",
-      pos: "noun phrase",
-      definition: "Real-time text and multimedia exchange conducted over mobile or desktop internet platforms.",
-      example: "Instant messaging speeds up logistics yet fosters an expectation of round-the-clock availability.",
-      collocation: "rely on instant messaging",
-      warning: "Uncountable phrase: write 'instant messaging has altered', never 'an instant messaging'.",
+      "id": "u7-v5",
+      "word": "misunderstanding",
+      "pos": "noun",
+      "definition": "a situation in which someone does not understand correctly",
+      "example": "A short text message can easily cause a misunderstanding.",
+      "collocation": "misunderstanding",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v6",
-      word: "lingua franca",
-      pos: "noun phrase",
-      definition: "A shared bridge language adopted for communication among speakers with different native tongues.",
-      example: "English operates as the dominant lingua franca of aviation, peer-reviewed science, and diplomacy.",
-      collocation: "global lingua franca",
-      warning: "Countable ('a lingua franca'); avoid writing 'common lingua franca' (redundant).",
+      "id": "u7-v6",
+      "word": "get your point across",
+      "pos": "verb phrase",
+      "definition": "to make people understand what you mean",
+      "example": "Using clear examples helps you get your point across.",
+      "collocation": "get your point across",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v7",
-      word: "echo chamber",
-      pos: "noun phrase",
-      definition: "A closed information environment where algorithms or social circles reinforce only existing opinions.",
-      example: "Partisan online echo chambers discourage citizens from engaging with opposing viewpoints.",
-      collocation: "digital echo chamber",
-      warning: "Countable phrase; strong Band 8 metaphor for social-media polarisation.",
+      "id": "u7-v7",
+      "word": "active listening",
+      "pos": "noun phrase",
+      "definition": "listening carefully and showing that you understand",
+      "example": "Good counsellors use active listening to make people feel heard.",
+      "collocation": "active listening",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v8",
-      word: "active listening",
-      pos: "noun phrase",
-      definition: "Attentive, empathetic concentration on a speaker's words and intent before formulating a reply.",
-      example: "Mediators rely on active listening to de-escalate neighbourhood planning disputes.",
-      collocation: "practise active listening",
-      warning: "Uncountable phrase; pairs with verbs 'practise', 'require', or 'cultivate'.",
+      "id": "u7-v8",
+      "word": "interpersonal skills",
+      "pos": "noun phrase",
+      "definition": "the ability to communicate and work well with other people",
+      "example": "Nurses need strong interpersonal skills as well as medical knowledge.",
+      "collocation": "interpersonal skills",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v9",
-      word: "digital etiquette",
-      pos: "noun phrase",
-      definition: "Socially respectful norms governing tone, privacy, and timing in online interactions.",
-      example: "Schools increasingly teach digital etiquette to help adolescents navigate group chats responsibly.",
-      collocation: "observe digital etiquette",
-      warning: "Uncountable phrase; watch spelling of 'etiquette' (double 't', ending '-ette').",
+      "id": "u7-v9",
+      "word": "generation gap",
+      "pos": "noun phrase",
+      "definition": "differences in ideas and attitudes between young and old people",
+      "example": "Music is one area where the generation gap is very clear.",
+      "collocation": "generation gap",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v10",
-      word: "concise",
-      pos: "adjective",
-      definition: "Conveying substantial information clearly in remarkably few, well-chosen words.",
-      example: "Busy policymakers prefer concise executive summaries over sprawling theoretical memos.",
-      collocation: "clear and concise",
-      warning: "Positive formal adjective; contrast with 'vague' or 'verbose'.",
+      "id": "u7-v10",
+      "word": "have little in common",
+      "pos": "verb phrase",
+      "definition": "to share very few interests or experiences",
+      "example": "Teenagers often feel they have little in common with their grandparents.",
+      "collocation": "have little in common",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v11",
-      word: "ambiguous",
-      pos: "adjective",
-      definition: "Open to more than one possible interpretation; lacking precision or clarity.",
-      example: "Ambiguous contract clauses often trigger expensive commercial arbitration.",
-      collocation: "deliberately ambiguous",
-      warning: "Noun form is 'ambiguity' ('remove ambiguity').",
+      "id": "u7-v11",
+      "word": "social isolation",
+      "pos": "noun phrase",
+      "definition": "the state of having very little contact with other people",
+      "example": "Social isolation is a serious problem for many elderly people.",
+      "collocation": "social isolation",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v12",
-      word: "discourse",
-      pos: "noun",
-      definition: "Written or spoken debate and exchange of ideas within public, academic, or civic life.",
-      example: "Short-form viral clips have compressed complex political discourse into combative slogans.",
-      collocation: "civic discourse",
-      warning: "Usually uncountable in IELTS ('public discourse', 'academic discourse').",
+      "id": "u7-v12",
+      "word": "instant messaging",
+      "pos": "noun phrase",
+      "definition": "sending short written messages that arrive immediately",
+      "example": "Most office communication now happens through instant messaging.",
+      "collocation": "instant messaging",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v13",
-      word: "rapport",
-      pos: "noun",
-      definition: "A warm, trusting relationship marked by mutual understanding and easy communication.",
-      example: "Doctors who build genuine rapport with patients achieve higher compliance with treatment plans.",
-      collocation: "build genuine rapport",
-      warning: "Final 't' is silent; uncountable ('establish rapport', never 'make a good rapports').",
+      "id": "u7-v13",
+      "word": "screen time",
+      "pos": "noun phrase",
+      "definition": "the time someone spends looking at a phone, computer or TV",
+      "example": "Parents often try to limit their children’s screen time.",
+      "collocation": "screen time",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v14",
-      word: "information overload",
-      pos: "noun phrase",
-      definition: "Cognitive fatigue caused by receiving more alerts, messages, and news than a person can process.",
-      example: "Continuous work notifications induce information overload and fragment deep concentration.",
-      collocation: "suffer from information overload",
-      warning: "Uncountable phrase; pairs well with 'induce', 'combat', or 'trigger'.",
+      "id": "u7-v14",
+      "word": "virtual communication",
+      "pos": "noun phrase",
+      "definition": "communication through technology rather than in person",
+      "example": "Virtual communication saves time but can feel less personal.",
+      "collocation": "virtual communication",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v15",
-      word: "face-to-face interaction",
-      pos: "noun phrase",
-      definition: "Direct in-person conversation where participants share physical presence and immediate feedback.",
-      example: "Negotiating sensitive alliances still benefits enormously from unhurried face-to-face interaction.",
-      collocation: "meaningful face-to-face interaction",
-      warning: "Hyphenate 'face-to-face' when modifying a noun; uncountable in general statements.",
+      "id": "u7-v15",
+      "word": "strengthen relationships",
+      "pos": "verb phrase",
+      "definition": "to make bonds between people closer and stronger",
+      "example": "Regular family meals help to strengthen relationships.",
+      "collocation": "strengthen relationships",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v16",
-      word: "cross-cultural",
-      pos: "adjective",
-      definition: "Bridging or comparing the communication norms, values, and idioms of different cultural groups.",
-      example: "Diplomats undergo rigorous cross-cultural training to avoid unintended offence abroad.",
-      collocation: "cross-cultural competence",
-      warning: "Hyphenate before a noun ('cross-cultural dialogue'); synonym: 'intercultural'.",
+      "id": "u7-v16",
+      "word": "bridge the gap",
+      "pos": "verb phrase",
+      "definition": "to reduce the differences between two groups",
+      "example": "Joint activities can bridge the gap between young and old.",
+      "collocation": "bridge the gap",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v17",
-      word: "nuance",
-      pos: "noun",
-      definition: "A subtle shade of meaning, tone, or qualification that distinguishes precision from oversimplification.",
-      example: "Character limits on social platforms strip away historical nuance from serious debates.",
-      collocation: "subtle nuance",
-      warning: "Countable or uncountable ('lose nuance' / 'subtle nuances'); adjective is 'nuanced'.",
+      "id": "u7-v17",
+      "word": "intergenerational",
+      "pos": "adjective",
+      "definition": "involving people of different ages",
+      "example": "The town runs an intergenerational reading project.",
+      "collocation": "intergenerational",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v18",
-      word: "disinformation",
-      pos: "noun",
-      definition: "False or fabricated content created and circulated deliberately to deceive audiences.",
-      example: "Coordinated online disinformation campaigns can erode trust in public vaccination drives.",
-      collocation: "combat online disinformation",
-      warning: "Distinguish 'disinformation' (deliberately deceptive) from 'misinformation' (mistakenly shared).",
+      "id": "u7-v18",
+      "word": "open dialogue",
+      "pos": "noun phrase",
+      "definition": "honest discussion in which everyone can share their views",
+      "example": "An open dialogue between managers and staff prevents conflict.",
+      "collocation": "open dialogue",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v19",
-      word: "polarisation",
-      pos: "noun",
-      definition: "The widening division of public opinion into sharply opposed, mutually hostile camps.",
-      example: "Engagement-driven algorithms often reward outrage and accelerate social polarisation.",
-      collocation: "deepen social polarisation",
-      warning: "Uncountable noun; British spelling uses '-isation' (US '-ization' acceptable if consistent).",
+      "id": "u7-v19",
+      "word": "express yourself",
+      "pos": "verb phrase",
+      "definition": "to show your thoughts and feelings in words or actions",
+      "example": "Some children find it easier to express themselves through art.",
+      "collocation": "express yourself",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v20",
-      word: "linguistic diversity",
-      pos: "noun phrase",
-      definition: "The variety of regional dialects and indigenous languages spoken across human societies.",
-      example: "Bilingual radio stations help safeguard linguistic diversity against global media uniformity.",
-      collocation: "preserve linguistic diversity",
-      warning: "Uncountable phrase; ideal for globalisation and minority-language prompts.",
+      "id": "u7-v20",
+      "word": "a breakdown in communication",
+      "pos": "noun phrase",
+      "definition": "a situation in which people stop understanding each other",
+      "example": "The project failed because of a breakdown in communication.",
+      "collocation": "a breakdown in communication",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v21",
-      word: "transparency",
-      pos: "noun",
-      definition: "Open, honest disclosure of reasoning, data, and decisions so audiences can verify claims.",
-      example: "Institutional transparency during a rail disruption calms frustrated passengers far better than silence.",
-      collocation: "institutional transparency",
-      warning: "Uncountable noun: write 'greater transparency', never 'a transparency'.",
+      "id": "u7-v21",
+      "word": "digital divide",
+      "pos": "noun phrase",
+      "definition": "the gap between people who can and cannot use modern technology",
+      "example": "Free computer classes help to close the digital divide.",
+      "collocation": "digital divide",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
     },
     {
-      id: "u7-v22",
-      word: "rhetoric",
-      pos: "noun",
-      definition: "The art of persuasive speaking or writing, or—critically—impressive phrasing lacking real substance.",
-      example: "Voters increasingly distinguish polished campaign rhetoric from verifiable policy results.",
-      collocation: "divisive political rhetoric",
-      warning: "Uncountable noun; adjective is 'rhetorical' ('a rhetorical question').",
-    },
+      "id": "u7-v22",
+      "word": "small talk",
+      "pos": "noun phrase",
+      "definition": "polite conversation about unimportant things",
+      "example": "Small talk about the weather can help strangers feel relaxed.",
+      "collocation": "small talk",
+      "warning": "Communicate with someone, not “communicate someone”. Discuss a topic (no “about”): say “discuss the problem”, not “discuss about the problem”. Keep in touch with someone means to stay in contact; get in touch with someone means to contact them, often for the first time."
+    }
   ],
-  reading: {
-    unitId: 7,
-    title: "Speed, Clarity, and the Cost of Always-On Messaging",
-    paragraphs: [
+  "reading": {
+    "unitId": 7,
+    "title": "Talking Across the Ages",
+    "paragraphs": [
       [
-        { type: "text", text: "Smartphones and " },
-        { type: "word", wordId: "u7-v5" },
-        { type: "text", text: " have collapsed geographical distance, allowing multinational teams and dispersed families to coordinate within seconds. Yet linguists and workplace researchers observe a subtle paradox: as message volume surges, meaningful " },
-        { type: "word", wordId: "u7-v15" },
-        { type: "text", text: " often declines. Stripped of " },
-        { type: "word", wordId: "u7-v2" },
-        { type: "text", text: " such as vocal warmth and posture, brief digital replies are notoriously prone to " },
-        { type: "word", wordId: "u7-v4" },
-        { type: "text", text: ", weakening everyday " },
-        { type: "word", wordId: "u7-v1" },
-        { type: "text", text: " trust while exposing staff to constant " },
-        { type: "word", wordId: "u7-v14" },
-        { type: "text", text: "." },
+        {
+          "type": "text",
+          "text": "Never before have people had so many ways to talk to each other. "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v12",
+          "displayText": "Instant messaging"
+        },
+        {
+          "type": "text",
+          "text": ", video calls and social media allow us to "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v2"
+        },
+        {
+          "type": "text",
+          "text": " with friends on the other side of the world in seconds. Yet many experts believe that the quality of our communication is falling, and that the gap between young and old has never been wider."
+        }
       ],
       [
-        { type: "text", text: "In the public square, similar pressures reshape civic " },
-        { type: "word", wordId: "u7-v12" },
-        { type: "text", text: ". Algorithmically curated feeds trap users inside partisan " },
-        { type: "word", wordId: "u7-v7", displayText: "echo chambers" },
-        { type: "text", text: " where viral " },
-        { type: "word", wordId: "u7-v18" },
-        { type: "text", text: " and combative " },
-        { type: "word", wordId: "u7-v22" },
-        { type: "text", text: " crowd out careful " },
-        { type: "word", wordId: "u7-v17" },
-        { type: "text", text: ", deepening social " },
-        { type: "word", wordId: "u7-v19" },
-        { type: "text", text: ". Restoring constructive dialogue therefore requires deliberate " },
-        { type: "word", wordId: "u7-v8" },
-        { type: "text", text: ", clear " },
-        { type: "word", wordId: "u7-v9" },
-        { type: "text", text: ", and spaces where people can build authentic " },
-        { type: "word", wordId: "u7-v13" },
-        { type: "text", text: " across differing perspectives." },
+        {
+          "type": "text",
+          "text": "Part of the problem is that "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v14"
+        },
+        {
+          "type": "text",
+          "text": " removes much of the meaning of a message. When we talk "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v1"
+        },
+        {
+          "type": "text",
+          "text": ", we rely on "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v3"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v4"
+        },
+        {
+          "type": "text",
+          "text": " as much as on words. A text message carries none of these signals, so a joke can be read as an insult and a short reply can sound rude. The result is a "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v5"
+        },
+        {
+          "type": "text",
+          "text": " that would never have happened in person."
+        }
       ],
+      [
+        {
+          "type": "text",
+          "text": "Communication between generations faces an extra challenge. Young people who spend hours of "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v13"
+        },
+        {
+          "type": "text",
+          "text": " on platforms their grandparents have never used may feel they "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v10"
+        },
+        {
+          "type": "text",
+          "text": " with older relatives. Meanwhile, many older people are on the wrong side of the "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v21"
+        },
+        {
+          "type": "text",
+          "text": " and cannot join the online conversations that shape modern life. For some of them, the outcome is "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v11"
+        },
+        {
+          "type": "text",
+          "text": ", which doctors now link to poor physical and mental health. This "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v9"
+        },
+        {
+          "type": "text",
+          "text": " is not inevitable, however. Experts argue that it often begins with "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v20"
+        },
+        {
+          "type": "text",
+          "text": " rather than with real differences in values."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "The good news is that communication skills can be learned. "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v7",
+          "displayText": "Active listening"
+        },
+        {
+          "type": "text",
+          "text": ", which means giving full attention and asking follow-up questions, is one of the most valuable "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v8"
+        },
+        {
+          "type": "text",
+          "text": " a person can have. It encourages others to "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v19",
+          "displayText": "express themselves"
+        },
+        {
+          "type": "text",
+          "text": " honestly and makes it much easier to "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v6"
+        },
+        {
+          "type": "text",
+          "text": " in return. Even "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v22"
+        },
+        {
+          "type": "text",
+          "text": ", often dismissed as pointless, helps strangers to build trust before discussing serious matters."
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Some communities are now trying to "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v16"
+        },
+        {
+          "type": "text",
+          "text": " between age groups deliberately. "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v17",
+          "displayText": "Intergenerational"
+        },
+        {
+          "type": "text",
+          "text": " projects, in which teenagers teach pensioners to use smartphones while the older participants share their life stories, have proved popular in many countries. Such schemes "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v15"
+        },
+        {
+          "type": "text",
+          "text": " on both sides and create the kind of "
+        },
+        {
+          "type": "word",
+          "wordId": "u7-v18"
+        },
+        {
+          "type": "text",
+          "text": " that technology alone cannot provide."
+        }
+      ]
     ],
-    modelSummary:
-      "Instant messaging has made global coordination effortless, yet replacing direct face-to-face interaction with brief texts removes vital non-verbal cues, increases costly misinterpretation, and fuels daily information overload. Meanwhile, partisan digital echo chambers and deliberate disinformation erode nuance and accelerate social polarisation, underscoring the value of active listening and respectful digital etiquette.",
+    "modelSummary": "The article argues that although technology makes it easy to keep in touch, the quality of communication is falling. Online messages lack body language and tone of voice, which causes misunderstandings, and the digital divide leaves many older people isolated from the young. However, skills such as active listening can be learned, and intergenerational projects can help to bridge the gap between age groups."
   },
-  modelEssay: {
-    prompt:
-      "Modern digital communication technologies have made people less capable of communicating effectively face to face. To what extent do you agree or disagree?",
-    wordCount: 274,
-    band: "Band 8.0",
-    paragraphs: [
+  "modelEssay": {
+    "prompt": "In many countries, there is less and less interaction between younger and older people. What are the causes of this? What can be done to solve this problem?",
+    "wordCount": 291,
+    "band": "Band 7.0–7.5",
+    "tip": "Notice the structure of a causes and solutions essay: introduction (paraphrase + outline of answer) → Body 1 (two causes, each with a result) → Body 2 (two solutions, each with an example) → short conclusion. A similar question was reported by test-takers in January 2025.",
+    "paragraphs": [
       {
-        id: "intro",
-        label: "Introduction",
-        role: "Context & Thesis",
-        text: "Smartphones, video platforms, and instant messaging have transformed how humanity exchanges information across borders and time zones. While digital channels undeniably broaden social reach and simplify daily coordination, I largely agree that excessive reliance on screen-mediated exchanges is eroding people's confidence and skill in direct face-to-face interaction.",
+        "id": "intro",
+        "label": "Introduction",
+        "role": "Paraphrase & Position",
+        "text": "It is widely observed that young and old people in many societies spend less time talking to each other than in the past. This essay will argue that the main causes are technology and changing family structures, and that both families and local communities can help to reverse this trend."
       },
       {
-        id: "body1",
-        label: "Body 1",
-        role: "Loss of Non-Verbal Fluency",
-        text: "The primary reason for this decline is that text-based platforms strip away the rich interpersonal signals that naturally underpin spoken human dialogue. Because concise screen messages omit eye contact, gentle vocal cadence, and subtle non-verbal cues, younger generations who routinely resolve disagreements through chat threads have far fewer opportunities to practise patient active listening or navigate awkward conversational pauses gracefully. Consequently, brief or ambiguous remarks trigger rapid misinterpretation, while heavy users grow accustomed to carefully editing every response before hitting send—a protective habit that leaves many feeling unexpectedly anxious when asked to articulate complex feelings spontaneously in person.",
+        "id": "body1",
+        "label": "Body 1",
+        "role": "Body Paragraph 1",
+        "text": "The most significant cause is the rapid spread of technology. Young people now spend much of their screen time on social media and instant messaging, while many older people are on the other side of the digital divide and do not use these platforms at all. As a result, the two groups have little in common in their daily lives. Another factor is that families are smaller and more scattered than before. When grandparents live in a different city, children see them only occasionally, so close bonds rarely develop. This lack of contact can lead to social isolation among the elderly and a breakdown in communication between generations."
       },
       {
-        id: "body2",
-        label: "Body 2",
-        role: "Attention Fragmentation & Nuance",
-        text: "Furthermore, relentless mobile notifications and partisan online echo chambers weaken the intellectual patience required for genuine civic discourse. Continuous information overload trains listeners to skim headlines rather than absorb subtle nuance, and algorithmically curated feeds make it effortless to mute dissenting voices instead of building authentic rapport across honest disagreement. Admittedly, modern digital tools do help introverted individuals sustain distant friendships and support efficient cross-cultural teamwork through a shared global lingua franca; nevertheless, online convenience supplements rather than substitutes for the mutual empathy forged during unhurried physical conversation.",
+        "id": "body2",
+        "label": "Body 2",
+        "role": "Body Paragraph 2",
+        "text": "However, there are several practical ways to address this problem. First, families could make a conscious effort to keep in touch, for example by holding a weekly video call or sharing a meal every Sunday. Second, local authorities could fund intergenerational projects, such as schemes in which students teach pensioners basic computer skills. Such initiatives would not only help older people to bridge the gap in technology but also give young people the chance to learn from the experience of the older generation. Over time, this kind of regular contact would strengthen relationships between the two groups."
       },
       {
-        id: "conclusion",
-        label: "Conclusion",
-        role: "Restated Position",
-        text: "In conclusion, although digital media have revolutionised the speed and accessibility of global contact, over-dependence on brief texts diminishes non-verbal awareness and everyday conversational patience. Deliberately cultivating screen-free dialogue and thoughtful digital etiquette is therefore vital to preserve authentic human connection.",
-      },
-    ],
+        "id": "conclusion",
+        "label": "Conclusion",
+        "role": "Summary & Final View",
+        "text": "In conclusion, the decline in contact between young and old is largely caused by technology and changes in family life. Nevertheless, regular family contact and community projects could go a long way towards solving the problem."
+      }
+    ]
   },
-  breakdown: [
+  "breakdown": [
     {
-      id: "claim",
-      slot: "Topic Claim",
-      body1: "Text-heavy platforms deprive users of the non-verbal signals essential to fluent spoken conversation.",
-      body2: "Constant notifications and online echo chambers erode attention, nuance, and conversational patience.",
+      "id": "row1",
+      "slot": "Main idea",
+      "body1": "Technology and changing family structures are the main causes.",
+      "body2": "Families and communities can take practical steps."
     },
     {
-      id: "mechanism",
-      slot: "Causal Mechanism",
-      body1: "Editing messages in chat reduces practice in active listening and spontaneous emotional articulation.",
-      body2: "Information overload encourages skimming and muting disagreement instead of building real-world rapport.",
+      "id": "row2",
+      "slot": "Cause 1 / Solution 1",
+      "body1": "Young people use social media and messaging, while many older people do not, so they share little.",
+      "body2": "Families keep regular contact, e.g. weekly video calls or Sunday meals."
     },
     {
-      id: "evidence",
-      slot: "Concrete Evidence",
-      body1: "Ambiguous workplace or social texts causing rapid misinterpretation and anxiety during unscripted talks.",
-      body2: "Concession that video and text aid distant friendships and cross-cultural teams via a shared lingua franca.",
+      "id": "row3",
+      "slot": "Cause 2 / Solution 2",
+      "body1": "Families are smaller and live far apart, so children rarely see grandparents.",
+      "body2": "Local authorities fund projects where students teach pensioners computer skills."
     },
     {
-      id: "cohesion",
-      slot: "Cohesion Linker",
-      body1: "The primary reason for this decline is... / Consequently,",
-      body2: "Furthermore, / Admittedly, / nevertheless,",
-    },
+      "id": "row4",
+      "slot": "Result",
+      "body1": "Older people become isolated and the generations stop understanding each other.",
+      "body2": "Both sides learn from each other and relationships become stronger."
+    }
   ],
-  vocabMatrix: {
-    collocations: [
-      { band6: "body language signals", band8: "subtle non-verbal cues", note: "Band 8.0 LR" },
-      { band6: "explain hard ideas clearly", band8: "articulate complex feelings clearly", note: "Band 8.0 LR" },
-      { band6: "easy to misunderstand", band8: "prone to rapid misinterpretation", note: "Band 8.0 LR" },
-      { band6: "good warm connection", band8: "build authentic interpersonal rapport", note: "Band 8.5 LR" },
-      { band6: "too many phone alerts", band8: "suffer from information overload", note: "Band 7.5 LR" },
-      { band6: "polite online rules", band8: "observe thoughtful digital etiquette", note: "Band 8.0 LR" },
-    ],
-    usage: [
-      { band6: "shared world language", band8: "a global lingua franca", note: "Word #6" },
-      { band6: "online bubbles of same views", band8: "partisan digital echo chambers", note: "Word #7" },
-      { band6: "careful listening skills", band8: "practise active listening", note: "Word #8" },
-      { band6: "unclear wording", band8: "ambiguous remarks", note: "Word #11" },
-      { band6: "public political debate", band8: "genuine civic discourse", note: "Word #12" },
-      { band6: "fake news spread on purpose", band8: "coordinated online disinformation", note: "Word #18" },
-    ],
-    linkers: [
-      { band6: "The main cause is that", band8: "The primary reason for this decline is that...", note: "Causal Lead" },
-      { band6: "So bad texts cause fights", band8: "Consequently, ambiguous remarks trigger...", note: "Result" },
-      { band6: "Also, online bubbles hurt", band8: "Furthermore, partisan echo chambers weaken...", note: "Addition" },
-      { band6: "It is true that apps help", band8: "Admittedly, digital tools do help introverted...", note: "Concession" },
-      { band6: "Even so, real talk is better", band8: "nevertheless, online convenience supplements rather than...", note: "Rebuttal" },
-      { band6: "So we need screen-free talk", band8: "Deliberately cultivating screen-free dialogue is therefore...", note: "Conclusion Link" },
-    ],
-  },
-  essayStudio: {
-    prompt:
-      "The rise of English as a global lingua franca makes international communication easier, yet threatens minority languages. Do the advantages of having one dominant global language outweigh the disadvantages?",
-    plan: [
-      { step: "1. Introduction", detail: "Recognise cross-cultural efficiency while arguing that protecting linguistic diversity is equally essential." },
-      { step: "2. Body 1 — Global Exchange", detail: "A shared lingua franca accelerates scientific collaboration, diplomacy, and transparent cross-cultural trade." },
-      { step: "3. Body 2 — Cultural & Nuance Loss", detail: "Monolingual dominance erodes linguistic diversity, erasing local idioms, oral history, and cultural nuance." },
-      { step: "4. Conclusion", detail: "Advocate additive bilingual education so global fluency coexists with thriving heritage languages." },
-    ],
-    targetPhrases: [
-      "lingua franca",
-      "cross-cultural",
-      "linguistic diversity",
-      "nuance",
-      "articulate",
-      "discourse",
-      "rapport",
-      "misinterpretation",
-      "interpersonal",
-      "transparency",
-      "active listening",
-      "rhetoric",
-    ],
-  },
-  drills: {
-    exA: [
-      { id: "u7-q1", prompt: "echo chamber", options: ["closed opinion bubble", "public lecture hall", "bilingual dictionary"], answer: "closed opinion bubble", wordId: "u7-v7" },
-      { id: "u7-q2", prompt: "concise", options: ["brief and clear", "deliberately deceptive", "emotionally distant"], answer: "brief and clear", wordId: "u7-v10" },
-      { id: "u7-q3", prompt: "disinformation", options: ["accidental typo", "deliberately fabricated falsehood", "formal diplomatic speech"], answer: "deliberately fabricated falsehood", wordId: "u7-v18" },
-    ],
-    exBWordBox: ["non-verbal cues", "lingua franca", "information overload"],
-    exB: [
-      { id: "u7-b1", sentence: "Short emails omit ________ such as eye contact and gentle vocal tone.", answer: "non-verbal cues", wordId: "u7-v2" },
-      { id: "u7-b2", sentence: "English currently functions as the primary ________ of international aviation.", answer: "lingua franca", wordId: "u7-v6" },
-      { id: "u7-b3", sentence: "Non-stop workplace alerts trigger ________ and shatter deep concentration.", answer: "information overload", wordId: "u7-v14" },
-    ],
-    exC: [
-      { id: "u7-c1", sentence: "Empathetic doctors quickly ____ genuine rapport with anxious patients.", options: ["build", "do", "push", "rise"], answer: "build", wordId: "u7-v13" },
-      { id: "u7-c2", sentence: "Schools teach teenagers to ____ respectful digital etiquette in group chats.", options: ["observe", "hear", "touch", "win"], answer: "observe", wordId: "u7-v9" },
-      { id: "u7-c3", sentence: "Outrage-driven feeds often ____ social polarisation during election years.", options: ["deepen", "fall", "break", "do"], answer: "deepen", wordId: "u7-v19" },
-    ],
-    exD: [
-      { id: "u7-d1", sentence: "Sarcastic texts in office chats are prone to costly ________.", root: "INTERPRET", answer: "misinterpretation", wordId: "u7-v4" },
-      { id: "u7-d2", sentence: "Institutional ________ calms commuters during unexpected rail delays.", root: "TRANSPARENT", answer: "transparency", wordId: "u7-v21" },
-      { id: "u7-d3", sentence: "Vague and ________ clauses frequently provoke commercial disputes.", root: "AMBIGUITY", answer: "ambiguous", wordId: "u7-v11" },
-    ],
-  },
-  speaking: {
-    part1: [
-      "Do you usually prefer sending an instant message or making a quick voice call?",
-      "Are there situations where you think face-to-face conversation is unavoidable?",
-      "Have you ever experienced a funny or awkward misinterpretation over text?",
-    ],
-    part2: {
-      title: "Describe an important conversation that helped resolve a misunderstanding or difficult problem.",
-      bullets: [
-        "Who you spoke with and why the situation felt sensitive",
-        "How active listening and non-verbal cues clarified both sides",
-        "Why direct dialogue proved more effective than messaging",
-      ],
+  "bodySections": [
+    {
+      "heading": "Body Paragraph 1: the causes",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "Technology and changing family structures are the main causes."
+        },
+        {
+          "label": "Cause 1",
+          "answer": "Young people use social media and messaging, while many older people do not, so they share little."
+        },
+        {
+          "label": "Cause 2",
+          "answer": "Families are smaller and live far apart, so children rarely see grandparents."
+        },
+        {
+          "label": "Result",
+          "answer": "Older people become isolated and the generations stop understanding each other."
+        }
+      ]
     },
-    part3: [
-      "How have social-media algorithms altered the tone of public civic discourse?",
-      "Should governments regulate online platforms more strictly to curb disinformation?",
-      "Does relying on one global lingua franca threaten regional linguistic diversity?",
+    {
+      "heading": "Body Paragraph 2: the solutions",
+      "rows": [
+        {
+          "label": "Main idea",
+          "answer": "Families and communities can take practical steps."
+        },
+        {
+          "label": "Solution 1",
+          "answer": "Families keep regular contact, e.g. weekly video calls or Sunday meals."
+        },
+        {
+          "label": "Solution 2",
+          "answer": "Local authorities fund projects where students teach pensioners computer skills."
+        },
+        {
+          "label": "Result",
+          "answer": "Both sides learn from each other and relationships become stronger."
+        }
+      ]
+    }
+  ],
+  "vocabMatrix": {
+    "usage": [
+      {
+        "band6": "",
+        "band8": "screen time",
+        "note": "Noun phrase; describes how young people spend their time."
+      },
+      {
+        "band6": "",
+        "band8": "instant messaging",
+        "note": "Noun phrase; an example of the technology that divides generations."
+      },
+      {
+        "band6": "",
+        "band8": "digital divide",
+        "note": "Noun phrase; explains why older people are left out."
+      },
+      {
+        "band6": "",
+        "band8": "have little in common",
+        "note": "Verb phrase; the result of the first cause."
+      },
+      {
+        "band6": "",
+        "band8": "social isolation",
+        "note": "Noun phrase; a negative effect on the elderly."
+      },
+      {
+        "band6": "",
+        "band8": "a breakdown in communication",
+        "note": "Noun phrase; a negative effect on the relationship."
+      },
+      {
+        "band6": "",
+        "band8": "keep in touch",
+        "note": "Verb phrase; the first solution."
+      },
+      {
+        "band6": "",
+        "band8": "intergenerational",
+        "note": "Adjective; describes the community projects."
+      },
+      {
+        "band6": "",
+        "band8": "bridge the gap",
+        "note": "Verb phrase; what the projects achieve."
+      },
+      {
+        "band6": "",
+        "band8": "strengthen relationships",
+        "note": "Verb phrase; the long-term result of the solutions."
+      }
     ],
-    modelExcerpt:
-      "Whenever a disagreement involves sensitive feelings, I strongly prefer face-to-face interaction over instant messaging. Reading subtle non-verbal cues and practising active listening prevents minor misinterpretations from spiralling into lasting resentment.",
-    discourseStarters: [
-      "What digital platforms gain in speed, they often sacrifice in...",
-      "To restore constructive civic discourse, citizens and platforms alike must...",
+    "collocations": [
+      {
+        "band6": "",
+        "band8": "help to reverse",
+        "note": "To make a trend go in the opposite direction. Useful in problem–solution essays."
+      },
+      {
+        "band6": "",
+        "band8": "close bonds",
+        "note": "Strong emotional connections between people."
+      },
+      {
+        "band6": "",
+        "band8": "lack of contact",
+        "note": "“This lack of contact” refers back to the previous idea and links sentences smoothly."
+      },
+      {
+        "band6": "",
+        "band8": "go a long way towards",
+        "note": "To help a lot to achieve something. Good for conclusions."
+      },
+      {
+        "band6": "",
+        "band8": "address",
+        "note": "“Address a problem” = deal with it. More formal than “solve”."
+      }
     ],
+    "linkers": [
+      {
+        "band6": "",
+        "band8": "It is widely observed that …",
+        "note": "Introduces the situation in the question without copying it."
+      },
+      {
+        "band6": "",
+        "band8": "This essay will argue that … and that …",
+        "note": "Outlines both parts of the answer in the introduction."
+      },
+      {
+        "band6": "",
+        "band8": "The most significant cause is …",
+        "note": "Introduces the main cause."
+      },
+      {
+        "band6": "",
+        "band8": "Another factor is that …",
+        "note": "Adds a second cause."
+      },
+      {
+        "band6": "",
+        "band8": "As a result, …",
+        "note": "Shows the effect of a cause."
+      },
+      {
+        "band6": "",
+        "band8": "However, there are several practical ways to address …",
+        "note": "Moves from causes to solutions."
+      },
+      {
+        "band6": "",
+        "band8": "First, … Second, …",
+        "note": "Orders the solutions clearly."
+      },
+      {
+        "band6": "",
+        "band8": "Such initiatives would not only … but also …",
+        "note": "Shows two benefits of one solution."
+      },
+      {
+        "band6": "",
+        "band8": "In conclusion, … is largely caused by …",
+        "note": "Summarises the causes in the conclusion."
+      }
+    ]
   },
+  "essayStudio": {
+    "prompt": "Nowadays, many people communicate more through social media and messaging apps than face to face. Is this a positive or negative development?",
+    "reuseTip": "This is a positive or negative development essay: decide your view first, give one paragraph to the less important side and one to the more important side, and repeat your view in the conclusion. Positive side: keeping in touch over long distances, instant messaging for work, people who find it easier to express themselves in writing. Negative side: no body language or tone of voice, misunderstandings, less small talk, social isolation, more screen time. Reuse the essay’s linking language (As a result, Another factor is, not only … but also), but write your own sentences.",
+    "plan": [
+      {
+        "step": "Introduction + view",
+        "detail": "Paraphrase: people now talk more online than in person. View: mostly a negative development, despite clear benefits."
+      },
+      {
+        "step": "Body 1: positive side",
+        "detail": "Instant messaging helps people keep in touch with relatives abroad and saves time at work; shy people can express themselves more easily."
+      },
+      {
+        "step": "Body 2: negative side",
+        "detail": "Without body language and tone of voice, misunderstandings are common; more screen time means less face-to-face contact and can lead to social isolation."
+      },
+      {
+        "step": "Conclusion",
+        "detail": "Restate: online communication is useful but should not replace real conversation."
+      }
+    ],
+    "targetPhrases": [
+      "face-to-face",
+      "keep in touch",
+      "body language",
+      "tone of voice",
+      "misunderstanding",
+      "social isolation",
+      "instant messaging",
+      "screen time",
+      "virtual communication",
+      "strengthen relationships",
+      "express yourself",
+      "small talk"
+    ]
+  },
+  "drills": {
+    "exADefinitions": [
+      {
+        "letter": "A",
+        "text": "the time someone spends looking at a phone, computer or TV"
+      },
+      {
+        "letter": "B",
+        "text": "polite conversation about unimportant things"
+      },
+      {
+        "letter": "C",
+        "text": "differences in ideas and attitudes between young and old people"
+      },
+      {
+        "letter": "D",
+        "text": "the gap between people who can and cannot use modern technology"
+      },
+      {
+        "letter": "E",
+        "text": "the way your voice sounds, showing your mood or attitude"
+      },
+      {
+        "letter": "F",
+        "text": "the ability to communicate and work well with other people"
+      },
+      {
+        "letter": "G",
+        "text": "listening carefully and showing that you understand"
+      },
+      {
+        "letter": "H",
+        "text": "the state of having very little contact with other people"
+      },
+      {
+        "letter": "I",
+        "text": "the movements and positions of your body that show your feelings"
+      },
+      {
+        "letter": "J",
+        "text": "involving people of different ages"
+      }
+    ],
+    "exA": [
+      {
+        "id": "a1",
+        "prompt": "body language",
+        "answerLetter": "I",
+        "options": [
+          "polite conversation about unimportant things",
+          "the way your voice sounds, showing your mood or attitude",
+          "the state of having very little contact with other people",
+          "the movements and positions of your body that show your feelings"
+        ],
+        "answer": "the movements and positions of your body that show your feelings",
+        "wordId": "u7-v3"
+      },
+      {
+        "id": "a2",
+        "prompt": "tone of voice",
+        "answerLetter": "E",
+        "options": [
+          "listening carefully and showing that you understand",
+          "involving people of different ages",
+          "the way your voice sounds, showing your mood or attitude",
+          "differences in ideas and attitudes between young and old people"
+        ],
+        "answer": "the way your voice sounds, showing your mood or attitude",
+        "wordId": "u7-v4"
+      },
+      {
+        "id": "a3",
+        "prompt": "active listening",
+        "answerLetter": "G",
+        "options": [
+          "the time someone spends looking at a phone, computer or TV",
+          "listening carefully and showing that you understand",
+          "the gap between people who can and cannot use modern technology",
+          "the state of having very little contact with other people"
+        ],
+        "answer": "listening carefully and showing that you understand",
+        "wordId": "u7-v7"
+      },
+      {
+        "id": "a4",
+        "prompt": "interpersonal skills",
+        "answerLetter": "F",
+        "options": [
+          "the ability to communicate and work well with other people",
+          "the way your voice sounds, showing your mood or attitude",
+          "the movements and positions of your body that show your feelings",
+          "polite conversation about unimportant things"
+        ],
+        "answer": "the ability to communicate and work well with other people",
+        "wordId": "u7-v8"
+      },
+      {
+        "id": "a5",
+        "prompt": "generation gap",
+        "answerLetter": "C",
+        "options": [
+          "listening carefully and showing that you understand",
+          "involving people of different ages",
+          "the gap between people who can and cannot use modern technology",
+          "differences in ideas and attitudes between young and old people"
+        ],
+        "answer": "differences in ideas and attitudes between young and old people",
+        "wordId": "u7-v9"
+      },
+      {
+        "id": "a6",
+        "prompt": "social isolation",
+        "answerLetter": "H",
+        "options": [
+          "the time someone spends looking at a phone, computer or TV",
+          "the gap between people who can and cannot use modern technology",
+          "the state of having very little contact with other people",
+          "listening carefully and showing that you understand"
+        ],
+        "answer": "the state of having very little contact with other people",
+        "wordId": "u7-v11"
+      },
+      {
+        "id": "a7",
+        "prompt": "screen time",
+        "answerLetter": "A",
+        "options": [
+          "the ability to communicate and work well with other people",
+          "the time someone spends looking at a phone, computer or TV",
+          "the movements and positions of your body that show your feelings",
+          "differences in ideas and attitudes between young and old people"
+        ],
+        "answer": "the time someone spends looking at a phone, computer or TV",
+        "wordId": "u7-v13"
+      },
+      {
+        "id": "a8",
+        "prompt": "intergenerational",
+        "answerLetter": "J",
+        "options": [
+          "involving people of different ages",
+          "the movements and positions of your body that show your feelings",
+          "differences in ideas and attitudes between young and old people",
+          "the ability to communicate and work well with other people"
+        ],
+        "answer": "involving people of different ages",
+        "wordId": "u7-v17"
+      },
+      {
+        "id": "a9",
+        "prompt": "digital divide",
+        "answerLetter": "D",
+        "options": [
+          "the time someone spends looking at a phone, computer or TV",
+          "the way your voice sounds, showing your mood or attitude",
+          "the state of having very little contact with other people",
+          "the gap between people who can and cannot use modern technology"
+        ],
+        "answer": "the gap between people who can and cannot use modern technology",
+        "wordId": "u7-v21"
+      },
+      {
+        "id": "a10",
+        "prompt": "small talk",
+        "answerLetter": "B",
+        "options": [
+          "the ability to communicate and work well with other people",
+          "the movements and positions of your body that show your feelings",
+          "polite conversation about unimportant things",
+          "differences in ideas and attitudes between young and old people"
+        ],
+        "answer": "polite conversation about unimportant things",
+        "wordId": "u7-v22"
+      }
+    ],
+    "exBWordBox": [
+      "a breakdown in communication",
+      "face-to-face",
+      "get your point across",
+      "have little in common",
+      "instant messaging",
+      "keep in touch",
+      "misunderstanding",
+      "open dialogue",
+      "strengthen relationships",
+      "virtual communication"
+    ],
+    "exB": [
+      {
+        "id": "b1",
+        "sentence": "Although we live in different countries, we ________ by email.",
+        "answer": "keep in touch",
+        "wordId": "u7-v2"
+      },
+      {
+        "id": "b2",
+        "sentence": "It is better to discuss serious problems ________ than by text.",
+        "answer": "face-to-face",
+        "wordId": "u7-v1"
+      },
+      {
+        "id": "b3",
+        "sentence": "The argument started because of a simple ________ about the date.",
+        "answer": "misunderstanding",
+        "wordId": "u7-v5"
+      },
+      {
+        "id": "b4",
+        "sentence": "He spoke slowly and used examples to ________.",
+        "answer": "get your point across",
+        "wordId": "u7-v6"
+      },
+      {
+        "id": "b5",
+        "sentence": "My parents and I ________ when it comes to music.",
+        "answer": "have little in common",
+        "wordId": "u7-v10"
+      },
+      {
+        "id": "b6",
+        "sentence": "Most young people use ________ apps rather than making phone calls.",
+        "answer": "instant messaging",
+        "wordId": "u7-v12"
+      },
+      {
+        "id": "b7",
+        "sentence": "Video calls are a form of ________.",
+        "answer": "virtual communication",
+        "wordId": "u7-v14"
+      },
+      {
+        "id": "b8",
+        "sentence": "Spending time together at weekends can ________.",
+        "answer": "strengthen relationships",
+        "wordId": "u7-v15"
+      },
+      {
+        "id": "b9",
+        "sentence": "The company encourages an ________ between managers and staff.",
+        "answer": "open dialogue",
+        "wordId": "u7-v18"
+      },
+      {
+        "id": "b10",
+        "sentence": "The delay was caused by ________ between the two departments.",
+        "answer": "a breakdown in communication",
+        "wordId": "u7-v20"
+      }
+    ],
+    "exC": [
+      {
+        "id": "c1",
+        "sentence": "We need to ________ the gap between young and old.",
+        "options": [
+          "bridge",
+          "build",
+          "break"
+        ],
+        "answer": "bridge",
+        "wordId": "u7-v16"
+      },
+      {
+        "id": "c2",
+        "sentence": "Writing a diary helps me ________ myself.",
+        "options": [
+          "express",
+          "explain",
+          "expose"
+        ],
+        "answer": "express"
+      },
+      {
+        "id": "c3",
+        "sentence": "Good teachers use active ________ in class.",
+        "options": [
+          "listening",
+          "hearing",
+          "watching"
+        ],
+        "answer": "listening",
+        "wordId": "u7-v7"
+      },
+      {
+        "id": "c4",
+        "sentence": "I rarely ________ in touch with my old classmates.",
+        "options": [
+          "keep",
+          "stay",
+          "hold"
+        ],
+        "answer": "keep",
+        "wordId": "u7-v2"
+      },
+      {
+        "id": "c5",
+        "sentence": "Many elderly people suffer from social ________.",
+        "options": [
+          "isolation",
+          "separation",
+          "division"
+        ],
+        "answer": "isolation",
+        "wordId": "u7-v11"
+      },
+      {
+        "id": "c6",
+        "sentence": "Crossed arms are a common example of body ________.",
+        "options": [
+          "language",
+          "speech",
+          "talk"
+        ],
+        "answer": "language",
+        "wordId": "u7-v3"
+      },
+      {
+        "id": "c7",
+        "sentence": "Free classes can help to close the digital ________.",
+        "options": [
+          "divide",
+          "distance",
+          "difference"
+        ],
+        "answer": "divide",
+        "wordId": "u7-v21"
+      }
+    ],
+    "exD": [
+      {
+        "id": "d1",
+        "sentence": "Good ________ is the key to a happy marriage.",
+        "root": "communicate",
+        "answer": "communication",
+        "wordId": "u7-v14"
+      },
+      {
+        "id": "d2",
+        "sentence": "She is a very ________ speaker who always keeps her audience interested.",
+        "root": "effect",
+        "answer": "effective"
+      },
+      {
+        "id": "d3",
+        "sentence": "The two sides failed to reach an ________.",
+        "root": "agree",
+        "answer": "agreement"
+      },
+      {
+        "id": "d4",
+        "sentence": "His ________ in social situations made it hard for him to make friends.",
+        "root": "shy",
+        "answer": "shyness"
+      },
+      {
+        "id": "d5",
+        "sentence": "Please speak more ________ so that everyone can understand.",
+        "root": "clear",
+        "answer": "clearly"
+      },
+      {
+        "id": "d6",
+        "sentence": "The manager’s ________ of the problem was very helpful.",
+        "root": "explain",
+        "answer": "explanation"
+      }
+    ]
+  },
+  "speaking": {
+    "part1Topic": "Keeping in touch",
+    "part1": [
+      "How do you usually keep in touch with your friends?",
+      "Do you prefer texting or calling people? Why?",
+      "How often do you talk to your relatives?",
+      "Do you enjoy talking to strangers?",
+      "Is it easy for you to make conversation with new people?",
+      "Have you ever had a misunderstanding because of a text message?",
+      "Do you use video calls often?",
+      "Did you write letters when you were a child?"
+    ],
+    "part1Models": [
+      {
+        "questionNum": 1,
+        "question": "How do you usually keep in touch with your friends?",
+        "answer": "Mostly through instant messaging, to be honest. We have a group chat where we share news every day. But I try to meet my closest friends face-to-face at least once a week, because it feels much more personal."
+      },
+      {
+        "questionNum": 2,
+        "question": "Do you prefer texting or calling people? Why?",
+        "answer": "I prefer calling, especially for anything important. When you hear someone’s tone of voice, it’s much harder to misunderstand them. Texting is convenient, but I’ve noticed that short messages can sound quite cold."
+      },
+      {
+        "questionNum": 5,
+        "question": "Is it easy for you to make conversation with new people?",
+        "answer": "It depends on the situation. At work I find it fairly easy, because I can start with some small talk about the weather or the traffic. At parties, though, I’m a bit more reserved until I know a few people."
+      }
+    ],
+    "part2": {
+      "title": "Describe a conversation you had with an older person that you found interesting.",
+      "bullets": [
+        "who the person was",
+        "when and where you talked",
+        "what you talked about",
+        "and explain why you found the conversation interesting."
+      ]
+    },
+    "part2Model": "I’d like to describe a conversation I had last summer with my grandfather’s neighbour, a retired engineer in his eighties, while I was visiting my grandparents in the countryside.\n\nOne evening he invited me to sit with him in his garden, and I expected some polite small talk. Instead, he told me how he had helped to build one of the first bridges in our region in the 1960s. He described the old equipment, the long winter shifts and the friendships he had made with workers from all over the country.\n\nWhat struck me was how lively he became. His body language completely changed: he sat up straight and drew diagrams in the air with his hands. I asked lots of questions, and I think my active listening encouraged him to express himself more openly than usual.\n\nI found it fascinating because I had always assumed that we would have little in common. In fact, as an engineering student myself, I realised we shared the same curiosity about how things work. Since then, I’ve tried to keep in touch with him whenever I visit, and that conversation showed me how easy it is to bridge the gap between generations if you’re willing to listen.",
+    "part3Tip": "Give an opinion + reason + example or contrast. Useful starters: “To some extent …”, “In my opinion …”, “That said, …”, “I’d argue that …”.",
+    "part3": [
+      "Has technology made communication better or worse?",
+      "Why do young and old people sometimes find it hard to communicate?",
+      "Should schools teach communication skills?",
+      "Is face-to-face communication still important at work?",
+      "Do men and women communicate differently?",
+      "How can governments help older people who are lonely?"
+    ],
+    "part3Models": [
+      {
+        "questionNum": 1,
+        "question": "Has technology made communication better or worse?",
+        "answer": "In some ways better, in others worse. It’s certainly easier to keep in touch over long distances. But I’d argue the quality has fallen, because virtual communication strips away body language and tone of voice, so misunderstandings are far more common than they used to be."
+      },
+      {
+        "questionNum": 2,
+        "question": "Why do young and old people sometimes find it hard to communicate?",
+        "answer": "Mainly because their daily experiences are so different. A teenager’s world revolves around apps and online trends, while many older people are on the other side of the digital divide. So they genuinely feel they have little in common, even though their values are often quite similar."
+      },
+      {
+        "questionNum": 3,
+        "question": "Should schools teach communication skills?",
+        "answer": "Yes, I think they should. Interpersonal skills matter in almost every job, yet they’re rarely taught directly. Even simple things like active listening or how to get your point across in a presentation would make a big difference to students’ confidence."
+      }
+    ],
+    "modelExcerpt": "In some ways better, in others worse. It’s certainly easier to keep in touch over long distances. But I’d argue the quality has fallen, because virtual communication strips away body language and tone of voice, so misunderstandings are far more common than they used to be.",
+    "discourseStarters": [
+      "To some extent …",
+      "In my opinion …",
+      "That said, …",
+      "I’d argue that …"
+    ]
+  }
 };
