@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Literata } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { StudyProvider } from "@/lib/study-store";
 import { AppShell } from "@/components/AppShell";
@@ -12,17 +12,27 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-inter",
   display: "swap",
 });
 
-const literata = Literata({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+const literata = localFont({
+  src: [
+    {
+      path: "./fonts/literata-latin.woff2",
+      weight: "200 900",
+      style: "normal",
+    },
+    {
+      path: "./fonts/literata-latin-italic.woff2",
+      weight: "200 900",
+      style: "italic",
+    },
+  ],
   variable: "--font-literata",
   display: "swap",
 });
