@@ -3,13 +3,13 @@
 export const ILLUSTRATIONS = {
   heroDeskDay: "/images/hero-desk-day.webp",
   heroDeskNight: "/images/hero-desk-night.webp",
-  ogShare: null,
-  emptyJournal: null,
-  emptyReview: null,
-  emptyNotes: null,
+  ogShare: "/images/og-share.webp",
+  emptyJournal: "/images/empty-journal.webp",
+  emptyReview: "/images/empty-review.webp",
+  emptyNotes: "/images/empty-notes.webp",
 } as const;
 
-const AVAILABLE_UNIT_ART = new Set<number>([]);
+const AVAILABLE_UNIT_ART = new Set<number>([1, 2, 3, 4]);
 
 export function getUnitIllustrationSrc(unitId: number): string | null {
   if (!AVAILABLE_UNIT_ART.has(unitId)) return null;

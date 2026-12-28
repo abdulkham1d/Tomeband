@@ -1,30 +1,29 @@
-# Tomeband — Pending Illustrations (`TODO.md`)
+# Tomeband — Illustrations Checklist (`TODO.md`)
 
-Nano Banana (`gemini-nano-banana-3`) returned `HTTP 503: No capacity available for model gemini-nano-banana-3 on the server` after successfully generating the Day and Night landing desk scenes (`hero-desk-day.webp` and `hero-desk-night.webp`).
+Nano Banana (`gemini-nano-banana-3`) returned `HTTP 503: No capacity available for model gemini-nano-banana-3 on the server` on `unit-05` after 2 retries (15s and 20s waits).
 
-All `next/image` illustration slots, `sizes`, `alt` text, lazy-loading, and Night-mode `.unit-art` dimming are already wired via `src/lib/illustrations.ts`. Missing illustrations gracefully keep the clean non-image design until generated.
+All `next/image` illustration slots, `sizes`, `alt` text, lazy-loading, and Night-mode `.unit-art` dimming are wired via `src/lib/illustrations.ts`. Missing unit illustrations gracefully keep the clean ProgressRing design until generated.
 
-## Style Reference (Already Generated & Verified)
+## Completed & Verified (10 / 36)
 
-- **Day Master Reference:** `public/images/hero-desk-day.webp` (`1280×720`, `104.2 KB`)
-- **Night Reference:** `public/images/hero-desk-night.webp` (`1280×720`, `111.4 KB`)
-- **Style:** Hand-painted matte gouache on textured warm cream cotton paper (`#faf7f2`), walnut wood, charcoal ink, and deep study green (`#1f6b3a`) accent. Strictly zero text, letters, numbers, logos, real people, or copyrighted characters.
+- [x] `public/images/hero-desk-day.webp` (`1280×720`, `< 300 KB`) — Master style reference
+- [x] `public/images/hero-desk-night.webp` (`1280×720`, `< 300 KB`) — Night desk with lamp glow
+- [x] `public/images/og-share.webp` (`1200×630`, `< 100 KB`) — OpenGraph / Twitter share card
+- [x] `public/images/empty-journal.webp` (`512×512`, `< 100 KB`) — Journal empty state
+- [x] `public/images/empty-review.webp` (`512×512`, `< 100 KB`) — Review empty state
+- [x] `public/images/empty-notes.webp` (`512×512`, `< 100 KB`) — Margin notes empty state
+- [x] `public/images/units/unit-01.webp` (`512×512`, `< 100 KB`) — U01 Advertising
+- [x] `public/images/units/unit-02.webp` (`512×512`, `< 100 KB`) — U02 Ageing Population
+- [x] `public/images/units/unit-03.webp` (`512×512`, `< 100 KB`) — U03 Architecture & Housing
+- [x] `public/images/units/unit-04.webp` (`512×512`, `< 100 KB`) — U04 Art and the Arts
 
-## Missing Illustrations (34 remaining)
+## Style Reference for Remaining 26 Units
 
-### Share Image (`1200×630` WebP, `< 100 KB`)
-- [ ] `public/images/og-share.webp` — Curated warm study-desk tableau: stack of cream cloth books topped with a deep study-green hardcover and ribbon bookmark, fountain pen, ceramic tea cup, and eucalyptus sprig on warm cream paper.
+- **Style Reference:** `public/images/hero-desk-day.webp`
+- **Style:** 1:1 square hand-painted matte gouache on the sunlit wooden study desk / warm cream cotton paper (`#faf7f2`), walnut wood, charcoal ink, and deep study green (`#1f6b3a`) accent. Strictly zero text, letters, numbers, logos, real people, or copyrighted characters.
 
-### Empty State Illustrations (`512×512` WebP, `< 100 KB` each)
-- [ ] `public/images/empty-journal.webp` — Closed deep study-green linen journal notebook with sharpened wooden pencil and pressed leaf on warm cream paper.
-- [ ] `public/images/empty-review.webp` — Tidy stack of blank cream paper flashcards tied loosely with a study-green cloth ribbon on warm cream paper.
-- [ ] `public/images/empty-notes.webp` — Black-and-brass fountain pen beside three translucent gouache highlighter strokes (amber, sage green, soft sky) on cream paper.
+## Missing Unit Illustrations (26 remaining — `512×512` WebP, `< 100 KB` each)
 
-### 30 Square Unit Illustrations (`512×512` WebP, `< 100 KB` each)
-- [ ] `public/images/units/unit-01.webp` — U01 Advertising (vintage brass-and-green tabletop megaphone, folded colour-block leaflet, gift parcel with green ribbon)
-- [ ] `public/images/units/unit-02.webp` — U02 Ageing Population (brass hourglass with golden sand, tortoise-shell spectacles, blank pocket watch without numerals, green leaf)
-- [ ] `public/images/units/unit-03.webp` — U03 Architecture & Housing (miniature basswood house model, rolled blueprint tied with green twine, brass drafting dividers)
-- [ ] `public/images/units/unit-04.webp` — U04 Art and the Arts (ceramic painter's palette with study green/ochre/terracotta dabs, wooden brushes, small pottery vase)
 - [ ] `public/images/units/unit-05.webp` — U05 Business & Economy (antique brass balance scales, closed study-green cloth ledger, blank matte brass coins)
 - [ ] `public/images/units/unit-06.webp` — U06 Character & Leadership (brass pocket compass with green enamel ring — no letters — beside a carved walnut chess king)
 - [ ] `public/images/units/unit-07.webp` — U07 Communication (cream envelope sealed with study-green wax beside two ceramic cups linked by green twine)
@@ -34,7 +33,7 @@ All `next/image` illustration slots, `sizes`, `alt` text, lazy-loading, and Nigh
 - [ ] `public/images/units/unit-11.webp` — U11 Entertainment & Leisure (vintage brass binoculars, folded green theatre programme without text, ceramic teacup)
 - [ ] `public/images/units/unit-12.webp` — U12 Environment & Animals (small ceramic watering can, sprouted oak seedling in terracotta pot, painted songbird figurine)
 - [ ] `public/images/units/unit-13.webp` — U13 Ethics (simple brass plumb bob and smooth river stones balanced neatly beside a green linen notebook)
-- [ ] `public/images/units/unit-14.webp` — U14 Family & Upbringing (nested wooden Russian-style matryoshka silhouettes without faces, warm ceramic teapot, knitted green coaster)
+- [ ] `public/images/units/unit-14.webp` — U14 Family & Upbringing (nested wooden matryoshka silhouettes without faces, warm ceramic teapot, knitted green coaster)
 - [ ] `public/images/units/unit-15.webp` — U15 Fashion & Clothes (wooden thread spools in cream and deep green, brass tailor's shears, folded linen cloth swatch)
 - [ ] `public/images/units/unit-16.webp` — U16 Food & Nutrition (ceramic mortar and pestle, fresh green herbs, ripe fig and slice of rustic bread on a linen napkin)
 - [ ] `public/images/units/unit-17.webp` — U17 Globalisation & Poverty (woven reed basket beside a miniature brass ship's compass and green silk ribbon connecting two ceramic bowls)
@@ -52,8 +51,8 @@ All `next/image` illustration slots, `sizes`, `alt` text, lazy-loading, and Nigh
 - [ ] `public/images/units/unit-29.webp` — U29 Travel & Transport (folded blank cream road map with green-painted route lines, vintage brass luggage tag without text, miniature train ticket)
 - [ ] `public/images/units/unit-30.webp` — U30 Work (leather-bound study-green satchel clasp, brass paperclips in a ceramic dish, neatly stacked cream notebooks)
 
-## How to Activate Once Generated
+## How to Activate Remaining Units Once Generated
 
-1. Add the generated image paths to `scripts/image-sources.json`.
-2. Run `node scripts/optimize-images.mjs` (automatically resizes, compresses to WebP under budget, and regenerates `src/lib/illustrations.ts`).
-3. Run `npm run build` — every UI slot will automatically display its illustration with zero code changes.
+1. Add the generated image paths under `"units"` in `scripts/image-sources.json`.
+2. Run `node scripts/optimize-images.mjs` (resizes to `512×512` WebP `< 100 KB` and regenerates `src/lib/illustrations.ts`).
+3. Run `npm run build` — every unit stop on Path and unit header updates automatically.

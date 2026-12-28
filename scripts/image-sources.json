@@ -1,9 +1,14 @@
 {
   "hero-desk-day": "C:\\Users\\user\\.gemini\\antigravity\\brain\\e91a4238-1ec9-4542-9814-0b9a1aa92d8d\\hero_desk_day_1798444790508.jpg",
   "hero-desk-night": "C:\\Users\\user\\.gemini\\antigravity\\brain\\e91a4238-1ec9-4542-9814-0b9a1aa92d8d\\hero_desk_night_1798444890143.jpg",
-  "og-share": null,
-  "empty-journal": null,
-  "empty-review": null,
-  "empty-notes": null,
-  "units": {}
+  "og-share": "C:\\Users\\user\\.gemini\\antigravity\\brain\\e91a4238-1ec9-4542-9814-0b9a1aa92d8d\\og_share_1798449705981.jpg",
+  "empty-journal": "C:\\Users\\user\\.gemini\\antigravity\\brain\\e91a4238-1ec9-4542-9814-0b9a1aa92d8d\\empty_journal_1798449737395.jpg",
+  "empty-review": "C:\\Users\\user\\.gemini\\antigravity\\brain\\e91a4238-1ec9-4542-9814-0b9a1aa92d8d\\empty_review_1798449766178.jpg",
+  "empty-notes": "C:\\Users\\user\\.gemini\\antigravity\\brain\\e91a4238-1ec9-4542-9814-0b9a1aa92d8d\\empty_notes_1798449798082.jpg",
+  "units": {
+    "01": "C:\\Users\\user\\.gemini\\antigravity\\brain\\e91a4238-1ec9-4542-9814-0b9a1aa92d8d\\unit_01_1798449879558.jpg",
+    "02": "C:\\Users\\user\\.gemini\\antigravity\\brain\\e91a4238-1ec9-4542-9814-0b9a1aa92d8d\\unit_02_1798449946845.jpg",
+    "03": "C:\\Users\\user\\.gemini\\antigravity\\brain\\e91a4238-1ec9-4542-9814-0b9a1aa92d8d\\unit_03_1798450061571.jpg",
+    "04": "C:\\Users\\user\\.gemini\\antigravity\\brain\\e91a4238-1ec9-4542-9814-0b9a1aa92d8d\\unit_04_1798450125270.jpg"
+  }
 }
