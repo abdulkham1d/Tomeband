@@ -66,7 +66,7 @@ export const UNIT_01_CONTENT: UnitFullContent = {
   },
   modelEssay: {
     prompt: "Should advertising aimed at children be banned?",
-    wordCount: 278,
+    wordCount: 263,
     band: "Band 7.5",
     paragraphs: [
       {
