@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Maximize2, RotateCcw } from "lucide-react";
 import { FocusModeShell } from "@/components/FocusModeShell";
 import { ILLUSTRATIONS } from "@/lib/illustrations";
@@ -377,69 +377,65 @@ export default function ReviewPage() {
               }}
               className="cursor-pointer outline-none select-none"
             >
-              <motion.div
-                animate={{ rotateY: flipped && !prefersReducedMotion ? 180 : 0 }}
-                transition={
-                  prefersReducedMotion
-                    ? { duration: 0.01 }
-                    : { type: "spring", stiffness: 260, damping: 24 }
-                }
-                className="relative grid preserve-3d"
-              >
-                <div
-                  className={`col-start-1 row-start-1 min-h-[300px] backface-hidden rounded-3xl bg-[var(--bg-paper)] px-5 sm:px-8 py-8 sm:py-10 shadow-[var(--shadow-card)] border border-[var(--border-subtle)] flex flex-col justify-between text-center ${
-                    flipped && prefersReducedMotion ? "opacity-0 pointer-events-none" : ""
-                  }`}
-                >
-                  <div className="text-[15px] text-[var(--ink-muted)]">
-                    {current.pos} · ease {(current.review?.ease ?? 2.5).toFixed(2)}
-                  </div>
-                  <div className="grid gap-3 py-4">
-                    <h2 className="text-[30px] sm:text-[40px] font-semibold tracking-[-0.03em] break-words">
-                      {current.word}
-                    </h2>
-                    <p className="font-reading text-[17px] leading-[1.7] text-[var(--ink-muted)]">
-                      &ldquo;
-                      {current.example.replace(
-                        new RegExp(current.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"),
-                        "________"
-                      )}
-                      &rdquo;
-                    </p>
-                  </div>
-                  <div className="text-[16px] text-[var(--accent-primary)] font-medium">
-                    Tap to reveal answer
-                  </div>
-                </div>
-
-                <div
-                  className={`col-start-1 row-start-1 min-h-[300px] backface-hidden rounded-3xl bg-[var(--bg-paper)] px-5 sm:px-8 py-6 sm:py-8 shadow-[var(--shadow-card)] border border-[var(--border-subtle)] flex flex-col justify-between gap-4 ${
-                    prefersReducedMotion
-                      ? flipped
-                        ? "opacity-100"
-                        : "opacity-0 pointer-events-none"
-                      : "rotate-y-180"
-                  }`}
-                >
-                  <div className="grid gap-3">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="text-[24px] font-semibold">{current.word}</h3>
-                      <span className="text-[15px] text-[var(--accent-primary)] font-medium">
-                        {current.collocation}
-                      </span>
+              <AnimatePresence mode="wait" initial={false}>
+                {!flipped ? (
+                  <motion.div
+                    key={`front-${current.id}`}
+                    initial={prefersReducedMotion ? { opacity: 0 } : { rotateY: -80, opacity: 0 }}
+                    animate={{ rotateY: 0, opacity: 1 }}
+                    exit={prefersReducedMotion ? { opacity: 0 } : { rotateY: 80, opacity: 0 }}
+                    transition={{ duration: prefersReducedMotion ? 0.05 : 0.16, ease: [0.22, 1, 0.36, 1] }}
+                    className="min-h-[280px] rounded-3xl bg-[var(--bg-paper)] px-5 sm:px-8 py-8 sm:py-10 shadow-[var(--shadow-card)] border border-[var(--border-subtle)] flex flex-col justify-between text-center"
+                  >
+                    <div className="text-[15px] text-[var(--ink-muted)]">
+                      {current.pos} · ease {(current.review?.ease ?? 2.5).toFixed(2)}
                     </div>
-                    <p className="font-reading text-[18px] leading-[1.7]">{current.definition}</p>
-                    {current.example !== current.definition && (
-                      <p className="font-reading text-[16px] leading-[1.7] text-[var(--ink-muted)] italic">
-                        &ldquo;{current.example}&rdquo;
+                    <div className="grid gap-3 py-4">
+                      <h2 className="text-[30px] sm:text-[40px] font-semibold tracking-[-0.03em] break-words">
+                        {current.word}
+                      </h2>
+                      <p className="font-reading text-[17px] leading-[1.7] text-[var(--ink-muted)]">
+                        &ldquo;
+                        {current.example.replace(
+                          new RegExp(current.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"),
+                          "________"
+                        )}
+                        &rdquo;
                       </p>
-                    )}
-                  </div>
-                  <p className="text-[15px] leading-[1.6] text-[var(--ink-muted)] border-t border-[var(--border-subtle)] pt-3">
-                    <strong className="text-[var(--accent-primary)]">Note:</strong> {current.warning}
-                  </p>
-                </div>
-              </motion.div>
+                    </div>
+                    <div className="text-[16px] text-[var(--accent-primary)] font-medium">
+                      Tap to reveal answer
+                    </div>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key={`back-${current.id}`}
+                    initial={prefersReducedMotion ? { opacity: 0 } : { rotateY: -80, opacity: 0 }}
+                    animate={{ rotateY: 0, opacity: 1 }}
+                    exit={prefersReducedMotion ? { opacity: 0 } : { rotateY: 80, opacity: 0 }}
+                    transition={{ duration: prefersReducedMotion ? 0.05 : 0.16, ease: [0.22, 1, 0.36, 1] }}
+                    className="min-h-[280px] rounded-3xl bg-[var(--bg-paper)] px-5 sm:px-8 py-6 sm:py-8 shadow-[var(--shadow-card)] border border-[var(--border-subtle)] flex flex-col justify-between gap-4"
+                  >
+                    <div className="grid gap-3">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 className="text-[24px] font-semibold">{current.word}</h3>
+                        <span className="text-[15px] text-[var(--accent-primary)] font-medium">
+                          {current.collocation}
+                        </span>
+                      </div>
+                      <p className="font-reading text-[18px] leading-[1.7]">{current.definition}</p>
+                      {current.example !== current.definition && (
+                        <p className="font-reading text-[16px] leading-[1.7] text-[var(--ink-muted)] italic">
+                          &ldquo;{current.example}&rdquo;
+                        </p>
+                      )}
+                    </div>
+                    <p className="text-[15px] leading-[1.6] text-[var(--ink-muted)] border-t border-[var(--border-subtle)] pt-3">
+                      <strong className="text-[var(--accent-primary)]">Note:</strong> {current.warning}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
 

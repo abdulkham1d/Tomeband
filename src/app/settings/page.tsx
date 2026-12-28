@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { Download, Monitor, Moon, Play, Sun, Trash2, Volume2, VolumeX } from "lucide-react";
 import { AmbientSoundChoice, ThemePreference, useStudy } from "@/lib/study-store";
-import { checkLibrarySoundAvailable } from "@/lib/ambient-sound";
+import { AMBIENT_TRACKS, checkLibrarySoundAvailable } from "@/lib/ambient-sound";
 
 const THEME_OPTIONS: {
   value: ThemePreference;
@@ -42,7 +42,7 @@ export default function SettingsPage() {
       if (!active) return;
       setLibraryAvailable(ok);
       if (!ok && config.sound.choice === "library") {
-        updateSoundSettings({ choice: "rain" }, { fromUserGesture: false });
+        updateSoundSettings({ choice: "gentle-rain" }, { fromUserGesture: false });
       }
     });
     return () => {
@@ -169,27 +169,37 @@ export default function SettingsPage() {
           </div>
         )}
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid sm:grid-cols-2 gap-2.5">
           {(
             [
-              ["rain", "Rain"],
-              ...(libraryAvailable ? ([["library", "Library"]] as [AmbientSoundChoice, string][]) : []),
-            ] as [AmbientSoundChoice, string][]
-          ).map(([choice, label]) => {
+              "gentle-rain",
+              "heavy-rain",
+              ...(libraryAvailable ? (["library"] as AmbientSoundChoice[]) : []),
+            ] as AmbientSoundChoice[]
+          ).map((choice) => {
+            const track = AMBIENT_TRACKS[choice];
             const active = config.sound.choice === choice;
             return (
               <motion.button
                 key={choice}
                 type="button"
                 whileTap={tapMotion}
-                onClick={() => updateSoundSettings({ choice })}
-                className={`min-h-[44px] px-4 rounded-full border text-[15px] font-medium cursor-pointer transition-colors ${
+                onClick={() => updateSoundSettings({ choice, enabled: true })}
+                className={`min-h-[68px] p-4 rounded-2xl border text-left grid gap-0.5 cursor-pointer transition-colors ${
                   active
-                    ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[var(--ink-on-accent)]"
+                    ? "bg-[var(--bg-accent-tint)] border-[var(--accent-primary)] text-[var(--ink-primary)]"
                     : "bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
                 }`}
               >
-                {label}
+                <span className="text-[16px] font-semibold flex items-center justify-between gap-2">
+                  <span>{track.label}</span>
+                  {active && config.sound.enabled && (
+                    <span className="text-[12px] font-medium text-[var(--accent-primary)]">
+                      {soundStatus === "playing" ? "Playing" : "Selected"}
+                    </span>
+                  )}
+                </span>
+                <span className="text-[14px] text-[var(--ink-muted)]">{track.description}</span>
               </motion.button>
             );
           })}

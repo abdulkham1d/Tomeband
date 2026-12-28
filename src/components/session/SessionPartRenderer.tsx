@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   Check,
   ChevronLeft,
@@ -185,7 +185,7 @@ export function SessionPartRenderer({
   const [spkRunning, setSpkRunning] = useState(false);
   const [spkStartedAt, setSpkStartedAt] = useState<number | null>(null);
   const [spkAccumMs, setSpkAccumMs] = useState(0);
-  const [spkNow, setSpkNow] = useState<number>(() => Date.now());
+  const [spkNow, setSpkNow] = useState<number>(0);
 
   useEffect(() => {
     if (!spkRunning) return;
@@ -489,61 +489,57 @@ export function SessionPartRenderer({
             }}
             className="cursor-pointer outline-none select-none"
           >
-            <motion.div
-              animate={{ rotateY: flipped && !prefersReducedMotion ? 180 : 0 }}
-              transition={
-                prefersReducedMotion
-                  ? { duration: 0.01 }
-                  : { type: "spring", stiffness: 260, damping: 24 }
-              }
-              className="relative grid preserve-3d"
-            >
-              <div
-                className={`col-start-1 row-start-1 min-h-[300px] backface-hidden rounded-3xl bg-white px-5 sm:px-8 py-8 sm:py-10 shadow-[0_2px_24px_rgba(26,25,23,0.06)] border border-[#ebe5dc] flex flex-col justify-between ${
-                  flipped && prefersReducedMotion ? "opacity-0 pointer-events-none" : ""
-                }`}
-              >
-                <div className="flex items-center justify-between text-[15px] text-[#5c5852]">
-                  <span>{card.pos}</span>
-                  <span>{existingReview ? existingReview.status : "Tap to flip"}</span>
-                </div>
-                <div className="py-6 text-center">
-                  <div className="text-[30px] sm:text-[38px] font-semibold tracking-[-0.025em] text-[#1a1917] break-words">
-                    {card.word}
+            <AnimatePresence mode="wait" initial={false}>
+              {!flipped ? (
+                <motion.div
+                  key={`front-${card.id}`}
+                  initial={prefersReducedMotion ? { opacity: 0 } : { rotateY: -80, opacity: 0 }}
+                  animate={{ rotateY: 0, opacity: 1 }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { rotateY: 80, opacity: 0 }}
+                  transition={{ duration: prefersReducedMotion ? 0.05 : 0.16, ease: [0.22, 1, 0.36, 1] }}
+                  className="min-h-[280px] rounded-3xl bg-white px-5 sm:px-8 py-8 sm:py-10 shadow-[0_2px_24px_rgba(26,25,23,0.06)] border border-[#ebe5dc] flex flex-col justify-between"
+                >
+                  <div className="flex items-center justify-between text-[15px] text-[#5c5852]">
+                    <span>{card.pos}</span>
+                    <span>{existingReview ? existingReview.status : "Tap to flip"}</span>
                   </div>
-                </div>
-                <div className="text-center text-[15px] text-[#5c5852]">
-                  Collocation hint available on back
-                </div>
-              </div>
+                  <div className="py-6 text-center">
+                    <div className="text-[30px] sm:text-[38px] font-semibold tracking-[-0.025em] text-[#1a1917] break-words">
+                      {card.word}
+                    </div>
+                  </div>
+                  <div className="text-center text-[15px] text-[#5c5852]">
+                    Collocation hint available on back
+                  </div>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key={`back-${card.id}`}
+                  initial={prefersReducedMotion ? { opacity: 0 } : { rotateY: -80, opacity: 0 }}
+                  animate={{ rotateY: 0, opacity: 1 }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { rotateY: 80, opacity: 0 }}
+                  transition={{ duration: prefersReducedMotion ? 0.05 : 0.16, ease: [0.22, 1, 0.36, 1] }}
+                  className="min-h-[280px] rounded-3xl bg-white px-5 sm:px-8 py-6 sm:py-8 shadow-[0_2px_24px_rgba(26,25,23,0.06)] border border-[#ebe5dc] flex flex-col justify-between gap-5"
+                >
+                  <div className="grid gap-3">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-[24px] font-semibold text-[#1a1917]">{card.word}</h3>
+                      <span className="text-[15px] text-[#1f6b3a] font-medium">
+                        {card.collocation}
+                      </span>
+                    </div>
+                    <p className="text-[19px] leading-[1.65] text-[#1a1917]">{card.definition}</p>
+                    <p className="text-[17px] leading-[1.65] text-[#5c5852] italic">
+                      &ldquo;{card.example}&rdquo;
+                    </p>
+                  </div>
 
-              <div
-                className={`col-start-1 row-start-1 min-h-[300px] backface-hidden rounded-3xl bg-white px-5 sm:px-8 py-6 sm:py-8 shadow-[0_2px_24px_rgba(26,25,23,0.06)] border border-[#ebe5dc] flex flex-col justify-between gap-5 ${
-                  prefersReducedMotion
-                    ? flipped
-                      ? "opacity-100"
-                      : "opacity-0 pointer-events-none"
-                    : "rotate-y-180"
-                }`}
-              >
-                <div className="grid gap-3">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="text-[24px] font-semibold text-[#1a1917]">{card.word}</h3>
-                    <span className="text-[15px] text-[#1f6b3a] font-medium">
-                      {card.collocation}
-                    </span>
-                  </div>
-                  <p className="text-[19px] leading-[1.65] text-[#1a1917]">{card.definition}</p>
-                  <p className="text-[17px] leading-[1.65] text-[#5c5852] italic">
-                    &ldquo;{card.example}&rdquo;
+                  <p className="text-[15px] leading-[1.6] text-[#5c5852] border-t border-[#ece6dd] pt-3">
+                    <strong className="font-semibold text-[#1f6b3a]">Note:</strong> {card.warning}
                   </p>
-                </div>
-
-                <p className="text-[15px] leading-[1.6] text-[#5c5852] border-t border-[#ece6dd] pt-3">
-                  <strong className="font-semibold text-[#1f6b3a]">Note:</strong> {card.warning}
-                </p>
-              </div>
-            </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
 

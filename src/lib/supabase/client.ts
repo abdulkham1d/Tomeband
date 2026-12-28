@@ -11,11 +11,17 @@ export function isSupabaseConfigured(): boolean {
 let cachedClient: SupabaseClient | null = null;
 
 export function createBrowserSupabaseClient(): SupabaseClient | null {
+  if (typeof window === "undefined") return null;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !publishableKey) return null;
   if (!cachedClient) {
-    cachedClient = createBrowserClient(url, publishableKey);
+    try {
+      cachedClient = createBrowserClient(url, publishableKey);
+    } catch {
+      // Restricted in-app WebViews (blocked cookies/storage) fall back cleanly to guest mode
+      return null;
+    }
   }
   return cachedClient;
 }

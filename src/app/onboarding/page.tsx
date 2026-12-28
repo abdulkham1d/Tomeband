@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -43,11 +44,26 @@ function addDaysIso(days: number): string {
 export default function OnboardingPage() {
   const router = useRouter();
   const prefersReducedMotion = useReducedMotion();
-  const { config, updateConfig } = useStudy();
+  const { hydrated, authResolved, authUser, config, updateConfig } = useStudy();
 
   const [step, setStep] = useState(0); // 0..6 = 7 questions, 7 = plan summary
   const [dir, setDir] = useState<1 | -1>(1);
   const [nameInput, setNameInput] = useState(config.name);
+  const userEditedNameRef = useRef(false);
+
+  // Sync name once local/cloud profile hydrates
+  useEffect(() => {
+    if (!userEditedNameRef.current && config.name && !nameInput) {
+      setNameInput(config.name);
+    }
+  }, [config.name, nameInput]);
+
+  // If the user is already onboarded (e.g. cloud sync just resolved for an authorized user), go straight to Today
+  useEffect(() => {
+    if (hydrated && authResolved && config.onboardingCompleted) {
+      router.replace("/dashboard");
+    }
+  }, [hydrated, authResolved, config.onboardingCompleted, router]);
 
   const tapMotion = prefersReducedMotion ? undefined : { scale: 0.97 };
 
@@ -94,16 +110,37 @@ export default function OnboardingPage() {
         className="border-b border-[var(--border-subtle)] px-5 sm:px-8"
       >
         <div className="mx-auto max-w-[65ch] min-h-[64px] flex items-center justify-between gap-4">
-          <BrandMark />
-          <span className="text-[15px] text-[var(--ink-muted)] tabular-nums-ios">
-            {step < TOTAL_QUESTIONS ? (
-              <>
-                Question <RollingCounter value={`${step + 1}`} className="font-semibold text-[var(--ink-primary)]" /> of {TOTAL_QUESTIONS}
-              </>
-            ) : (
-              "Your plan"
+          <Link
+            href={authUser || config.onboardingCompleted ? "/dashboard" : "/"}
+            onClick={() => {
+              if (authUser && !config.onboardingCompleted) {
+                updateConfig({ name: nameInput.trim() || config.name, onboardingCompleted: true });
+              }
+            }}
+            className="min-h-[44px] inline-flex items-center"
+          >
+            <BrandMark />
+          </Link>
+          <div className="flex items-center gap-3">
+            {authUser && (
+              <button
+                type="button"
+                onClick={handleFinish}
+                className="min-h-[44px] px-3 rounded-full text-[14px] font-medium text-[var(--accent-primary)] hover:underline cursor-pointer"
+              >
+                Go to Today
+              </button>
             )}
-          </span>
+            <span className="text-[15px] text-[var(--ink-muted)] tabular-nums-ios">
+              {step < TOTAL_QUESTIONS ? (
+                <>
+                  Question <RollingCounter value={`${step + 1}`} className="font-semibold text-[var(--ink-primary)]" /> of {TOTAL_QUESTIONS}
+                </>
+              ) : (
+                "Your plan"
+              )}
+            </span>
+          </div>
         </div>
       </header>
 
@@ -149,7 +186,10 @@ export default function OnboardingPage() {
                     autoFocus
                     type="text"
                     value={nameInput}
-                    onChange={(e) => setNameInput(e.target.value)}
+                    onChange={(e) => {
+                      userEditedNameRef.current = true;
+                      setNameInput(e.target.value);
+                    }}
                     placeholder="Your first name"
                     aria-label="Your name"
                     className="min-h-[54px] px-5 rounded-2xl bg-white border border-[var(--border-subtle)] text-[20px] text-[var(--ink-primary)] outline-none focus:border-[var(--accent-primary)]"

@@ -78,6 +78,7 @@ export interface AuthUserSummary {
 
 interface StudyContextValue {
   hydrated: boolean;
+  authResolved: boolean;
   config: StudyScheduleConfig;
   resolvedTheme: ResolvedTheme;
   metrics: DerivedStudyMetrics;
@@ -146,25 +147,54 @@ export function persistSessionLogToStorage(entry: SessionLogEntry): PersistedUse
 }
 
 function getSystemTheme(): ResolvedTheme {
-  if (typeof window === "undefined") return "light";
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return "light";
+  try {
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  } catch {
+    return "light";
+  }
 }
 
 function applyDocumentTheme(resolved: ResolvedTheme) {
   if (typeof document === "undefined") return;
-  document.documentElement.setAttribute("data-theme", resolved);
-  document.documentElement.style.colorScheme = resolved;
+  try {
+    document.documentElement.setAttribute("data-theme", resolved);
+    document.documentElement.style.colorScheme = resolved;
+  } catch {
+    // ignore restricted document environments
+  }
 }
+
+function hasSavedUserProgress(snapshot: PersistedUserData): boolean {
+  return (
+    snapshot.config.onboardingCompleted ||
+    snapshot.config.name.trim().length > 0 ||
+    Object.keys(snapshot.unitsProgress).length > 0 ||
+    Object.keys(snapshot.wordReviews).length > 0 ||
+    Object.keys(snapshot.customReviewCards).length > 0 ||
+    snapshot.sessionLogs.length > 0 ||
+    snapshot.activityDates.length > 0 ||
+    snapshot.highlights.length > 0 ||
+    snapshot.marginNotes.length > 0 ||
+    snapshot.journalEntries.length > 0 ||
+    snapshot.mockTestScores.length > 0
+  );
+}
+
+// Deterministic SSR reference date to prevent timezone hydration mismatches across UTC vs local phones
+const SSR_REFERENCE_DATE = new Date(Date.UTC(2026, 0, 1, 12, 0, 0));
 
 const StudyContext = createContext<StudyContextValue | null>(null);
 
 export function StudyProvider({ children }: { children: React.ReactNode }) {
   const [data, setData] = useState<PersistedUserData>(() => createDefaultUserData());
   const [hydrated, setHydrated] = useState(false);
+  const [clientNow, setClientNow] = useState<Date>(SSR_REFERENCE_DATE);
   const [cmdkOpen, setCmdkOpen] = useState(false);
   const [systemTheme, setSystemTheme] = useState<ResolvedTheme>("light");
 
   const supabaseConfigured = isSupabaseConfigured();
+  const [authResolved, setAuthResolved] = useState<boolean>(() => !supabaseConfigured);
   const [authUser, setAuthUser] = useState<AuthUserSummary | null>(null);
   const [syncStatus, setSyncStatus] = useState<SyncStatus>("local");
   const [syncError, setSyncError] = useState<string | null>(null);
@@ -177,22 +207,36 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   const syncTimerRef = useRef<number | null>(null);
   const mergedForUserRef = useRef<string | null>(null);
 
-  // Hydrate local data + system theme listener
+  // Hydrate local data + system theme listener (safe on older Android WebViews & Safari < 14)
   useEffect(() => {
     const loaded = localStudyRepository.readUserData();
     setData(loaded);
     dataRef.current = loaded;
+    setClientNow(new Date());
     const sys = getSystemTheme();
     setSystemTheme(sys);
     applyDocumentTheme(loaded.config.theme === "system" ? sys : loaded.config.theme);
     setHydrated(true);
 
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const onMediaChange = (e: MediaQueryListEvent) => {
-      setSystemTheme(e.matches ? "dark" : "light");
-    };
-    media.addEventListener("change", onMediaChange);
-    return () => media.removeEventListener("change", onMediaChange);
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+      return;
+    }
+    try {
+      const media = window.matchMedia("(prefers-color-scheme: dark)");
+      const onMediaChange = (e: MediaQueryListEvent) => {
+        setSystemTheme(e.matches ? "dark" : "light");
+      };
+      if (typeof media.addEventListener === "function") {
+        media.addEventListener("change", onMediaChange);
+        return () => media.removeEventListener("change", onMediaChange);
+      }
+      if (typeof media.addListener === "function") {
+        media.addListener(onMediaChange);
+        return () => media.removeListener(onMediaChange);
+      }
+    } catch {
+      // ignore unsupported matchMedia implementations
+    }
   }, []);
 
   const resolvedTheme: ResolvedTheme =
@@ -249,7 +293,10 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!hydrated) return;
     const supabase = createBrowserSupabaseClient();
-    if (!supabase) return;
+    if (!supabase) {
+      setAuthResolved(true);
+      return;
+    }
 
     let active = true;
 
@@ -263,6 +310,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         mergedForUserRef.current = null;
         setSyncStatus("local");
         setSyncError(null);
+        setAuthResolved(true);
         return;
       }
 
@@ -274,7 +322,10 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       setAuthUser(summary);
       authUserRef.current = summary;
 
-      if (mergedForUserRef.current === user.id) return;
+      if (mergedForUserRef.current === user.id) {
+        setAuthResolved(true);
+        return;
+      }
       mergedForUserRef.current = user.id;
 
       setSyncStatus("syncing");
@@ -286,10 +337,15 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         // Keep local data intact and flag as Not synced so user/network can retry
         setSyncStatus("unsynced");
         setSyncError(cloudRes.error);
+        setAuthResolved(true);
         return;
       }
 
       const merged = mergeLocalAndCloudData(localSnapshot, cloudRes.data);
+      // Returning authorized users who already saved a name or any study progress should never bounce back to /onboarding
+      if (hasSavedUserProgress(merged)) {
+        merged.config.onboardingCompleted = true;
+      }
       // Pre-fill name from Google profile only if empty
       if (!merged.config.name.trim() && summary.name) {
         merged.config.name = summary.name.split(" ")[0] ?? "";
@@ -297,21 +353,33 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       localStudyRepository.writeUserData(merged);
       setData(merged);
       dataRef.current = merged;
+      setAuthResolved(true);
 
       await pushToCloud(user.id, merged);
     };
 
-    supabase.auth.getUser().then(({ data: res }) => {
-      void handleSessionUser(res.user ?? null);
-    });
+    supabase.auth
+      .getUser()
+      .then(({ data: res }) => {
+        void handleSessionUser(res?.user ?? null);
+      })
+      .catch(() => {
+        if (active) setAuthResolved(true);
+      });
 
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
-      void handleSessionUser(session?.user ?? null);
-    });
+    let unsubscribe: (() => void) | null = null;
+    try {
+      const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+        void handleSessionUser(session?.user ?? null);
+      });
+      unsubscribe = () => sub.subscription.unsubscribe();
+    } catch {
+      if (active) setAuthResolved(true);
+    }
 
     return () => {
       active = false;
-      sub.subscription.unsubscribe();
+      unsubscribe?.();
       if (syncTimerRef.current) window.clearTimeout(syncTimerRef.current);
     };
   }, [hydrated, pushToCloud]);
@@ -909,23 +977,27 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
 
   const metrics = useMemo(
     () =>
-      deriveStudyMetrics({
-        examDate: data.config.examDate,
-        daysPerWeek: data.config.daysPerWeek,
-        minutesPerDay: data.config.minutesPerDay,
-        streakFreeze: data.config.streakFreeze,
-        unitsProgress: data.unitsProgress,
-        wordReviews: data.wordReviews,
-        sessionLogs: data.sessionLogs,
-        activityDates: data.activityDates,
-      }),
-    [data]
+      deriveStudyMetrics(
+        {
+          examDate: data.config.examDate,
+          daysPerWeek: data.config.daysPerWeek,
+          minutesPerDay: data.config.minutesPerDay,
+          streakFreeze: data.config.streakFreeze,
+          unitsProgress: data.unitsProgress,
+          wordReviews: data.wordReviews,
+          sessionLogs: data.sessionLogs,
+          activityDates: data.activityDates,
+        },
+        clientNow
+      ),
+    [data, clientNow]
   );
 
   return (
     <StudyContext.Provider
       value={{
         hydrated,
+        authResolved,
         config,
         resolvedTheme,
         metrics,

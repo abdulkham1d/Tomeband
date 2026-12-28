@@ -11,15 +11,15 @@ import { useStudy } from "@/lib/study-store";
 export default function TodayPage() {
   const router = useRouter();
   const prefersReducedMotion = useReducedMotion();
-  const { hydrated, config, metrics, readActiveSession, clearActiveSession } = useStudy();
+  const { hydrated, authResolved, config, metrics, readActiveSession, clearActiveSession } = useStudy();
   const activeUnit = metrics.activeUnit;
   const tapMotion = prefersReducedMotion ? undefined : { scale: 0.97 };
 
   useEffect(() => {
-    if (hydrated && !config.onboardingCompleted) {
+    if (hydrated && authResolved && !config.onboardingCompleted) {
       router.replace("/onboarding");
     }
-  }, [hydrated, config.onboardingCompleted, router]);
+  }, [hydrated, authResolved, config.onboardingCompleted, router]);
 
   const handleStartSession = () => {
     const saved = readActiveSession();
@@ -42,7 +42,15 @@ export default function TodayPage() {
     router.push("/session");
   };
 
-  if (!hydrated || !config.onboardingCompleted) {
+  if (!hydrated || !authResolved) {
+    return (
+      <div className="mx-auto max-w-[65ch] px-5 sm:px-6 py-16 text-[16px] text-[var(--ink-muted)]">
+        Loading your study desk…
+      </div>
+    );
+  }
+
+  if (!config.onboardingCompleted) {
     return null;
   }
 

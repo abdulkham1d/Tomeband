@@ -34,6 +34,7 @@ import {
   useStudy,
 } from "@/lib/study-store";
 import { localStudyRepository } from "@/lib/storage-repository";
+import { getAmbientTrackLabel } from "@/lib/ambient-sound";
 
 type SessionPhase = PersistedSessionState["phase"];
 type TimerMode = PersistedSessionState["timerMode"];
@@ -114,7 +115,7 @@ export default function StudySessionPage() {
     getDefaultState(firstScheduledPart, metrics.dailyStudyMinutes)
   );
   const [hydrated, setHydrated] = useState(false);
-  const [now, setNow] = useState<number>(() => Date.now());
+  const [now, setNow] = useState<number>(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [slideDir, setSlideDir] = useState<1 | -1>(1);
   const [partsMenuOpen, setPartsMenuOpen] = useState(false);
@@ -409,17 +410,17 @@ export default function StudySessionPage() {
                 whileTap={tapMotion}
                 onClick={requestFullscreenNow}
                 aria-label="Return to full screen"
-                className="min-h-[44px] min-w-[44px] px-2.5 sm:px-3 rounded-full bg-[var(--bg-surface)] text-[14px] font-medium text-[var(--ink-primary)] inline-flex items-center justify-center gap-1.5 hover:opacity-85 cursor-pointer transition-opacity"
+                className="hidden sm:inline-flex min-h-[44px] min-w-[44px] px-3 rounded-full bg-[var(--bg-surface)] text-[14px] font-medium text-[var(--ink-primary)] items-center justify-center gap-1.5 hover:opacity-85 cursor-pointer transition-opacity"
               >
                 <Maximize2 className="w-4 h-4 text-[var(--accent-primary)]" />
-                <span className="hidden sm:inline">Return to full screen</span>
+                <span>Return to full screen</span>
               </motion.button>
             )}
 
             {session.phase === "active" && (
               <>
                 <div
-                  className={`min-h-[44px] px-2.5 sm:px-3 rounded-full text-[14px] sm:text-[15px] font-semibold inline-flex items-center gap-1.5 ${
+                  className={`min-h-[44px] px-2.5 sm:px-3 rounded-full text-[13px] sm:text-[15px] font-semibold inline-flex items-center gap-1.5 shrink-0 ${
                     countdownFinished
                       ? "bg-[var(--bg-sand-panel)] text-[var(--ink-primary)]"
                       : session.isPaused
@@ -428,7 +429,7 @@ export default function StudySessionPage() {
                   }`}
                 >
                   <RollingCounter value={displayClock} />
-                  {session.isPaused && <span className="text-[12px] sm:text-[13px] font-medium">Paused</span>}
+                  {session.isPaused && <span className="text-[12px] font-medium">Paused</span>}
                 </div>
 
                 <motion.button
@@ -523,7 +524,7 @@ export default function StudySessionPage() {
           <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-accent-tint)]/70">
             <div className="mx-auto max-w-[920px] px-4 sm:px-8 py-1.5 flex items-center justify-between gap-3">
               <span className="text-[13px] sm:text-[14px] text-[var(--ink-primary)] truncate">
-                Study sound paused after reload
+                {getAmbientTrackLabel(config.sound.choice)} paused after reload
               </span>
               <motion.button
                 type="button"

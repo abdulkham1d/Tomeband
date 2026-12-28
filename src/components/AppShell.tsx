@@ -18,6 +18,7 @@ import {
   User,
 } from "lucide-react";
 import { useStudy } from "@/lib/study-store";
+import { getAmbientTrackLabel } from "@/lib/ambient-sound";
 
 export function BrandMark({ inverse = false }: { inverse?: boolean }) {
   return (
@@ -126,16 +127,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className="sticky top-0 z-30 bg-[var(--bg-main)]/90 backdrop-blur-md border-b border-[var(--border-subtle)]"
           >
             <div className="mx-auto max-w-[920px] min-h-[64px] px-4 sm:px-8 flex items-center justify-between gap-3">
-              <Link href="/" className="min-h-[44px] inline-flex items-center">
+              <Link
+                href={authUser || config.onboardingCompleted ? "/dashboard" : "/"}
+                className="min-h-[44px] inline-flex items-center"
+              >
                 <BrandMark />
               </Link>
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <ThemeToggleButton />
                 <Link
-                  href="/dashboard"
+                  href={authUser || config.onboardingCompleted ? "/dashboard" : "/onboarding"}
                   className="min-h-[44px] px-3.5 sm:px-4 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[14px] sm:text-[15px] font-semibold inline-flex items-center whitespace-nowrap shrink-0 hover:opacity-92 transition-opacity"
                 >
-                  Open Tomeband
+                  {authUser ? "Open Today" : "Open Tomeband"}
                 </Link>
               </div>
             </div>
@@ -282,7 +286,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-accent-tint)]/75">
               <div className="mx-auto max-w-[1160px] px-4 sm:px-6 py-1.5 flex items-center justify-between gap-3">
                 <span className="text-[13px] sm:text-[14px] text-[var(--ink-primary)] truncate">
-                  Study sound paused after reload
+                  {getAmbientTrackLabel(config.sound.choice)} paused after reload
                 </span>
                 <button
                   type="button"

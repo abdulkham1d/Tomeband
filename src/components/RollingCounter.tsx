@@ -14,7 +14,8 @@ export function RollingCounter({ value, className = "" }: RollingCounterProps) {
 
   return (
     <span
-      className={`inline-flex items-baseline tabular-nums-ios ${className}`}
+      translate="no"
+      className={`notranslate inline-flex items-baseline tabular-nums-ios ${className}`}
       aria-label={value}
     >
       {chars.map((char, idx) => {

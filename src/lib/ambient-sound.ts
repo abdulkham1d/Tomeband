@@ -1,4 +1,4 @@
-import type { SoundSettings } from "./storage-repository";
+import type { AmbientSoundChoice, SoundSettings } from "./storage-repository";
 
 export type AmbientSoundStatus = "off" | "needs-tap" | "playing";
 
@@ -9,6 +9,38 @@ type AudioSessionNavigator = Navigator & {
     type: string;
   };
 };
+
+export interface AmbientTrackInfo {
+  id: AmbientSoundChoice;
+  label: string;
+  description: string;
+  src: string;
+}
+
+export const AMBIENT_TRACKS: Record<AmbientSoundChoice, AmbientTrackInfo> = {
+  "gentle-rain": {
+    id: "gentle-rain",
+    label: "Gentle Rain",
+    description: "Soft steady rainfall for calm reading and writing",
+    src: "/sounds/gentle-rain.mp3",
+  },
+  "heavy-rain": {
+    id: "heavy-rain",
+    label: "Heavy Rain",
+    description: "Full steady downpour to mask background noise",
+    src: "/sounds/heavy-rain.mp3",
+  },
+  library: {
+    id: "library",
+    label: "Library",
+    description: "Quiet reading room ambience",
+    src: "/sounds/library.mp3",
+  },
+};
+
+export function getAmbientTrackLabel(choice: AmbientSoundChoice): string {
+  return AMBIENT_TRACKS[choice]?.label ?? "Gentle Rain";
+}
 
 let libraryAvailabilityCache: boolean | null = null;
 
@@ -43,32 +75,35 @@ function setPlaybackAudioSession() {
   }
 }
 
-function gainForMode(mode: "rain" | "library", volume: number): number {
-  const clamped = Math.min(1, Math.max(0, volume));
-  if (clamped <= 0) return 0;
-  // Subtle comfortable scaling for procedural rain, full range for recorded library ambience
-  return mode === "rain" ? clamped * 0.32 : clamped;
+function clampVolume(volume: number): number {
+  if (!Number.isFinite(volume)) return 0.45;
+  return Math.min(1, Math.max(0, volume));
 }
 
+/**
+ * Streams real recorded MP3 tracks (/sounds/gentle-rain.mp3, /sounds/heavy-rain.mp3,
+ * and optional /sounds/library.mp3) through a persistent HTMLAudioElement connected
+ * to a Web Audio GainNode so:
+ *  - iPhone Safari volume slider works via GainNode (audio.volume is read-only on iOS)
+ *  - iPhone silent mode does not mute playback (navigator.audioSession.type = "playback")
+ *  - Low-RAM phones stream smoothly without decoding huge PCM buffers
+ *  - No autoplay on reload ("Tap to play" prompt until tapped)
+ *  - Automatic recovery after switching apps or locking the phone screen
+ */
 class AmbientSoundEngine {
+  private audioEl: HTMLAudioElement | null = null;
   private audioCtx: AudioContext | null = null;
+  private mediaSource: MediaElementAudioSourceNode | null = null;
   private masterGain: GainNode | null = null;
-  private activeSource: AudioBufferSourceNode | null = null;
-  private lfoOsc: OscillatorNode | null = null;
-  private lfoGain: GainNode | null = null;
-  private highpass: BiquadFilterNode | null = null;
-  private lowpass: BiquadFilterNode | null = null;
+  private useWebAudioGain = false;
 
-  private rainBuffer: AudioBuffer | null = null;
-  private libraryBuffer: AudioBuffer | null = null;
-  private libraryLoadingPromise: Promise<AudioBuffer | null> | null = null;
-
-  private currentMode: "off" | "rain" | "library" = "off";
+  private loadedChoice: AmbientSoundChoice | null = null;
   private desiredSettings: SoundSettings | null = null;
   private status: AmbientSoundStatus = "off";
   private listeners = new Set<SoundStatusListener>();
   private lifecycleBound = false;
   private gestureRecoveryBound = false;
+  private intentionalPause = false;
 
   public getStatus(): AmbientSoundStatus {
     return this.status;
@@ -96,11 +131,11 @@ class AmbientSoundEngine {
     this.desiredSettings = { ...settings };
     this.bindLifecycleListeners();
     if (!settings.enabled || settings.volume <= 0) {
-      this.stopNodesOnly();
+      this.pauseElementOnly();
       this.emitStatus("off");
       return;
     }
-    if (this.audioCtx && this.audioCtx.state === "running" && this.currentMode !== "off") {
+    if (this.audioEl && !this.audioEl.paused && this.loadedChoice === settings.choice) {
       this.emitStatus("playing");
     } else {
       this.emitStatus("needs-tap");
@@ -109,8 +144,8 @@ class AmbientSoundEngine {
 
   /**
    * Must be invoked synchronously inside a user tap/click/input handler.
-   * Creates or resumes AudioContext, sets navigator.audioSession.type = "playback",
-   * and routes all audio (Rain and Library) through a Web Audio GainNode so volume works on iPhone.
+   * Sets playback audio session, prepares GainNode routing, loads the chosen MP3 track,
+   * and starts playback cleanly within the same user gesture.
    */
   public applyFromUserGesture(settings: SoundSettings) {
     this.desiredSettings = { ...settings };
@@ -121,14 +156,73 @@ class AmbientSoundEngine {
       return;
     }
 
-    const ctx = this.ensureContextFromGesture();
-    if (!ctx) {
+    const audio = this.ensureAudioPipelineFromGesture();
+    if (!audio) {
       this.emitStatus("off");
       return;
     }
 
     this.unbindGestureRecovery();
-    this.startModeOnContext(ctx, settings);
+    this.applyGainValue(settings.volume);
+
+    const track = AMBIENT_TRACKS[settings.choice] ?? AMBIENT_TRACKS["gentle-rain"];
+    const needsTrackSwitch = this.loadedChoice !== track.id || !audio.getAttribute("src");
+
+    if (needsTrackSwitch) {
+      this.intentionalPause = true;
+      try {
+        audio.pause();
+      } catch {
+        // ignore
+      }
+      audio.src = track.src;
+      audio.loop = true;
+      this.loadedChoice = track.id;
+      try {
+        audio.load();
+      } catch {
+        // ignore
+      }
+    }
+
+    this.intentionalPause = false;
+
+    if (this.audioCtx && this.audioCtx.state !== "running") {
+      try {
+        void this.audioCtx.resume().catch(() => {});
+      } catch {
+        // ignore
+      }
+    }
+
+    try {
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            if (!this.desiredSettings?.enabled) {
+              this.pauseElementOnly();
+              this.emitStatus("off");
+              return;
+            }
+            this.applyGainValue(this.desiredSettings.volume);
+            this.emitStatus("playing");
+          })
+          .catch(() => {
+            if (this.desiredSettings?.enabled) {
+              this.emitStatus("needs-tap");
+              this.bindGestureRecovery();
+            }
+          });
+      } else {
+        this.emitStatus("playing");
+      }
+    } catch {
+      if (this.desiredSettings?.enabled) {
+        this.emitStatus("needs-tap");
+        this.bindGestureRecovery();
+      }
+    }
   }
 
   /**
@@ -144,93 +238,124 @@ class AmbientSoundEngine {
   }
 
   /**
-   * Updates only the GainNode volume smoothly (works on iOS Safari where HTMLAudioElement.volume is read-only).
+   * Updates only the GainNode (or fallback audio.volume) smoothly without restarting the track.
    */
   public setVolumeFromGesture(settings: SoundSettings) {
     this.desiredSettings = { ...settings };
     if (!settings.enabled || settings.volume <= 0) {
-      if (this.masterGain && this.audioCtx) {
-        try {
-          this.masterGain.gain.cancelScheduledValues(this.audioCtx.currentTime);
-          this.masterGain.gain.setValueAtTime(0, this.audioCtx.currentTime);
-        } catch {
-          this.masterGain.gain.value = 0;
-        }
-      }
+      this.applyGainValue(0);
       this.stopAll();
       return;
     }
 
-    // If sound is enabled and already has nodes, update GainNode directly and ensure context is running
-    if (this.audioCtx && this.masterGain && this.currentMode !== "off") {
+    if (this.audioEl && !this.audioEl.paused && this.loadedChoice === settings.choice) {
       setPlaybackAudioSession();
-      if (this.audioCtx.state !== "running") {
-        void this.audioCtx.resume().then(() => {
-          if (this.audioCtx?.state === "running") this.emitStatus("playing");
-        }).catch(() => {});
+      if (this.audioCtx && this.audioCtx.state !== "running") {
+        try {
+          void this.audioCtx.resume().catch(() => {});
+        } catch {
+          // ignore
+        }
       }
-      const targetGain = gainForMode(this.currentMode, settings.volume);
+      this.applyGainValue(settings.volume);
+      this.emitStatus("playing");
+      return;
+    }
+
+    // Start cleanly inside this user gesture if not currently playing
+    this.applyFromUserGesture(settings);
+  }
+
+  private applyGainValue(volume: number) {
+    const clamped = clampVolume(volume);
+    if (this.useWebAudioGain && this.masterGain && this.audioCtx) {
       try {
         this.masterGain.gain.cancelScheduledValues(this.audioCtx.currentTime);
-        this.masterGain.gain.setTargetAtTime(targetGain, this.audioCtx.currentTime, 0.03);
+        this.masterGain.gain.setTargetAtTime(clamped, this.audioCtx.currentTime, 0.03);
       } catch {
-        this.masterGain.gain.value = targetGain;
+        this.masterGain.gain.value = clamped;
+      }
+      if (this.audioEl) {
+        try {
+          this.audioEl.volume = 1;
+        } catch {
+          // read-only on iOS Safari
+        }
       }
       return;
     }
 
-    // Otherwise start cleanly inside this user gesture
-    this.applyFromUserGesture(settings);
+    if (this.audioEl) {
+      try {
+        this.audioEl.volume = clamped;
+      } catch {
+        // read-only on iOS Safari
+      }
+    }
   }
 
-  private ensureContextFromGesture(): AudioContext | null {
-    if (typeof window === "undefined") return null;
-    const AudioCtx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return null;
+  private ensureAudioPipelineFromGesture(): HTMLAudioElement | null {
+    if (typeof window === "undefined" || typeof Audio === "undefined") return null;
 
     setPlaybackAudioSession();
 
-    if (!this.audioCtx || this.audioCtx.state === "closed") {
-      this.audioCtx = new AudioCtx();
-      this.rainBuffer = null;
-      this.libraryBuffer = null;
-      this.bindContextStateListener(this.audioCtx);
+    if (!this.audioEl) {
+      const audio = new Audio();
+      audio.loop = true;
+      audio.preload = "none";
+      audio.setAttribute("playsinline", "");
+      audio.setAttribute("webkit-playsinline", "");
+      audio.addEventListener("playing", () => {
+        if (this.desiredSettings?.enabled) {
+          this.emitStatus("playing");
+        }
+      });
+      audio.addEventListener("pause", () => {
+        if (this.intentionalPause) return;
+        if (this.desiredSettings?.enabled && this.desiredSettings.volume > 0) {
+          this.emitStatus("needs-tap");
+          this.bindGestureRecovery();
+        }
+      });
+      audio.addEventListener("error", () => {
+        // If optional library.mp3 fails to load, fall back cleanly to Gentle Rain
+        if (this.loadedChoice === "library" && this.desiredSettings?.enabled) {
+          this.loadedChoice = null;
+          this.applyFromUserGesture({ ...this.desiredSettings, choice: "gentle-rain" });
+        } else if (this.desiredSettings?.enabled) {
+          this.emitStatus("needs-tap");
+        }
+      });
+      this.audioEl = audio;
     }
 
-    if (!this.masterGain) {
-      this.masterGain = this.audioCtx.createGain();
-      this.masterGain.gain.value = 0;
-      this.masterGain.connect(this.audioCtx.destination);
-    }
-
-    // Resume synchronously inside the user gesture; also unlock older iOS WebKit with a 1-sample silent tick
-    if (this.audioCtx.state !== "running") {
-      try {
-        const silent = this.audioCtx.createBuffer(1, 1, this.audioCtx.sampleRate);
-        const tick = this.audioCtx.createBufferSource();
-        tick.buffer = silent;
-        tick.connect(this.audioCtx.destination);
-        tick.start(0);
-      } catch {
-        // ignore
+    // Attach Web Audio GainNode once so iOS Safari volume slider works cleanly
+    if (!this.mediaSource) {
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (AudioCtx) {
+        try {
+          if (!this.audioCtx || this.audioCtx.state === "closed") {
+            this.audioCtx = new AudioCtx();
+            this.bindContextStateListener(this.audioCtx);
+          }
+          if (!this.masterGain) {
+            this.masterGain = this.audioCtx.createGain();
+            this.masterGain.gain.value = clampVolume(this.desiredSettings?.volume ?? 0.45);
+            this.masterGain.connect(this.audioCtx.destination);
+          }
+          this.mediaSource = this.audioCtx.createMediaElementSource(this.audioEl);
+          this.mediaSource.connect(this.masterGain);
+          this.useWebAudioGain = true;
+        } catch {
+          // Graceful fallback to direct HTMLAudioElement playback on quirky WebViews
+          this.useWebAudioGain = false;
+        }
       }
-      void this.audioCtx
-        .resume()
-        .then(() => {
-          if (this.audioCtx?.state === "running" && this.desiredSettings?.enabled) {
-            this.emitStatus("playing");
-          }
-        })
-        .catch(() => {
-          if (this.desiredSettings?.enabled) {
-            this.emitStatus("needs-tap");
-          }
-        });
     }
 
-    return this.audioCtx;
+    return this.audioEl;
   }
 
   private bindContextStateListener(ctx: AudioContext) {
@@ -240,7 +365,7 @@ class AmbientSoundEngine {
         return;
       }
       const st = ctx.state as string;
-      if (st === "running" && this.currentMode !== "off") {
+      if (st === "running" && this.audioEl && !this.audioEl.paused) {
         this.emitStatus("playing");
       } else if (st === "suspended" || st === "interrupted") {
         // iOS Safari transitions to "interrupted" on screen lock / app switch / incoming call
@@ -248,7 +373,11 @@ class AmbientSoundEngine {
         this.bindGestureRecovery();
       }
     };
-    ctx.addEventListener("statechange", onStateChange);
+    try {
+      ctx.addEventListener("statechange", onStateChange);
+    } catch {
+      // ignore older engines
+    }
   }
 
   private bindLifecycleListeners() {
@@ -261,44 +390,50 @@ class AmbientSoundEngine {
       if (document.visibilityState === "hidden") return;
       const desired = this.desiredSettings;
       if (!desired || !desired.enabled || desired.volume <= 0) return;
-      if (!this.audioCtx) {
+      if (!this.audioEl || !this.loadedChoice) {
         this.emitStatus("needs-tap");
         this.bindGestureRecovery();
         return;
       }
 
       setPlaybackAudioSession();
-      const st = this.audioCtx.state as string;
-      if (st === "running") {
-        if (this.currentMode === "off") {
-          this.startModeOnContext(this.audioCtx, desired);
-        } else {
-          this.emitStatus("playing");
-        }
-        return;
-      }
 
-      // Attempt automatic resume first; if mobile OS requires a fresh tap, show "Tap to play" and recover on next tap
-      void this.audioCtx
-        .resume()
-        .then(() => {
-          if (this.audioCtx && this.audioCtx.state === "running" && this.desiredSettings?.enabled) {
-            if (this.currentMode === "off") {
-              this.startModeOnContext(this.audioCtx, this.desiredSettings);
-            } else {
+      const resumeAudio = () => {
+        if (!this.audioEl || !this.desiredSettings?.enabled) return;
+        if (!this.audioEl.paused && (!this.audioCtx || this.audioCtx.state === "running")) {
+          this.emitStatus("playing");
+          return;
+        }
+        this.intentionalPause = false;
+        const p = this.audioEl.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            if (this.desiredSettings?.enabled) {
+              this.applyGainValue(this.desiredSettings.volume);
               this.emitStatus("playing");
             }
-          } else if (this.desiredSettings?.enabled) {
-            this.emitStatus("needs-tap");
-            this.bindGestureRecovery();
-          }
-        })
-        .catch(() => {
-          if (this.desiredSettings?.enabled) {
-            this.emitStatus("needs-tap");
-            this.bindGestureRecovery();
-          }
-        });
+          }).catch(() => {
+            if (this.desiredSettings?.enabled) {
+              this.emitStatus("needs-tap");
+              this.bindGestureRecovery();
+            }
+          });
+        }
+      };
+
+      if (this.audioCtx && this.audioCtx.state !== "running") {
+        void this.audioCtx
+          .resume()
+          .then(resumeAudio)
+          .catch(() => {
+            if (this.desiredSettings?.enabled) {
+              this.emitStatus("needs-tap");
+              this.bindGestureRecovery();
+            }
+          });
+      } else {
+        resumeAudio();
+      }
     };
 
     document.addEventListener("visibilitychange", tryRecover);
@@ -308,7 +443,11 @@ class AmbientSoundEngine {
 
   private onRecoveryGesture = () => {
     this.unbindGestureRecovery();
-    if (this.desiredSettings?.enabled && this.desiredSettings.volume > 0 && this.status === "needs-tap") {
+    if (
+      this.desiredSettings?.enabled &&
+      this.desiredSettings.volume > 0 &&
+      this.status === "needs-tap"
+    ) {
       this.applyFromUserGesture(this.desiredSettings);
     }
   };
@@ -327,214 +466,20 @@ class AmbientSoundEngine {
     window.removeEventListener("touchend", this.onRecoveryGesture);
   }
 
-  private startModeOnContext(ctx: AudioContext, settings: SoundSettings) {
-    if (settings.choice === "library") {
-      if (this.libraryBuffer) {
-        this.startLibraryBuffer(ctx, this.libraryBuffer, settings.volume);
-        return;
-      }
-      // Decode /sounds/library.mp3 into a Web Audio buffer so GainNode controls volume on iOS
-      if (!this.libraryLoadingPromise) {
-        this.libraryLoadingPromise = this.loadLibraryBuffer(ctx).finally(() => {
-          this.libraryLoadingPromise = null;
-        });
-      }
-      void this.libraryLoadingPromise.then((buf) => {
-        if (!this.desiredSettings?.enabled || this.desiredSettings.choice !== "library") return;
-        if (!this.audioCtx || this.audioCtx.state === "closed") return;
-        if (buf) {
-          this.startLibraryBuffer(this.audioCtx, buf, this.desiredSettings.volume);
-        } else {
-          // Gracefully fall back to procedural rain if library file is unavailable
-          this.startRain(this.audioCtx, this.desiredSettings.volume);
-        }
-      });
-      return;
-    }
-
-    this.startRain(ctx, settings.volume);
-  }
-
-  private async loadLibraryBuffer(ctx: AudioContext): Promise<AudioBuffer | null> {
-    const available = await checkLibrarySoundAvailable();
-    if (!available) return null;
-    try {
-      const res = await fetch("/sounds/library.mp3");
-      if (!res.ok) return null;
-      const arr = await res.arrayBuffer();
-      const decoded = await ctx.decodeAudioData(arr);
-      this.libraryBuffer = decoded;
-      return decoded;
-    } catch {
-      return null;
-    }
-  }
-
-  private buildRainBuffer(ctx: AudioContext): AudioBuffer {
-    if (this.rainBuffer && this.rainBuffer.sampleRate === ctx.sampleRate) {
-      return this.rainBuffer;
-    }
-    const sampleRate = ctx.sampleRate;
-    const length = sampleRate * 4;
-    const buffer = ctx.createBuffer(2, length, sampleRate);
-    for (let ch = 0; ch < 2; ch++) {
-      const data = buffer.getChannelData(ch);
-      let b0 = 0;
-      let b1 = 0;
-      let b2 = 0;
-      let b3 = 0;
-      let b4 = 0;
-      let b5 = 0;
-      let b6 = 0;
-      for (let i = 0; i < length; i++) {
-        const white = Math.random() * 2 - 1;
-        b0 = 0.99886 * b0 + white * 0.0555179;
-        b1 = 0.99332 * b1 + white * 0.0750759;
-        b2 = 0.969 * b2 + white * 0.153852;
-        b3 = 0.8665 * b3 + white * 0.3104856;
-        b4 = 0.55 * b4 + white * 0.5329522;
-        b5 = -0.7616 * b5 - white * 0.016898;
-        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
-        b6 = white * 0.115926;
-      }
-    }
-    this.rainBuffer = buffer;
-    return buffer;
-  }
-
-  private startRain(ctx: AudioContext, volume: number) {
-    if (!this.masterGain) {
-      this.masterGain = ctx.createGain();
-      this.masterGain.connect(ctx.destination);
-    }
-
-    const targetGain = gainForMode("rain", volume);
-
-    if (this.currentMode === "rain" && this.activeSource) {
+  private pauseElementOnly() {
+    this.intentionalPause = true;
+    if (this.audioEl) {
       try {
-        this.masterGain.gain.setTargetAtTime(targetGain, ctx.currentTime, 0.04);
+        this.audioEl.pause();
       } catch {
-        this.masterGain.gain.value = targetGain;
+        // ignore
       }
-      this.emitStatus(ctx.state === "running" ? "playing" : "needs-tap");
-      return;
     }
-
-    this.stopNodesOnly();
-
-    const source = ctx.createBufferSource();
-    source.buffer = this.buildRainBuffer(ctx);
-    source.loop = true;
-
-    const highpass = ctx.createBiquadFilter();
-    highpass.type = "highpass";
-    highpass.frequency.value = 160;
-
-    const lowpass = ctx.createBiquadFilter();
-    lowpass.type = "lowpass";
-    lowpass.frequency.value = 1150;
-    lowpass.Q.value = 0.7;
-
-    const lfo = ctx.createOscillator();
-    const lfoGain = ctx.createGain();
-    lfo.frequency.value = 0.11;
-    lfoGain.gain.value = 180;
-    lfo.connect(lfoGain);
-    lfoGain.connect(lowpass.frequency);
-
-    source.connect(highpass);
-    highpass.connect(lowpass);
-    lowpass.connect(this.masterGain);
-
-    this.masterGain.gain.cancelScheduledValues(ctx.currentTime);
-    this.masterGain.gain.setValueAtTime(targetGain, ctx.currentTime);
-
-    source.start(0);
-    lfo.start(0);
-
-    this.activeSource = source;
-    this.highpass = highpass;
-    this.lowpass = lowpass;
-    this.lfoOsc = lfo;
-    this.lfoGain = lfoGain;
-    this.currentMode = "rain";
-    this.emitStatus(ctx.state === "running" ? "playing" : "needs-tap");
-  }
-
-  private startLibraryBuffer(ctx: AudioContext, buffer: AudioBuffer, volume: number) {
-    if (!this.masterGain) {
-      this.masterGain = ctx.createGain();
-      this.masterGain.connect(ctx.destination);
-    }
-
-    const targetGain = gainForMode("library", volume);
-
-    if (this.currentMode === "library" && this.activeSource) {
-      try {
-        this.masterGain.gain.setTargetAtTime(targetGain, ctx.currentTime, 0.04);
-      } catch {
-        this.masterGain.gain.value = targetGain;
-      }
-      this.emitStatus(ctx.state === "running" ? "playing" : "needs-tap");
-      return;
-    }
-
-    this.stopNodesOnly();
-
-    const source = ctx.createBufferSource();
-    source.buffer = buffer;
-    source.loop = true;
-    source.connect(this.masterGain);
-
-    this.masterGain.gain.cancelScheduledValues(ctx.currentTime);
-    this.masterGain.gain.setValueAtTime(targetGain, ctx.currentTime);
-
-    source.start(0);
-
-    this.activeSource = source;
-    this.currentMode = "library";
-    this.emitStatus(ctx.state === "running" ? "playing" : "needs-tap");
-  }
-
-  private stopNodesOnly() {
-    try {
-      this.activeSource?.stop();
-      this.activeSource?.disconnect();
-    } catch {
-      // ignore
-    }
-    try {
-      this.lfoOsc?.stop();
-      this.lfoOsc?.disconnect();
-    } catch {
-      // ignore
-    }
-    try {
-      this.lfoGain?.disconnect();
-      this.highpass?.disconnect();
-      this.lowpass?.disconnect();
-    } catch {
-      // ignore
-    }
-    this.activeSource = null;
-    this.lfoOsc = null;
-    this.lfoGain = null;
-    this.highpass = null;
-    this.lowpass = null;
-    this.currentMode = "off";
   }
 
   public stopAll() {
     this.unbindGestureRecovery();
-    this.stopNodesOnly();
-    if (this.masterGain && this.audioCtx && this.audioCtx.state !== "closed") {
-      try {
-        this.masterGain.gain.cancelScheduledValues(this.audioCtx.currentTime);
-        this.masterGain.gain.setValueAtTime(0, this.audioCtx.currentTime);
-      } catch {
-        this.masterGain.gain.value = 0;
-      }
-    }
+    this.pauseElementOnly();
     this.emitStatus("off");
   }
 }

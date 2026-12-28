@@ -17,8 +17,8 @@ import { useStudy } from "@/lib/study-store";
 
 export default function LandingPage() {
   const prefersReducedMotion = useReducedMotion();
-  const { config, resolvedTheme } = useStudy();
-  const startHref = config.onboardingCompleted ? "/dashboard" : "/onboarding";
+  const { authUser, config, resolvedTheme } = useStudy();
+  const startHref = authUser || config.onboardingCompleted ? "/dashboard" : "/onboarding";
   const tapMotion = prefersReducedMotion ? undefined : { scale: 0.97 };
   const isNight = resolvedTheme === "dark";
   const deskArtSrc = isNight
@@ -52,16 +52,18 @@ export default function LandingPage() {
                   href={startHref}
                   className="min-h-[52px] px-8 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[17px] font-semibold inline-flex items-center gap-2 hover:opacity-92 transition-opacity"
                 >
-                  <span>Start studying</span>
+                  <span>{authUser ? "Open Today" : "Start studying"}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               </motion.div>
-              <Link
-                href="/login"
-                className="min-h-[44px] px-3 inline-flex items-center text-[16px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors"
-              >
-                Sign in with Google
-              </Link>
+              {!authUser && (
+                <Link
+                  href="/login"
+                  className="min-h-[44px] px-3 inline-flex items-center text-[16px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors"
+                >
+                  Sign in with Google
+                </Link>
+              )}
             </div>
           </div>
 

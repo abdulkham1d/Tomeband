@@ -11,7 +11,7 @@ import { UnitPartId } from "./unit-parts-data";
 
 export type ThemePreference = "system" | "light" | "dark";
 export type HighlightColor = "amber" | "sage" | "sky";
-export type AmbientSoundChoice = "rain" | "library";
+export type AmbientSoundChoice = "gentle-rain" | "heavy-rain" | "library";
 export type SyncStatus = "local" | "syncing" | "synced" | "unsynced";
 
 export interface SoundSettings {
@@ -136,8 +136,8 @@ export const THEME_PREFERENCE_STORAGE_KEY = "tomeband_theme_v1";
 
 export const DEFAULT_SOUND_SETTINGS: SoundSettings = {
   enabled: false,
-  choice: "rain",
-  volume: 0.35,
+  choice: "gentle-rain",
+  volume: 0.45,
 };
 
 export const DEFAULT_CONFIG: Omit<StudyScheduleConfig, "cmdkOpen"> = {
@@ -185,8 +185,16 @@ function normalizeTheme(val: unknown): ThemePreference {
 
 function normalizeSound(raw: unknown): SoundSettings {
   if (!raw || typeof raw !== "object") return { ...DEFAULT_SOUND_SETTINGS };
-  const s = raw as Partial<SoundSettings>;
-  const choice: AmbientSoundChoice = s.choice === "library" ? "library" : "rain";
+  const s = raw as { enabled?: unknown; choice?: unknown; volume?: unknown };
+  let choice: AmbientSoundChoice = "gentle-rain";
+  if (s.choice === "heavy-rain") {
+    choice = "heavy-rain";
+  } else if (s.choice === "library") {
+    choice = "library";
+  } else if (s.choice === "gentle-rain" || s.choice === "rain") {
+    // Seamlessly migrate legacy "rain" choice to "gentle-rain"
+    choice = "gentle-rain";
+  }
   const volume =
     typeof s.volume === "number" && Number.isFinite(s.volume)
       ? Math.min(1, Math.max(0, s.volume))

@@ -18,7 +18,8 @@ export default function LoginPage() {
   const handleGoogleSignIn = async () => {
     setErrorMsg(null);
     setLoading(true);
-    const res = await signInWithGoogle(guestHref);
+    // Always land authorized users on /dashboard (which checks cloud onboarding status)
+    const res = await signInWithGoogle("/dashboard");
     if (res.error) {
       setErrorMsg(res.error);
       setLoading(false);
