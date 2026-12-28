@@ -30,7 +30,8 @@ import {
   SortingState,
   useReactTable,
 } from "@tanstack/react-table";
-import { ArrowRight, ArrowUpDown, Check, Filter, Plus, RotateCcw } from "lucide-react";
+import { ArrowRight, ArrowUpDown, Check, ClipboardPlus, Filter, Plus, RotateCcw, Trash2 } from "lucide-react";
+import { getLocalDateIso } from "@/lib/study-metrics";
 import {
   CriterionScore,
   DEMO_CRITERION_SCORES,
@@ -71,8 +72,47 @@ function heatClass(pct: number, selected: boolean, isDark: boolean) {
 }
 
 export default function PowerBIDashboardPage() {
-  const { config, resolvedTheme, metrics, wordReviews, sessionLogs, togglePrioritizeWord } = useStudy();
+  const {
+    config,
+    resolvedTheme,
+    metrics,
+    wordReviews,
+    sessionLogs,
+    mockTestScores,
+    addMockTestScore,
+    removeMockTestScore,
+    togglePrioritizeWord,
+  } = useStudy();
   const isDark = resolvedTheme === "dark";
+
+  // Mock test score form state
+  const [mockFormOpen, setMockFormOpen] = useState(false);
+  const [mockDate, setMockDate] = useState(() => getLocalDateIso());
+  const [mockTr, setMockTr] = useState(6.5);
+  const [mockCc, setMockCc] = useState(6.5);
+  const [mockLr, setMockLr] = useState(6.5);
+  const [mockGra, setMockGra] = useState(6.5);
+  const [mockNote, setMockNote] = useState("");
+
+  const computedMockOverall = useMemo(() => {
+    const avg = (mockTr + mockCc + mockLr + mockGra) / 4;
+    return Number((Math.round(avg * 2) / 2).toFixed(1));
+  }, [mockTr, mockCc, mockLr, mockGra]);
+
+  const handleSaveMockScore = (e: React.FormEvent) => {
+    e.preventDefault();
+    addMockTestScore({
+      date: mockDate || getLocalDateIso(),
+      overall: computedMockOverall,
+      tr: mockTr,
+      cc: mockCc,
+      lr: mockLr,
+      gra: mockGra,
+      note: mockNote.trim() || undefined,
+    });
+    setMockNote("");
+    setMockFormOpen(false);
+  };
 
   const chartColors = useMemo(
     () => ({
@@ -152,6 +192,19 @@ export default function PowerBIDashboardPage() {
       if (timeRange === "30D") return base.slice(-4);
       return base;
     }
+    if (mockTestScores.length > 0) {
+      const sorted = [...mockTestScores].sort((a, b) => a.date.localeCompare(b.date));
+      return sorted.map((m, idx) => ({
+        week: m.date.slice(5),
+        unitsCompleted: Number(
+          (idx === sorted.length - 1 ? metrics.weeklyUnitsDone : Math.max(0, metrics.weeklyUnitsDone * ((idx + 1) / sorted.length))).toFixed(2)
+        ),
+        targetPace,
+        essayBand: m.overall,
+        hoursLogged: Number((metrics.totalStudySeconds / 3600).toFixed(2)),
+        range: "15W",
+      }));
+    }
     if (metrics.weeklyUnitsDone === 0 && sessionLogs.length === 0) return [];
     const bandEstimate =
       metrics.drillAvg !== null ? Number((5.5 + (metrics.drillAvg / 100) * 2.5).toFixed(1)) : 0;
@@ -165,7 +218,7 @@ export default function PowerBIDashboardPage() {
         range: "7D",
       },
     ];
-  }, [showDemoData, timeRange, metrics, sessionLogs.length]);
+  }, [showDemoData, timeRange, metrics, sessionLogs.length, mockTestScores]);
 
   // 4-criterion scores
   const criteriaSeries: CriterionScore[] = useMemo(() => {
@@ -176,6 +229,15 @@ export default function PowerBIDashboardPage() {
         ...c,
         current: c.skill === skillFilter ? c.current : Number((c.current * 0.92).toFixed(1)),
       }));
+    }
+    if (mockTestScores.length > 0) {
+      const latest = mockTestScores[0];
+      return [
+        { code: "TR", name: "Task Response", current: latest.tr, goal: config.targetBand, skill: "Writing" },
+        { code: "CC", name: "Coherence & Cohesion", current: latest.cc, goal: config.targetBand, skill: "Writing" },
+        { code: "LR", name: "Lexical Resource", current: latest.lr, goal: config.targetBand, skill: "Vocab" },
+        { code: "GRA", name: "Grammar & Accuracy", current: latest.gra, goal: config.targetBand, skill: "Speaking" },
+      ];
     }
     const hasRealActivity =
       metrics.masteredWords > 0 || metrics.drillAvg !== null || metrics.activeUnit.essayWordCount > 0;
@@ -194,7 +256,7 @@ export default function PowerBIDashboardPage() {
       { code: "LR", name: "Lexical Resource", current: lr, goal: config.targetBand, skill: "Vocab" },
       { code: "GRA", name: "Grammar & Accuracy", current: gra, goal: config.targetBand, skill: "Speaking" },
     ];
-  }, [showDemoData, skillFilter, config.targetBand, metrics]);
+  }, [showDemoData, skillFilter, config.targetBand, metrics, mockTestScores]);
 
   // Weak words table
   const filteredWeakWords = useMemo(() => {
@@ -390,6 +452,15 @@ export default function PowerBIDashboardPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setMockFormOpen((v) => !v)}
+            className="min-h-[44px] px-4 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[14px] font-semibold inline-flex items-center gap-1.5 hover:opacity-92 cursor-pointer transition-opacity"
+          >
+            <ClipboardPlus className="w-4 h-4" />
+            <span>Log mock test</span>
+          </button>
+
           {/* Clearly labelled Show demo data switch (OFF by default) */}
           <label className="min-h-[44px] px-4 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] inline-flex items-center gap-3 cursor-pointer select-none">
             <span className="text-[15px] font-medium text-[var(--ink-primary)]">Show demo data</span>
@@ -422,6 +493,109 @@ export default function PowerBIDashboardPage() {
           )}
         </div>
       </div>
+
+      {mockFormOpen && (
+        <section
+          aria-label="Log mock-test score"
+          className="rounded-2xl bg-[var(--bg-card)] border border-[var(--accent-primary)] p-5 grid gap-4"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h2 className="text-[18px] font-semibold">Log mock-test score</h2>
+              <p className="text-[14px] text-[var(--ink-muted)]">
+                Your real mock-test scores update the Band Trajectory and 4-Criterion Radar charts.
+              </p>
+            </div>
+            <span className="text-[16px] font-semibold text-[var(--accent-primary)] tabular-nums-ios">
+              Overall Band {computedMockOverall.toFixed(1)}
+            </span>
+          </div>
+
+          <form onSubmit={handleSaveMockScore} className="grid sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+            <label className="grid gap-1 text-[13px] font-medium text-[var(--ink-muted)]">
+              <span>Date</span>
+              <input
+                type="date"
+                value={mockDate}
+                onChange={(e) => setMockDate(e.target.value)}
+                className="min-h-[42px] px-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[14px] text-[var(--ink-primary)] tabular-nums-ios"
+              />
+            </label>
+
+            {(
+              [
+                ["TR (Task)", mockTr, setMockTr],
+                ["CC (Cohesion)", mockCc, setMockCc],
+                ["LR (Lexical)", mockLr, setMockLr],
+                ["GRA (Grammar)", mockGra, setMockGra],
+              ] as [string, number, React.Dispatch<React.SetStateAction<number>>][]
+            ).map(([label, val, setter]) => (
+              <label key={label} className="grid gap-1 text-[13px] font-medium text-[var(--ink-muted)]">
+                <span>{label}</span>
+                <select
+                  value={val}
+                  onChange={(e) => setter(Number(e.target.value))}
+                  className="min-h-[42px] px-3 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[14px] text-[var(--ink-primary)] tabular-nums-ios"
+                >
+                  {[4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0].map((b) => (
+                    <option key={b} value={b}>
+                      {b.toFixed(1)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
+
+            <button
+              type="submit"
+              className="min-h-[42px] px-4 rounded-xl bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[14px] font-semibold cursor-pointer hover:opacity-92"
+            >
+              Save score
+            </button>
+
+            <input
+              type="text"
+              value={mockNote}
+              onChange={(e) => setMockNote(e.target.value)}
+              placeholder="Optional note (e.g. Cambridge 18 Test 2)"
+              aria-label="Mock test note"
+              className="sm:col-span-2 lg:col-span-6 min-h-[40px] px-3.5 rounded-xl bg-[var(--bg-main)] border border-[var(--border-subtle)] text-[14px] text-[var(--ink-primary)]"
+            />
+          </form>
+
+          {mockTestScores.length > 0 && (
+            <div className="border-t border-[var(--border-subtle)] pt-3 grid gap-2">
+              <div className="text-[13px] font-semibold text-[var(--ink-muted)]">
+                Logged mock tests ({mockTestScores.length})
+              </div>
+              <div className="grid gap-1.5">
+                {mockTestScores.map((m) => (
+                  <div
+                    key={m.id}
+                    className="flex flex-wrap items-center justify-between gap-2 text-[14px] bg-[var(--bg-main)] rounded-xl px-3 py-2"
+                  >
+                    <span className="tabular-nums-ios font-medium">
+                      {m.date} · <strong className="text-[var(--accent-primary)]">Band {m.overall.toFixed(1)}</strong>{" "}
+                      <span className="text-[var(--ink-muted)]">
+                        (TR {m.tr} · CC {m.cc} · LR {m.lr} · GRA {m.gra})
+                      </span>
+                      {m.note ? ` · ${m.note}` : ""}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Delete mock test score"
+                      onClick={() => removeMockTestScore(m.id)}
+                      className="p-1 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
 
       {showDemoData && (
         <div

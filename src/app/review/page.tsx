@@ -4,12 +4,55 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, CheckCircle2, RotateCcw } from "lucide-react";
-import { UNIT_1_VOCAB } from "@/lib/units-data";
+import { ALL_30_UNITS_META, getUnitVocab } from "@/lib/units-data";
+import { WordReviewRecord } from "@/lib/study-metrics";
 import { useStudy } from "@/lib/study-store";
+
+interface ResolvedReviewCard {
+  id: string;
+  unitId: number;
+  unitLabel: string;
+  word: string;
+  pos: string;
+  collocation: string;
+  definition: string;
+  example: string;
+  warning: string;
+  review?: WordReviewRecord;
+}
+
+function previewSm2Intervals(rec?: WordReviewRecord): {
+  again: string;
+  hard: string;
+  good: string;
+  easy: string;
+} {
+  const prevReps = rec?.reps ?? 0;
+  const prevEase = rec?.ease ?? 2.5;
+  const prevInterval = rec?.intervalDays ?? 0;
+
+  const hardDays = prevReps === 0 ? 1 : Math.max(1, Math.round(prevInterval * 1.2));
+  const goodDays =
+    prevReps === 0 ? 1 : prevReps === 1 ? 6 : Math.max(6, Math.round(prevInterval * prevEase));
+  const easyEase = prevEase + 0.15;
+  const easyDays =
+    prevReps === 0
+      ? 4
+      : prevReps === 1
+      ? 10
+      : Math.max(10, Math.round(prevInterval * easyEase * 1.3));
+
+  return {
+    again: "10m",
+    hard: `${hardDays}d`,
+    good: `${goodDays}d`,
+    easy: `${easyDays}d`,
+  };
+}
 
 export default function ReviewPage() {
   const prefersReducedMotion = useReducedMotion();
-  const { metrics, wordReviews, recordWordReview } = useStudy();
+  const { metrics, wordReviews, customReviewCards, recordWordReview } = useStudy();
   const [practiceAllStudied, setPracticeAllStudied] = useState(false);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -17,9 +60,46 @@ export default function ReviewPage() {
 
   const tapMotion = prefersReducedMotion ? undefined : { scale: 0.97 };
 
-  const vocabById = useMemo(
-    () => new Map(UNIT_1_VOCAB.map((v) => [v.id, v])),
-    []
+  const resolveCard = useCallback(
+    (wordId: string): ResolvedReviewCard | null => {
+      const rec = wordReviews[wordId];
+      const custom = customReviewCards[wordId];
+      const unitId = rec?.unitId ?? custom?.unitId ?? 1;
+      const unitMeta = ALL_30_UNITS_META.find((u) => u.id === unitId) ?? ALL_30_UNITS_META[0];
+      const unitLabel = `${unitMeta.code} · ${unitMeta.title}`;
+
+      if (custom) {
+        return {
+          id: custom.id,
+          unitId,
+          unitLabel,
+          word: custom.word,
+          pos: "saved phrase",
+          collocation: unitMeta.title,
+          definition: custom.context,
+          example: custom.context,
+          warning: unitMeta.warningBody,
+          review: rec,
+        };
+      }
+
+      const unitVocab = getUnitVocab(unitId);
+      const found = unitVocab.find((v) => v.id === wordId);
+      if (!found) return null;
+      return {
+        id: found.id,
+        unitId,
+        unitLabel,
+        word: found.word,
+        pos: found.pos,
+        collocation: found.collocation,
+        definition: found.definition,
+        example: found.example,
+        warning: found.warning,
+        review: rec,
+      };
+    },
+    [wordReviews, customReviewCards]
   );
 
   const studiedIds = useMemo(() => Object.keys(wordReviews), [wordReviews]);
@@ -27,17 +107,18 @@ export default function ReviewPage() {
   const deck = useMemo(() => {
     const ids = practiceAllStudied ? studiedIds : metrics.dueWordIds;
     return ids
-      .map((id) => vocabById.get(id))
-      .filter((item): item is NonNullable<typeof item> => Boolean(item));
-  }, [practiceAllStudied, studiedIds, metrics.dueWordIds, vocabById]);
+      .map((id) => resolveCard(id))
+      .filter((item): item is ResolvedReviewCard => Boolean(item));
+  }, [practiceAllStudied, studiedIds, metrics.dueWordIds, resolveCard]);
 
   const done = deck.length > 0 && index >= deck.length;
   const current = deck[index];
+  const intervals = useMemo(() => previewSm2Intervals(current?.review), [current]);
 
   const rate = useCallback(
     (quality: 1 | 2 | 3 | 4) => {
       if (!current) return;
-      recordWordReview(1, current.id, quality);
+      recordWordReview(current.unitId, current.id, quality);
       setFlipped(false);
       setSessionReviewed((n) => n + 1);
       if (practiceAllStudied) {
@@ -76,7 +157,8 @@ export default function ReviewPage() {
             Review
           </h1>
           <p className="text-[17px] text-[var(--ink-muted)] tabular-nums-ios">
-            {metrics.dueCardsToday} review card{metrics.dueCardsToday === 1 ? "" : "s"} due · {metrics.reviewedToday} done today
+            {metrics.dueCardsToday} review card{metrics.dueCardsToday === 1 ? "" : "s"} due ·{" "}
+            {metrics.reviewedToday} done today
           </p>
         </div>
 
@@ -103,15 +185,15 @@ export default function ReviewPage() {
           </h2>
           <p className="text-[18px] leading-[1.7] text-[var(--ink-muted)]">
             {studiedIds.length === 0
-              ? "Study words in Unit 01 or grade a drill and they will appear here when it is time to review them."
-              : "Every card you studied is scheduled for later. Come back when new cards are due."}
+              ? "Study words in any unit, grade a drill, or highlight a phrase and click Send to Review to build your SM-2 queue."
+              : "Every card you studied is scheduled for later using SM-2 intervals. Come back when new cards are due."}
           </p>
           <div>
             <Link
-              href="/units/1"
+              href={`/units/${metrics.activeUnit.id}`}
               className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 transition-opacity"
             >
-              <span>Study Unit 01</span>
+              <span>Study {metrics.activeUnit.code}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -134,7 +216,7 @@ export default function ReviewPage() {
                 setFlipped(false);
                 setSessionReviewed(0);
               }}
-              className="min-h-[46px] px-5 rounded-full bg-white border border-[var(--border-subtle)] text-[16px] font-medium inline-flex items-center gap-2 cursor-pointer"
+              className="min-h-[46px] px-5 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[16px] font-medium inline-flex items-center gap-2 cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" /> Practice again
             </motion.button>
@@ -148,9 +230,10 @@ export default function ReviewPage() {
         </div>
       ) : current ? (
         <div className="grid gap-6">
-          <div className="flex items-center justify-between text-[16px] text-[var(--ink-muted)] tabular-nums-ios">
+          <div className="flex items-center justify-between text-[15px] text-[var(--ink-muted)] tabular-nums-ios">
             <span>
-              Card {index + 1} of {deck.length}
+              Card {index + 1} of {deck.length} ·{" "}
+              <strong className="font-medium text-[var(--ink-primary)]">{current.unitLabel}</strong>
             </span>
             <span className="hidden sm:inline">Space to flip · 1–4 to answer</span>
           </div>
@@ -178,17 +261,24 @@ export default function ReviewPage() {
                 className="relative min-h-[340px] preserve-3d"
               >
                 <div
-                  className={`absolute inset-0 backface-hidden rounded-3xl bg-white px-8 py-10 shadow-[0_2px_24px_rgba(26,25,23,0.06)] border border-[#ebe5dc] flex flex-col justify-between text-center ${
+                  className={`absolute inset-0 backface-hidden rounded-3xl bg-[var(--bg-paper)] px-8 py-10 shadow-[var(--shadow-card)] border border-[var(--border-subtle)] flex flex-col justify-between text-center ${
                     flipped && prefersReducedMotion ? "opacity-0 pointer-events-none" : ""
                   }`}
                 >
-                  <div className="text-[16px] text-[var(--ink-muted)]">{current.pos}</div>
+                  <div className="text-[15px] text-[var(--ink-muted)]">
+                    {current.pos} · ease {(current.review?.ease ?? 2.5).toFixed(2)}
+                  </div>
                   <div className="grid gap-3">
-                    <h2 className="text-[36px] sm:text-[42px] font-semibold tracking-[-0.03em]">
+                    <h2 className="text-[34px] sm:text-[40px] font-semibold tracking-[-0.03em]">
                       {current.word}
                     </h2>
-                    <p className="text-[17px] leading-[1.7] text-[var(--ink-muted)]">
-                      &ldquo;{current.example.replace(new RegExp(current.word, "gi"), "________")}&rdquo;
+                    <p className="font-reading text-[17px] leading-[1.7] text-[var(--ink-muted)]">
+                      &ldquo;
+                      {current.example.replace(
+                        new RegExp(current.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"),
+                        "________"
+                      )}
+                      &rdquo;
                     </p>
                   </div>
                   <div className="text-[16px] text-[var(--accent-primary)] font-medium">
@@ -197,7 +287,7 @@ export default function ReviewPage() {
                 </div>
 
                 <div
-                  className={`absolute inset-0 backface-hidden rounded-3xl bg-white px-8 py-8 shadow-[0_2px_24px_rgba(26,25,23,0.06)] border border-[#ebe5dc] flex flex-col justify-between gap-4 ${
+                  className={`absolute inset-0 backface-hidden rounded-3xl bg-[var(--bg-paper)] px-8 py-8 shadow-[var(--shadow-card)] border border-[var(--border-subtle)] flex flex-col justify-between gap-4 ${
                     prefersReducedMotion
                       ? flipped
                         ? "opacity-100"
@@ -208,16 +298,18 @@ export default function ReviewPage() {
                   <div className="grid gap-3">
                     <div className="flex items-baseline justify-between gap-3">
                       <h3 className="text-[24px] font-semibold">{current.word}</h3>
-                      <span className="text-[16px] text-[var(--accent-primary)] font-medium">
+                      <span className="text-[15px] text-[var(--accent-primary)] font-medium">
                         {current.collocation}
                       </span>
                     </div>
-                    <p className="text-[19px] leading-[1.7]">{current.definition}</p>
-                    <p className="text-[17px] leading-[1.7] text-[var(--ink-muted)] italic">
-                      &ldquo;{current.example}&rdquo;
-                    </p>
+                    <p className="font-reading text-[18px] leading-[1.7]">{current.definition}</p>
+                    {current.example !== current.definition && (
+                      <p className="font-reading text-[16px] leading-[1.7] text-[var(--ink-muted)] italic">
+                        &ldquo;{current.example}&rdquo;
+                      </p>
+                    )}
                   </div>
-                  <p className="text-[16px] leading-[1.6] text-[var(--ink-muted)] border-t border-[var(--border-subtle)] pt-3">
+                  <p className="text-[15px] leading-[1.6] text-[var(--ink-muted)] border-t border-[var(--border-subtle)] pt-3">
                     <strong className="text-[var(--accent-primary)]">Note:</strong> {current.warning}
                   </p>
                 </div>
@@ -228,10 +320,10 @@ export default function ReviewPage() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             {(
               [
-                [1, "Again", "10m"],
-                [2, "Hard", "1d"],
-                [3, "Good", "6d"],
-                [4, "Easy", "14d"],
+                [1, "Again", intervals.again],
+                [2, "Hard", intervals.hard],
+                [3, "Good", intervals.good],
+                [4, "Easy", intervals.easy],
               ] as const
             ).map(([q, label, interval]) => (
               <motion.button
