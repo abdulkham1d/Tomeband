@@ -60,6 +60,7 @@ export function SessionPartRenderer({
     config,
     unitsProgress,
     wordReviews,
+    highlights,
     togglePrioritizeWord,
     updateDrillAnswers,
     updateSummaryDraft,
@@ -67,6 +68,42 @@ export function SessionPartRenderer({
     markSpeakingPracticed,
     recordWordReview,
   } = useStudy();
+
+  const stepHighlights = useMemo(
+    () => highlights.filter((h) => h.unitId === unitId && h.partId === partId),
+    [highlights, unitId, partId]
+  );
+
+  const renderHighlightedText = (text: string, keyPrefix: string) => {
+    if (stepHighlights.length === 0) return text;
+    let nodes: React.ReactNode[] = [text];
+    stepHighlights.forEach((hl, hIdx) => {
+      const q = hl.quote.trim();
+      if (q.length < 3) return;
+      const markClass =
+        hl.color === "sage"
+          ? "bg-[#60b67d]/30 text-inherit rounded px-0.5"
+          : hl.color === "sky"
+          ? "bg-[#6ba8d6]/30 text-inherit rounded px-0.5"
+          : "bg-[#ecc456]/35 text-inherit rounded px-0.5";
+      nodes = nodes.flatMap<React.ReactNode>((node, nIdx) => {
+        if (typeof node !== "string") return [node];
+        const idx = node.toLowerCase().indexOf(q.toLowerCase());
+        if (idx === -1) return [node];
+        const before = node.slice(0, idx);
+        const match = node.slice(idx, idx + q.length);
+        const after = node.slice(idx + q.length);
+        return [
+          before,
+          <mark key={`${keyPrefix}-hl-${hIdx}-${nIdx}`} className={markClass}>
+            {match}
+          </mark>,
+          after,
+        ].filter((part) => part !== "");
+      });
+    });
+    return nodes;
+  };
 
   const unitMeta = ALL_30_UNITS_META.find((u) => u.id === unitId) ?? ALL_30_UNITS_META[0];
   const unitProg = unitsProgress[unitId] ?? createEmptyUnitProgress();
@@ -526,12 +563,16 @@ export function SessionPartRenderer({
           </motion.button>
         </header>
 
-        <div className="grid gap-6 text-[19px] leading-[1.75] text-[#1a1917]">
+        <div className="font-reading grid gap-6 text-[19px] leading-[1.8] text-[var(--ink-primary)]">
           {readingPassage.paragraphs.map((segments, pIdx) => (
             <p key={`${readingPassage.unitId}-p-${pIdx}`}>
               {segments.map((seg, sIdx) => {
                 if (seg.type === "text") {
-                  return <React.Fragment key={`t-${pIdx}-${sIdx}`}>{seg.text}</React.Fragment>;
+                  return (
+                    <React.Fragment key={`t-${pIdx}-${sIdx}`}>
+                      {renderHighlightedText(seg.text, `r-${pIdx}-${sIdx}`)}
+                    </React.Fragment>
+                  );
                 }
                 const matched = vocabById.get(seg.wordId);
                 if (!matched) return null;
@@ -671,7 +712,9 @@ export function SessionPartRenderer({
                     {isRead ? "Read" : "Mark read"}
                   </motion.button>
                 </div>
-                <p className="text-[19px] leading-[1.75] text-[#1a1917]">{para.text}</p>
+                <p className="font-reading text-[19px] leading-[1.8] text-[var(--ink-primary)]">
+                  {renderHighlightedText(para.text, `e-${para.id}`)}
+                </p>
               </div>
             );
           })}

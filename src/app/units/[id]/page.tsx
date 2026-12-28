@@ -2,12 +2,13 @@
 
 import React, { use, useCallback, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import {
   PartActivityStatus,
   SessionPartRenderer,
 } from "@/components/session/SessionPartRenderer";
+import { StudyDeskLayout } from "@/components/study/StudyDeskLayout";
 import { RollingCounter } from "@/components/RollingCounter";
 import { UNIT_PARTS, UnitPartId } from "@/lib/unit-parts-data";
 import { useStudy } from "@/lib/study-store";
@@ -55,7 +56,7 @@ export default function UnitDetailPage({
       initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.22 }}
-      className="mx-auto max-w-[65ch] px-5 sm:px-6 py-10 sm:py-14 grid gap-8"
+      className="mx-auto max-w-[1040px] px-4 sm:px-6 py-8 sm:py-12 grid gap-8"
     >
       <header className="grid gap-4 border-b border-[var(--border-subtle)] pb-6">
         <div className="flex items-center justify-between gap-4">
@@ -130,21 +131,20 @@ export default function UnitDetailPage({
         </div>
       </header>
 
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={`${unit.id}-${activePartId}`}
-          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: slideDir * 18 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: slideDir * -18 }}
-          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <SessionPartRenderer
-            unitId={unit.id}
-            partId={activePartId}
-            onStatusChange={handleStatusChange}
-          />
-        </motion.div>
-      </AnimatePresence>
+      <StudyDeskLayout
+        unitId={unit.id}
+        partId={activePartId}
+        stepNumber={activePartIdx + 1}
+        totalSteps={UNIT_PARTS.length}
+        stepTitle={activePartMeta.title}
+        slideDir={slideDir}
+      >
+        <SessionPartRenderer
+          unitId={unit.id}
+          partId={activePartId}
+          onStatusChange={handleStatusChange}
+        />
+      </StudyDeskLayout>
 
       <footer className="border-t border-[var(--border-subtle)] pt-6 grid gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2 text-[15px] text-[var(--ink-muted)]">

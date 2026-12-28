@@ -16,12 +16,15 @@ import {
   Pause,
   Play,
   RotateCcw,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import { RollingCounter } from "@/components/RollingCounter";
 import {
   PartActivityStatus,
   SessionPartRenderer,
 } from "@/components/session/SessionPartRenderer";
+import { StudyDeskLayout } from "@/components/study/StudyDeskLayout";
 import { UNIT_PARTS, UnitPartId } from "@/lib/unit-parts-data";
 import {
   PersistedSessionState,
@@ -92,7 +95,15 @@ function getLocalDateIso(epochMs: number): string {
 export default function StudySessionPage() {
   const router = useRouter();
   const prefersReducedMotion = useReducedMotion();
-  const { metrics, sessionLogs, markPartComplete, saveSessionLog } = useStudy();
+  const {
+    config,
+    metrics,
+    sessionLogs,
+    markPartComplete,
+    saveSessionLog,
+    updateSoundSettings,
+    addJournalEntry,
+  } = useStudy();
   const activeUnit = metrics.activeUnit;
   const firstScheduledPart: UnitPartId = metrics.scheduledPartIds[0] ?? "p1";
 
@@ -105,6 +116,8 @@ export default function StudySessionPage() {
   const [slideDir, setSlideDir] = useState<1 | -1>(1);
   const [partsMenuOpen, setPartsMenuOpen] = useState(false);
   const [activityMap, setActivityMap] = useState<Partial<Record<UnitPartId, PartActivityStatus>>>({});
+  const [reflectionText, setReflectionText] = useState("");
+  const [reflectionSaved, setReflectionSaved] = useState(false);
 
   const tapMotion = prefersReducedMotion ? undefined : { scale: 0.97 };
 
@@ -411,6 +424,26 @@ export default function StudySessionPage() {
                 <motion.button
                   type="button"
                   whileTap={tapMotion}
+                  onClick={() => updateSoundSettings({ enabled: !config.sound.enabled })}
+                  aria-label={config.sound.enabled ? "Mute ambient sound" : "Turn on ambient sound"}
+                  title={config.sound.enabled ? "Mute sound" : "Play desk sound"}
+                  className={`min-h-[36px] px-3 rounded-full border text-[14px] font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                    config.sound.enabled
+                      ? "bg-[var(--bg-accent-tint)] border-[var(--accent-primary)] text-[var(--accent-primary)]"
+                      : "bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                  }`}
+                >
+                  {config.sound.enabled ? (
+                    <Volume2 className="w-3.5 h-3.5" />
+                  ) : (
+                    <VolumeX className="w-3.5 h-3.5" />
+                  )}
+                  <span className="hidden sm:inline">{config.sound.enabled ? "Sound" : "Muted"}</span>
+                </motion.button>
+
+                <motion.button
+                  type="button"
+                  whileTap={tapMotion}
                   onClick={handleTogglePause}
                   aria-label={session.isPaused ? "Resume timer" : "Pause timer"}
                   className="min-h-[36px] px-3 rounded-full bg-white border border-[#e2dcd2] text-[14px] font-medium text-[#1a1917] inline-flex items-center gap-1.5 hover:border-[#1a1917] cursor-pointer transition-colors"
@@ -530,7 +563,11 @@ export default function StudySessionPage() {
         )}
       </header>
 
-      <div className="flex-1 w-full mx-auto max-w-[65ch] px-5 sm:px-6 py-10 sm:py-14">
+      <div
+        className={`flex-1 w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 ${
+          session.phase === "active" ? "max-w-[1040px]" : "max-w-[65ch]"
+        }`}
+      >
         <AnimatePresence mode="wait">
           {session.phase === "intro" && (
             <motion.section
@@ -715,29 +752,20 @@ export default function StudySessionPage() {
                 </div>
               )}
 
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={session.activePartId}
-                  initial={
-                    prefersReducedMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, x: slideDir * 18 }
-                  }
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={
-                    prefersReducedMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, x: slideDir * -18 }
-                  }
-                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <SessionPartRenderer
-                    unitId={activeUnit.id}
-                    partId={session.activePartId}
-                    onStatusChange={handleStatusChange}
-                  />
-                </motion.div>
-              </AnimatePresence>
+              <StudyDeskLayout
+                unitId={activeUnit.id}
+                partId={session.activePartId}
+                stepNumber={activePartIdx + 1}
+                totalSteps={UNIT_PARTS.length}
+                stepTitle={activePartMeta.title}
+                slideDir={slideDir}
+              >
+                <SessionPartRenderer
+                  unitId={activeUnit.id}
+                  partId={session.activePartId}
+                  onStatusChange={handleStatusChange}
+                />
+              </StudyDeskLayout>
 
               <footer className="border-t border-[#e6dfd4] pt-6 grid gap-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[15px] text-[#5c5852]">
@@ -852,6 +880,57 @@ export default function StudySessionPage() {
                   <div className="text-[24px] sm:text-[26px] font-semibold text-[#1a1917] mt-1">
                     <RollingCounter value={`${Math.max(1, sessionLogs.length)}`} />
                   </div>
+                </div>
+              </div>
+
+              {/* Optional "What did I learn?" reflection saved to Journal */}
+              <div className="grid gap-3 border-t border-[var(--border-subtle)] pt-6">
+                <label htmlFor="session-reflection" className="text-[16px] font-semibold">
+                  What did I learn? <span className="font-normal text-[var(--ink-muted)]">(optional)</span>
+                </label>
+                <textarea
+                  id="session-reflection"
+                  rows={3}
+                  value={reflectionText}
+                  onChange={(e) => {
+                    setReflectionText(e.target.value);
+                    setReflectionSaved(false);
+                  }}
+                  placeholder="Write one word, collocation, or essay takeaway to keep in your Journal..."
+                  className="w-full rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] px-4 py-3 text-[16px] leading-[1.6] text-[var(--ink-primary)] outline-none focus:border-[var(--accent-primary)]"
+                />
+                <div className="flex items-center gap-3">
+                  <motion.button
+                    type="button"
+                    whileTap={tapMotion}
+                    disabled={!reflectionText.trim() || reflectionSaved}
+                    onClick={() => {
+                      const cleaned = reflectionText.trim();
+                      if (!cleaned) return;
+                      addJournalEntry({
+                        date: session.savedLog?.date ?? getLocalDateIso(Date.now()),
+                        sessionLogId: session.savedLog?.id,
+                        unitId: activeUnit.id,
+                        minutes: Math.max(
+                          1,
+                          Math.round((session.savedLog?.durationSec ?? Math.round(elapsedMs / 1000)) / 60)
+                        ),
+                        reflection: cleaned,
+                      });
+                      setReflectionSaved(true);
+                    }}
+                    className="min-h-[42px] px-5 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[14px] font-semibold disabled:opacity-40 cursor-pointer"
+                  >
+                    {reflectionSaved ? "Saved to Journal" : "Save to Journal"}
+                  </motion.button>
+                  {reflectionSaved && (
+                    <Link
+                      href="/journal"
+                      className="text-[14px] font-medium text-[var(--accent-primary)] hover:underline"
+                    >
+                      View in Journal
+                    </Link>
+                  )}
                 </div>
               </div>
 

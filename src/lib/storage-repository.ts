@@ -78,10 +78,19 @@ export interface StudyScheduleConfig {
   cmdkOpen: boolean;
 }
 
+export interface CustomReviewCard {
+  id: string;
+  unitId: number;
+  word: string;
+  context: string;
+  createdAt: number;
+}
+
 export interface PersistedUserData {
   config: Omit<StudyScheduleConfig, "cmdkOpen">;
   unitsProgress: Record<number, UnitProgressState>;
   wordReviews: Record<string, WordReviewRecord>;
+  customReviewCards: Record<string, CustomReviewCard>;
   sessionLogs: SessionLogEntry[];
   activityDates: string[];
   highlights: StudyHighlight[];
@@ -159,6 +168,7 @@ export function createDefaultUserData(): PersistedUserData {
     },
     unitsProgress: {},
     wordReviews: {},
+    customReviewCards: {},
     sessionLogs: [],
     activityDates: [],
     highlights: [],
@@ -217,6 +227,7 @@ export const localStudyRepository: StudyRepository = {
         },
         unitsProgress: parsed.unitsProgress ?? {},
         wordReviews: parsed.wordReviews ?? {},
+        customReviewCards: parsed.customReviewCards ?? {},
         sessionLogs: Array.isArray(parsed.sessionLogs) ? parsed.sessionLogs : [],
         activityDates: Array.isArray(parsed.activityDates) ? parsed.activityDates : [],
         highlights: Array.isArray(parsed.highlights) ? parsed.highlights : [],
@@ -285,6 +296,7 @@ export function createSafeExportPayload(data: PersistedUserData): Record<string,
     config: safeConfig,
     unitsProgress: data.unitsProgress,
     wordReviews: data.wordReviews,
+    customReviewCards: data.customReviewCards,
     sessionLogs: data.sessionLogs,
     activityDates: data.activityDates,
     highlights: data.highlights,

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { Download, Monitor, Moon, Sun, Trash2, Volume2, VolumeX } from "lucide-react";
 import { AmbientSoundChoice, ThemePreference, useStudy } from "@/lib/study-store";
+import { checkLibrarySoundAvailable } from "@/lib/ambient-sound";
 
 const THEME_OPTIONS: { value: ThemePreference; label: string; desc: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { value: "system", label: "System", desc: "Follow your device", icon: Monitor },
@@ -27,11 +28,26 @@ export default function SettingsPage() {
   const [keyInput, setKeyInput] = useState(config.geminiKey);
   const [savedNotice, setSavedNotice] = useState("");
   const [confirmReset, setConfirmReset] = useState(false);
+  const [libraryAvailable, setLibraryAvailable] = useState(false);
   const tapMotion = prefersReducedMotion ? undefined : { scale: 0.97 };
 
   useEffect(() => {
     setKeyInput(config.geminiKey);
   }, [config.geminiKey]);
+
+  useEffect(() => {
+    let active = true;
+    checkLibrarySoundAvailable().then((ok) => {
+      if (!active) return;
+      setLibraryAvailable(ok);
+      if (!ok && config.sound.choice === "library") {
+        updateSoundSettings({ choice: "rain" });
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [config.sound.choice, updateSoundSettings]);
 
   const exportJson = () => {
     const safePayload = getSafeExportData();
@@ -134,8 +150,8 @@ export default function SettingsPage() {
         <div className="flex flex-wrap items-center gap-2">
           {(
             [
-              ["rain", "Rain (soft synth)"],
-              ["library", "Library (if file installed)"],
+              ["rain", "Rain"],
+              ...(libraryAvailable ? ([["library", "Library"]] as [AmbientSoundChoice, string][]) : []),
             ] as [AmbientSoundChoice, string][]
           ).map(([choice, label]) => {
             const active = config.sound.choice === choice;

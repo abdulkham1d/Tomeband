@@ -18,6 +18,7 @@ import {
   AmbientSoundChoice,
   createDefaultUserData,
   createSafeExportPayload,
+  CustomReviewCard,
   HighlightColor,
   JournalEntry,
   localStudyRepository,
@@ -31,10 +32,12 @@ import {
   ThemePreference,
   USER_DATA_STORAGE_KEY,
 } from "./storage-repository";
+import { ambientSoundEngine } from "./ambient-sound";
 
 export type {
   AmbientSoundChoice,
   CurrentLevelOption,
+  CustomReviewCard,
   HighlightColor,
   JournalEntry,
   MarginNote,
@@ -62,6 +65,7 @@ interface StudyContextValue {
   metrics: DerivedStudyMetrics;
   unitsProgress: Record<number, UnitProgressState>;
   wordReviews: Record<string, WordReviewRecord>;
+  customReviewCards: Record<string, CustomReviewCard>;
   sessionLogs: SessionLogEntry[];
   highlights: StudyHighlight[];
   marginNotes: MarginNote[];
@@ -77,6 +81,7 @@ interface StudyContextValue {
   updateEssayDraft: (unitId: number, text: string) => void;
   markSpeakingPracticed: (unitId: number) => void;
   recordWordReview: (unitId: number, wordId: string, quality: 1 | 2 | 3 | 4) => void;
+  sendPhraseToReview: (unitId: number, phrase: string, context?: string) => string;
   saveSessionLog: (entry: SessionLogEntry) => void;
   addHighlight: (input: Omit<StudyHighlight, "id" | "createdAt">) => StudyHighlight;
   updateHighlight: (id: string, patch: Partial<Pick<StudyHighlight, "color" | "note">>) => void;
@@ -151,6 +156,15 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     if (!hydrated) return;
     applyDocumentTheme(resolvedTheme);
   }, [hydrated, resolvedTheme]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    ambientSoundEngine.sync(data.config.sound);
+  }, [hydrated, data.config.sound]);
+
+  useEffect(() => {
+    return () => ambientSoundEngine.stopAll();
+  }, []);
 
   const commit = useCallback((updater: (prev: PersistedUserData) => PersistedUserData) => {
     setData((prev) => {
@@ -348,8 +362,10 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         const existing = prev.wordReviews[wordId];
         const prevReps = existing?.reps ?? 0;
         const prevEase = existing?.ease ?? 2.5;
+        const prevInterval = existing?.intervalDays ?? 0;
         const prevMisses = existing?.misses ?? 0;
 
+        // Authentic SM-2 scheduling
         let intervalDays = 1;
         let nextDueAt = nowMs + 86_400_000;
         let status: WordReviewRecord["status"] = "Reviewing";
@@ -358,6 +374,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         let ease = prevEase;
 
         if (quality === 1) {
+          // Again — lapse: reset repetitions, due in 10 minutes
           intervalDays = 0;
           nextDueAt = nowMs + 10 * 60_000;
           status = "Weak";
@@ -365,22 +382,29 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
           misses = prevMisses + 1;
           ease = Math.max(1.3, prevEase - 0.2);
         } else if (quality === 2) {
-          intervalDays = 1;
-          nextDueAt = nowMs + 86_400_000;
+          // Hard — modest growth, slight ease penalty
+          reps = prevReps + 1;
+          intervalDays = prevReps === 0 ? 1 : Math.max(1, Math.round(prevInterval * 1.2));
+          nextDueAt = nowMs + intervalDays * 86_400_000;
           status = "Reviewing";
-          reps = prevReps + 1;
-          ease = Math.max(1.3, prevEase - 0.1);
+          ease = Math.max(1.3, prevEase - 0.15);
         } else if (quality === 3) {
-          intervalDays = Math.max(6, Math.round((existing?.intervalDays || 2) * ease));
-          nextDueAt = nowMs + intervalDays * 86_400_000;
-          status = "Mastered";
+          // Good — classic SM-2 (1d -> 6d -> interval * ease)
           reps = prevReps + 1;
-        } else {
-          intervalDays = Math.max(14, Math.round((existing?.intervalDays || 4) * ease * 1.3));
+          if (reps === 1) intervalDays = 1;
+          else if (reps === 2) intervalDays = 6;
+          else intervalDays = Math.max(6, Math.round(prevInterval * ease));
           nextDueAt = nowMs + intervalDays * 86_400_000;
-          status = "Mastered";
+          status = reps >= 2 ? "Mastered" : "Reviewing";
+        } else {
+          // Easy — fast graduation + ease bonus
           reps = prevReps + 1;
           ease = prevEase + 0.15;
+          if (reps === 1) intervalDays = 4;
+          else if (reps === 2) intervalDays = 10;
+          else intervalDays = Math.max(10, Math.round(prevInterval * ease * 1.3));
+          nextDueAt = nowMs + intervalDays * 86_400_000;
+          status = "Mastered";
         }
 
         const record: WordReviewRecord = {
@@ -408,6 +432,55 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
           activityDates,
         };
       });
+    },
+    [commit]
+  );
+
+  const sendPhraseToReview = useCallback(
+    (unitId: number, phrase: string, context?: string): string => {
+      const cleaned = phrase.trim().slice(0, 120);
+      const slug = cleaned
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+      const id = `custom-u${unitId}-${slug || Date.now()}`;
+      const nowMs = Date.now();
+      commit((prev) => {
+        const existingCard = prev.customReviewCards[id];
+        const nextCard: CustomReviewCard = existingCard ?? {
+          id,
+          unitId,
+          word: cleaned,
+          context: context?.trim() || `Highlighted in Unit ${String(unitId).padStart(2, "0")}.`,
+          createdAt: nowMs,
+        };
+        const existingReview = prev.wordReviews[id];
+        const nextReview: WordReviewRecord = existingReview
+          ? { ...existingReview, nextDueAt: nowMs }
+          : {
+              wordId: id,
+              unitId,
+              intervalDays: 0,
+              ease: 2.5,
+              reps: 0,
+              lastReviewedAt: 0,
+              nextDueAt: nowMs,
+              status: "Reviewing",
+              misses: 0,
+            };
+        return {
+          ...prev,
+          customReviewCards: {
+            ...prev.customReviewCards,
+            [id]: nextCard,
+          },
+          wordReviews: {
+            ...prev.wordReviews,
+            [id]: nextReview,
+          },
+        };
+      });
+      return id;
     },
     [commit]
   );
@@ -578,6 +651,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         metrics,
         unitsProgress: data.unitsProgress,
         wordReviews: data.wordReviews,
+        customReviewCards: data.customReviewCards,
         sessionLogs: data.sessionLogs,
         highlights: data.highlights,
         marginNotes: data.marginNotes,
@@ -593,6 +667,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         updateEssayDraft,
         markSpeakingPracticed,
         recordWordReview,
+        sendPhraseToReview,
         saveSessionLog,
         addHighlight,
         updateHighlight,
