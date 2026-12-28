@@ -4,6 +4,7 @@ import "./globals.css";
 import { StudyProvider } from "@/lib/study-store";
 import { AppShell } from "@/components/AppShell";
 import { ILLUSTRATIONS } from "@/lib/illustrations";
+import { Analytics } from "@vercel/analytics/next";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <StudyProvider>
           <AppShell>{children}</AppShell>
         </StudyProvider>
+        <Analytics />
       </body>
     </html>
   );
