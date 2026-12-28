@@ -7,7 +7,12 @@ import { Download, Monitor, Moon, Sun, Trash2, Volume2, VolumeX } from "lucide-r
 import { AmbientSoundChoice, ThemePreference, useStudy } from "@/lib/study-store";
 import { checkLibrarySoundAvailable } from "@/lib/ambient-sound";
 
-const THEME_OPTIONS: { value: ThemePreference; label: string; desc: string; icon: React.ComponentType<{ className?: string }> }[] = [
+const THEME_OPTIONS: {
+  value: ThemePreference;
+  label: string;
+  desc: string;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
   { value: "system", label: "System", desc: "Follow your device", icon: Monitor },
   { value: "light", label: "Light", desc: "Warm paper desk", icon: Sun },
   { value: "dark", label: "Night", desc: "Warm dark desk & lamp", icon: Moon },
@@ -25,15 +30,9 @@ export default function SettingsPage() {
     resetAllData,
   } = useStudy();
 
-  const [keyInput, setKeyInput] = useState(config.geminiKey);
-  const [savedNotice, setSavedNotice] = useState("");
   const [confirmReset, setConfirmReset] = useState(false);
   const [libraryAvailable, setLibraryAvailable] = useState(false);
   const tapMotion = prefersReducedMotion ? undefined : { scale: 0.97 };
-
-  useEffect(() => {
-    setKeyInput(config.geminiKey);
-  }, [config.geminiKey]);
 
   useEffect(() => {
     let active = true;
@@ -72,7 +71,7 @@ export default function SettingsPage() {
           Settings
         </h1>
         <p className="text-[17px] text-[var(--ink-muted)]">
-          Theme, study sounds, backup, and local preferences. Edit your study plan in{" "}
+          Theme, study sounds, backup, and local preferences. Manage sign-in and your study plan in{" "}
           <Link href="/account" className="text-[var(--accent-primary)] font-medium hover:underline">
             Profile
           </Link>
@@ -161,7 +160,7 @@ export default function SettingsPage() {
                 type="button"
                 whileTap={tapMotion}
                 onClick={() => updateSoundSettings({ choice })}
-                className={`min-h-[42px] px-4 rounded-full border text-[15px] font-medium cursor-pointer transition-colors ${
+                className={`min-h-[44px] px-4 rounded-full border text-[15px] font-medium cursor-pointer transition-colors ${
                   active
                     ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[var(--ink-on-accent)]"
                     : "bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
@@ -204,72 +203,24 @@ export default function SettingsPage() {
         <div className="grid gap-1">
           <h2 className="text-[20px] font-semibold">Streak freeze</h2>
           <p className="text-[16px] text-[var(--ink-muted)]">
-            Protect your streak on a planned rest day.
+            Protect your streak on a planned rest day (1 per week).
           </p>
         </div>
         <motion.button
           type="button"
           whileTap={tapMotion}
           onClick={() => updateConfig({ streakFreeze: !config.streakFreeze })}
-          className="min-h-[42px] px-4 rounded-full bg-[var(--bg-surface)] text-[15px] font-medium text-[var(--ink-primary)] cursor-pointer"
+          className="min-h-[44px] px-4 rounded-full bg-[var(--bg-surface)] text-[15px] font-medium text-[var(--ink-primary)] cursor-pointer"
         >
           {config.streakFreeze ? "On" : "Off"}
         </motion.button>
-      </section>
-
-      {/* Optional API Key */}
-      <section className="grid gap-4 border-t border-[var(--border-subtle)] pt-7">
-        <div className="grid gap-1">
-          <h2 className="text-[20px] font-semibold">API key (optional)</h2>
-          <p className="text-[16px] leading-[1.65] text-[var(--ink-muted)]">
-            Tomeband works offline without a key. Saved only in this browser and never included in exported files.
-          </p>
-        </div>
-        <input
-          type="password"
-          value={keyInput}
-          onChange={(e) => setKeyInput(e.target.value)}
-          placeholder="Paste your Gemini API key"
-          aria-label="Gemini API key"
-          className="min-h-[48px] px-4 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[16px] text-[var(--ink-primary)]"
-        />
-        <div className="flex flex-wrap items-center gap-3">
-          <motion.button
-            type="button"
-            whileTap={tapMotion}
-            onClick={() => {
-              updateConfig({ geminiKey: keyInput.trim() });
-              setSavedNotice(keyInput.trim() ? "API key saved locally." : "API key cleared.");
-            }}
-            className="min-h-[44px] px-5 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[15px] font-semibold hover:opacity-92 cursor-pointer transition-opacity"
-          >
-            Save API key
-          </motion.button>
-          <motion.button
-            type="button"
-            whileTap={tapMotion}
-            onClick={() => {
-              setKeyInput("");
-              updateConfig({ geminiKey: "" });
-              setSavedNotice("API key cleared.");
-            }}
-            className="min-h-[44px] px-4 rounded-full text-[15px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
-          >
-            Clear
-          </motion.button>
-          {savedNotice && (
-            <span className="text-[15px] font-medium text-[var(--accent-primary)]">
-              {savedNotice}
-            </span>
-          )}
-        </div>
       </section>
 
       {/* Backup & Reset */}
       <section className="grid gap-4 border-t border-[var(--border-subtle)] pt-7">
         <h2 className="text-[20px] font-semibold">Backup &amp; local data</h2>
         <p className="text-[16px] leading-[1.65] text-[var(--ink-muted)]">
-          Download your profile, study progress, drafts, highlights, notes, and sessions as JSON. API keys are never exported.
+          Download your profile, study progress, drafts, highlights, notes, mock scores, and sessions as JSON.
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <motion.button

@@ -8,6 +8,7 @@ import {
   BarChart3,
   BookMarked,
   CalendarCheck,
+  CloudOff,
   Layers,
   Map as MapIcon,
   Moon,
@@ -63,7 +64,7 @@ function ThemeToggleButton() {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { metrics } = useStudy();
+  const { metrics, authUser, syncStatus, retrySyncNow } = useStudy();
 
   const isFocusRoute =
     pathname === "/session" ||
@@ -202,13 +203,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               })}
             </nav>
 
-            {/* Top corner: Theme switch, Profile, Settings */}
+            {/* Top corner: Sync status (if failed), Theme switch, Profile, Settings */}
             <div className="flex items-center gap-1 shrink-0">
+              {syncStatus === "unsynced" && (
+                <button
+                  type="button"
+                  onClick={() => void retrySyncNow()}
+                  title="Cloud save failed — click to retry sync"
+                  className="min-h-[36px] px-2.5 rounded-full bg-[var(--bg-sand-panel)] text-[var(--ink-warning)] text-[12px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <CloudOff className="w-3.5 h-3.5" />
+                  <span>Not synced</span>
+                </button>
+              )}
               <ThemeToggleButton />
               <Link
                 href="/account"
                 aria-label="Profile"
-                className={`min-h-[38px] px-2.5 sm:px-3 rounded-full text-[14px] font-medium inline-flex items-center gap-1.5 transition-colors ${
+                className={`relative min-h-[38px] px-2.5 sm:px-3 rounded-full text-[14px] font-medium inline-flex items-center gap-1.5 transition-colors ${
                   profileActive
                     ? "bg-[var(--bg-accent-tint)] text-[var(--accent-primary)] font-semibold"
                     : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
@@ -216,6 +228,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               >
                 <User className="w-4 h-4" />
                 <span className="hidden sm:inline">Profile</span>
+                {authUser && (
+                  <span
+                    aria-label="Signed in"
+                    className="w-2 h-2 rounded-full bg-[var(--accent-primary)]"
+                  />
+                )}
               </Link>
               <Link
                 href="/settings"

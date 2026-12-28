@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import {
   createEmptyUnitProgress,
   CurrentLevelOption,
@@ -19,19 +19,28 @@ import {
   createDefaultUserData,
   createSafeExportPayload,
   CustomReviewCard,
+  deleteCloudAccount,
+  fetchCloudUserData,
   HighlightColor,
   JournalEntry,
   localStudyRepository,
   MarginNote,
+  mergeLocalAndCloudData,
   MockTestScore,
   PersistedSessionState,
   PersistedUserData,
+  saveCloudUserData,
   SoundSettings,
   StudyHighlight,
   StudyScheduleConfig,
+  SyncStatus,
   ThemePreference,
   USER_DATA_STORAGE_KEY,
 } from "./storage-repository";
+import {
+  createBrowserSupabaseClient,
+  isSupabaseConfigured,
+} from "./supabase/client";
 import { ambientSoundEngine } from "./ambient-sound";
 
 export type {
@@ -48,6 +57,7 @@ export type {
   SoundSettings,
   StudyHighlight,
   StudyScheduleConfig,
+  SyncStatus,
   ThemePreference,
   UnitProgressState,
   WeakestSkillOption,
@@ -57,6 +67,12 @@ export type {
 export { USER_DATA_STORAGE_KEY };
 
 export type ResolvedTheme = "light" | "dark";
+
+export interface AuthUserSummary {
+  id: string;
+  email: string | null;
+  name: string | null;
+}
 
 interface StudyContextValue {
   hydrated: boolean;
@@ -71,6 +87,16 @@ interface StudyContextValue {
   marginNotes: MarginNote[];
   journalEntries: JournalEntry[];
   mockTestScores: MockTestScore[];
+  // Auth & Sync
+  supabaseConfigured: boolean;
+  authUser: AuthUserSummary | null;
+  syncStatus: SyncStatus;
+  syncError: string | null;
+  signInWithGoogle: (nextPath?: string) => Promise<{ error: string | null }>;
+  signOut: () => Promise<{ error: string | null }>;
+  deleteAccount: () => Promise<{ error: string | null }>;
+  retrySyncNow: () => Promise<boolean>;
+  // Data mutations
   updateConfig: (patch: Partial<StudyScheduleConfig>) => void;
   setTheme: (theme: ThemePreference) => void;
   updateSoundSettings: (patch: Partial<SoundSettings>) => void;
@@ -107,6 +133,7 @@ export function persistSessionLogToStorage(entry: SessionLogEntry): PersistedUse
     : [...current.activityDates, entry.date];
   const next: PersistedUserData = {
     ...current,
+    updatedAt: Date.now(),
     sessionLogs: [entry, ...deduped].slice(0, 200),
     activityDates: nextDates,
   };
@@ -133,9 +160,23 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   const [cmdkOpen, setCmdkOpen] = useState(false);
   const [systemTheme, setSystemTheme] = useState<ResolvedTheme>("light");
 
+  const supabaseConfigured = isSupabaseConfigured();
+  const [authUser, setAuthUser] = useState<AuthUserSummary | null>(null);
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>("local");
+  const [syncError, setSyncError] = useState<string | null>(null);
+
+  const dataRef = useRef<PersistedUserData>(data);
+  dataRef.current = data;
+  const authUserRef = useRef<AuthUserSummary | null>(authUser);
+  authUserRef.current = authUser;
+  const syncTimerRef = useRef<number | null>(null);
+  const mergedForUserRef = useRef<string | null>(null);
+
+  // Hydrate local data + system theme listener
   useEffect(() => {
     const loaded = localStudyRepository.readUserData();
     setData(loaded);
+    dataRef.current = loaded;
     const sys = getSystemTheme();
     setSystemTheme(sys);
     applyDocumentTheme(loaded.config.theme === "system" ? sys : loaded.config.theme);
@@ -166,13 +207,219 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     return () => ambientSoundEngine.stopAll();
   }, []);
 
-  const commit = useCallback((updater: (prev: PersistedUserData) => PersistedUserData) => {
-    setData((prev) => {
-      const next = updater(prev);
-      localStudyRepository.writeUserData(next);
-      return next;
-    });
+  // Push latest state to Supabase cloud when authenticated
+  const pushToCloud = useCallback(async (userId: string, snapshot: PersistedUserData): Promise<boolean> => {
+    const supabase = createBrowserSupabaseClient();
+    if (!supabase) return false;
+    setSyncStatus("syncing");
+    const res = await saveCloudUserData(supabase, userId, snapshot);
+    if (res.ok) {
+      setSyncStatus("synced");
+      setSyncError(null);
+      return true;
+    }
+    setSyncStatus("unsynced");
+    setSyncError(res.error ?? "Cloud save failed");
+    return false;
   }, []);
+
+  const scheduleCloudSync = useCallback(
+    (snapshot: PersistedUserData) => {
+      const user = authUserRef.current;
+      if (!user) return;
+      if (syncTimerRef.current) window.clearTimeout(syncTimerRef.current);
+      syncTimerRef.current = window.setTimeout(() => {
+        void pushToCloud(user.id, snapshot);
+      }, 650);
+    },
+    [pushToCloud]
+  );
+
+  // Subscribe to Supabase Auth state & run first-sign-in safe merge
+  useEffect(() => {
+    if (!hydrated) return;
+    const supabase = createBrowserSupabaseClient();
+    if (!supabase) return;
+
+    let active = true;
+
+    const handleSessionUser = async (
+      user: { id: string; email?: string; user_metadata?: Record<string, unknown> } | null
+    ) => {
+      if (!active) return;
+      if (!user) {
+        setAuthUser(null);
+        authUserRef.current = null;
+        mergedForUserRef.current = null;
+        setSyncStatus("local");
+        setSyncError(null);
+        return;
+      }
+
+      const summary: AuthUserSummary = {
+        id: user.id,
+        email: user.email ?? null,
+        name: typeof user.user_metadata?.full_name === "string" ? user.user_metadata.full_name : null,
+      };
+      setAuthUser(summary);
+      authUserRef.current = summary;
+
+      if (mergedForUserRef.current === user.id) return;
+      mergedForUserRef.current = user.id;
+
+      setSyncStatus("syncing");
+      const localSnapshot = localStudyRepository.readUserData();
+      const cloudRes = await fetchCloudUserData(supabase, user.id);
+      if (!active) return;
+
+      if (cloudRes.error) {
+        // Keep local data intact and flag as Not synced so user/network can retry
+        setSyncStatus("unsynced");
+        setSyncError(cloudRes.error);
+        return;
+      }
+
+      const merged = mergeLocalAndCloudData(localSnapshot, cloudRes.data);
+      // Pre-fill name from Google profile only if empty
+      if (!merged.config.name.trim() && summary.name) {
+        merged.config.name = summary.name.split(" ")[0] ?? "";
+      }
+      localStudyRepository.writeUserData(merged);
+      setData(merged);
+      dataRef.current = merged;
+
+      await pushToCloud(user.id, merged);
+    };
+
+    supabase.auth.getUser().then(({ data: res }) => {
+      void handleSessionUser(res.user ?? null);
+    });
+
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      void handleSessionUser(session?.user ?? null);
+    });
+
+    return () => {
+      active = false;
+      sub.subscription.unsubscribe();
+      if (syncTimerRef.current) window.clearTimeout(syncTimerRef.current);
+    };
+  }, [hydrated, pushToCloud]);
+
+  // Automatically retry failed sync when browser reconnects
+  useEffect(() => {
+    if (syncStatus !== "unsynced") return;
+    const onOnline = () => {
+      const user = authUserRef.current;
+      if (user) void pushToCloud(user.id, dataRef.current);
+    };
+    window.addEventListener("online", onOnline);
+    const retryTimer = window.setInterval(() => {
+      const user = authUserRef.current;
+      if (user && navigator.onLine) {
+        void pushToCloud(user.id, dataRef.current);
+      }
+    }, 30_000);
+    return () => {
+      window.removeEventListener("online", onOnline);
+      window.clearInterval(retryTimer);
+    };
+  }, [syncStatus, pushToCloud]);
+
+  const retrySyncNow = useCallback(async (): Promise<boolean> => {
+    const user = authUserRef.current;
+    if (!user) return false;
+    return pushToCloud(user.id, dataRef.current);
+  }, [pushToCloud]);
+
+  const signInWithGoogle = useCallback(async (nextPath = "/dashboard"): Promise<{ error: string | null }> => {
+    const supabase = createBrowserSupabaseClient();
+    if (!supabase) {
+      return { error: "Supabase is not configured in this deployment." };
+    }
+    const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`;
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo },
+    });
+    return { error: error ? error.message : null };
+  }, []);
+
+  const signOut = useCallback(async (): Promise<{ error: string | null }> => {
+    const supabase = createBrowserSupabaseClient();
+    const user = authUserRef.current;
+    if (syncTimerRef.current) {
+      window.clearTimeout(syncTimerRef.current);
+      syncTimerRef.current = null;
+    }
+
+    // Sync local changes to cloud first before signing out & clearing local user data
+    if (supabase && user) {
+      const synced = await pushToCloud(user.id, dataRef.current);
+      if (!synced) {
+        return { error: "Could not sync your latest changes before signing out. Please retry when online." };
+      }
+      const { error } = await supabase.auth.signOut();
+      if (error) return { error: error.message };
+    }
+
+    const fresh = createDefaultUserData();
+    localStudyRepository.clearUserData();
+    localStudyRepository.clearActiveSession();
+    setData(fresh);
+    dataRef.current = fresh;
+    setAuthUser(null);
+    authUserRef.current = null;
+    mergedForUserRef.current = null;
+    setSyncStatus("local");
+    setSyncError(null);
+    return { error: null };
+  }, [pushToCloud]);
+
+  const deleteAccount = useCallback(async (): Promise<{ error: string | null }> => {
+    const supabase = createBrowserSupabaseClient();
+    if (!supabase || !authUserRef.current) {
+      return { error: "Not signed in." };
+    }
+    if (syncTimerRef.current) {
+      window.clearTimeout(syncTimerRef.current);
+      syncTimerRef.current = null;
+    }
+
+    const res = await deleteCloudAccount(supabase);
+    if (!res.ok) {
+      return { error: res.error ?? "Could not delete account." };
+    }
+
+    await supabase.auth.signOut().catch(() => {});
+    const fresh = createDefaultUserData();
+    localStudyRepository.clearUserData();
+    localStudyRepository.clearActiveSession();
+    setData(fresh);
+    dataRef.current = fresh;
+    setAuthUser(null);
+    authUserRef.current = null;
+    mergedForUserRef.current = null;
+    setSyncStatus("local");
+    setSyncError(null);
+    return { error: null };
+  }, []);
+
+  const commit = useCallback(
+    (updater: (prev: PersistedUserData) => PersistedUserData) => {
+      setData((prev) => {
+        const next: PersistedUserData = {
+          ...updater(prev),
+          updatedAt: Date.now(),
+        };
+        localStudyRepository.writeUserData(next);
+        dataRef.current = next;
+        scheduleCloudSync(next);
+        return next;
+      });
+    },
+    [scheduleCloudSync]
+  );
 
   const updateConfig = useCallback(
     (patch: Partial<StudyScheduleConfig>) => {
@@ -365,7 +612,6 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         const prevInterval = existing?.intervalDays ?? 0;
         const prevMisses = existing?.misses ?? 0;
 
-        // Authentic SM-2 scheduling
         let intervalDays = 1;
         let nextDueAt = nowMs + 86_400_000;
         let status: WordReviewRecord["status"] = "Reviewing";
@@ -374,7 +620,6 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         let ease = prevEase;
 
         if (quality === 1) {
-          // Again — lapse: reset repetitions, due in 10 minutes
           intervalDays = 0;
           nextDueAt = nowMs + 10 * 60_000;
           status = "Weak";
@@ -382,14 +627,12 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
           misses = prevMisses + 1;
           ease = Math.max(1.3, prevEase - 0.2);
         } else if (quality === 2) {
-          // Hard — modest growth, slight ease penalty
           reps = prevReps + 1;
           intervalDays = prevReps === 0 ? 1 : Math.max(1, Math.round(prevInterval * 1.2));
           nextDueAt = nowMs + intervalDays * 86_400_000;
           status = "Reviewing";
           ease = Math.max(1.3, prevEase - 0.15);
         } else if (quality === 3) {
-          // Good — classic SM-2 (1d -> 6d -> interval * ease)
           reps = prevReps + 1;
           if (reps === 1) intervalDays = 1;
           else if (reps === 2) intervalDays = 6;
@@ -397,7 +640,6 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
           nextDueAt = nowMs + intervalDays * 86_400_000;
           status = reps >= 2 ? "Mastered" : "Reviewing";
         } else {
-          // Easy — fast graduation + ease bonus
           reps = prevReps + 1;
           ease = prevEase + 0.15;
           if (reps === 1) intervalDays = 4;
@@ -485,10 +727,15 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     [commit]
   );
 
-  const saveSessionLog = useCallback((entry: SessionLogEntry) => {
-    const next = persistSessionLogToStorage(entry);
-    setData(next);
-  }, []);
+  const saveSessionLog = useCallback(
+    (entry: SessionLogEntry) => {
+      const next = persistSessionLogToStorage(entry);
+      setData(next);
+      dataRef.current = next;
+      scheduleCloudSync(next);
+    },
+    [scheduleCloudSync]
+  );
 
   const addHighlight = useCallback(
     (input: Omit<StudyHighlight, "id" | "createdAt">): StudyHighlight => {
@@ -621,7 +868,9 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     localStudyRepository.writeUserData(fresh);
     localStudyRepository.clearActiveSession();
     setData(fresh);
-  }, []);
+    dataRef.current = fresh;
+    scheduleCloudSync(fresh);
+  }, [scheduleCloudSync]);
 
   const config: StudyScheduleConfig = useMemo(
     () => ({ ...data.config, cmdkOpen }),
@@ -658,6 +907,14 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         marginNotes: data.marginNotes,
         journalEntries: data.journalEntries,
         mockTestScores: data.mockTestScores,
+        supabaseConfigured,
+        authUser,
+        syncStatus,
+        syncError,
+        signInWithGoogle,
+        signOut,
+        deleteAccount,
+        retrySyncNow,
         updateConfig,
         setTheme,
         updateSoundSettings,

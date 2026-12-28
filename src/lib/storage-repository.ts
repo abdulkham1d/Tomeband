@@ -1,4 +1,6 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
 import {
+  createEmptyUnitProgress,
   CurrentLevelOption,
   SessionLogEntry,
   UnitProgressState,
@@ -10,6 +12,7 @@ import { UnitPartId } from "./unit-parts-data";
 export type ThemePreference = "system" | "light" | "dark";
 export type HighlightColor = "amber" | "sage" | "sky";
 export type AmbientSoundChoice = "rain" | "library";
+export type SyncStatus = "local" | "syncing" | "synced" | "unsynced";
 
 export interface SoundSettings {
   enabled: boolean;
@@ -71,7 +74,6 @@ export interface StudyScheduleConfig {
   studyWindow: "Morning (08:00)" | "Evening (20:00)";
   streakFreeze: boolean;
   onboardingCompleted: boolean;
-  geminiKey: string;
   prioritizedWordIds: string[];
   theme: ThemePreference;
   sound: SoundSettings;
@@ -87,6 +89,7 @@ export interface CustomReviewCard {
 }
 
 export interface PersistedUserData {
+  updatedAt: number;
   config: Omit<StudyScheduleConfig, "cmdkOpen">;
   unitsProgress: Record<number, UnitProgressState>;
   wordReviews: Record<string, WordReviewRecord>;
@@ -118,13 +121,10 @@ export interface PersistedSessionState {
   savedLog: SessionLogEntry | null;
 }
 
-/**
- * Single data repository interface.
- * Backed by localStorage today; swap implementation to Supabase later without touching UI components.
- */
 export interface StudyRepository {
   readUserData: () => PersistedUserData;
   writeUserData: (data: PersistedUserData) => void;
+  clearUserData: () => void;
   readActiveSession: () => PersistedSessionState | null;
   writeActiveSession: (state: PersistedSessionState) => void;
   clearActiveSession: () => void;
@@ -153,7 +153,6 @@ export const DEFAULT_CONFIG: Omit<StudyScheduleConfig, "cmdkOpen"> = {
   studyWindow: "Morning (08:00)",
   streakFreeze: true,
   onboardingCompleted: false,
-  geminiKey: "",
   prioritizedWordIds: [],
   theme: "system",
   sound: { ...DEFAULT_SOUND_SETTINGS },
@@ -161,6 +160,7 @@ export const DEFAULT_CONFIG: Omit<StudyScheduleConfig, "cmdkOpen"> = {
 
 export function createDefaultUserData(): PersistedUserData {
   return {
+    updatedAt: 0,
     config: {
       ...DEFAULT_CONFIG,
       sound: { ...DEFAULT_SOUND_SETTINGS },
@@ -198,43 +198,213 @@ function normalizeSound(raw: unknown): SoundSettings {
   };
 }
 
+/**
+ * Strips any legacy API key properties and normalizes raw persisted JSON safely.
+ */
+export function sanitizeUserData(rawInput: unknown): PersistedUserData {
+  if (!rawInput || typeof rawInput !== "object") return createDefaultUserData();
+  const parsed = rawInput as Partial<PersistedUserData> & {
+    config?: Partial<StudyScheduleConfig> & { geminiKey?: unknown; apiKey?: unknown };
+  };
+  const rawCfg: Partial<StudyScheduleConfig> & { geminiKey?: unknown; apiKey?: unknown } =
+    parsed.config ?? {};
+  // Strip any legacy API keys — never store or sync API keys
+  const { geminiKey: _g, apiKey: _a, cmdkOpen: _c, ...cleanCfg } = rawCfg;
+  void _g;
+  void _a;
+  void _c;
+
+  const minutesPerDay =
+    typeof cleanCfg.minutesPerDay === "number"
+      ? cleanCfg.minutesPerDay
+      : typeof cleanCfg.hoursPerDay === "number"
+      ? Math.round(cleanCfg.hoursPerDay * 60)
+      : DEFAULT_CONFIG.minutesPerDay;
+
+  return {
+    updatedAt: typeof parsed.updatedAt === "number" ? parsed.updatedAt : 0,
+    config: {
+      ...DEFAULT_CONFIG,
+      ...cleanCfg,
+      minutesPerDay,
+      hoursPerDay: Number((minutesPerDay / 60).toFixed(2)),
+      prioritizedWordIds: Array.isArray(cleanCfg.prioritizedWordIds)
+        ? cleanCfg.prioritizedWordIds
+        : [],
+      theme: normalizeTheme(cleanCfg.theme),
+      sound: normalizeSound(cleanCfg.sound),
+    },
+    unitsProgress: parsed.unitsProgress ?? {},
+    wordReviews: parsed.wordReviews ?? {},
+    customReviewCards: parsed.customReviewCards ?? {},
+    sessionLogs: Array.isArray(parsed.sessionLogs) ? parsed.sessionLogs : [],
+    activityDates: Array.isArray(parsed.activityDates) ? parsed.activityDates : [],
+    highlights: Array.isArray(parsed.highlights) ? parsed.highlights : [],
+    marginNotes: Array.isArray(parsed.marginNotes) ? parsed.marginNotes : [],
+    journalEntries: Array.isArray(parsed.journalEntries) ? parsed.journalEntries : [],
+    mockTestScores: Array.isArray(parsed.mockTestScores) ? parsed.mockTestScores : [],
+  };
+}
+
+export function isUserDataEmpty(data: PersistedUserData): boolean {
+  return (
+    !data.config.onboardingCompleted &&
+    !data.config.name.trim() &&
+    Object.keys(data.unitsProgress).length === 0 &&
+    Object.keys(data.wordReviews).length === 0 &&
+    Object.keys(data.customReviewCards).length === 0 &&
+    data.sessionLogs.length === 0 &&
+    data.activityDates.length === 0 &&
+    data.highlights.length === 0 &&
+    data.marginNotes.length === 0 &&
+    data.journalEntries.length === 0 &&
+    data.mockTestScores.length === 0
+  );
+}
+
+function mergeById<T extends { id: string; updatedAt?: number; createdAt?: number }>(
+  localItems: T[],
+  cloudItems: T[]
+): T[] {
+  const map = new Map<string, T>();
+  for (const item of cloudItems) {
+    map.set(item.id, item);
+  }
+  for (const item of localItems) {
+    const existing = map.get(item.id);
+    if (!existing) {
+      map.set(item.id, item);
+    } else {
+      const localTs = item.updatedAt ?? item.createdAt ?? 0;
+      const cloudTs = existing.updatedAt ?? existing.createdAt ?? 0;
+      if (localTs > cloudTs) {
+        map.set(item.id, item);
+      }
+    }
+  }
+  return Array.from(map.values()).sort(
+    (a, b) => (b.updatedAt ?? b.createdAt ?? 0) - (a.updatedAt ?? a.createdAt ?? 0)
+  );
+}
+
+function countDrillAnswers(u: UnitProgressState): number {
+  const d = u.drillAnswers;
+  return (
+    Object.keys(d.exA).length +
+    Object.keys(d.exB).length +
+    Object.keys(d.exC).length +
+    Object.values(d.exD).filter((v) => v.trim().length > 0).length
+  );
+}
+
+/**
+ * Safely merges local guest data with cloud account data on first sign-in.
+ * Guarantees cloud data is NEVER overwritten by empty or older local data.
+ */
+export function mergeLocalAndCloudData(
+  localRaw: PersistedUserData,
+  cloudRaw: PersistedUserData | null
+): PersistedUserData {
+  const local = sanitizeUserData(localRaw);
+  if (!cloudRaw) return local;
+  const cloud = sanitizeUserData(cloudRaw);
+
+  if (isUserDataEmpty(local)) return cloud;
+  if (isUserDataEmpty(cloud)) return local;
+
+  const localNewer = local.updatedAt > cloud.updatedAt;
+
+  // Config: prefer newer side, never overwrite non-empty cloud profile with empty guest defaults
+  const baseCfg = localNewer ? { ...cloud.config, ...local.config } : { ...local.config, ...cloud.config };
+  const mergedConfig: Omit<StudyScheduleConfig, "cmdkOpen"> = {
+    ...baseCfg,
+    name: localNewer ? local.config.name.trim() || cloud.config.name : cloud.config.name.trim() || local.config.name,
+    onboardingCompleted: cloud.config.onboardingCompleted || local.config.onboardingCompleted,
+    prioritizedWordIds: Array.from(
+      new Set([...cloud.config.prioritizedWordIds, ...local.config.prioritizedWordIds])
+    ),
+  };
+
+  // Units progress: merge per unit without dropping completed steps or non-empty drafts
+  const unitIds = new Set<number>([
+    ...Object.keys(cloud.unitsProgress).map(Number),
+    ...Object.keys(local.unitsProgress).map(Number),
+  ]);
+  const mergedUnits: Record<number, UnitProgressState> = {};
+  for (const uid of unitIds) {
+    const c = cloud.unitsProgress[uid] ?? createEmptyUnitProgress();
+    const l = local.unitsProgress[uid] ?? createEmptyUnitProgress();
+    const preferLocalDrills =
+      (l.drillAnswers.graded && !c.drillAnswers.graded) ||
+      (l.drillAnswers.graded === c.drillAnswers.graded &&
+        countDrillAnswers(l) > countDrillAnswers(c));
+    mergedUnits[uid] = {
+      completedParts: Array.from(new Set([...c.completedParts, ...l.completedParts])),
+      drillAnswers: preferLocalDrills ? l.drillAnswers : c.drillAnswers,
+      summaryDraft:
+        l.summaryDraft.trim().length > c.summaryDraft.trim().length
+          ? l.summaryDraft
+          : c.summaryDraft || l.summaryDraft,
+      essayDraft:
+        l.essayDraft.trim().length > c.essayDraft.trim().length
+          ? l.essayDraft
+          : c.essayDraft || l.essayDraft,
+      speakingPracticed: c.speakingPracticed || l.speakingPracticed,
+    };
+  }
+
+  // Word reviews: per wordId keep the fresher review timestamp (or higher reps)
+  const mergedReviews: Record<string, WordReviewRecord> = { ...cloud.wordReviews };
+  for (const [wid, lRec] of Object.entries(local.wordReviews)) {
+    const cRec = mergedReviews[wid];
+    if (
+      !cRec ||
+      lRec.lastReviewedAt > cRec.lastReviewedAt ||
+      (lRec.lastReviewedAt === cRec.lastReviewedAt && lRec.reps > cRec.reps)
+    ) {
+      mergedReviews[wid] = lRec;
+    }
+  }
+
+  // Custom review cards: union by id
+  const mergedCustomCards: Record<string, CustomReviewCard> = {
+    ...local.customReviewCards,
+    ...cloud.customReviewCards,
+  };
+
+  // Session logs: union by id, sorted newest first
+  const sessionMap = new Map<string, SessionLogEntry>();
+  for (const s of cloud.sessionLogs) sessionMap.set(s.id, s);
+  for (const s of local.sessionLogs) {
+    const existing = sessionMap.get(s.id);
+    if (!existing || s.endedAt > existing.endedAt) sessionMap.set(s.id, s);
+  }
+  const mergedSessions = Array.from(sessionMap.values())
+    .sort((a, b) => b.endedAt - a.endedAt)
+    .slice(0, 200);
+
+  return {
+    updatedAt: Math.max(local.updatedAt, cloud.updatedAt, Date.now()),
+    config: mergedConfig,
+    unitsProgress: mergedUnits,
+    wordReviews: mergedReviews,
+    customReviewCards: mergedCustomCards,
+    sessionLogs: mergedSessions,
+    activityDates: Array.from(new Set([...cloud.activityDates, ...local.activityDates])).sort(),
+    highlights: mergeById(local.highlights, cloud.highlights),
+    marginNotes: mergeById(local.marginNotes, cloud.marginNotes),
+    journalEntries: mergeById(local.journalEntries, cloud.journalEntries),
+    mockTestScores: mergeById(local.mockTestScores, cloud.mockTestScores),
+  };
+}
+
 export const localStudyRepository: StudyRepository = {
   readUserData(): PersistedUserData {
     if (typeof window === "undefined") return createDefaultUserData();
     try {
       const raw = window.localStorage.getItem(USER_DATA_STORAGE_KEY);
       if (!raw) return createDefaultUserData();
-      const parsed = JSON.parse(raw) as Partial<PersistedUserData>;
-      const rawCfg = parsed.config ?? ({} as Partial<StudyScheduleConfig>);
-      const minutesPerDay =
-        typeof rawCfg.minutesPerDay === "number"
-          ? rawCfg.minutesPerDay
-          : typeof rawCfg.hoursPerDay === "number"
-          ? Math.round(rawCfg.hoursPerDay * 60)
-          : DEFAULT_CONFIG.minutesPerDay;
-
-      return {
-        config: {
-          ...DEFAULT_CONFIG,
-          ...rawCfg,
-          minutesPerDay,
-          hoursPerDay: Number((minutesPerDay / 60).toFixed(2)),
-          prioritizedWordIds: Array.isArray(rawCfg.prioritizedWordIds)
-            ? rawCfg.prioritizedWordIds
-            : [],
-          theme: normalizeTheme(rawCfg.theme),
-          sound: normalizeSound(rawCfg.sound),
-        },
-        unitsProgress: parsed.unitsProgress ?? {},
-        wordReviews: parsed.wordReviews ?? {},
-        customReviewCards: parsed.customReviewCards ?? {},
-        sessionLogs: Array.isArray(parsed.sessionLogs) ? parsed.sessionLogs : [],
-        activityDates: Array.isArray(parsed.activityDates) ? parsed.activityDates : [],
-        highlights: Array.isArray(parsed.highlights) ? parsed.highlights : [],
-        marginNotes: Array.isArray(parsed.marginNotes) ? parsed.marginNotes : [],
-        journalEntries: Array.isArray(parsed.journalEntries) ? parsed.journalEntries : [],
-        mockTestScores: Array.isArray(parsed.mockTestScores) ? parsed.mockTestScores : [],
-      };
+      return sanitizeUserData(JSON.parse(raw));
     } catch {
       return createDefaultUserData();
     }
@@ -243,10 +413,20 @@ export const localStudyRepository: StudyRepository = {
   writeUserData(data: PersistedUserData): void {
     if (typeof window === "undefined") return;
     try {
-      window.localStorage.setItem(USER_DATA_STORAGE_KEY, JSON.stringify(data));
-      window.localStorage.setItem(THEME_PREFERENCE_STORAGE_KEY, data.config.theme);
+      const clean = sanitizeUserData(data);
+      window.localStorage.setItem(USER_DATA_STORAGE_KEY, JSON.stringify(clean));
+      window.localStorage.setItem(THEME_PREFERENCE_STORAGE_KEY, clean.config.theme);
     } catch {
       // ignore storage quota/privacy errors
+    }
+  },
+
+  clearUserData(): void {
+    if (typeof window === "undefined") return;
+    try {
+      window.localStorage.removeItem(USER_DATA_STORAGE_KEY);
+    } catch {
+      // ignore storage errors
     }
   },
 
@@ -287,21 +467,102 @@ export const localStudyRepository: StudyRepository = {
   },
 };
 
+// ============================================================================
+// SUPABASE CLOUD REPOSITORY (Synced cleanly via storage-repository.ts)
+// ============================================================================
+
+export async function fetchCloudUserData(
+  supabase: SupabaseClient,
+  userId: string
+): Promise<{ data: PersistedUserData | null; error: string | null }> {
+  try {
+    const { data, error } = await supabase
+      .from("user_study_state")
+      .select("payload, client_updated_at")
+      .eq("user_id", userId)
+      .maybeSingle();
+
+    if (error) {
+      return { data: null, error: error.message };
+    }
+    if (!data || !data.payload) {
+      return { data: null, error: null };
+    }
+    const parsed = sanitizeUserData({
+      ...(data.payload as Record<string, unknown>),
+      updatedAt: Number(data.client_updated_at ?? 0),
+    });
+    return { data: parsed, error: null };
+  } catch (err) {
+    return { data: null, error: err instanceof Error ? err.message : "Cloud fetch failed" };
+  }
+}
+
+export async function saveCloudUserData(
+  supabase: SupabaseClient,
+  userId: string,
+  rawData: PersistedUserData
+): Promise<{ ok: boolean; error: string | null }> {
+  try {
+    const clean = sanitizeUserData(rawData);
+    const updatedAt = clean.updatedAt || Date.now();
+
+    const { error: stateErr } = await supabase.from("user_study_state").upsert(
+      {
+        user_id: userId,
+        payload: { ...clean, updatedAt },
+        client_updated_at: updatedAt,
+      },
+      { onConflict: "user_id" }
+    );
+    if (stateErr) {
+      return { ok: false, error: stateErr.message };
+    }
+
+    const { error: profileErr } = await supabase.from("profiles").upsert(
+      {
+        user_id: userId,
+        display_name: clean.config.name,
+        target_band: clean.config.targetBand,
+        exam_date: clean.config.examDate || null,
+      },
+      { onConflict: "user_id" }
+    );
+    if (profileErr) {
+      return { ok: false, error: profileErr.message };
+    }
+
+    return { ok: true, error: null };
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : "Cloud save failed" };
+  }
+}
+
+export async function deleteCloudAccount(
+  supabase: SupabaseClient
+): Promise<{ ok: boolean; error: string | null }> {
+  try {
+    const { error } = await supabase.rpc("delete_my_account");
+    if (error) return { ok: false, error: error.message };
+    return { ok: true, error: null };
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : "Account deletion failed" };
+  }
+}
+
 export function createSafeExportPayload(data: PersistedUserData): Record<string, unknown> {
-  // Explicitly strip all API keys before exporting
-  const { geminiKey: _omittedKey, ...safeConfig } = data.config;
-  void _omittedKey;
+  const clean = sanitizeUserData(data);
   return {
     exportedAt: new Date().toISOString(),
-    config: safeConfig,
-    unitsProgress: data.unitsProgress,
-    wordReviews: data.wordReviews,
-    customReviewCards: data.customReviewCards,
-    sessionLogs: data.sessionLogs,
-    activityDates: data.activityDates,
-    highlights: data.highlights,
-    marginNotes: data.marginNotes,
-    journalEntries: data.journalEntries,
-    mockTestScores: data.mockTestScores,
+    config: clean.config,
+    unitsProgress: clean.unitsProgress,
+    wordReviews: clean.wordReviews,
+    customReviewCards: clean.customReviewCards,
+    sessionLogs: clean.sessionLogs,
+    activityDates: clean.activityDates,
+    highlights: clean.highlights,
+    marginNotes: clean.marginNotes,
+    journalEntries: clean.journalEntries,
+    mockTestScores: clean.mockTestScores,
   };
 }
