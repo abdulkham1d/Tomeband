@@ -634,6 +634,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         examDate: data.config.examDate,
         daysPerWeek: data.config.daysPerWeek,
         minutesPerDay: data.config.minutesPerDay,
+        streakFreeze: data.config.streakFreeze,
         unitsProgress: data.unitsProgress,
         wordReviews: data.wordReviews,
         sessionLogs: data.sessionLogs,

@@ -91,6 +91,17 @@ export interface PlanFeasibility {
   warningMessage: string | null;
 }
 
+export interface StreakCalendarDay {
+  dateIso: string;
+  dayOfMonth: number;
+  weekdayShort: string;
+  studied: boolean;
+  frozen: boolean;
+  isToday: boolean;
+  minutes: number;
+  stepsCount: number;
+}
+
 export interface DerivedStudyMetrics {
   currentWeek: number;
   totalWeeks: number;
@@ -98,6 +109,8 @@ export interface DerivedStudyMetrics {
   todayName: string;
   todayDateIso: string;
   streakDays: number;
+  frozenDates: string[];
+  streakCalendar: StreakCalendarDay[];
   examDate: string;
   daysToExam: number;
   plan: PlanFeasibility;
@@ -210,24 +223,48 @@ export function calculateStudyPlan(
   };
 }
 
-function computeStreakDays(activityDates: string[], now: Date): number {
-  if (activityDates.length === 0) return 0;
-  const dateSet = new Set(activityDates);
+function computeStreakWithFreeze(
+  studiedDates: string[],
+  streakFreezeEnabled: boolean,
+  now: Date
+): { streakDays: number; frozenDates: string[] } {
+  if (studiedDates.length === 0) return { streakDays: 0, frozenDates: [] };
+  const dateSet = new Set(studiedDates);
+  const frozenDates: string[] = [];
   const cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const todayIso = getLocalDateIso(cursor);
 
-  if (!dateSet.has(getLocalDateIso(cursor))) {
+  // If user has not studied today yet, start checking from yesterday without breaking streak
+  if (!dateSet.has(todayIso)) {
     cursor.setDate(cursor.getDate() - 1);
-    if (!dateSet.has(getLocalDateIso(cursor))) {
-      return 0;
+  }
+
+  let streakDays = 0;
+  let daysSinceLastFreeze = 7;
+
+  for (let i = 0; i < 365; i++) {
+    const iso = getLocalDateIso(cursor);
+    if (dateSet.has(iso)) {
+      streakDays += 1;
+      daysSinceLastFreeze += 1;
+      cursor.setDate(cursor.getDate() - 1);
+      continue;
     }
+
+    // Bridge 1 missed day per 7-day window if streakFreeze is enabled AND there is an earlier studied day
+    const prevDay = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() - 1);
+    const prevIso = getLocalDateIso(prevDay);
+    if (streakFreezeEnabled && daysSinceLastFreeze >= 7 && dateSet.has(prevIso)) {
+      frozenDates.push(iso);
+      daysSinceLastFreeze = 0;
+      cursor.setDate(cursor.getDate() - 1);
+      continue;
+    }
+
+    break;
   }
 
-  let streak = 0;
-  while (dateSet.has(getLocalDateIso(cursor))) {
-    streak += 1;
-    cursor.setDate(cursor.getDate() - 1);
-  }
-  return streak;
+  return { streakDays, frozenDates };
 }
 
 const WEEKDAY_NAMES = [
@@ -246,6 +283,7 @@ export function deriveStudyMetrics(
     examDate: string;
     daysPerWeek: number;
     minutesPerDay: number;
+    streakFreeze?: boolean;
     unitsProgress: Record<number, UnitProgressState>;
     wordReviews: Record<string, WordReviewRecord>;
     sessionLogs: SessionLogEntry[];
@@ -325,12 +363,47 @@ export function deriveStudyMetrics(
     .map((r) => r.wordId);
   const dueCardsToday = dueWordIds.length;
 
+  // A day counts toward the streak after finishing at least one step or logged activity
   const combinedDates = [
     ...input.activityDates,
-    ...input.sessionLogs.map((s) => s.date),
-    ...allReviews.map((r) => getLocalDateIso(new Date(r.lastReviewedAt))),
+    ...input.sessionLogs.filter((s) => s.completedTaskIds.length > 0).map((s) => s.date),
   ];
-  const streakDays = computeStreakDays(combinedDates, now);
+  const studiedDateSet = new Set(combinedDates);
+  const { streakDays, frozenDates } = computeStreakWithFreeze(
+    Array.from(studiedDateSet),
+    Boolean(input.streakFreeze),
+    now
+  );
+  const frozenSet = new Set(frozenDates);
+
+  // Build 35-day (5-week) Mon-Sun streak calendar ending on the Sunday of the current week
+  const endOfThisWeek = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate() + (6 - todayIndex)
+  );
+  const streakCalendar: StreakCalendarDay[] = [];
+  for (let offset = 34; offset >= 0; offset--) {
+    const d = new Date(
+      endOfThisWeek.getFullYear(),
+      endOfThisWeek.getMonth(),
+      endOfThisWeek.getDate() - offset
+    );
+    const iso = getLocalDateIso(d);
+    const logsForDay = input.sessionLogs.filter((s) => s.date === iso);
+    const sec = logsForDay.reduce((sum, s) => sum + s.durationSec, 0);
+    const stepsCount = logsForDay.reduce((sum, s) => sum + s.completedTaskIds.length, 0);
+    streakCalendar.push({
+      dateIso: iso,
+      dayOfMonth: d.getDate(),
+      weekdayShort: WEEKDAY_SHORT[(d.getDay() + 6) % 7],
+      studied: studiedDateSet.has(iso),
+      frozen: frozenSet.has(iso),
+      isToday: iso === todayDateIso,
+      minutes: Math.round(sec / 60),
+      stepsCount,
+    });
+  }
 
   const gradedUnits = units.filter((u) => u.drillAccuracy !== null);
   const drillAvg =
@@ -438,6 +511,8 @@ export function deriveStudyMetrics(
     todayName,
     todayDateIso,
     streakDays,
+    frozenDates,
+    streakCalendar,
     examDate: input.examDate,
     daysToExam: computeDaysToExam(input.examDate, now),
     plan,
