@@ -1,4 +1,4 @@
-import { ALL_30_UNITS_META, UNIT_1_VOCAB, UnitMetadata } from "./units-data";
+import { ALL_30_UNITS_META, getUnitVocab, UnitMetadata } from "./units-data";
 import { UNIT_PARTS, UnitPartId } from "./unit-parts-data";
 import { DailyStudyRow, WeakWordRow } from "./analytics-data";
 
@@ -273,8 +273,7 @@ export function deriveStudyMetrics(
     const meta = ALL_30_UNITS_META[idx];
     const progress = input.unitsProgress[meta.id] ?? createEmptyUnitProgress();
     const partsDone = progress.completedParts.length;
-    const prevDone = idx === 0 ? true : units[idx - 1].partsDone >= 8;
-    const locked = idx > 0 && (!meta.hasFullContent || !prevDone);
+    const locked = false;
 
     const wordsMastered = Object.values(input.wordReviews).filter(
       (r) => r.unitId === meta.id && r.status === "Mastered"
@@ -359,11 +358,11 @@ export function deriveStudyMetrics(
     };
   });
 
-  const vocabById = new Map(UNIT_1_VOCAB.map((v) => [v.id, v]));
   const weakWords: WeakWordRow[] = allReviews
     .filter((r) => r.status === "Weak" || r.misses > 0)
     .map((r) => {
-      const vocab = vocabById.get(r.wordId);
+      const unitVocab = getUnitVocab(r.unitId);
+      const vocab = unitVocab.find((v) => v.id === r.wordId);
       const u = units.find((x) => x.id === r.unitId) ?? units[0];
       return {
         id: r.wordId,

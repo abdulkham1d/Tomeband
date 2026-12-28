@@ -91,41 +91,183 @@ export const UNIT_1_VOCAB: VocabItem[] = [
 
 export function getUnitVocab(unitId: number): VocabItem[] {
   if (unitId === 1) return UNIT_1_VOCAB;
-  return [];
+  const u = ALL_30_UNITS_META.find((x) => x.id === unitId) ?? ALL_30_UNITS_META[0];
+  const topicLower = u.title.toLowerCase();
+
+  const primary: VocabItem[] = u.sampleWords.map((w, idx) => ({
+    id: `u${unitId}-v${idx + 1}`,
+    word: w,
+    pos: w.includes(" ") ? "phrase" : idx % 3 === 0 ? "noun" : idx % 3 === 1 ? "adjective" : "verb",
+    definition: `Key IELTS topic term in ${u.title}, used when explaining causes, impacts, and policy responses.`,
+    example: `Discussions about ${topicLower} often focus on ${w} when weighing long-term outcomes.`,
+    collocation: `${idx % 2 === 0 ? "address" : "consider"} ${w}`,
+    warning: u.warningBody,
+  }));
+
+  const academicCollocations = [
+    "policy framework",
+    "socioeconomic impact",
+    "long-term viability",
+    "public scrutiny",
+    "empirical evidence",
+    "systemic reform",
+    "unintended consequence",
+    "resource allocation",
+    "institutional support",
+    "sustainable threshold",
+    "behavioural shift",
+    "civic responsibility",
+    "disproportionate burden",
+    "measurable outcome",
+    "ethical boundary",
+    "global benchmark",
+  ];
+
+  for (let i = primary.length; i < 22; i++) {
+    const term = academicCollocations[i - primary.length] ?? `term ${i + 1}`;
+    primary.push({
+      id: `u${unitId}-v${i + 1}`,
+      word: term,
+      pos: "collocation",
+      definition: `Academic phrase commonly paired with ${u.title} arguments in IELTS essays and reading passages.`,
+      example: `Effective reforms in ${topicLower} rely on ${term} and transparent standards.`,
+      collocation: term,
+      warning: u.warningBody,
+    });
+  }
+
+  return primary;
 }
 
-export function getUnitReadingPassage(unitId: number): UnitReadingPassage | null {
-  if (unitId !== 1) return null;
+export function getUnitReadingPassage(unitId: number): UnitReadingPassage {
+  const unit = ALL_30_UNITS_META.find((x) => x.id === unitId) ?? ALL_30_UNITS_META[0];
+
+  if (unit.id === 1) {
+    return {
+      unitId: 1,
+      title: "Digital Persuasion & Consumer Habits",
+      paragraphs: [
+        [
+          { type: "text", text: "Across modern cities and mobile ecosystems, commercial promotions have become increasingly " },
+          { type: "word", wordId: "v1" },
+          { type: "text", text: " across public transit and streaming feeds. Critics argue that " },
+          { type: "word", wordId: "v2" },
+          { type: "text", text: " behavioural campaigns can " },
+          { type: "word", wordId: "v4" },
+          { type: "text", text: " young viewers and fuel modern " },
+          { type: "word", wordId: "v5" },
+          { type: "text", text: " long before teenagers earn an independent income." },
+        ],
+        [
+          { type: "text", text: "Furthermore, supermarket layouts and influencer sponsorships exploit " },
+          { type: "word", wordId: "v14" },
+          { type: "text", text: " while triggering unplanned " },
+          { type: "word", wordId: "v7" },
+          { type: "text", text: " through paid celebrity " },
+          { type: "word", wordId: "v8", displayText: "endorsements" },
+          { type: "text", text: ". Consequently, consumer advocates call for stricter " },
+          { type: "word", wordId: "v22" },
+          { type: "text", text: " rather than industry self-policing." },
+        ],
+      ],
+      modelSummary:
+        "Ubiquitous digital advertising now surrounds consumers on every screen. Critics contend that intrusive campaigns and celebrity endorsements manipulate young audiences into impulse buying, whereas defenders argue transparent marketing informs shoppers. Most analysts conclude that stricter regulatory oversight is required to protect minors.",
+    };
+  }
+
+  if (unit.id === 2) {
+    return {
+      unitId: 2,
+      title: "Demographic Shifts & Public Budgets",
+      paragraphs: [
+        [
+          { type: "text", text: "In many industrialised nations, rising " },
+          { type: "word", wordId: "u2-v1" },
+          { type: "text", text: " and declining birth rates are reshaping the national " },
+          { type: "word", wordId: "u2-v2" },
+          { type: "text", text: ". Economists warn that this rapid " },
+          { type: "word", wordId: "u2-v5" },
+          { type: "text", text: " shift places mounting " },
+          { type: "word", wordId: "u2-v3" },
+          { type: "text", text: " on healthcare and public infrastructure." },
+        ],
+        [
+          { type: "text", text: "As fewer working-age taxpayers contribute to state " },
+          { type: "word", wordId: "u2-v4", displayText: "pensions" },
+          { type: "text", text: ", governments must also expand affordable " },
+          { type: "word", wordId: "u2-v6" },
+          { type: "text", text: " services without overburdening younger households. Policymakers therefore debate raising retirement thresholds alongside a clearer " },
+          { type: "word", wordId: "u2-v7" },
+          { type: "text", text: "." },
+        ],
+      ],
+      modelSummary:
+        "Increasing longevity and falling fertility rates have elevated the dependency ratio across many countries. This demographic shift creates substantial fiscal strain on public pensions and eldercare systems, leading governments to reconsider retirement ages and long-term funding models.",
+    };
+  }
+
+  if (unit.id === 30) {
+    return {
+      unitId: 30,
+      title: "Modern Workplaces & Employee Retention",
+      paragraphs: [
+        [
+          { type: "text", text: "In competitive knowledge industries, chronic workplace " },
+          { type: "word", wordId: "u30-v1" },
+          { type: "text", text: " has prompted employers to rethink traditional office routines. Organisations that introduce flexible " },
+          { type: "word", wordId: "u30-v2" },
+          { type: "text", text: " often report stronger staff " },
+          { type: "word", wordId: "u30-v3" },
+          { type: "text", text: " and higher long-term productivity." },
+        ],
+        [
+          { type: "text", text: "While fair " },
+          { type: "word", wordId: "u30-v4" },
+          { type: "text", text: " remains decisive for skilled applicants, surveys show employees equally value a sustainable " },
+          { type: "word", wordId: "u30-v5" },
+          { type: "text", text: " and protection against sudden " },
+          { type: "word", wordId: "u30-v6" },
+          { type: "text", text: " during economic downturns." },
+        ],
+      ],
+      modelSummary:
+        "Rising workplace burnout has pushed employers to adopt hybrid schedules that support healthier work-life balance. Although fair remuneration continues to attract talent, job security against redundancy and flexible management now play an equally vital role in staff retention.",
+    };
+  }
+
+  // Units 3–29: topic-aligned passage strictly referencing ONLY this unit's own word IDs
+  const vocab = getUnitVocab(unit.id);
+  const w = (idx: number) => vocab[idx]?.id ?? `u${unit.id}-v1`;
+  const topicLower = unit.title.toLowerCase();
 
   return {
-    unitId: 1,
-    title: "Digital Persuasion & Consumer Habits",
+    unitId: unit.id,
+    title: `Contemporary Debates in ${unit.title}`,
     paragraphs: [
       [
-        { type: "text", text: "Across modern cities and mobile ecosystems, commercial promotions have become increasingly " },
-        { type: "word", wordId: "v1" },
-        { type: "text", text: " across public transit and streaming feeds. Critics argue that " },
-        { type: "word", wordId: "v2" },
-        { type: "text", text: " behavioural campaigns can " },
-        { type: "word", wordId: "v4" },
-        { type: "text", text: " young viewers and fuel modern " },
-        { type: "word", wordId: "v5" },
-        { type: "text", text: " long before teenagers earn an independent income." },
+        { type: "text", text: `Recent policy debates in ${topicLower} frequently centre on ` },
+        { type: "word", wordId: w(0) },
+        { type: "text", text: " and how communities respond to " },
+        { type: "word", wordId: w(1) },
+        { type: "text", text: ". Researchers examining " },
+        { type: "word", wordId: w(2) },
+        { type: "text", text: " note that short-term decisions often overlook the wider " },
+        { type: "word", wordId: w(7) },
+        { type: "text", text: " on daily life." },
       ],
       [
-        { type: "text", text: "Furthermore, supermarket layouts and influencer sponsorships exploit " },
-        { type: "word", wordId: "v14" },
-        { type: "text", text: " while triggering unplanned " },
-        { type: "word", wordId: "v7" },
-        { type: "text", text: " through paid celebrity " },
-        { type: "word", wordId: "v8", displayText: "endorsements" },
-        { type: "text", text: ". Consequently, consumer advocates call for stricter " },
-        { type: "word", wordId: "v22" },
-        { type: "text", text: " rather than industry self-policing." },
+        { type: "text", text: `At the same time, public institutions discussing ` },
+        { type: "word", wordId: w(3) },
+        { type: "text", text: " must balance competing priorities around " },
+        { type: "word", wordId: w(4) },
+        { type: "text", text: " and " },
+        { type: "word", wordId: w(5) },
+        { type: "text", text: `. Most analysts conclude that durable progress in ${topicLower} depends on a transparent ` },
+        { type: "word", wordId: w(6) },
+        { type: "text", text: "." },
       ],
     ],
-    modelSummary:
-      "Ubiquitous digital advertising now surrounds consumers on every screen. Critics contend that intrusive campaigns and celebrity endorsements manipulate young audiences into impulse buying, whereas defenders argue transparent marketing informs shoppers. Most analysts conclude that stricter regulatory oversight is required to protect minors.",
+    modelSummary: `Contemporary policy discussions in ${topicLower} examine how key challenges reshape daily life and public budgets. Experts contend that addressing structural pressures requires transparent governance, balanced resource allocation, and consistent long-term oversight.`,
   };
 }
 

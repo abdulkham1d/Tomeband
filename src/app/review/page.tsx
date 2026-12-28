@@ -109,7 +109,7 @@ export default function ReviewPage() {
           <div>
             <Link
               href="/units/1"
-              className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-[var(--ink-inverse)] text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 transition-opacity"
+              className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 transition-opacity"
             >
               <span>Study Unit 01</span>
               <ArrowRight className="w-4 h-4" />
@@ -140,7 +140,7 @@ export default function ReviewPage() {
             </motion.button>
             <Link
               href="/dashboard"
-              className="min-h-[46px] px-6 rounded-full bg-[var(--accent-primary)] text-white text-[16px] font-semibold inline-flex items-center gap-2"
+              className="min-h-[46px] px-6 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[16px] font-semibold inline-flex items-center gap-2"
             >
               Back to Today <ArrowRight className="w-4 h-4" />
             </Link>
@@ -242,14 +242,14 @@ export default function ReviewPage() {
                 onClick={() => rate(q)}
                 className={`min-h-[56px] rounded-2xl border px-3 py-2 flex flex-col items-center justify-center cursor-pointer transition-opacity disabled:opacity-40 ${
                   label === "Good"
-                    ? "bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]"
-                    : "bg-white text-[var(--ink-primary)] border-[var(--border-subtle)] hover:border-[var(--accent-primary)]"
+                    ? "bg-[var(--accent-primary)] text-[var(--ink-on-accent)] border-[var(--accent-primary)]"
+                    : "bg-[var(--bg-card)] text-[var(--ink-primary)] border-[var(--border-subtle)] hover:border-[var(--accent-primary)]"
                 }`}
               >
                 <span className="text-[16px] font-semibold">{label}</span>
                 <span
                   className={`text-[14px] tabular-nums-ios ${
-                    label === "Good" ? "text-white/85" : "text-[var(--ink-muted)]"
+                    label === "Good" ? "opacity-85" : "text-[var(--ink-muted)]"
                   }`}
                 >
                   {interval}

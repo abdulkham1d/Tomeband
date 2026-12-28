@@ -3,7 +3,7 @@
 import React, { use, useCallback, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import {
   PartActivityStatus,
   SessionPartRenderer,
@@ -39,64 +39,6 @@ export default function UnitDetailPage({
     });
   }, []);
 
-  if (!unit.hasFullContent) {
-    return (
-      <motion.div
-        initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.22 }}
-        className="mx-auto max-w-[65ch] px-5 sm:px-6 py-10 sm:py-16 grid gap-8"
-      >
-        <Link
-          href="/units"
-          className="text-[16px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] inline-flex items-center gap-1.5 justify-self-start"
-        >
-          <ArrowLeft className="w-4 h-4" /> Units
-        </Link>
-
-        <header className="grid gap-3 border-b border-[var(--border-subtle)] pb-6">
-          <p className="text-[16px] font-medium text-[var(--accent-primary)]">
-            {unit.code} · Coming soon
-          </p>
-          <h1 className="text-[34px] sm:text-[38px] font-semibold tracking-[-0.03em] leading-tight">
-            {unit.title}
-          </h1>
-          <p className="text-[18px] leading-[1.7] text-[var(--ink-muted)]">
-            The 8 study steps for {unit.title} are coming soon. You can study Unit 01 (Advertising) right now.
-          </p>
-        </header>
-
-        {/* Unit warning lives right inside its unit */}
-        <section className="grid gap-2.5">
-          <h2 className="text-[18px] font-semibold">Common mistake to avoid</h2>
-          <p className="text-[17px] leading-[1.7] text-[var(--ink-muted)]">
-            <strong className="text-[var(--ink-primary)]">{unit.warningTitle}.</strong> {unit.warningBody}
-          </p>
-          <div className="flex flex-wrap gap-2 pt-2">
-            {unit.sampleWords.map((word) => (
-              <span
-                key={word}
-                className="px-3 py-1 rounded-full bg-[var(--bg-surface)] text-[15px] text-[var(--ink-primary)]"
-              >
-                {word}
-              </span>
-            ))}
-          </div>
-        </section>
-
-        <div>
-          <Link
-            href="/units/1"
-            className="min-h-[48px] px-6 rounded-full bg-[var(--accent-primary)] text-[var(--ink-inverse)] text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 transition-opacity"
-          >
-            <span>Open Unit 01: Advertising</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </motion.div>
-    );
-  }
-
   const activePartIdx = UNIT_PARTS.findIndex((p) => p.id === activePartId);
   const activePartMeta = UNIT_PARTS[activePartIdx] ?? UNIT_PARTS[0];
   const isPartDone = unit.completedParts.includes(activePartMeta.id);
@@ -121,7 +63,7 @@ export default function UnitDetailPage({
             href="/units"
             className="text-[16px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] inline-flex items-center gap-1.5"
           >
-            <ArrowLeft className="w-4 h-4" /> Units
+            <ArrowLeft className="w-4 h-4" /> Path
           </Link>
           <span className="text-[15px] text-[var(--ink-muted)] tabular-nums-ios">
             <RollingCounter value={`${unit.partsDone}/8`} className="font-semibold text-[var(--ink-primary)]" /> steps ·{" "}
@@ -129,20 +71,39 @@ export default function UnitDetailPage({
           </span>
         </div>
 
-        <h1 className="text-[32px] sm:text-[36px] font-semibold tracking-[-0.03em] leading-tight">
-          {unit.code}: {unit.title}
-        </h1>
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h1 className="text-[32px] sm:text-[36px] font-semibold tracking-[-0.03em] leading-tight">
+            {unit.code}: {unit.title}
+          </h1>
+          <div className="flex items-center gap-1.5">
+            <Link
+              href={`/units/${Math.max(1, unit.id - 1)}`}
+              aria-label="Previous unit"
+              className="h-9 w-9 rounded-full bg-[var(--bg-surface)] inline-flex items-center justify-center hover:bg-[#e3ddd2] transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </Link>
+            <Link
+              href={`/units/${Math.min(30, unit.id + 1)}`}
+              aria-label="Next unit"
+              className="h-9 w-9 rounded-full bg-[var(--bg-surface)] inline-flex items-center justify-center hover:bg-[#e3ddd2] transition-colors"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
 
-        {/* Unit warning lives directly inside the unit */}
+        {/* Unit exam warning note */}
         <p className="text-[16px] leading-[1.65] text-[var(--ink-muted)] pl-3.5 border-l-2 border-[var(--accent-primary)]">
           <strong className="text-[var(--ink-primary)]">Watch out:</strong> {unit.warningTitle}. {unit.warningBody}
         </p>
 
-        {/* 8 Steps */}
+        {/* All 8 Steps */}
         <div className="flex flex-wrap gap-1.5 pt-1">
           {UNIT_PARTS.map((part, idx) => {
             const active = activePartId === part.id;
             const done = unit.completedParts.includes(part.id);
+            const written = unit.hasFullContent || idx < 2;
             return (
               <motion.button
                 key={part.id}
@@ -151,10 +112,12 @@ export default function UnitDetailPage({
                 onClick={() => selectPart(part.id)}
                 className={`min-h-[38px] px-3.5 rounded-full text-[15px] font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                   active
-                    ? "bg-[var(--accent-primary)] text-white"
+                    ? "bg-[var(--accent-primary)] text-[var(--ink-on-accent)]"
                     : done
                     ? "bg-[var(--bg-accent-tint)] text-[var(--accent-primary)]"
-                    : "bg-[var(--bg-surface)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                    : written
+                    ? "bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:opacity-85"
+                    : "bg-[var(--bg-surface)]/65 text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
                 }`}
               >
                 {done && <Check className="w-3.5 h-3.5" />}
@@ -169,7 +132,7 @@ export default function UnitDetailPage({
 
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
-          key={activePartId}
+          key={`${unit.id}-${activePartId}`}
           initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: slideDir * 18 }}
           animate={{ opacity: 1, x: 0 }}
           exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: slideDir * -18 }}
@@ -212,7 +175,7 @@ export default function UnitDetailPage({
               className={`min-h-[44px] px-5 rounded-full text-[15px] font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
                 isPartDone
                   ? "bg-[var(--bg-accent-tint)] text-[var(--accent-primary)]"
-                  : "bg-[var(--accent-primary)] text-white hover:opacity-92"
+                  : "bg-[var(--accent-primary)] text-[var(--ink-on-accent)] hover:opacity-92"
               }`}
             >
               <Check className="w-4 h-4" />

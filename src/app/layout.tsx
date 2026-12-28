@@ -1,22 +1,8 @@
 import type { Metadata } from "next";
-import { Figtree, Inter, Martian_Mono, Sora } from "next/font/google";
+import { Inter, Literata } from "next/font/google";
 import "./globals.css";
 import { StudyProvider } from "@/lib/study-store";
 import { AppShell } from "@/components/AppShell";
-
-const sora = Sora({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-sora",
-  display: "swap",
-});
-
-const figtree = Figtree({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-figtree",
-  display: "swap",
-});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -25,22 +11,32 @@ const inter = Inter({
   display: "swap",
 });
 
-const martianMono = Martian_Mono({
+const literata = Literata({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-martian-mono",
+  style: ["normal", "italic"],
+  variable: "--font-literata",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Tomeband — IELTS Topic Book Adaptive Study Platform",
+  title: "Tomeband — IELTS Topic Book Study Desk",
   description:
-    "Interactive 30-unit IELTS vocabulary, reading, Task 2 essay studio, Speaking simulator, SM-2 spaced repetition, and Power BI–style exam analytics.",
+    "Interactive 30-unit IELTS vocabulary, reading, Task 2 essay studio, Speaking simulator, SM-2 spaced repetition, and study analytics.",
 };
+
+const THEME_INIT_SCRIPT = `(function(){try{var p=localStorage.getItem('tomeband_theme_v1');if(!p){var raw=localStorage.getItem('tomeband_user_data_v1');if(raw){var parsed=JSON.parse(raw);p=parsed&&parsed.config&&parsed.config.theme;}}if(p!=='light'&&p!=='dark'){p=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',p);document.documentElement.style.colorScheme=p;}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${sora.variable} ${figtree.variable} ${inter.variable} ${martianMono.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${literata.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body suppressHydrationWarning>
         <StudyProvider>
           <AppShell>{children}</AppShell>

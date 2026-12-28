@@ -4,7 +4,17 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MotionConfig } from "motion/react";
-import { BookOpen, CalendarCheck, Layers, TrendingUp, User } from "lucide-react";
+import {
+  BarChart3,
+  BookMarked,
+  CalendarCheck,
+  Layers,
+  Map as MapIcon,
+  Moon,
+  Settings,
+  Sun,
+  User,
+} from "lucide-react";
 import { useStudy } from "@/lib/study-store";
 
 export function BrandMark({ inverse = false }: { inverse?: boolean }) {
@@ -31,6 +41,23 @@ export function BrandMark({ inverse = false }: { inverse?: boolean }) {
         Tomeband
       </span>
     </span>
+  );
+}
+
+function ThemeToggleButton() {
+  const { resolvedTheme, setTheme } = useStudy();
+  const isDark = resolvedTheme === "dark";
+
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      aria-label={isDark ? "Switch to light desk theme" : "Switch to night desk theme"}
+      title={isDark ? "Light theme" : "Night theme"}
+      className="h-[38px] w-[38px] rounded-full inline-flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer shrink-0"
+    >
+      {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+    </button>
   );
 }
 
@@ -64,17 +91,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return (
       <MotionConfig reducedMotion="user">
         <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--ink-primary)]">
-          <header className="sticky top-0 z-30 h-[64px] bg-[var(--bg-main)]/92 backdrop-blur-md border-b border-[var(--border-subtle)]">
+          <header className="sticky top-0 z-30 h-[64px] bg-[var(--bg-main)]/90 backdrop-blur-md border-b border-[var(--border-subtle)]">
             <div className="mx-auto max-w-[920px] h-full px-5 sm:px-8 flex items-center justify-between gap-4">
               <Link href="/" className="min-h-[44px] inline-flex items-center">
                 <BrandMark />
               </Link>
-              <Link
-                href="/dashboard"
-                className="min-h-[40px] px-4 rounded-full bg-[var(--accent-primary)] text-[var(--ink-inverse)] text-[15px] font-medium inline-flex items-center hover:opacity-92 transition-opacity"
-              >
-                Open Tomeband
-              </Link>
+              <div className="flex items-center gap-2">
+                <ThemeToggleButton />
+                <Link
+                  href="/dashboard"
+                  className="min-h-[40px] px-4 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[15px] font-semibold inline-flex items-center hover:opacity-92 transition-opacity"
+                >
+                  Open Tomeband
+                </Link>
+              </div>
             </div>
           </header>
           <main className="flex-1">{children}</main>
@@ -84,8 +114,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   const navItems = [
-    { href: "/dashboard", label: "Today", icon: CalendarCheck, match: (p: string) => p === "/dashboard" },
-    { href: "/units", label: "Units", icon: BookOpen, match: (p: string) => p === "/units" || p.startsWith("/units/") },
+    {
+      href: "/dashboard",
+      label: "Today",
+      icon: CalendarCheck,
+      match: (p: string) => p === "/dashboard",
+    },
+    {
+      href: "/units",
+      label: "Path",
+      icon: MapIcon,
+      match: (p: string) => p === "/units" || p.startsWith("/units/") || p === "/path",
+    },
     {
       href: "/review",
       label: "Review",
@@ -93,17 +133,29 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       badge: metrics.dueCardsToday > 0 ? String(metrics.dueCardsToday) : undefined,
       match: (p: string) => p === "/review",
     },
-    { href: "/analytics", label: "Progress", icon: TrendingUp, match: (p: string) => p === "/analytics" },
+    {
+      href: "/analytics",
+      label: "Dashboard",
+      icon: BarChart3,
+      match: (p: string) => p === "/analytics",
+    },
+    {
+      href: "/journal",
+      label: "Journal",
+      icon: BookMarked,
+      match: (p: string) => p === "/journal",
+    },
   ];
 
   const profileActive = pathname === "/account";
+  const settingsActive = pathname === "/settings";
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--ink-primary)]">
-        {/* Clean Minimal Top Bar: Brand + 4 Items + Profile */}
-        <header className="sticky top-0 z-30 h-[60px] bg-[var(--bg-main)]/92 backdrop-blur-md border-b border-[var(--border-subtle)]">
-          <div className="mx-auto max-w-[920px] h-full px-5 sm:px-8 flex items-center justify-between gap-4">
+        {/* Top Bar: Brand + 5 Nav Items (desktop) + Theme / Profile / Settings in Top Corner */}
+        <header className="sticky top-0 z-30 h-[60px] bg-[var(--bg-main)]/90 backdrop-blur-md border-b border-[var(--border-subtle)]">
+          <div className="mx-auto max-w-[1160px] h-full px-4 sm:px-6 flex items-center justify-between gap-3">
             <Link href="/dashboard" className="min-h-[40px] inline-flex items-center shrink-0">
               <BrandMark />
             </Link>
@@ -123,7 +175,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   >
                     <span>{item.label}</span>
                     {item.badge && (
-                      <span className="tabular-nums-ios text-[13px] px-1.5 py-0.2 rounded-full bg-[var(--accent-primary)] text-white">
+                      <span className="tabular-nums-ios text-[12px] font-semibold px-1.5 py-0.2 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)]">
                         {item.badge}
                       </span>
                     )}
@@ -132,53 +184,61 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               })}
             </nav>
 
-            <Link
-              href="/account"
-              className={`min-h-[38px] px-3.5 rounded-full text-[15px] font-medium inline-flex items-center gap-1.5 transition-colors shrink-0 ${
-                profileActive
-                  ? "bg-[var(--bg-accent-tint)] text-[var(--accent-primary)] font-semibold"
-                  : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
-              }`}
-            >
-              <User className="w-4 h-4" />
-              <span>Profile</span>
-            </Link>
+            {/* Top corner: Theme switch, Profile, Settings */}
+            <div className="flex items-center gap-1 shrink-0">
+              <ThemeToggleButton />
+              <Link
+                href="/account"
+                aria-label="Profile"
+                className={`min-h-[38px] px-2.5 sm:px-3 rounded-full text-[14px] font-medium inline-flex items-center gap-1.5 transition-colors ${
+                  profileActive
+                    ? "bg-[var(--bg-accent-tint)] text-[var(--accent-primary)] font-semibold"
+                    : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
+                }`}
+              >
+                <User className="w-4 h-4" />
+                <span className="hidden sm:inline">Profile</span>
+              </Link>
+              <Link
+                href="/settings"
+                aria-label="Settings"
+                className={`min-h-[38px] px-2.5 sm:px-3 rounded-full text-[14px] font-medium inline-flex items-center gap-1.5 transition-colors ${
+                  settingsActive
+                    ? "bg-[var(--bg-accent-tint)] text-[var(--accent-primary)] font-semibold"
+                    : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
+                }`}
+              >
+                <Settings className="w-4 h-4" />
+                <span className="hidden sm:inline">Settings</span>
+              </Link>
+            </div>
           </div>
         </header>
 
         <main className="flex-1 pb-24 md:pb-14">{children}</main>
 
-        {/* Mobile Bottom Bar: 4 Items + Profile */}
+        {/* iPhone-style Mobile Bottom Tab Bar: Today, Path, Review, Dashboard, Journal */}
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--bg-main)]/95 backdrop-blur-md border-t border-[var(--border-subtle)] px-2 py-1.5 grid grid-cols-5 gap-1"
+          className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--bg-main)]/95 backdrop-blur-md border-t border-[var(--border-subtle)] px-1.5 py-1.5 grid grid-cols-5 gap-0.5"
         >
-          {[
-            ...navItems,
-            {
-              href: "/account",
-              label: "Profile",
-              icon: User,
-              badge: undefined,
-              match: (p: string) => p === "/account",
-            },
-          ].map((item) => {
+          {navItems.map((item) => {
             const Icon = item.icon;
             const active = item.match(pathname);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[12px] font-medium ${
+                className={`relative min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
                   active
                     ? "text-[var(--accent-primary)] font-semibold bg-[var(--bg-accent-tint)]"
                     : "text-[var(--ink-muted)]"
                 }`}
               >
                 <Icon className="w-4 h-4" />
-                <span>{item.label}</span>
+                <span className="truncate max-w-full px-0.5">{item.label}</span>
                 {item.badge && (
-                  <span className="absolute top-1 right-2.5 min-w-[16px] h-[16px] px-1 rounded-full bg-[var(--accent-primary)] text-white text-[11px] font-semibold flex items-center justify-center tabular-nums-ios">
+                  <span className="absolute top-1 right-2 min-w-[16px] h-[16px] px-1 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[11px] font-semibold flex items-center justify-center tabular-nums-ios">
                     {item.badge}
                   </span>
                 )}

@@ -3,59 +3,199 @@
 import React from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
+import { BrandMark } from "@/components/AppShell";
+import {
+  EightStepExplorer,
+  HeroSessionPreview,
+  YourDaySection,
+} from "@/components/LandingPreviews";
+import { ALL_30_UNITS_META } from "@/lib/units-data";
 import { useStudy } from "@/lib/study-store";
 
-export default function FrontPage() {
+export default function LandingPage() {
   const prefersReducedMotion = useReducedMotion();
   const { config } = useStudy();
   const startHref = config.onboardingCompleted ? "/dashboard" : "/onboarding";
+  const tapMotion = prefersReducedMotion ? undefined : { scale: 0.97 };
+
+  // Honest unit availability derived directly from data
+  const readyUnits = ALL_30_UNITS_META.filter((u) => u.hasFullContent);
+  const comingUnits = ALL_30_UNITS_META.filter((u) => !u.hasFullContent);
 
   return (
-    <motion.div
-      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25 }}
-      className="mx-auto max-w-[65ch] px-5 sm:px-6 py-16 sm:py-24 grid gap-12"
-    >
-      <header className="grid gap-5">
-        <p className="text-[16px] font-medium text-[var(--accent-primary)]">
-          IELTS Topic Book · 30 units · 660 words
-        </p>
-        <h1 className="text-[40px] sm:text-[50px] font-semibold tracking-[-0.035em] leading-[1.08]">
-          Study one IELTS unit at a time, without clutter.
-        </h1>
-        <p className="text-[19px] leading-[1.7] text-[var(--ink-muted)]">
-          Flashcards, reading passages, model essays, timed drills, and speaking cue cards in one calm study space.
-        </p>
-        <div className="pt-2">
-          <Link
-            href={startHref}
-            className="min-h-[52px] px-8 rounded-full bg-[var(--accent-primary)] text-[var(--ink-inverse)] text-[17px] font-semibold inline-flex items-center gap-2 hover:opacity-92 transition-opacity"
-          >
-            <span>Start studying</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </header>
+    <div className="bg-[var(--bg-main)] text-[var(--ink-primary)]">
+      {/* SECTION 1 — HERO (one soft entrance on load, large live session preview) */}
+      <section className="min-h-[calc(100svh-64px)] flex items-center py-12 sm:py-16">
+        <motion.div
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto max-w-[1120px] w-full px-5 sm:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center"
+        >
+          <div className="lg:col-span-5 grid gap-6">
+            <h1 className="text-[36px] sm:text-[46px] font-semibold tracking-[-0.035em] leading-[1.08] text-[#1a1917]">
+              IELTS vocabulary, reading, writing and speaking practice
+            </h1>
+            <p className="text-[19px] leading-[1.65] text-[#5c5852] max-w-[38ch]">
+              Work through the IELTS Topic Book one calm step at a time, with your progress saved locally in your browser.
+            </p>
+            <div className="pt-1">
+              <motion.div whileTap={tapMotion} className="inline-block">
+                <Link
+                  href={startHref}
+                  className="min-h-[52px] px-8 rounded-full bg-[#1f6b3a] text-white text-[17px] font-semibold inline-flex items-center gap-2 hover:opacity-92 transition-opacity"
+                >
+                  <span>Start studying</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </motion.div>
+            </div>
+          </div>
 
-      <section className="border-t border-[var(--border-subtle)] pt-8 grid gap-4">
-        <h2 className="text-[20px] font-semibold">How it works</h2>
-        <ol className="divide-y divide-[var(--border-subtle)] text-[18px] leading-[1.7]">
-          <li className="py-3.5">1. Answer 7 quick questions to build an honest study plan.</li>
-          <li className="py-3.5">2. Open Today and press Start session.</li>
-          <li className="py-3.5">3. Review missed words when they come due and track real progress.</li>
-        </ol>
+          <div className="lg:col-span-7">
+            <HeroSessionPreview />
+          </div>
+        </motion.div>
       </section>
 
-      <footer className="border-t border-[var(--border-subtle)] pt-6 flex flex-wrap items-center justify-between gap-4 text-[15px] text-[var(--ink-muted)]">
-        <div className="flex flex-wrap gap-5">
-          <Link href="/about" className="hover:text-[var(--ink-primary)]">About</Link>
-          <Link href="/privacy" className="hover:text-[var(--ink-primary)]">Privacy</Link>
-          <Link href="/terms" className="hover:text-[var(--ink-primary)]">Terms</Link>
+      {/* SECTION 2 — ONE UNIT, 8 STEPS */}
+      <section className="border-t border-[#e6dfd4] py-20 sm:py-28">
+        <div className="mx-auto max-w-[1120px] px-5 sm:px-8 grid gap-10">
+          <div className="max-w-[54ch] grid gap-3">
+            <h2 className="text-[32px] sm:text-[38px] font-semibold tracking-[-0.03em] leading-[1.12]">
+              One unit, 8 steps
+            </h2>
+            <p className="text-[18px] leading-[1.7] text-[#5c5852]">
+              Select any step below to try real Unit 01: Advertising content in its own study layout.
+            </p>
+          </div>
+
+          <EightStepExplorer />
         </div>
-        <span>Tomeband</span>
-      </footer>
-    </motion.div>
+      </section>
+
+      {/* SECTION 3 — YOUR DAY */}
+      <section className="border-t border-[#e6dfd4] py-20 sm:py-28">
+        <div className="mx-auto max-w-[1120px] px-5 sm:px-8 grid gap-10">
+          <div className="max-w-[54ch] grid gap-3">
+            <h2 className="text-[32px] sm:text-[38px] font-semibold tracking-[-0.03em] leading-[1.12]">
+              Your day
+            </h2>
+            <p className="text-[18px] leading-[1.7] text-[#5c5852]">
+              A quiet daily routine that fits your real schedule without dashboards or guesswork.
+            </p>
+          </div>
+
+          <YourDaySection />
+        </div>
+      </section>
+
+      {/* SECTION 4 — HONEST STATUS (derived from ALL_30_UNITS_META) */}
+      <section className="border-t border-[#e6dfd4] py-20 sm:py-28">
+        <div className="mx-auto max-w-[1120px] px-5 sm:px-8 grid gap-10">
+          <div className="max-w-[58ch] grid gap-3">
+            <h2 className="text-[32px] sm:text-[38px] font-semibold tracking-[-0.03em] leading-[1.12]">
+              What is ready now
+            </h2>
+            <p className="text-[18px] leading-[1.7] text-[#5c5852] tabular-nums-ios">
+              {readyUnits.length} of {ALL_30_UNITS_META.length} units has all 8 interactive steps ready today. The remaining {comingUnits.length} units are listed with their exam notes and marked coming soon.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-12 gap-10 items-start">
+            {/* Ready Now */}
+            <div className="lg:col-span-4 grid gap-4">
+              <h3 className="text-[16px] font-semibold text-[#1f6b3a] tabular-nums-ios">
+                Ready now ({readyUnits.length})
+              </h3>
+              <ul className="divide-y divide-[#e6dfd4] border-t border-b border-[#e6dfd4]">
+                {readyUnits.map((u) => (
+                  <li key={u.id} className="py-4 grid gap-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[19px] font-semibold text-[#1a1917]">
+                        {u.code} · {u.title}
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-[14px] font-medium text-[#1f6b3a]">
+                        <Check className="w-4 h-4" aria-hidden="true" /> 8 steps
+                      </span>
+                    </div>
+                    <p className="text-[16px] leading-[1.6] text-[#5c5852]">
+                      {u.totalWords} words, reading passage, model essay, 4 drills, and speaking cue card.
+                    </p>
+                    <div className="pt-1">
+                      <Link
+                        href={`/units/${u.id}`}
+                        className="min-h-[44px] inline-flex items-center gap-1.5 text-[16px] font-semibold text-[#1f6b3a] hover:underline"
+                      >
+                        Open {u.code} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Coming Soon */}
+            <div className="lg:col-span-8 grid gap-4">
+              <h3 className="text-[16px] font-semibold text-[#5c5852] tabular-nums-ios">
+                Coming soon ({comingUnits.length})
+              </h3>
+              <ol className="grid sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-2 border-t border-[#e6dfd4] pt-4 text-[16px] text-[#5c5852]">
+                {comingUnits.map((u) => (
+                  <li key={u.id} className="py-1 flex items-baseline gap-2.5 min-w-0">
+                    <span className="text-[14px] tabular-nums-ios text-[#78736c] shrink-0">
+                      {u.code}
+                    </span>
+                    <span className="truncate text-[#1a1917]">{u.title}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 5 — FINAL CTA & FOOTER */}
+      <section className="border-t border-[#e6dfd4] pt-20 pb-12">
+        <div className="mx-auto max-w-[1120px] px-5 sm:px-8 grid gap-16">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div className="grid gap-2.5 max-w-[46ch]">
+              <h2 className="text-[32px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.1]">
+                Begin Unit 01 today
+              </h2>
+              <p className="text-[18px] leading-[1.65] text-[#5c5852]">
+                No sign-in required. Answer 7 quick questions or jump straight into Advertising.
+              </p>
+            </div>
+            <motion.div whileTap={tapMotion} className="self-start sm:self-auto">
+              <Link
+                href={startHref}
+                className="min-h-[52px] px-8 rounded-full bg-[#1f6b3a] text-white text-[17px] font-semibold inline-flex items-center gap-2 hover:opacity-92 transition-opacity"
+              >
+                <span>Start studying</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            </motion.div>
+          </div>
+
+          <footer className="border-t border-[#e6dfd4] pt-6 flex flex-wrap items-center justify-between gap-4 text-[16px] text-[#5c5852]">
+            <BrandMark />
+            <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-6">
+              <Link href="/about" className="min-h-[44px] inline-flex items-center hover:text-[#1a1917] transition-colors">
+                About
+              </Link>
+              <Link href="/privacy" className="min-h-[44px] inline-flex items-center hover:text-[#1a1917] transition-colors">
+                Privacy
+              </Link>
+              <Link href="/terms" className="min-h-[44px] inline-flex items-center hover:text-[#1a1917] transition-colors">
+                Terms
+              </Link>
+            </nav>
+            <span className="text-[15px]">Tomeband</span>
+          </footer>
+        </div>
+      </section>
+    </div>
   );
 }

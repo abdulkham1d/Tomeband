@@ -24,31 +24,16 @@ import {
 } from "@/components/session/SessionPartRenderer";
 import { UNIT_PARTS, UnitPartId } from "@/lib/unit-parts-data";
 import {
+  PersistedSessionState,
   persistSessionLogToStorage,
   SessionLogEntry,
   useStudy,
 } from "@/lib/study-store";
+import { localStudyRepository } from "@/lib/storage-repository";
 
-const ACTIVE_SESSION_KEY = "tomeband_active_session_v2";
-
-type SessionPhase = "intro" | "active" | "summary";
-type TimerMode = "countup" | "countdown";
-type CountdownPreset = 25 | 45 | 60 | "custom";
-
-interface PersistedSessionState {
-  phase: SessionPhase;
-  timerMode: TimerMode;
-  countdownPreset: CountdownPreset;
-  customMinutes: number;
-  durationMs: number;
-  startedAt: number | null;
-  segmentStartedAt: number | null;
-  accumulatedMs: number;
-  isPaused: boolean;
-  activePartId: UnitPartId;
-  sessionCompletedPartIds: UnitPartId[];
-  savedLog: SessionLogEntry | null;
-}
+type SessionPhase = PersistedSessionState["phase"];
+type TimerMode = PersistedSessionState["timerMode"];
+type CountdownPreset = PersistedSessionState["countdownPreset"];
 
 function getDefaultState(initialPartId: UnitPartId, dailyMinutes: number): PersistedSessionState {
   const defaultPreset: CountdownPreset =
@@ -132,36 +117,24 @@ export default function StudySessionPage() {
   saveSessionLogRef.current = saveSessionLog;
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(ACTIVE_SESSION_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as PersistedSessionState;
-        if (parsed && (parsed.phase === "intro" || parsed.phase === "active" || parsed.phase === "summary")) {
-          setSession({
-            ...getDefaultState(firstScheduledPart, metrics.dailyStudyMinutes),
-            ...parsed,
-            sessionCompletedPartIds: Array.isArray(parsed.sessionCompletedPartIds)
-              ? parsed.sessionCompletedPartIds
-              : [],
-          });
-        }
-      }
-    } catch {
-      // ignore storage errors
-    } finally {
-      setNow(Date.now());
-      setHydrated(true);
+    const parsed = localStudyRepository.readActiveSession();
+    if (parsed) {
+      setSession({
+        ...getDefaultState(firstScheduledPart, metrics.dailyStudyMinutes),
+        ...parsed,
+        sessionCompletedPartIds: Array.isArray(parsed.sessionCompletedPartIds)
+          ? parsed.sessionCompletedPartIds
+          : [],
+      });
     }
+    setNow(Date.now());
+    setHydrated(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     if (!hydrated) return;
-    try {
-      localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(session));
-    } catch {
-      // ignore storage errors
-    }
+    localStudyRepository.writeActiveSession(session);
   }, [session, hydrated]);
 
   useEffect(() => {
@@ -225,11 +198,7 @@ export default function StudySessionPage() {
         };
         persistSessionLogToStorage(logEntry);
         saveSessionLogRef.current(logEntry);
-        try {
-          localStorage.removeItem(ACTIVE_SESSION_KEY);
-        } catch {
-          // ignore
-        }
+        localStudyRepository.clearActiveSession();
       }
     };
   }, []);
@@ -373,22 +342,14 @@ export default function StudySessionPage() {
 
   const handleReturnToDashboard = () => {
     exitFullscreenIfActive();
-    try {
-      localStorage.removeItem(ACTIVE_SESSION_KEY);
-    } catch {
-      // ignore
-    }
+    localStudyRepository.clearActiveSession();
     router.push("/dashboard");
   };
 
   const handleStartAnother = () => {
     const fresh = getDefaultState(firstScheduledPart, metrics.dailyStudyMinutes);
     setSession(fresh);
-    try {
-      localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(fresh));
-    } catch {
-      // ignore
-    }
+    localStudyRepository.writeActiveSession(fresh);
   };
 
   const elapsedMs = computeElapsedMs(session, now);

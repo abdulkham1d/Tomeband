@@ -11,7 +11,7 @@ import { useStudy } from "@/lib/study-store";
 export default function TodayPage() {
   const router = useRouter();
   const prefersReducedMotion = useReducedMotion();
-  const { hydrated, config, metrics } = useStudy();
+  const { hydrated, config, metrics, readActiveSession, clearActiveSession } = useStudy();
   const activeUnit = metrics.activeUnit;
   const tapMotion = prefersReducedMotion ? undefined : { scale: 0.97 };
 
@@ -22,16 +22,9 @@ export default function TodayPage() {
   }, [hydrated, config.onboardingCompleted, router]);
 
   const handleStartSession = () => {
-    try {
-      const savedRaw = localStorage.getItem("tomeband_active_session_v2");
-      if (savedRaw) {
-        const parsed = JSON.parse(savedRaw);
-        if (parsed?.phase === "summary") {
-          localStorage.removeItem("tomeband_active_session_v2");
-        }
-      }
-    } catch {
-      // ignore storage errors
+    const saved = readActiveSession();
+    if (saved?.phase === "summary") {
+      clearActiveSession();
     }
 
     try {
@@ -81,7 +74,7 @@ export default function TodayPage() {
           </Link>
         </p>
         {!metrics.plan.all30Fit && (
-          <p className="text-[15px] text-[#8a4f0e]">
+          <p className="text-[15px] text-[var(--ink-warning)]">
             Note: About {metrics.plan.unitsThatFit} of 30 units fit before {config.examDate}.{" "}
             <Link href="/account" className="underline font-medium">
               Adjust in Profile
@@ -104,8 +97,8 @@ export default function TodayPage() {
                   aria-hidden="true"
                   className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 ${
                     task.done
-                      ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white"
-                      : "border-[#cfc8bc]"
+                      ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[var(--ink-on-accent)]"
+                      : "border-[var(--border-strong)]"
                   }`}
                 >
                   {task.done && <Check className="w-3.5 h-3.5" />}
@@ -134,7 +127,7 @@ export default function TodayPage() {
           type="button"
           whileTap={tapMotion}
           onClick={handleStartSession}
-          className="min-h-[52px] px-8 rounded-full bg-[var(--accent-primary)] text-[var(--ink-inverse)] text-[17px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+          className="min-h-[52px] px-8 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[17px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
         >
           <span>Start session</span>
           <ArrowRight className="w-4 h-4" />

@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { Check, ChevronRight, Lock } from "lucide-react";
+import { Check, ChevronRight } from "lucide-react";
 import { useStudy } from "@/lib/study-store";
 
 export default function UnitsPage() {
@@ -19,18 +19,17 @@ export default function UnitsPage() {
     >
       <header className="grid gap-2">
         <h1 className="text-[36px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.12]">
-          Units
+          Path
         </h1>
         <p className="text-[17px] text-[var(--ink-muted)] tabular-nums-ios">
-          {metrics.completedUnits} of {metrics.totalUnits} completed · {metrics.masteredWords} of {metrics.totalBookWords} words learned
+          All 30 units openable · {metrics.completedUnits} of {metrics.totalUnits} completed · {metrics.masteredWords} of {metrics.totalBookWords} words learned
         </p>
       </header>
 
       <ol className="divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
         {metrics.units.map((unit) => {
           const isDone = unit.partsDone >= 8;
-          const isCurrent = unit.id === metrics.activeUnit.id && unit.hasFullContent && !isDone;
-          const isLocked = !unit.hasFullContent || unit.locked;
+          const isCurrent = unit.id === metrics.activeUnit.id && !isDone;
 
           return (
             <li key={unit.id}>
@@ -54,11 +53,11 @@ export default function UnitsPage() {
                     >
                       {unit.title}
                     </div>
-                    {isCurrent && (
-                      <div className="text-[15px] text-[var(--ink-muted)] tabular-nums-ios mt-0.5">
-                        Current · {unit.partsDone} of 8 steps done
-                      </div>
-                    )}
+                    <div className="text-[15px] text-[var(--ink-muted)] tabular-nums-ios mt-0.5">
+                      {unit.hasFullContent
+                        ? `${unit.partsDone} of 8 steps done · ${unit.wordsMastered}/22 words`
+                        : `Words & Reading ready · ${unit.wordsMastered}/22 words`}
+                    </div>
                   </div>
                 </div>
 
@@ -69,15 +68,11 @@ export default function UnitsPage() {
                     </span>
                   ) : isCurrent ? (
                     <span className="px-3 py-1 rounded-full bg-[var(--bg-accent-tint)] text-[var(--accent-primary)] text-[14px] font-medium">
-                      Current
-                    </span>
-                  ) : isLocked ? (
-                    <span className="inline-flex items-center gap-1 text-[15px] text-[var(--ink-muted)]">
-                      <Lock className="w-3.5 h-3.5" /> Coming soon
+                      All 8 steps
                     </span>
                   ) : (
-                    <span className="text-[15px] text-[var(--ink-muted)] tabular-nums-ios">
-                      {unit.partsDone}/8
+                    <span className="px-3 py-1 rounded-full bg-[var(--bg-surface)] text-[var(--ink-muted)] text-[14px] font-medium">
+                      Steps 1–2
                     </span>
                   )}
                   <ChevronRight className="w-4 h-4 text-[var(--ink-muted)]" />

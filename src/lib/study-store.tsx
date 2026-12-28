@@ -14,49 +14,62 @@ import {
   WordReviewRecord,
 } from "./study-metrics";
 import { UnitPartId } from "./unit-parts-data";
+import {
+  AmbientSoundChoice,
+  createDefaultUserData,
+  createSafeExportPayload,
+  HighlightColor,
+  JournalEntry,
+  localStudyRepository,
+  MarginNote,
+  MockTestScore,
+  PersistedSessionState,
+  PersistedUserData,
+  SoundSettings,
+  StudyHighlight,
+  StudyScheduleConfig,
+  ThemePreference,
+  USER_DATA_STORAGE_KEY,
+} from "./storage-repository";
 
 export type {
+  AmbientSoundChoice,
   CurrentLevelOption,
+  HighlightColor,
+  JournalEntry,
+  MarginNote,
+  MockTestScore,
+  PersistedSessionState,
+  PersistedUserData,
   SessionLogEntry,
+  SoundSettings,
+  StudyHighlight,
+  StudyScheduleConfig,
+  ThemePreference,
   UnitProgressState,
   WeakestSkillOption,
   WordReviewRecord,
 };
 
-export interface StudyScheduleConfig {
-  name: string;
-  targetBand: number;
-  examDate: string;
-  currentLevel: CurrentLevelOption;
-  weakestSkill: WeakestSkillOption;
-  daysPerWeek: number;
-  minutesPerDay: number;
-  hoursPerDay: number;
-  unitsPerWeek: 1 | 2;
-  studyWindow: "Morning (08:00)" | "Evening (20:00)";
-  streakFreeze: boolean;
-  onboardingCompleted: boolean;
-  geminiKey: string;
-  prioritizedWordIds: string[];
-  cmdkOpen: boolean;
-}
+export { USER_DATA_STORAGE_KEY };
 
-export interface PersistedUserData {
-  config: Omit<StudyScheduleConfig, "cmdkOpen">;
-  unitsProgress: Record<number, UnitProgressState>;
-  wordReviews: Record<string, WordReviewRecord>;
-  sessionLogs: SessionLogEntry[];
-  activityDates: string[];
-}
+export type ResolvedTheme = "light" | "dark";
 
 interface StudyContextValue {
   hydrated: boolean;
   config: StudyScheduleConfig;
+  resolvedTheme: ResolvedTheme;
   metrics: DerivedStudyMetrics;
   unitsProgress: Record<number, UnitProgressState>;
   wordReviews: Record<string, WordReviewRecord>;
   sessionLogs: SessionLogEntry[];
+  highlights: StudyHighlight[];
+  marginNotes: MarginNote[];
+  journalEntries: JournalEntry[];
+  mockTestScores: MockTestScore[];
   updateConfig: (patch: Partial<StudyScheduleConfig>) => void;
+  setTheme: (theme: ThemePreference) => void;
+  updateSoundSettings: (patch: Partial<SoundSettings>) => void;
   togglePrioritizeWord: (id: string) => void;
   markPartComplete: (unitId: number, partId: UnitPartId, done: boolean) => void;
   updateDrillAnswers: (unitId: number, patch: Partial<DrillAnswersState>) => void;
@@ -65,83 +78,24 @@ interface StudyContextValue {
   markSpeakingPracticed: (unitId: number) => void;
   recordWordReview: (unitId: number, wordId: string, quality: 1 | 2 | 3 | 4) => void;
   saveSessionLog: (entry: SessionLogEntry) => void;
+  addHighlight: (input: Omit<StudyHighlight, "id" | "createdAt">) => StudyHighlight;
+  updateHighlight: (id: string, patch: Partial<Pick<StudyHighlight, "color" | "note">>) => void;
+  removeHighlight: (id: string) => void;
+  upsertMarginNote: (unitId: number, partId: UnitPartId, text: string, id?: string) => void;
+  removeMarginNote: (id: string) => void;
+  addJournalEntry: (input: Omit<JournalEntry, "id" | "createdAt">) => JournalEntry;
+  addMockTestScore: (input: Omit<MockTestScore, "id" | "createdAt">) => MockTestScore;
+  removeMockTestScore: (id: string) => void;
+  readActiveSession: () => PersistedSessionState | null;
+  writeActiveSession: (state: PersistedSessionState) => void;
+  clearActiveSession: () => void;
   getSafeExportData: () => Record<string, unknown>;
   resetAllData: () => void;
   setCmdkOpen: (open: boolean) => void;
 }
 
-export const USER_DATA_STORAGE_KEY = "tomeband_user_data_v1";
-
-const DEFAULT_CONFIG: Omit<StudyScheduleConfig, "cmdkOpen"> = {
-  name: "",
-  targetBand: 7.5,
-  examDate: "2027-04-12",
-  currentLevel: "Band 6.0",
-  weakestSkill: "Writing",
-  daysPerWeek: 5,
-  minutesPerDay: 60,
-  hoursPerDay: 1,
-  unitsPerWeek: 2,
-  studyWindow: "Morning (08:00)",
-  streakFreeze: true,
-  onboardingCompleted: false,
-  geminiKey: "",
-  prioritizedWordIds: [],
-};
-
-function createDefaultUserData(): PersistedUserData {
-  return {
-    config: { ...DEFAULT_CONFIG },
-    unitsProgress: {},
-    wordReviews: {},
-    sessionLogs: [],
-    activityDates: [],
-  };
-}
-
-function readUserDataFromStorage(): PersistedUserData {
-  try {
-    const raw = localStorage.getItem(USER_DATA_STORAGE_KEY);
-    if (!raw) return createDefaultUserData();
-    const parsed = JSON.parse(raw) as Partial<PersistedUserData>;
-    const rawCfg = parsed.config ?? ({} as Partial<StudyScheduleConfig>);
-    const minutesPerDay =
-      typeof rawCfg.minutesPerDay === "number"
-        ? rawCfg.minutesPerDay
-        : typeof rawCfg.hoursPerDay === "number"
-        ? Math.round(rawCfg.hoursPerDay * 60)
-        : DEFAULT_CONFIG.minutesPerDay;
-
-    return {
-      config: {
-        ...DEFAULT_CONFIG,
-        ...rawCfg,
-        minutesPerDay,
-        hoursPerDay: Number((minutesPerDay / 60).toFixed(2)),
-        prioritizedWordIds: Array.isArray(rawCfg.prioritizedWordIds)
-          ? rawCfg.prioritizedWordIds
-          : [],
-      },
-      unitsProgress: parsed.unitsProgress ?? {},
-      wordReviews: parsed.wordReviews ?? {},
-      sessionLogs: Array.isArray(parsed.sessionLogs) ? parsed.sessionLogs : [],
-      activityDates: Array.isArray(parsed.activityDates) ? parsed.activityDates : [],
-    };
-  } catch {
-    return createDefaultUserData();
-  }
-}
-
-function writeUserDataToStorage(data: PersistedUserData) {
-  try {
-    localStorage.setItem(USER_DATA_STORAGE_KEY, JSON.stringify(data));
-  } catch {
-    // ignore storage errors
-  }
-}
-
 export function persistSessionLogToStorage(entry: SessionLogEntry): PersistedUserData {
-  const current = readUserDataFromStorage();
+  const current = localStudyRepository.readUserData();
   const deduped = current.sessionLogs.filter((item) => item.id !== entry.id);
   const nextDates = current.activityDates.includes(entry.date)
     ? current.activityDates
@@ -151,8 +105,19 @@ export function persistSessionLogToStorage(entry: SessionLogEntry): PersistedUse
     sessionLogs: [entry, ...deduped].slice(0, 200),
     activityDates: nextDates,
   };
-  writeUserDataToStorage(next);
+  localStudyRepository.writeUserData(next);
   return next;
+}
+
+function getSystemTheme(): ResolvedTheme {
+  if (typeof window === "undefined") return "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function applyDocumentTheme(resolved: ResolvedTheme) {
+  if (typeof document === "undefined") return;
+  document.documentElement.setAttribute("data-theme", resolved);
+  document.documentElement.style.colorScheme = resolved;
 }
 
 const StudyContext = createContext<StudyContextValue | null>(null);
@@ -161,16 +126,36 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   const [data, setData] = useState<PersistedUserData>(() => createDefaultUserData());
   const [hydrated, setHydrated] = useState(false);
   const [cmdkOpen, setCmdkOpen] = useState(false);
+  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>("light");
 
   useEffect(() => {
-    setData(readUserDataFromStorage());
+    const loaded = localStudyRepository.readUserData();
+    setData(loaded);
+    const sys = getSystemTheme();
+    setSystemTheme(sys);
+    applyDocumentTheme(loaded.config.theme === "system" ? sys : loaded.config.theme);
     setHydrated(true);
+
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const onMediaChange = (e: MediaQueryListEvent) => {
+      setSystemTheme(e.matches ? "dark" : "light");
+    };
+    media.addEventListener("change", onMediaChange);
+    return () => media.removeEventListener("change", onMediaChange);
   }, []);
+
+  const resolvedTheme: ResolvedTheme =
+    data.config.theme === "system" ? systemTheme : data.config.theme;
+
+  useEffect(() => {
+    if (!hydrated) return;
+    applyDocumentTheme(resolvedTheme);
+  }, [hydrated, resolvedTheme]);
 
   const commit = useCallback((updater: (prev: PersistedUserData) => PersistedUserData) => {
     setData((prev) => {
       const next = updater(prev);
-      writeUserDataToStorage(next);
+      localStudyRepository.writeUserData(next);
       return next;
     });
   }, []);
@@ -199,6 +184,35 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
           },
         };
       });
+    },
+    [commit]
+  );
+
+  const setTheme = useCallback(
+    (theme: ThemePreference) => {
+      commit((prev) => ({
+        ...prev,
+        config: {
+          ...prev.config,
+          theme,
+        },
+      }));
+    },
+    [commit]
+  );
+
+  const updateSoundSettings = useCallback(
+    (patch: Partial<SoundSettings>) => {
+      commit((prev) => ({
+        ...prev,
+        config: {
+          ...prev.config,
+          sound: {
+            ...prev.config.sound,
+            ...patch,
+          },
+        },
+      }));
     },
     [commit]
   );
@@ -403,22 +417,136 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     setData(next);
   }, []);
 
-  const getSafeExportData = useCallback(() => {
-    const { geminiKey: _omittedKey, ...safeConfig } = data.config;
-    void _omittedKey;
-    return {
-      exportedAt: new Date().toISOString(),
-      config: safeConfig,
-      unitsProgress: data.unitsProgress,
-      wordReviews: data.wordReviews,
-      sessionLogs: data.sessionLogs,
-      activityDates: data.activityDates,
-    };
-  }, [data]);
+  const addHighlight = useCallback(
+    (input: Omit<StudyHighlight, "id" | "createdAt">): StudyHighlight => {
+      const created: StudyHighlight = {
+        ...input,
+        id: `hl-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        createdAt: Date.now(),
+      };
+      commit((prev) => ({
+        ...prev,
+        highlights: [created, ...prev.highlights],
+      }));
+      return created;
+    },
+    [commit]
+  );
+
+  const updateHighlight = useCallback(
+    (id: string, patch: Partial<Pick<StudyHighlight, "color" | "note">>) => {
+      commit((prev) => ({
+        ...prev,
+        highlights: prev.highlights.map((h) => (h.id === id ? { ...h, ...patch } : h)),
+      }));
+    },
+    [commit]
+  );
+
+  const removeHighlight = useCallback(
+    (id: string) => {
+      commit((prev) => ({
+        ...prev,
+        highlights: prev.highlights.filter((h) => h.id !== id),
+      }));
+    },
+    [commit]
+  );
+
+  const upsertMarginNote = useCallback(
+    (unitId: number, partId: UnitPartId, text: string, id?: string) => {
+      const now = Date.now();
+      commit((prev) => {
+        if (id) {
+          return {
+            ...prev,
+            marginNotes: prev.marginNotes.map((n) =>
+              n.id === id ? { ...n, text, updatedAt: now } : n
+            ),
+          };
+        }
+        const created: MarginNote = {
+          id: `note-${now}-${Math.random().toString(36).slice(2, 6)}`,
+          unitId,
+          partId,
+          text,
+          createdAt: now,
+          updatedAt: now,
+        };
+        return {
+          ...prev,
+          marginNotes: [created, ...prev.marginNotes],
+        };
+      });
+    },
+    [commit]
+  );
+
+  const removeMarginNote = useCallback(
+    (id: string) => {
+      commit((prev) => ({
+        ...prev,
+        marginNotes: prev.marginNotes.filter((n) => n.id !== id),
+      }));
+    },
+    [commit]
+  );
+
+  const addJournalEntry = useCallback(
+    (input: Omit<JournalEntry, "id" | "createdAt">): JournalEntry => {
+      const created: JournalEntry = {
+        ...input,
+        id: `jrn-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        createdAt: Date.now(),
+      };
+      commit((prev) => ({
+        ...prev,
+        journalEntries: [created, ...prev.journalEntries],
+      }));
+      return created;
+    },
+    [commit]
+  );
+
+  const addMockTestScore = useCallback(
+    (input: Omit<MockTestScore, "id" | "createdAt">): MockTestScore => {
+      const created: MockTestScore = {
+        ...input,
+        id: `mock-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        createdAt: Date.now(),
+      };
+      commit((prev) => ({
+        ...prev,
+        mockTestScores: [created, ...prev.mockTestScores],
+      }));
+      return created;
+    },
+    [commit]
+  );
+
+  const removeMockTestScore = useCallback(
+    (id: string) => {
+      commit((prev) => ({
+        ...prev,
+        mockTestScores: prev.mockTestScores.filter((m) => m.id !== id),
+      }));
+    },
+    [commit]
+  );
+
+  const readActiveSession = useCallback(() => localStudyRepository.readActiveSession(), []);
+  const writeActiveSession = useCallback(
+    (state: PersistedSessionState) => localStudyRepository.writeActiveSession(state),
+    []
+  );
+  const clearActiveSession = useCallback(() => localStudyRepository.clearActiveSession(), []);
+
+  const getSafeExportData = useCallback(() => createSafeExportPayload(data), [data]);
 
   const resetAllData = useCallback(() => {
     const fresh = createDefaultUserData();
-    writeUserDataToStorage(fresh);
+    localStudyRepository.writeUserData(fresh);
+    localStudyRepository.clearActiveSession();
     setData(fresh);
   }, []);
 
@@ -446,11 +574,18 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       value={{
         hydrated,
         config,
+        resolvedTheme,
         metrics,
         unitsProgress: data.unitsProgress,
         wordReviews: data.wordReviews,
         sessionLogs: data.sessionLogs,
+        highlights: data.highlights,
+        marginNotes: data.marginNotes,
+        journalEntries: data.journalEntries,
+        mockTestScores: data.mockTestScores,
         updateConfig,
+        setTheme,
+        updateSoundSettings,
         togglePrioritizeWord,
         markPartComplete,
         updateDrillAnswers,
@@ -459,6 +594,17 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         markSpeakingPracticed,
         recordWordReview,
         saveSessionLog,
+        addHighlight,
+        updateHighlight,
+        removeHighlight,
+        upsertMarginNote,
+        removeMarginNote,
+        addJournalEntry,
+        addMockTestScore,
+        removeMockTestScore,
+        readActiveSession,
+        writeActiveSession,
+        clearActiveSession,
         getSafeExportData,
         resetAllData,
         setCmdkOpen,

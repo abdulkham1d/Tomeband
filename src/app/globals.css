@@ -1,9 +1,11 @@
 @import "tailwindcss";
 
-:root {
+:root,
+[data-theme="light"] {
   --bg-main: #faf7f2;
   --bg-surface: #ede8df;
   --bg-card: #ffffff;
+  --bg-paper: #fffdf9;
   --bg-dark: #1a1917;
   --bg-sky-panel: #dde6ee;
   --bg-sand-panel: #f2ebe0;
@@ -11,14 +13,47 @@
   --ink-primary: #1a1917;
   --ink-muted: #5c5852;
   --ink-inverse: #faf7f2;
+  --ink-on-accent: #ffffff;
+  --ink-warning: #8a4f0e;
   --accent-primary: #1f6b3a;
   --border-subtle: #e6dfd4;
+  --border-strong: #cfc8bc;
+  --shadow-card: 0 2px 20px rgba(26, 25, 23, 0.05);
+  --lamp-glow: none;
+}
+
+/* Warm dark desk with a soft lamp glow — never pure black */
+[data-theme="dark"] {
+  --bg-main: #181512;
+  --bg-surface: #26221c;
+  --bg-card: #211d18;
+  --bg-paper: #24201b;
+  --bg-dark: #12100d;
+  --bg-sky-panel: #222b33;
+  --bg-sand-panel: #2b241c;
+  --bg-accent-tint: #1d3526;
+  --ink-primary: #f2ece2;
+  --ink-muted: #b8afa3;
+  --ink-inverse: #141210;
+  --ink-on-accent: #0d1911;
+  --ink-warning: #eab668;
+  --accent-primary: #48ad6c;
+  --border-subtle: #352f28;
+  --border-strong: #4a4238;
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --lamp-glow: radial-gradient(
+    ellipse 85% 420px at 50% -70px,
+    rgba(238, 198, 138, 0.13),
+    rgba(238, 198, 138, 0.04) 45%,
+    transparent 74%
+  );
 }
 
 @theme inline {
   --color-bg-main: var(--bg-main);
   --color-bg-surface: var(--bg-surface);
   --color-bg-card: var(--bg-card);
+  --color-bg-paper: var(--bg-paper);
   --color-bg-dark: var(--bg-dark);
   --color-bg-sky: var(--bg-sky-panel);
   --color-bg-sand: var(--bg-sand-panel);
@@ -31,6 +66,7 @@
 
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), Inter, sans-serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), Inter, sans-serif;
+  --font-reading: var(--font-literata), Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -43,6 +79,13 @@ body {
   line-height: 1.65;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+body {
+  background-image: var(--lamp-glow);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
 h1,
@@ -53,6 +96,10 @@ button,
 input,
 textarea {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-inter), Inter, sans-serif;
+}
+
+.font-reading {
+  font-family: var(--font-literata), Georgia, "Times New Roman", serif;
 }
 
 .session-book-font {
@@ -69,6 +116,33 @@ textarea {
   outline-offset: 2px;
 }
 
+/* Safe dark-mode fallbacks for any legacy light-only utility classes across inner study views */
+[data-theme="dark"] .bg-white {
+  background-color: var(--bg-card);
+}
+[data-theme="dark"] .bg-\[\#faf7f2\],
+[data-theme="dark"] .bg-\[\#faf7f2\]\/92,
+[data-theme="dark"] .bg-\[\#faf7f2\]\/95 {
+  background-color: var(--bg-main);
+}
+[data-theme="dark"] .bg-\[\#ede8df\],
+[data-theme="dark"] .bg-\[\#f2ebe0\],
+[data-theme="dark"] .bg-\[\#f5f1ea\] {
+  background-color: var(--bg-surface);
+}
+[data-theme="dark"] .text-\[\#1a1917\] {
+  color: var(--ink-primary);
+}
+[data-theme="dark"] .text-\[\#5c5852\] {
+  color: var(--ink-muted);
+}
+[data-theme="dark"] .border-\[\#e6dfd4\],
+[data-theme="dark"] .border-\[\#ebe5dc\],
+[data-theme="dark"] .border-\[\#ece6dd\],
+[data-theme="dark"] .border-\[\#e5dfd5\] {
+  border-color: var(--border-subtle);
+}
+
 /* 3D Flashcard Flip Utilities */
 .perspective-1000 {
   perspective: 1000px;
@@ -81,4 +155,11 @@ textarea {
 }
 .rotate-y-180 {
   transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    transition: none;
+  }
 }

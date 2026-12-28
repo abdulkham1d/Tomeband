@@ -63,7 +63,11 @@ export default function ProfilePage() {
           Profile
         </h1>
         <p className="text-[17px] text-[var(--ink-muted)]">
-          Every change here updates your plan, daily tasks, and progress across Tomeband immediately.
+          Every change here updates your plan, daily tasks, and progress across Tomeband immediately. Adjust theme and sounds in{" "}
+          <Link href="/settings" className="text-[var(--accent-primary)] font-medium hover:underline">
+            Settings
+          </Link>
+          .
         </p>
       </header>
 
@@ -71,7 +75,7 @@ export default function ProfilePage() {
       <section
         aria-label="Plan summary"
         className={`pl-4 border-l-2 py-1 grid gap-1 text-[16px] leading-[1.65] ${
-          metrics.plan.all30Fit ? "border-[var(--accent-primary)]" : "border-[#8a4f0e]"
+          metrics.plan.all30Fit ? "border-[var(--accent-primary)]" : "border-[var(--ink-warning)]"
         }`}
       >
         <p className="font-medium text-[var(--ink-primary)]">
@@ -116,8 +120,8 @@ export default function ProfilePage() {
                   onClick={() => updateConfig({ targetBand: band })}
                   className={`min-h-[42px] px-4 rounded-full border text-[15px] font-semibold tabular-nums-ios cursor-pointer transition-colors ${
                     selected
-                      ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white"
-                      : "bg-white border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
+                      ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[var(--ink-on-accent)]"
+                      : "bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
                   }`}
                 >
                   Band {band.toFixed(1)}
@@ -160,8 +164,8 @@ export default function ProfilePage() {
                   onClick={() => updateConfig({ currentLevel: level })}
                   className={`min-h-[42px] px-4 rounded-full border text-[15px] font-medium cursor-pointer transition-colors ${
                     selected
-                      ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white"
-                      : "bg-white border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
+                      ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[var(--ink-on-accent)]"
+                      : "bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
                   }`}
                 >
                   {level}
@@ -185,8 +189,8 @@ export default function ProfilePage() {
                   onClick={() => updateConfig({ weakestSkill: skill })}
                   className={`min-h-[42px] px-4 rounded-full border text-[15px] font-medium cursor-pointer transition-colors ${
                     selected
-                      ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white"
-                      : "bg-white border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
+                      ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[var(--ink-on-accent)]"
+                      : "bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
                   }`}
                 >
                   {skill}
@@ -210,8 +214,8 @@ export default function ProfilePage() {
                   onClick={() => updateConfig({ daysPerWeek: days })}
                   className={`min-h-[42px] px-4 rounded-full border text-[15px] font-semibold tabular-nums-ios cursor-pointer transition-colors ${
                     selected
-                      ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white"
-                      : "bg-white border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
+                      ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[var(--ink-on-accent)]"
+                      : "bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
                   }`}
                 >
                   {days} days
@@ -235,8 +239,8 @@ export default function ProfilePage() {
                   onClick={() => updateConfig({ minutesPerDay: mins })}
                   className={`min-h-[42px] px-4 rounded-full border text-[15px] font-semibold tabular-nums-ios cursor-pointer transition-colors ${
                     selected
-                      ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white"
-                      : "bg-white border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
+                      ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[var(--ink-on-accent)]"
+                      : "bg-[var(--bg-card)] border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
                   }`}
                 >
                   {mins} min

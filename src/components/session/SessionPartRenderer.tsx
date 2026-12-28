@@ -90,6 +90,15 @@ export function SessionPartRenderer({
   const [inspectedWordIds, setInspectedWordIds] = useState<string[]>([]);
   const [showModelSummary, setShowModelSummary] = useState(false);
 
+  useEffect(() => {
+    setCardIdx(0);
+    setFlipped(false);
+    setInspectedWord(null);
+    setInspectedWordIds([]);
+    setRevealedGuessIds({});
+    setShowModelSummary(false);
+  }, [unitId]);
+
   // P3 local UI state
   const [readParaIds, setReadParaIds] = useState<string[]>([]);
 
@@ -194,10 +203,11 @@ export function SessionPartRenderer({
     };
   }, [exA, exB, exC, exD]);
 
-  // Report honest activity completion status
+  // Report honest activity completion status (Steps 1–2 work on all 30 units; Steps 3–8 require full unit content)
   useEffect(() => {
-    if (!unitMeta.hasFullContent) {
-      onStatusChange(partId, { ready: false, hint: "This unit is coming soon" });
+    const isStep1Or2 = partId === "p1" || partId === "p2";
+    if (!unitMeta.hasFullContent && !isStep1Or2) {
+      onStatusChange(partId, { ready: false, hint: "Content not written yet for this step" });
       return;
     }
 
@@ -290,22 +300,25 @@ export function SessionPartRenderer({
     onStatusChange,
   ]);
 
-  // Never show Unit 1 content in another unit!
-  if (!unitMeta.hasFullContent) {
+  // Never copy Unit 1's content into Steps 3–8 of Units 2–30!
+  if (!unitMeta.hasFullContent && partId !== "p1" && partId !== "p2") {
     return (
-      <div className="grid gap-6 py-4">
+      <div className="grid gap-5 py-6">
+        <p className="text-[15px] font-medium text-[#5c5852]">
+          {unitMeta.code} · {unitMeta.title}
+        </p>
         <h2 className="text-[28px] font-semibold tracking-[-0.02em] text-[#1a1917]">
-          {unitMeta.code}: {unitMeta.title} — Coming soon
+          Content not written yet
         </h2>
         <p className="text-[18px] leading-[1.7] text-[#5c5852]">
-          Full 8-part study content for this unit is not added yet. Only Unit 01 (Advertising) is ready to study right now.
+          This step has not been written for {unitMeta.title} yet. You can study the Word List (Step 1) and Reading &amp; Summary (Step 2) for this unit now, or open Unit 01 for all 8 steps.
         </p>
-        <div className="pt-2">
+        <div className="pt-1">
           <Link
             href="/units/1"
-            className="min-h-[46px] px-6 rounded-full bg-[#1f6b3a] text-white text-[15px] font-semibold inline-flex items-center"
+            className="min-h-[46px] px-6 rounded-full bg-[#1f6b3a] text-white text-[15px] font-semibold inline-flex items-center hover:opacity-92 transition-opacity"
           >
-            Go to Unit 01: Advertising
+            Open Unit 01 (all 8 steps)
           </Link>
         </div>
       </div>
