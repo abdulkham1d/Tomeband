@@ -44,9 +44,9 @@ export default function LandingPage() {
               IELTS vocabulary, reading, writing and speaking practice
             </h1>
             <p className="text-[19px] leading-[1.65] text-[var(--ink-muted)] max-w-[38ch]">
-              Study the IELTS Topic Book like an open book on your desk — with highlights, margin notes, SM-2 review, and honest progress saved locally.
+              Study the IELTS Topic Book like an open book on your desk — start instantly as a guest, or sign in with Google to sync across devices.
             </p>
-            <div className="pt-1">
+            <div className="pt-1 flex flex-wrap items-center gap-4">
               <motion.div whileTap={tapMotion} className="inline-block">
                 <Link
                   href={startHref}
@@ -56,6 +56,12 @@ export default function LandingPage() {
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               </motion.div>
+              <Link
+                href="/login"
+                className="min-h-[44px] px-3 inline-flex items-center text-[16px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors"
+              >
+                Sign in with Google
+              </Link>
             </div>
           </div>
 
@@ -236,7 +242,7 @@ export default function LandingPage() {
                 Begin Unit 01 today
               </h2>
               <p className="text-[18px] leading-[1.65] text-[var(--ink-muted)]">
-                No sign-in required. Answer 7 quick questions or jump straight into Advertising.
+                No sign-in required. Answer 7 quick questions to build your plan, or sign in with Google anytime to sync with Supabase.
               </p>
             </div>
             <motion.div whileTap={tapMotion} className="self-start sm:self-auto">

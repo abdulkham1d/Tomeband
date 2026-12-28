@@ -6,7 +6,7 @@ const EIGHT_PARTS = [
   ["03 · Model Essay", "Band 7.0–7.5 Task 2 sample on a recent exam question with structure tags."],
   ["04 · Breakdown", "Body paragraph claim, explanation, and concrete example note table."],
   ["05 · Vocab Map", "Word-list usage, paraphrases, and linking & position language."],
-  ["06 · Essay Studio", "40-minute timer, 250+ word count, live Part 6 phrase detector, optional Gemini scoring."],
+  ["06 · Essay Studio", "250+ word writing sheet, 4-step outline, live phrase checklist, and IELTS trap checks."],
   ["07 · 4 Drills", "Auto-graded matching, gap-fill, collocation MCQ, and word formation feeding SM-2."],
   ["08 · Speaking", "Part 1, 2 & 3 questions with 1-minute prep and 2-minute cue-card timers."],
 ];
