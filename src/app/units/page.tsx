@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useMemo } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { Check, MapPin } from "lucide-react";
+import { getUnitIllustrationSrc } from "@/lib/illustrations";
 import { useStudy } from "@/lib/study-store";
 import { UnitComputedRecord } from "@/lib/study-metrics";
 
@@ -189,6 +191,23 @@ export default function PathPage() {
                             done={isDone}
                             code={unit.code}
                           />
+
+                          {(() => {
+                            const artSrc = getUnitIllustrationSrc(unit.id);
+                            if (!artSrc) return null;
+                            return (
+                              <div className="relative w-14 h-14 rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-paper)] shrink-0">
+                                <Image
+                                  src={artSrc}
+                                  alt={`Hand-painted gouache illustration for ${unit.title}`}
+                                  fill
+                                  loading="lazy"
+                                  sizes="56px"
+                                  className="object-cover unit-art"
+                                />
+                              </div>
+                            );
+                          })()}
 
                           <div className="min-w-0 flex-1 grid gap-1">
                             {isHere && (

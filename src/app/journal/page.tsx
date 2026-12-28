@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import {
@@ -14,6 +15,7 @@ import {
   StickyNote,
   Trash2,
 } from "lucide-react";
+import { ILLUSTRATIONS } from "@/lib/illustrations";
 import { ALL_30_UNITS_META } from "@/lib/units-data";
 import { getLocalDateIso } from "@/lib/study-metrics";
 import { HighlightColor, useStudy } from "@/lib/study-store";
@@ -384,7 +386,20 @@ export default function JournalPage() {
         <h2 className="text-[22px] font-semibold">Study sessions</h2>
         {sessionLogs.length === 0 ? (
           <div className="rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] p-6 grid gap-4">
-            <BookMarked className="w-6 h-6 text-[var(--accent-primary)]" />
+            {ILLUSTRATIONS.emptyJournal ? (
+              <div className="relative w-32 h-32 rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-paper)]">
+                <Image
+                  src={ILLUSTRATIONS.emptyJournal}
+                  alt="Hand-painted gouache illustration of a closed green linen notebook with a pencil and pressed leaf"
+                  fill
+                  loading="lazy"
+                  sizes="128px"
+                  className="object-cover unit-art"
+                />
+              </div>
+            ) : (
+              <BookMarked className="w-6 h-6 text-[var(--accent-primary)]" />
+            )}
             <p className="text-[16px] text-[var(--ink-muted)]">
               No timed sessions logged yet. Start your first session to record real minutes and build your streak.
             </p>

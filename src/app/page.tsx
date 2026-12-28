@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Check } from "lucide-react";
@@ -10,14 +11,19 @@ import {
   HeroSessionPreview,
   YourDaySection,
 } from "@/components/LandingPreviews";
+import { ILLUSTRATIONS } from "@/lib/illustrations";
 import { ALL_30_UNITS_META } from "@/lib/units-data";
 import { useStudy } from "@/lib/study-store";
 
 export default function LandingPage() {
   const prefersReducedMotion = useReducedMotion();
-  const { config } = useStudy();
+  const { config, resolvedTheme } = useStudy();
   const startHref = config.onboardingCompleted ? "/dashboard" : "/onboarding";
   const tapMotion = prefersReducedMotion ? undefined : { scale: 0.97 };
+  const isNight = resolvedTheme === "dark";
+  const deskArtSrc = isNight
+    ? (ILLUSTRATIONS.heroDeskNight ?? ILLUSTRATIONS.heroDeskDay)
+    : (ILLUSTRATIONS.heroDeskDay ?? ILLUSTRATIONS.heroDeskNight);
 
   // Honest unit availability derived directly from data
   const readyUnits = ALL_30_UNITS_META.filter((u) => u.hasFullContent);
@@ -58,6 +64,41 @@ export default function LandingPage() {
           </div>
         </motion.div>
       </section>
+
+      {/* DESK ILLUSTRATION — Day & Night Gouache Scene (lazy-loaded below first screen) */}
+      {deskArtSrc && (
+        <section
+          aria-label="Study desk atmosphere"
+          className="border-t border-[var(--border-subtle)] py-14 sm:py-20"
+        >
+          <div className="mx-auto max-w-[1120px] px-5 sm:px-8 grid gap-5">
+            <figure className="grid gap-3">
+              <div className="relative w-full aspect-[16/9] rounded-3xl overflow-hidden border border-[var(--border-subtle)] shadow-[var(--shadow-card)] bg-[var(--bg-paper)]">
+                <Image
+                  src={deskArtSrc}
+                  alt={
+                    isNight
+                      ? "Hand-painted gouache study desk at night lit by a brass and green desk lamp over an open book with a green ribbon bookmark"
+                      : "Hand-painted gouache sunlit wooden study desk with an open book, green ribbon bookmark, ceramic mug of tea, fountain pen, and potted plant"
+                  }
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 1120px) 100vw, 1120px"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="flex flex-wrap items-center justify-between gap-2 text-[15px] text-[var(--ink-muted)]">
+                <span>
+                  {isNight
+                    ? "Night desk mode — warm walnut desk with soft lamp glow for late-evening study."
+                    : "Daylight paper mode — switch to Night desk anytime from the top corner."}
+                </span>
+                <span className="text-[14px]">Hand-painted gouache study desk</span>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+      )}
 
       {/* SECTION 2 — ONE UNIT, 8 STEPS */}
       <section className="border-t border-[var(--border-subtle)] py-20 sm:py-28">

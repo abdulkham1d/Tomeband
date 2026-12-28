@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   Bookmark,
@@ -12,6 +13,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import { ILLUSTRATIONS } from "@/lib/illustrations";
 import { HighlightColor, useStudy } from "@/lib/study-store";
 import { UnitPartId } from "@/lib/unit-parts-data";
 
@@ -209,6 +211,19 @@ export function StudyDeskLayout({
       <p className="text-[14px] leading-[1.55] text-[var(--ink-muted)]">
         Select any text on the page to highlight in 3 colours, add a note, or send it to Review.
       </p>
+
+      {totalItemsCount === 0 && ILLUSTRATIONS.emptyNotes && (
+        <div className="relative w-28 h-28 rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-paper)]">
+          <Image
+            src={ILLUSTRATIONS.emptyNotes}
+            alt="Hand-painted gouache illustration of a fountain pen beside three pastel highlighter strokes on cream paper"
+            fill
+            loading="lazy"
+            sizes="112px"
+            className="object-cover unit-art"
+          />
+        </div>
+      )}
 
       {/* Add Margin Note Form */}
       <form onSubmit={handleSaveMarginNote} className="grid gap-2">

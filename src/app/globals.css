@@ -111,6 +111,14 @@ textarea {
   font-variant-numeric: tabular-nums;
 }
 
+/* Gently dim warm gouache unit & empty-state illustrations in Night mode */
+.unit-art {
+  transition: filter 180ms ease;
+}
+[data-theme="dark"] .unit-art {
+  filter: brightness(0.84) contrast(1.04);
+}
+
 *:focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 2px;

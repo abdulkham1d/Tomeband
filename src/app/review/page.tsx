@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, CheckCircle2, RotateCcw } from "lucide-react";
+import { ILLUSTRATIONS } from "@/lib/illustrations";
 import { ALL_30_UNITS_META, getUnitVocab } from "@/lib/units-data";
 import { WordReviewRecord } from "@/lib/study-metrics";
 import { useStudy } from "@/lib/study-store";
@@ -180,6 +182,18 @@ export default function ReviewPage() {
 
       {deck.length === 0 ? (
         <div className="grid gap-6">
+          {ILLUSTRATIONS.emptyReview && (
+            <div className="relative w-36 h-36 rounded-3xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-paper)]">
+              <Image
+                src={ILLUSTRATIONS.emptyReview}
+                alt="Hand-painted gouache illustration of cream paper flashcards tied with a deep green ribbon"
+                fill
+                loading="lazy"
+                sizes="144px"
+                className="object-cover unit-art"
+              />
+            </div>
+          )}
           <h2 className="text-[24px] font-semibold tracking-[-0.02em]">
             {studiedIds.length === 0 ? "No cards due yet" : "You are all caught up"}
           </h2>

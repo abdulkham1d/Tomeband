@@ -1,6 +1,7 @@
 "use client";
 
 import React, { use, useCallback, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, Check, ChevronLeft, ChevronRight } from "lucide-react";
@@ -10,6 +11,7 @@ import {
 } from "@/components/session/SessionPartRenderer";
 import { StudyDeskLayout } from "@/components/study/StudyDeskLayout";
 import { RollingCounter } from "@/components/RollingCounter";
+import { getUnitIllustrationSrc } from "@/lib/illustrations";
 import { UNIT_PARTS, UnitPartId } from "@/lib/unit-parts-data";
 import { useStudy } from "@/lib/study-store";
 
@@ -72,10 +74,27 @@ export default function UnitDetailPage({
           </span>
         </div>
 
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h1 className="text-[32px] sm:text-[36px] font-semibold tracking-[-0.03em] leading-tight">
-            {unit.code}: {unit.title}
-          </h1>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-4 min-w-0">
+            {(() => {
+              const unitArtSrc = getUnitIllustrationSrc(unit.id);
+              if (!unitArtSrc) return null;
+              return (
+                <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-paper)] shrink-0">
+                  <Image
+                    src={unitArtSrc}
+                    alt={`Hand-painted gouache illustration for ${unit.title}`}
+                    fill
+                    sizes="80px"
+                    className="object-cover unit-art"
+                  />
+                </div>
+              );
+            })()}
+            <h1 className="text-[32px] sm:text-[36px] font-semibold tracking-[-0.03em] leading-tight">
+              {unit.code}: {unit.title}
+            </h1>
+          </div>
           <div className="flex items-center gap-1.5">
             <Link
               href={`/units/${Math.max(1, unit.id - 1)}`}
