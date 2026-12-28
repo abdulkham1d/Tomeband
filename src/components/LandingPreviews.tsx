@@ -76,12 +76,12 @@ export function HeroSessionPreview() {
       className="rounded-3xl bg-[#faf7f2] border border-[#e2dbd0] shadow-[0_12px_40px_rgba(26,25,23,0.06)] overflow-hidden"
     >
       {/* Real Session Focus Header */}
-      <div className="bg-[#faf7f2] border-b border-[#e6dfd4] px-4 sm:px-6 min-h-[58px] py-1.5 flex items-center justify-between gap-3">
-        <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#1a1917] truncate">
+      <div className="bg-[var(--bg-main)] border-b border-[var(--border-subtle)] px-4 sm:px-6 min-h-[58px] py-1.5 flex items-center justify-between gap-3">
+        <span className="text-[15px] font-semibold tracking-[-0.02em] text-[var(--ink-primary)] truncate">
           U01 · Advertising
         </span>
         <div className="flex items-center gap-2 shrink-0">
-          <span className="min-h-[32px] px-3 rounded-full bg-[#e3efe7] text-[#1f6b3a] text-[14px] font-semibold inline-flex items-center">
+          <span className="min-h-[32px] px-3 rounded-full bg-[var(--bg-accent-tint)] text-[var(--accent-primary)] text-[14px] font-semibold inline-flex items-center">
             <RollingCounter value={formatClockSec(elapsedSec)} />
           </span>
           <motion.button
@@ -89,16 +89,16 @@ export function HeroSessionPreview() {
             whileTap={tapMotion}
             onClick={toggleTimer}
             aria-label={running ? "Pause preview timer" : "Start preview timer"}
-            className="min-h-[44px] px-3.5 rounded-full bg-white border border-[#e2dcd2] text-[14px] font-medium text-[#1a1917] inline-flex items-center gap-1.5 hover:border-[#1a1917] cursor-pointer transition-colors"
+            className="min-h-[44px] px-3.5 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[14px] font-medium text-[var(--ink-primary)] inline-flex items-center gap-1.5 hover:border-[var(--ink-primary)] cursor-pointer transition-colors"
           >
             {running ? (
               <>
-                <Pause className="w-3.5 h-3.5 text-[#1f6b3a]" />
+                <Pause className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                 <span>Pause</span>
               </>
             ) : (
               <>
-                <Play className="w-3.5 h-3.5 text-[#1f6b3a]" />
+                <Play className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                 <span>Timer</span>
               </>
             )}
@@ -107,12 +107,12 @@ export function HeroSessionPreview() {
       </div>
 
       {/* Real Step Bar (Step 2 of 8 + Other parts) */}
-      <div className="bg-[#faf7f2] border-b border-[#ece6dd] px-4 sm:px-6 h-[44px] flex items-center justify-between gap-2 text-[14px]">
-        <span className="font-medium text-[#1a1917] truncate">
-          Step <strong className="text-[#1f6b3a] tabular-nums-ios">2</strong> of 8
-          <span className="text-[#5c5852]"> · Reading &amp; Summary</span>
+      <div className="bg-[var(--bg-main)] border-b border-[var(--border-subtle)] px-4 sm:px-6 h-[44px] flex items-center justify-between gap-2 text-[14px]">
+        <span className="font-medium text-[var(--ink-primary)] truncate">
+          Step <strong className="text-[var(--accent-primary)] tabular-nums-ios">2</strong> of 8
+          <span className="text-[var(--ink-muted)]"> · Reading &amp; Summary</span>
         </span>
-        <span className="px-2.5 py-1 rounded-full bg-[#ede8df] text-[13px] font-medium text-[#1a1917] inline-flex items-center gap-1 shrink-0">
+        <span className="px-2.5 py-1 rounded-full bg-[var(--bg-surface)] text-[13px] font-medium text-[var(--ink-primary)] inline-flex items-center gap-1 shrink-0">
           Other parts <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
         </span>
       </div>

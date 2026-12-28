@@ -153,7 +153,7 @@ export default function OnboardingPage() {
                     <motion.button
                       type="submit"
                       whileTap={tapMotion}
-                      className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-white text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+                      className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
                     >
                       <span>Continue</span>
                       <ArrowRight className="w-4 h-4" />
@@ -193,7 +193,7 @@ export default function OnboardingPage() {
                         onClick={() => updateConfig({ targetBand: band })}
                         className={`min-h-[60px] rounded-2xl border text-[20px] font-semibold tabular-nums-ios cursor-pointer transition-colors ${
                           selected
-                            ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white"
+                            ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[var(--ink-on-accent)]"
                             : "bg-white border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
                         }`}
                       >
@@ -215,7 +215,7 @@ export default function OnboardingPage() {
                     type="button"
                     whileTap={tapMotion}
                     onClick={handleNext}
-                    className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-white text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+                    className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
                   >
                     <span>Continue</span>
                     <ArrowRight className="w-4 h-4" />
@@ -286,7 +286,7 @@ export default function OnboardingPage() {
                     type="button"
                     whileTap={tapMotion}
                     onClick={handleNext}
-                    className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-white text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+                    className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
                   >
                     <span>Continue</span>
                     <ArrowRight className="w-4 h-4" />
@@ -325,7 +325,7 @@ export default function OnboardingPage() {
                         onClick={() => updateConfig({ currentLevel: level })}
                         className={`min-h-[54px] px-5 rounded-2xl border text-left text-[18px] font-medium cursor-pointer transition-colors ${
                           selected
-                            ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white"
+                            ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[var(--ink-on-accent)]"
                             : "bg-white border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
                         }`}
                       >
@@ -347,7 +347,7 @@ export default function OnboardingPage() {
                     type="button"
                     whileTap={tapMotion}
                     onClick={handleNext}
-                    className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-white text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+                    className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
                   >
                     <span>Continue</span>
                     <ArrowRight className="w-4 h-4" />
@@ -386,7 +386,7 @@ export default function OnboardingPage() {
                         onClick={() => updateConfig({ weakestSkill: skill })}
                         className={`min-h-[60px] px-5 rounded-2xl border text-left text-[18px] font-medium cursor-pointer transition-colors ${
                           selected
-                            ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white"
+                            ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[var(--ink-on-accent)]"
                             : "bg-white border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
                         }`}
                       >
@@ -408,7 +408,7 @@ export default function OnboardingPage() {
                     type="button"
                     whileTap={tapMotion}
                     onClick={handleNext}
-                    className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-white text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+                    className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
                   >
                     <span>Continue</span>
                     <ArrowRight className="w-4 h-4" />
@@ -447,7 +447,7 @@ export default function OnboardingPage() {
                         onClick={() => updateConfig({ daysPerWeek: days })}
                         className={`min-h-[60px] rounded-2xl border text-[18px] font-semibold tabular-nums-ios cursor-pointer transition-colors ${
                           selected
-                            ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white"
+                            ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[var(--ink-on-accent)]"
                             : "bg-white border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
                         }`}
                       >
@@ -469,7 +469,7 @@ export default function OnboardingPage() {
                     type="button"
                     whileTap={tapMotion}
                     onClick={handleNext}
-                    className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-white text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+                    className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
                   >
                     <span>Continue</span>
                     <ArrowRight className="w-4 h-4" />
@@ -508,7 +508,7 @@ export default function OnboardingPage() {
                         onClick={() => updateConfig({ minutesPerDay: mins })}
                         className={`min-h-[60px] rounded-2xl border text-[18px] font-semibold tabular-nums-ios cursor-pointer transition-colors ${
                           selected
-                            ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white"
+                            ? "bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[var(--ink-on-accent)]"
                             : "bg-white border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]"
                         }`}
                       >
@@ -530,7 +530,7 @@ export default function OnboardingPage() {
                     type="button"
                     whileTap={tapMotion}
                     onClick={handleNext}
-                    className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-white text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+                    className="min-h-[50px] px-7 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[16px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
                   >
                     <span>See my plan</span>
                     <ArrowRight className="w-4 h-4" />
@@ -601,7 +601,7 @@ export default function OnboardingPage() {
                     type="button"
                     whileTap={tapMotion}
                     onClick={handleFinish}
-                    className="min-h-[52px] px-8 rounded-full bg-[var(--accent-primary)] text-white text-[17px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
+                    className="min-h-[52px] px-8 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[17px] font-semibold inline-flex items-center gap-2 hover:opacity-92 cursor-pointer transition-opacity"
                   >
                     <span>Start my plan</span>
                     <ArrowRight className="w-4 h-4" />

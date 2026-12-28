@@ -81,7 +81,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return (
       <MotionConfig reducedMotion="user">
         <div className="min-h-screen bg-[var(--bg-main)] text-[var(--ink-primary)]">
-          <main className="min-h-screen">{children}</main>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[var(--accent-primary)] focus:text-[var(--ink-on-accent)] focus:font-semibold"
+          >
+            Skip to main content
+          </a>
+          <main id="main-content" className="min-h-screen">{children}</main>
         </div>
       </MotionConfig>
     );
@@ -91,6 +97,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return (
       <MotionConfig reducedMotion="user">
         <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--ink-primary)]">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[var(--accent-primary)] focus:text-[var(--ink-on-accent)] focus:font-semibold"
+          >
+            Skip to main content
+          </a>
           <header className="sticky top-0 z-30 h-[64px] bg-[var(--bg-main)]/90 backdrop-blur-md border-b border-[var(--border-subtle)]">
             <div className="mx-auto max-w-[920px] h-full px-5 sm:px-8 flex items-center justify-between gap-4">
               <Link href="/" className="min-h-[44px] inline-flex items-center">
@@ -107,7 +119,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
             </div>
           </header>
-          <main className="flex-1">{children}</main>
+          <main id="main-content" className="flex-1">{children}</main>
         </div>
       </MotionConfig>
     );
@@ -153,6 +165,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--ink-primary)]">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[var(--accent-primary)] focus:text-[var(--ink-on-accent)] focus:font-semibold"
+        >
+          Skip to main content
+        </a>
         {/* Top Bar: Brand + 5 Nav Items (desktop) + Theme / Profile / Settings in Top Corner */}
         <header className="sticky top-0 z-30 h-[60px] bg-[var(--bg-main)]/90 backdrop-blur-md border-b border-[var(--border-subtle)]">
           <div className="mx-auto max-w-[1160px] h-full px-4 sm:px-6 flex items-center justify-between gap-3">
@@ -215,7 +233,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main className="flex-1 pb-24 md:pb-14">{children}</main>
+        <main id="main-content" className="flex-1 pb-24 md:pb-14">{children}</main>
 
         {/* iPhone-style Mobile Bottom Tab Bar: Today, Path, Review, Dashboard, Journal */}
         <nav

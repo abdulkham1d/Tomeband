@@ -34,17 +34,17 @@ export default function LandingPage() {
           className="mx-auto max-w-[1120px] w-full px-5 sm:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center"
         >
           <div className="lg:col-span-5 grid gap-6">
-            <h1 className="text-[36px] sm:text-[46px] font-semibold tracking-[-0.035em] leading-[1.08] text-[#1a1917]">
+            <h1 className="text-[36px] sm:text-[46px] font-semibold tracking-[-0.035em] leading-[1.08] text-[var(--ink-primary)]">
               IELTS vocabulary, reading, writing and speaking practice
             </h1>
-            <p className="text-[19px] leading-[1.65] text-[#5c5852] max-w-[38ch]">
-              Work through the IELTS Topic Book one calm step at a time, with your progress saved locally in your browser.
+            <p className="text-[19px] leading-[1.65] text-[var(--ink-muted)] max-w-[38ch]">
+              Study the IELTS Topic Book like an open book on your desk — with highlights, margin notes, SM-2 review, and honest progress saved locally.
             </p>
             <div className="pt-1">
               <motion.div whileTap={tapMotion} className="inline-block">
                 <Link
                   href={startHref}
-                  className="min-h-[52px] px-8 rounded-full bg-[#1f6b3a] text-white text-[17px] font-semibold inline-flex items-center gap-2 hover:opacity-92 transition-opacity"
+                  className="min-h-[52px] px-8 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[17px] font-semibold inline-flex items-center gap-2 hover:opacity-92 transition-opacity"
                 >
                   <span>Start studying</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -60,13 +60,13 @@ export default function LandingPage() {
       </section>
 
       {/* SECTION 2 — ONE UNIT, 8 STEPS */}
-      <section className="border-t border-[#e6dfd4] py-20 sm:py-28">
+      <section className="border-t border-[var(--border-subtle)] py-20 sm:py-28">
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8 grid gap-10">
           <div className="max-w-[54ch] grid gap-3">
             <h2 className="text-[32px] sm:text-[38px] font-semibold tracking-[-0.03em] leading-[1.12]">
               One unit, 8 steps
             </h2>
-            <p className="text-[18px] leading-[1.7] text-[#5c5852]">
+            <p className="text-[18px] leading-[1.7] text-[var(--ink-muted)]">
               Select any step below to try real Unit 01: Advertising content in its own study layout.
             </p>
           </div>
@@ -76,14 +76,14 @@ export default function LandingPage() {
       </section>
 
       {/* SECTION 3 — YOUR DAY */}
-      <section className="border-t border-[#e6dfd4] py-20 sm:py-28">
+      <section className="border-t border-[var(--border-subtle)] py-20 sm:py-28">
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8 grid gap-10">
           <div className="max-w-[54ch] grid gap-3">
             <h2 className="text-[32px] sm:text-[38px] font-semibold tracking-[-0.03em] leading-[1.12]">
               Your day
             </h2>
-            <p className="text-[18px] leading-[1.7] text-[#5c5852]">
-              A quiet daily routine that fits your real schedule without dashboards or guesswork.
+            <p className="text-[18px] leading-[1.7] text-[var(--ink-muted)]">
+              A quiet daily routine that fits your real schedule, with a full-screen session timer, highlights, journal, and SM-2 review.
             </p>
           </div>
 
@@ -91,87 +91,117 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* SECTION 4 — HONEST STATUS (derived from ALL_30_UNITS_META) */}
-      <section className="border-t border-[#e6dfd4] py-20 sm:py-28">
+      {/* SECTION 4 — HONEST STATUS (derived dynamically from ALL_30_UNITS_META) */}
+      <section className="border-t border-[var(--border-subtle)] py-20 sm:py-28">
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8 grid gap-10">
           <div className="max-w-[58ch] grid gap-3">
             <h2 className="text-[32px] sm:text-[38px] font-semibold tracking-[-0.03em] leading-[1.12]">
               What is ready now
             </h2>
-            <p className="text-[18px] leading-[1.7] text-[#5c5852] tabular-nums-ios">
-              {readyUnits.length} of {ALL_30_UNITS_META.length} units has all 8 interactive steps ready today. The remaining {comingUnits.length} units are listed with their exam notes and marked coming soon.
+            <p className="text-[18px] leading-[1.7] text-[var(--ink-muted)] tabular-nums-ios">
+              {comingUnits.length === 0
+                ? `All ${readyUnits.length} units (660 target words) include all 8 interactive steps — word list, reading, model essay, breakdown, word upgrades, essay studio, 4 drills, and speaking.`
+                : `${readyUnits.length} of ${ALL_30_UNITS_META.length} units have all 8 interactive steps ready today. The remaining ${comingUnits.length} units have their word list and reading openable now.`}
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-12 gap-10 items-start">
-            {/* Ready Now */}
-            <div className="lg:col-span-4 grid gap-4">
-              <h3 className="text-[16px] font-semibold text-[#1f6b3a] tabular-nums-ios">
-                Ready now ({readyUnits.length})
-              </h3>
-              <ul className="divide-y divide-[#e6dfd4] border-t border-b border-[#e6dfd4]">
-                {readyUnits.map((u) => (
-                  <li key={u.id} className="py-4 grid gap-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[19px] font-semibold text-[#1a1917]">
-                        {u.code} · {u.title}
+          {comingUnits.length === 0 ? (
+            <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2.5 border-t border-[var(--border-subtle)] pt-6 text-[16px]">
+              {readyUnits.map((u) => (
+                <li key={u.id}>
+                  <Link
+                    href={`/units/${u.id}`}
+                    className="py-2 flex items-center justify-between gap-2.5 group hover:text-[var(--accent-primary)] transition-colors"
+                  >
+                    <span className="flex items-baseline gap-2.5 min-w-0">
+                      <span className="text-[14px] tabular-nums-ios text-[var(--ink-muted)] shrink-0">
+                        {u.code}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[14px] font-medium text-[#1f6b3a]">
-                        <Check className="w-4 h-4" aria-hidden="true" /> 8 steps
+                      <span className="truncate font-medium text-[var(--ink-primary)] group-hover:text-[var(--accent-primary)]">
+                        {u.title}
                       </span>
-                    </div>
-                    <p className="text-[16px] leading-[1.6] text-[#5c5852]">
-                      {u.totalWords} words, reading passage, model essay, 4 drills, and speaking cue card.
-                    </p>
-                    <div className="pt-1">
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--accent-primary)] shrink-0">
+                      <Check className="w-3.5 h-3.5" aria-hidden="true" /> 8 steps
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <div className="grid lg:grid-cols-12 gap-10 items-start">
+              <div className="lg:col-span-4 grid gap-4">
+                <h3 className="text-[16px] font-semibold text-[var(--accent-primary)] tabular-nums-ios">
+                  All 8 steps ready ({readyUnits.length})
+                </h3>
+                <ul className="divide-y divide-[var(--border-subtle)] border-t border-b border-[var(--border-subtle)]">
+                  {readyUnits.map((u) => (
+                    <li key={u.id} className="py-4 grid gap-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[19px] font-semibold text-[var(--ink-primary)]">
+                          {u.code} · {u.title}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-[14px] font-medium text-[var(--accent-primary)]">
+                          <Check className="w-4 h-4" aria-hidden="true" /> 8 steps
+                        </span>
+                      </div>
+                      <p className="text-[16px] leading-[1.6] text-[var(--ink-muted)]">
+                        {u.totalWords} words, reading passage, model essay, 4 drills, and speaking cue card.
+                      </p>
+                      <div className="pt-1">
+                        <Link
+                          href={`/units/${u.id}`}
+                          className="min-h-[44px] inline-flex items-center gap-1.5 text-[16px] font-semibold text-[var(--accent-primary)] hover:underline"
+                        >
+                          Open {u.code} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="lg:col-span-8 grid gap-4">
+                <h3 className="text-[16px] font-semibold text-[var(--ink-muted)] tabular-nums-ios">
+                  Words &amp; Reading open ({comingUnits.length})
+                </h3>
+                <ol className="grid sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-2 border-t border-[var(--border-subtle)] pt-4 text-[16px] text-[var(--ink-muted)]">
+                  {comingUnits.map((u) => (
+                    <li key={u.id} className="py-1 flex items-baseline gap-2.5 min-w-0">
+                      <span className="text-[14px] tabular-nums-ios text-[var(--ink-muted)] shrink-0">
+                        {u.code}
+                      </span>
                       <Link
                         href={`/units/${u.id}`}
-                        className="min-h-[44px] inline-flex items-center gap-1.5 text-[16px] font-semibold text-[#1f6b3a] hover:underline"
+                        className="truncate text-[var(--ink-primary)] hover:text-[var(--accent-primary)]"
                       >
-                        Open {u.code} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        {u.title}
                       </Link>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
-
-            {/* Coming Soon */}
-            <div className="lg:col-span-8 grid gap-4">
-              <h3 className="text-[16px] font-semibold text-[#5c5852] tabular-nums-ios">
-                Coming soon ({comingUnits.length})
-              </h3>
-              <ol className="grid sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-2 border-t border-[#e6dfd4] pt-4 text-[16px] text-[#5c5852]">
-                {comingUnits.map((u) => (
-                  <li key={u.id} className="py-1 flex items-baseline gap-2.5 min-w-0">
-                    <span className="text-[14px] tabular-nums-ios text-[#78736c] shrink-0">
-                      {u.code}
-                    </span>
-                    <span className="truncate text-[#1a1917]">{u.title}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
+          )}
         </div>
       </section>
 
       {/* SECTION 5 — FINAL CTA & FOOTER */}
-      <section className="border-t border-[#e6dfd4] pt-20 pb-12">
+      <section className="border-t border-[var(--border-subtle)] pt-20 pb-12">
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8 grid gap-16">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div className="grid gap-2.5 max-w-[46ch]">
               <h2 className="text-[32px] sm:text-[40px] font-semibold tracking-[-0.03em] leading-[1.1]">
                 Begin Unit 01 today
               </h2>
-              <p className="text-[18px] leading-[1.65] text-[#5c5852]">
+              <p className="text-[18px] leading-[1.65] text-[var(--ink-muted)]">
                 No sign-in required. Answer 7 quick questions or jump straight into Advertising.
               </p>
             </div>
             <motion.div whileTap={tapMotion} className="self-start sm:self-auto">
               <Link
                 href={startHref}
-                className="min-h-[52px] px-8 rounded-full bg-[#1f6b3a] text-white text-[17px] font-semibold inline-flex items-center gap-2 hover:opacity-92 transition-opacity"
+                className="min-h-[52px] px-8 rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[17px] font-semibold inline-flex items-center gap-2 hover:opacity-92 transition-opacity"
               >
                 <span>Start studying</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -179,16 +209,16 @@ export default function LandingPage() {
             </motion.div>
           </div>
 
-          <footer className="border-t border-[#e6dfd4] pt-6 flex flex-wrap items-center justify-between gap-4 text-[16px] text-[#5c5852]">
+          <footer className="border-t border-[var(--border-subtle)] pt-6 flex flex-wrap items-center justify-between gap-4 text-[16px] text-[var(--ink-muted)]">
             <BrandMark />
             <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-6">
-              <Link href="/about" className="min-h-[44px] inline-flex items-center hover:text-[#1a1917] transition-colors">
+              <Link href="/about" className="min-h-[44px] inline-flex items-center hover:text-[var(--ink-primary)] transition-colors">
                 About
               </Link>
-              <Link href="/privacy" className="min-h-[44px] inline-flex items-center hover:text-[#1a1917] transition-colors">
+              <Link href="/privacy" className="min-h-[44px] inline-flex items-center hover:text-[var(--ink-primary)] transition-colors">
                 Privacy
               </Link>
-              <Link href="/terms" className="min-h-[44px] inline-flex items-center hover:text-[#1a1917] transition-colors">
+              <Link href="/terms" className="min-h-[44px] inline-flex items-center hover:text-[var(--ink-primary)] transition-colors">
                 Terms
               </Link>
             </nav>
