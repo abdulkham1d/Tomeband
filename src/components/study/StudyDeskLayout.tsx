@@ -24,6 +24,7 @@ interface StudyDeskLayoutProps {
   totalSteps: number;
   stepTitle: string;
   slideDir: 1 | -1;
+  compact?: boolean;
   children: React.ReactNode;
 }
 
@@ -64,6 +65,7 @@ export function StudyDeskLayout({
   totalSteps,
   stepTitle,
   slideDir,
+  compact = false,
   children,
 }: StudyDeskLayoutProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -382,7 +384,13 @@ export function StudyDeskLayout({
   );
 
   return (
-    <div className="relative grid lg:grid-cols-[minmax(0,1fr)_310px] gap-6 lg:gap-8 items-start">
+    <div
+      className={
+        compact
+          ? "relative grid grid-cols-1 items-start"
+          : "relative grid lg:grid-cols-[minmax(0,1fr)_310px] gap-6 lg:gap-8 items-start"
+      }
+    >
       {/* LEFT: Open Paper Page on the Desk with Bookmark Ribbon + Soft Page Turn */}
       <div
         ref={pageRef}
@@ -471,15 +479,18 @@ export function StudyDeskLayout({
       </div>
 
       {/* RIGHT (Desktop): Margin Notes & Highlights Column */}
-      <aside
-        aria-label="Margin notes and highlights"
-        className="hidden lg:block sticky top-[122px] rounded-2xl bg-[var(--bg-surface)]/55 border border-[var(--border-subtle)] p-4 max-h-[calc(100vh-148px)] overflow-y-auto"
-      >
-        {renderNotesContent()}
-      </aside>
+      {!compact && (
+        <aside
+          aria-label="Margin notes and highlights"
+          className="hidden lg:block sticky top-[122px] rounded-2xl bg-[var(--bg-surface)]/55 border border-[var(--border-subtle)] p-4 max-h-[calc(100vh-148px)] overflow-y-auto"
+        >
+          {renderNotesContent()}
+        </aside>
+      )}
 
       {/* MOBILE: Compact Floating Button to Open Notes Bottom Sheet */}
-      <div className="lg:hidden flex justify-end">
+      {!compact && (
+        <div className="lg:hidden flex justify-end">
         <motion.button
           type="button"
           whileTap={tapMotion}
@@ -495,6 +506,7 @@ export function StudyDeskLayout({
           )}
         </motion.button>
       </div>
+      )}
 
       {/* MOBILE BOTTOM SHEET */}
       <AnimatePresence>

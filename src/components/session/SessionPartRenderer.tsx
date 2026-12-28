@@ -112,6 +112,29 @@ export function SessionPartRenderer({
   // P1 local UI state (ratings persist in wordReviews)
   const [cardIdx, setCardIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const touchStartXRef = React.useRef<number | null>(null);
+
+  // Keyboard navigation for P1 flashcards (ArrowLeft/ArrowRight to move, Space to flip)
+  useEffect(() => {
+    if (partId !== "p1") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        setFlipped(false);
+        setCardIdx((i) => (i + 1) % vocabList.length);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setFlipped(false);
+        setCardIdx((i) => (i === 0 ? vocabList.length - 1 : i - 1));
+      } else if (e.code === "Space") {
+        e.preventDefault();
+        setFlipped((f) => !f);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [partId, vocabList.length]);
 
   // P2 local UI state (summaryDraft persists in unitsProgress)
   const [contextGuess, setContextGuess] = useState(false);
@@ -409,13 +432,31 @@ export function SessionPartRenderer({
             tabIndex={0}
             aria-label={flipped ? `Showing definition for ${card.word}` : `Flip card for ${card.word}`}
             onClick={() => setFlipped((f) => !f)}
+            onTouchStart={(e) => {
+              touchStartXRef.current = e.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              const startX = touchStartXRef.current;
+              touchStartXRef.current = null;
+              if (startX === null) return;
+              const endX = e.changedTouches[0]?.clientX ?? startX;
+              const delta = endX - startX;
+              if (Math.abs(delta) >= 48) {
+                setFlipped(false);
+                if (delta < 0) {
+                  setCardIdx((i) => (i + 1) % vocabList.length);
+                } else {
+                  setCardIdx((i) => (i === 0 ? vocabList.length - 1 : i - 1));
+                }
+              }
+            }}
             onKeyDown={(e) => {
               if (e.key === " " || e.key === "Enter") {
                 e.preventDefault();
                 setFlipped((f) => !f);
               }
             }}
-            className="cursor-pointer outline-none"
+            className="cursor-pointer outline-none select-none"
           >
             <motion.div
               animate={{ rotateY: flipped && !prefersReducedMotion ? 180 : 0 }}

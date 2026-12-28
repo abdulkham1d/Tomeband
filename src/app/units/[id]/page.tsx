@@ -4,7 +4,8 @@ import React, { use, useCallback, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
+import { FocusModeShell } from "@/components/FocusModeShell";
 import {
   PartActivityStatus,
   SessionPartRenderer,
@@ -28,6 +29,7 @@ export default function UnitDetailPage({
 
   const [activePartId, setActivePartId] = useState<UnitPartId>("p1");
   const [slideDir, setSlideDir] = useState<1 | -1>(1);
+  const [focusMode, setFocusMode] = useState(false);
   const [activityMap, setActivityMap] = useState<Partial<Record<UnitPartId, PartActivityStatus>>>({});
 
   const tapMotion = prefersReducedMotion ? undefined : { scale: 0.97 };
@@ -95,18 +97,28 @@ export default function UnitDetailPage({
               {unit.code}: {unit.title}
             </h1>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
+            <motion.button
+              type="button"
+              whileTap={tapMotion}
+              onClick={() => setFocusMode(true)}
+              aria-label="Enter focus mode"
+              className="min-h-[44px] px-4 rounded-full bg-[var(--bg-surface)] text-[var(--ink-primary)] text-[14px] font-medium inline-flex items-center gap-1.5 hover:opacity-85 cursor-pointer transition-opacity"
+            >
+              <Maximize2 className="w-4 h-4 text-[var(--accent-primary)]" />
+              <span>Focus</span>
+            </motion.button>
             <Link
               href={`/units/${Math.max(1, unit.id - 1)}`}
               aria-label="Previous unit"
-              className="h-9 w-9 rounded-full bg-[var(--bg-surface)] inline-flex items-center justify-center hover:bg-[#e3ddd2] transition-colors"
+              className="h-11 w-11 rounded-full bg-[var(--bg-surface)] inline-flex items-center justify-center hover:opacity-85 transition-opacity"
             >
               <ChevronLeft className="w-4 h-4" />
             </Link>
             <Link
               href={`/units/${Math.min(30, unit.id + 1)}`}
               aria-label="Next unit"
-              className="h-9 w-9 rounded-full bg-[var(--bg-surface)] inline-flex items-center justify-center hover:bg-[#e3ddd2] transition-colors"
+              className="h-11 w-11 rounded-full bg-[var(--bg-surface)] inline-flex items-center justify-center hover:opacity-85 transition-opacity"
             >
               <ChevronRight className="w-4 h-4" />
             </Link>
@@ -150,20 +162,67 @@ export default function UnitDetailPage({
         </div>
       </header>
 
-      <StudyDeskLayout
-        unitId={unit.id}
-        partId={activePartId}
-        stepNumber={activePartIdx + 1}
-        totalSteps={UNIT_PARTS.length}
-        stepTitle={activePartMeta.title}
-        slideDir={slideDir}
+      <FocusModeShell
+        active={focusMode}
+        onExit={() => setFocusMode(false)}
+        progressLabel={`${unit.code} · Step ${activePartIdx + 1} of ${UNIT_PARTS.length} · ${activePartMeta.title}`}
+        bottomBar={
+          <div className="flex items-center justify-between gap-2">
+            <motion.button
+              type="button"
+              whileTap={tapMotion}
+              disabled={activePartIdx <= 0}
+              onClick={() => selectPart(UNIT_PARTS[Math.max(0, activePartIdx - 1)].id)}
+              className="min-h-[44px] px-4 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[15px] font-medium text-[var(--ink-primary)] inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+              <span>Prev</span>
+            </motion.button>
+            <motion.button
+              type="button"
+              whileTap={tapMotion}
+              disabled={!isPartDone && !currentActivity.ready}
+              onClick={() => markPartComplete(unit.id, activePartMeta.id, !isPartDone)}
+              className={`min-h-[44px] px-5 rounded-full text-[15px] font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40 ${
+                isPartDone
+                  ? "bg-[var(--bg-accent-tint)] text-[var(--accent-primary)]"
+                  : "bg-[var(--accent-primary)] text-[var(--ink-on-accent)]"
+              }`}
+            >
+              <Check className="w-4 h-4" />
+              <span>{isPartDone ? "Completed" : "Mark done"}</span>
+            </motion.button>
+            <motion.button
+              type="button"
+              whileTap={tapMotion}
+              disabled={activePartIdx >= UNIT_PARTS.length - 1}
+              onClick={() =>
+                selectPart(UNIT_PARTS[Math.min(UNIT_PARTS.length - 1, activePartIdx + 1)].id)
+              }
+              className="min-h-[44px] px-4 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[15px] font-medium text-[var(--ink-primary)] inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer"
+            >
+              <span>Next</span>
+              <ChevronRight className="w-4 h-4" />
+            </motion.button>
+          </div>
+        }
       >
-        <SessionPartRenderer
+        <StudyDeskLayout
           unitId={unit.id}
           partId={activePartId}
-          onStatusChange={handleStatusChange}
-        />
-      </StudyDeskLayout>
+          stepNumber={activePartIdx + 1}
+          totalSteps={UNIT_PARTS.length}
+          stepTitle={activePartMeta.title}
+          slideDir={slideDir}
+          compact={focusMode}
+        >
+          <SessionPartRenderer
+            unitId={unit.id}
+            partId={activePartId}
+            onStatusChange={handleStatusChange}
+          />
+        </StudyDeskLayout>
+      </FocusModeShell>
 
       <footer className="border-t border-[var(--border-subtle)] pt-6 grid gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2 text-[15px] text-[var(--ink-muted)]">

@@ -20,6 +20,7 @@ import {
   VolumeX,
 } from "lucide-react";
 import { RollingCounter } from "@/components/RollingCounter";
+import { FocusModeShell } from "@/components/FocusModeShell";
 import {
   PartActivityStatus,
   SessionPartRenderer,
@@ -115,6 +116,7 @@ export default function StudySessionPage() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [slideDir, setSlideDir] = useState<1 | -1>(1);
   const [partsMenuOpen, setPartsMenuOpen] = useState(false);
+  const [focusOverlay, setFocusOverlay] = useState(false);
   const [activityMap, setActivityMap] = useState<Partial<Record<UnitPartId, PartActivityStatus>>>({});
   const [reflectionText, setReflectionText] = useState("");
   const [reflectionSaved, setReflectionSaved] = useState(false);
@@ -420,6 +422,17 @@ export default function StudySessionPage() {
                   <RollingCounter value={displayClock} />
                   {session.isPaused && <span className="text-[13px] font-medium">Paused</span>}
                 </div>
+
+                <motion.button
+                  type="button"
+                  whileTap={tapMotion}
+                  onClick={() => setFocusOverlay(true)}
+                  aria-label="Enter focus mode"
+                  className="min-h-[36px] px-3 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[14px] font-medium text-[var(--ink-primary)] inline-flex items-center gap-1.5 hover:border-[var(--accent-primary)] cursor-pointer transition-colors"
+                >
+                  <Maximize2 className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
+                  <span className="hidden sm:inline">Focus</span>
+                </motion.button>
 
                 <motion.button
                   type="button"
@@ -752,20 +765,72 @@ export default function StudySessionPage() {
                 </div>
               )}
 
-              <StudyDeskLayout
-                unitId={activeUnit.id}
-                partId={session.activePartId}
-                stepNumber={activePartIdx + 1}
-                totalSteps={UNIT_PARTS.length}
-                stepTitle={activePartMeta.title}
-                slideDir={slideDir}
+              <FocusModeShell
+                active={focusOverlay}
+                onExit={() => setFocusOverlay(false)}
+                progressLabel={`${activeUnit.code} · Step ${activePartIdx + 1} of ${UNIT_PARTS.length} · ${activePartMeta.title}`}
+                timerLabel={displayClock}
+                bottomBar={
+                  <div className="flex items-center justify-between gap-2">
+                    <motion.button
+                      type="button"
+                      whileTap={tapMotion}
+                      disabled={activePartIdx <= 0}
+                      onClick={() =>
+                        handleSelectPart(UNIT_PARTS[Math.max(0, activePartIdx - 1)].id)
+                      }
+                      className="min-h-[44px] px-4 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[15px] font-medium text-[var(--ink-primary)] inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                      <span>Prev</span>
+                    </motion.button>
+                    <motion.button
+                      type="button"
+                      whileTap={tapMotion}
+                      disabled={!isPartDone && !currentActivity.ready}
+                      onClick={handleToggleMarkPartDone}
+                      className={`min-h-[44px] px-5 rounded-full text-[15px] font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40 ${
+                        isPartDone
+                          ? "bg-[var(--bg-accent-tint)] text-[var(--accent-primary)]"
+                          : "bg-[var(--accent-primary)] text-[var(--ink-on-accent)]"
+                      }`}
+                    >
+                      <Check className="w-4 h-4" />
+                      <span>{isPartDone ? "Completed" : "Mark done"}</span>
+                    </motion.button>
+                    <motion.button
+                      type="button"
+                      whileTap={tapMotion}
+                      disabled={activePartIdx >= UNIT_PARTS.length - 1}
+                      onClick={() =>
+                        handleSelectPart(
+                          UNIT_PARTS[Math.min(UNIT_PARTS.length - 1, activePartIdx + 1)].id
+                        )
+                      }
+                      className="min-h-[44px] px-4 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[15px] font-medium text-[var(--ink-primary)] inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer"
+                    >
+                      <span>Next</span>
+                      <ChevronRight className="w-4 h-4" />
+                    </motion.button>
+                  </div>
+                }
               >
-                <SessionPartRenderer
+                <StudyDeskLayout
                   unitId={activeUnit.id}
                   partId={session.activePartId}
-                  onStatusChange={handleStatusChange}
-                />
-              </StudyDeskLayout>
+                  stepNumber={activePartIdx + 1}
+                  totalSteps={UNIT_PARTS.length}
+                  stepTitle={activePartMeta.title}
+                  slideDir={slideDir}
+                  compact={focusOverlay}
+                >
+                  <SessionPartRenderer
+                    unitId={activeUnit.id}
+                    partId={session.activePartId}
+                    onStatusChange={handleStatusChange}
+                  />
+                </StudyDeskLayout>
+              </FocusModeShell>
 
               <footer className="border-t border-[#e6dfd4] pt-6 grid gap-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[15px] text-[#5c5852]">

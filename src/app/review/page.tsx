@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, CheckCircle2, RotateCcw } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Maximize2, RotateCcw } from "lucide-react";
+import { FocusModeShell } from "@/components/FocusModeShell";
 import { ILLUSTRATIONS } from "@/lib/illustrations";
 import { ALL_30_UNITS_META, getUnitVocab } from "@/lib/units-data";
 import { WordReviewRecord } from "@/lib/study-metrics";
@@ -59,6 +60,8 @@ export default function ReviewPage() {
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [sessionReviewed, setSessionReviewed] = useState(0);
+  const [focusMode, setFocusMode] = useState(false);
+  const touchStartXRef = useRef<number | null>(null);
 
   const tapMotion = prefersReducedMotion ? undefined : { scale: 0.97 };
 
@@ -132,19 +135,34 @@ export default function ReviewPage() {
     [current, recordWordReview, practiceAllStudied]
   );
 
+  const moveCard = useCallback(
+    (delta: 1 | -1) => {
+      if (deck.length <= 1) return;
+      setFlipped(false);
+      setIndex((i) => (i + delta + deck.length) % deck.length);
+    },
+    [deck.length]
+  );
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.code === "Space" && current && !done) {
         e.preventDefault();
         setFlipped((f) => !f);
+      } else if (e.key === "ArrowRight" && current && !done) {
+        e.preventDefault();
+        moveCard(1);
+      } else if (e.key === "ArrowLeft" && current && !done) {
+        e.preventDefault();
+        moveCard(-1);
       } else if (flipped && ["1", "2", "3", "4"].includes(e.key) && current && !done) {
         rate(Number(e.key) as 1 | 2 | 3 | 4);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [flipped, current, done, rate]);
+  }, [flipped, current, done, rate, moveCard]);
 
   return (
     <motion.div
@@ -164,20 +182,34 @@ export default function ReviewPage() {
           </p>
         </div>
 
-        {studiedIds.length > 0 && metrics.dueCardsToday === 0 && !practiceAllStudied && (
-          <motion.button
-            type="button"
-            whileTap={tapMotion}
-            onClick={() => {
-              setPracticeAllStudied(true);
-              setIndex(0);
-              setFlipped(false);
-            }}
-            className="min-h-[40px] px-4 rounded-full bg-[var(--bg-surface)] text-[15px] font-medium text-[var(--ink-primary)] cursor-pointer"
-          >
-            Practice {studiedIds.length} studied word{studiedIds.length === 1 ? "" : "s"}
-          </motion.button>
-        )}
+        <div className="flex items-center gap-2">
+          {deck.length > 0 && !done && (
+            <motion.button
+              type="button"
+              whileTap={tapMotion}
+              onClick={() => setFocusMode(true)}
+              aria-label="Enter focus mode"
+              className="min-h-[44px] px-4 rounded-full bg-[var(--bg-surface)] text-[15px] font-medium text-[var(--ink-primary)] inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <Maximize2 className="w-4 h-4 text-[var(--accent-primary)]" />
+              <span>Focus</span>
+            </motion.button>
+          )}
+          {studiedIds.length > 0 && metrics.dueCardsToday === 0 && !practiceAllStudied && (
+            <motion.button
+              type="button"
+              whileTap={tapMotion}
+              onClick={() => {
+                setPracticeAllStudied(true);
+                setIndex(0);
+                setFlipped(false);
+              }}
+              className="min-h-[44px] px-4 rounded-full bg-[var(--bg-surface)] text-[15px] font-medium text-[var(--ink-primary)] cursor-pointer"
+            >
+              Practice {studiedIds.length} studied word{studiedIds.length === 1 ? "" : "s"}
+            </motion.button>
+          )}
+        </div>
       </header>
 
       {deck.length === 0 ? (
@@ -243,13 +275,80 @@ export default function ReviewPage() {
           </div>
         </div>
       ) : current ? (
+        <FocusModeShell
+          active={focusMode}
+          onExit={() => setFocusMode(false)}
+          progressLabel={`Card ${index + 1} of ${deck.length} · ${current.unitLabel}`}
+          bottomBar={
+            <div className="grid gap-2">
+              {!flipped ? (
+                <div className="flex items-center justify-between gap-2">
+                  <motion.button
+                    type="button"
+                    whileTap={tapMotion}
+                    disabled={deck.length <= 1}
+                    onClick={() => moveCard(-1)}
+                    aria-label="Previous card"
+                    className="min-h-[48px] px-4 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[15px] font-medium inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" /> Prev
+                  </motion.button>
+                  <motion.button
+                    type="button"
+                    whileTap={tapMotion}
+                    onClick={() => setFlipped(true)}
+                    className="min-h-[48px] flex-1 max-w-[240px] rounded-full bg-[var(--accent-primary)] text-[var(--ink-on-accent)] text-[16px] font-semibold cursor-pointer"
+                  >
+                    Reveal answer
+                  </motion.button>
+                  <motion.button
+                    type="button"
+                    whileTap={tapMotion}
+                    disabled={deck.length <= 1}
+                    onClick={() => moveCard(1)}
+                    aria-label="Next card"
+                    className="min-h-[48px] px-4 rounded-full bg-[var(--bg-card)] border border-[var(--border-subtle)] text-[15px] font-medium inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer"
+                  >
+                    Next <ChevronRight className="w-4 h-4" />
+                  </motion.button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-4 gap-2">
+                  {(
+                    [
+                      [1, "Again", intervals.again],
+                      [2, "Hard", intervals.hard],
+                      [3, "Good", intervals.good],
+                      [4, "Easy", intervals.easy],
+                    ] as const
+                  ).map(([q, label, interval]) => (
+                    <motion.button
+                      key={label}
+                      type="button"
+                      whileTap={tapMotion}
+                      onClick={() => rate(q)}
+                      className={`min-h-[52px] rounded-2xl border px-2 py-1.5 flex flex-col items-center justify-center cursor-pointer ${
+                        label === "Good"
+                          ? "bg-[var(--accent-primary)] text-[var(--ink-on-accent)] border-[var(--accent-primary)]"
+                          : "bg-[var(--bg-card)] text-[var(--ink-primary)] border-[var(--border-subtle)]"
+                      }`}
+                    >
+                      <span className="text-[14px] font-semibold">{label}</span>
+                      <span className="text-[12px] tabular-nums-ios opacity-80">{interval}</span>
+                    </motion.button>
+                  ))}
+                </div>
+              )}
+            </div>
+          }
+        >
         <div className="grid gap-6">
           <div className="flex items-center justify-between text-[15px] text-[var(--ink-muted)] tabular-nums-ios">
             <span>
               Card {index + 1} of {deck.length} ·{" "}
               <strong className="font-medium text-[var(--ink-primary)]">{current.unitLabel}</strong>
             </span>
-            <span className="hidden sm:inline">Space to flip · 1–4 to answer</span>
+            <span className="hidden sm:inline">Space to flip · ←/→ or swipe · 1–4 to answer</span>
           </div>
 
           <div className="perspective-1000">
@@ -257,13 +356,26 @@ export default function ReviewPage() {
               role="button"
               tabIndex={0}
               onClick={() => setFlipped((f) => !f)}
+              onTouchStart={(e) => {
+                touchStartXRef.current = e.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(e) => {
+                const startX = touchStartXRef.current;
+                touchStartXRef.current = null;
+                if (startX === null) return;
+                const endX = e.changedTouches[0]?.clientX ?? startX;
+                const delta = endX - startX;
+                if (Math.abs(delta) >= 48) {
+                  moveCard(delta < 0 ? 1 : -1);
+                }
+              }}
               onKeyDown={(e) => {
                 if (e.key === " " || e.key === "Enter") {
                   e.preventDefault();
                   setFlipped((f) => !f);
                 }
               }}
-              className="cursor-pointer outline-none"
+              className="cursor-pointer outline-none select-none"
             >
               <motion.div
                 animate={{ rotateY: flipped && !prefersReducedMotion ? 180 : 0 }}
@@ -331,6 +443,7 @@ export default function ReviewPage() {
             </div>
           </div>
 
+          {!focusMode && (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             {(
               [
@@ -363,7 +476,9 @@ export default function ReviewPage() {
               </motion.button>
             ))}
           </div>
+          )}
         </div>
+        </FocusModeShell>
       ) : null}
     </motion.div>
   );
