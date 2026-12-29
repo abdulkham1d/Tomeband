@@ -169,9 +169,10 @@ export default function SettingsPage() {
           </div>
         )}
 
-        <div className="grid sm:grid-cols-2 gap-2.5">
+        <div className={`grid gap-2.5 ${libraryAvailable ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
           {(
             [
+              "endless-rain",
               "gentle-rain",
               "heavy-rain",
               ...(libraryAvailable ? (["library"] as AmbientSoundChoice[]) : []),

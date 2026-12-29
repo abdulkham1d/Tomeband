@@ -11,7 +11,7 @@ import { UnitPartId } from "./unit-parts-data";
 
 export type ThemePreference = "system" | "light" | "dark";
 export type HighlightColor = "amber" | "sage" | "sky";
-export type AmbientSoundChoice = "gentle-rain" | "heavy-rain" | "library";
+export type AmbientSoundChoice = "endless-rain" | "gentle-rain" | "heavy-rain" | "library";
 export type SyncStatus = "local" | "syncing" | "synced" | "unsynced";
 
 export interface SoundSettings {
@@ -187,7 +187,9 @@ function normalizeSound(raw: unknown): SoundSettings {
   if (!raw || typeof raw !== "object") return { ...DEFAULT_SOUND_SETTINGS };
   const s = raw as { enabled?: unknown; choice?: unknown; volume?: unknown };
   let choice: AmbientSoundChoice = "gentle-rain";
-  if (s.choice === "heavy-rain") {
+  if (s.choice === "endless-rain") {
+    choice = "endless-rain";
+  } else if (s.choice === "heavy-rain") {
     choice = "heavy-rain";
   } else if (s.choice === "library") {
     choice = "library";
