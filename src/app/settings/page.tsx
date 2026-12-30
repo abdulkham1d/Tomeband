@@ -260,15 +260,13 @@ export default function SettingsPage() {
             Have a feature wish, improvement idea, or spotted a typo? Send it straight to our Telegram.
           </p>
         </div>
-        <motion.button
-          type="button"
-          whileTap={tapMotion}
-          onClick={() => window.dispatchEvent(new Event("tomeband:open-feedback"))}
-          className="min-h-[46px] px-5 rounded-full bg-[var(--bg-accent-tint)] border border-[var(--accent-primary)]/40 text-[15px] font-semibold text-[var(--accent-primary)] inline-flex items-center gap-2 hover:bg-[var(--accent-primary)] hover:text-[var(--ink-on-accent)] cursor-pointer transition-colors"
+        <Link
+          href="/feedback?from=/settings"
+          className="min-h-[46px] px-5 rounded-full bg-[var(--bg-accent-tint)] border border-[var(--accent-primary)]/40 text-[15px] font-semibold text-[var(--accent-primary)] inline-flex items-center gap-2 hover:bg-[var(--accent-primary)] hover:text-[var(--ink-on-accent)] transition-colors"
         >
           <MessageSquarePlus className="w-4 h-4" />
-          <span>Send suggestion</span>
-        </motion.button>
+          <span>Open feedback page</span>
+        </Link>
       </section>
 
       {/* Backup & Reset */}

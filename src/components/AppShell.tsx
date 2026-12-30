@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MotionConfig } from "motion/react";
@@ -20,7 +20,6 @@ import {
 } from "lucide-react";
 import { useStudy } from "@/lib/study-store";
 import { getAmbientTrackLabel } from "@/lib/ambient-sound";
-import { FeedbackModal } from "./FeedbackModal";
 
 export function BrandMark({ inverse = false }: { inverse?: boolean }) {
   return (
@@ -70,14 +69,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { config, metrics, authUser, syncStatus, soundStatus, retrySyncNow, resumeSoundFromGesture } =
     useStudy();
-  const [feedbackOpen, setFeedbackOpen] = useState(false);
-
-  // Allow any page (e.g. Settings) to open the shared feedback dialog
-  useEffect(() => {
-    const onOpenFeedback = () => setFeedbackOpen(true);
-    window.addEventListener("tomeband:open-feedback", onOpenFeedback);
-    return () => window.removeEventListener("tomeband:open-feedback", onOpenFeedback);
-  }, []);
+  const feedbackHref =
+    pathname && pathname !== "/feedback"
+      ? `/feedback?from=${encodeURIComponent(pathname)}`
+      : "/feedback";
 
   // Keep focused form controls visible above the virtual keyboard on phones
   useEffect(() => {
@@ -144,16 +139,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <BrandMark />
               </Link>
               <div className="flex items-center gap-1.5 sm:gap-2">
-                <button
-                  type="button"
-                  onClick={() => setFeedbackOpen(true)}
+                <Link
+                  href={feedbackHref}
                   aria-label="Send feedback or feature suggestion"
                   title="Suggest a feature or report an issue"
-                  className="min-h-[44px] min-w-[44px] px-2.5 sm:px-3.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)]/80 hover:border-[var(--accent-primary)]/50 hover:bg-[var(--bg-accent-tint)] text-[var(--ink-muted)] hover:text-[var(--accent-primary)] text-[14px] font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0"
+                  className="min-h-[44px] min-w-[44px] px-2.5 sm:px-3 rounded-full text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-surface)] text-[14px] font-medium inline-flex items-center justify-center gap-1.5 transition-colors shrink-0"
                 >
                   <MessageSquarePlus className="w-4 h-4" />
                   <span className="hidden sm:inline">Feedback</span>
-                </button>
+                </Link>
                 <ThemeToggleButton />
                 <Link
                   href={authUser || config.onboardingCompleted ? "/dashboard" : "/onboarding"}
@@ -171,7 +165,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           >
             {children}
           </main>
-          <FeedbackModal open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
         </div>
       </MotionConfig>
     );
@@ -211,6 +204,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     },
   ];
 
+  const feedbackActive = pathname === "/feedback";
   const profileActive = pathname === "/account";
   const settingsActive = pathname === "/settings";
 
@@ -270,16 +264,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <span className="hidden sm:inline">Not synced</span>
                 </button>
               )}
-              <button
-                type="button"
-                onClick={() => setFeedbackOpen(true)}
-                aria-label="Send feedback or feature suggestion"
+              <Link
+                href={feedbackHref}
+                aria-label="Feedback"
                 title="Suggest a feature or report an issue"
-                className="min-h-[44px] min-w-[44px] px-2.5 lg:px-3.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)]/75 hover:border-[var(--accent-primary)]/50 hover:bg-[var(--bg-accent-tint)] text-[var(--ink-muted)] hover:text-[var(--accent-primary)] text-[14px] font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0"
+                className={`min-h-[44px] min-w-[44px] px-2.5 lg:px-3 rounded-full text-[14px] font-medium inline-flex items-center justify-center gap-1.5 transition-colors shrink-0 ${
+                  feedbackActive
+                    ? "bg-[var(--bg-accent-tint)] text-[var(--accent-primary)] font-semibold"
+                    : "text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]"
+                }`}
               >
                 <MessageSquarePlus className="w-4 h-4" />
                 <span className="hidden lg:inline">Feedback</span>
-              </button>
+              </Link>
               <ThemeToggleButton />
               <Link
                 href="/account"
@@ -369,8 +366,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             );
           })}
         </nav>
-
-        <FeedbackModal open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
       </div>
     </MotionConfig>
   );
