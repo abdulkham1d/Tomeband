@@ -149,9 +149,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   onClick={() => setFeedbackOpen(true)}
                   aria-label="Send feedback or feature suggestion"
                   title="Suggest a feature or report an issue"
-                  className="h-11 w-11 rounded-full inline-flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer shrink-0"
+                  className="min-h-[44px] min-w-[44px] px-2.5 sm:px-3.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)]/80 hover:border-[var(--accent-primary)]/50 hover:bg-[var(--bg-accent-tint)] text-[var(--ink-muted)] hover:text-[var(--accent-primary)] text-[14px] font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0"
                 >
                   <MessageSquarePlus className="w-4 h-4" />
+                  <span className="hidden sm:inline">Feedback</span>
                 </button>
                 <ThemeToggleButton />
                 <Link
@@ -274,9 +275,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 onClick={() => setFeedbackOpen(true)}
                 aria-label="Send feedback or feature suggestion"
                 title="Suggest a feature or report an issue"
-                className="h-11 w-11 rounded-full inline-flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer shrink-0"
+                className="min-h-[44px] min-w-[44px] px-2.5 lg:px-3.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)]/75 hover:border-[var(--accent-primary)]/50 hover:bg-[var(--bg-accent-tint)] text-[var(--ink-muted)] hover:text-[var(--accent-primary)] text-[14px] font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0"
               >
                 <MessageSquarePlus className="w-4 h-4" />
+                <span className="hidden lg:inline">Feedback</span>
               </button>
               <ThemeToggleButton />
               <Link

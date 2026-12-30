@@ -2,6 +2,13 @@ import { NextResponse, type NextRequest } from "next/server";
 import { metric } from "@vercel/functions";
 
 type FeedbackCategory = "feature" | "improvement" | "bug" | "other";
+type FeedbackMood = "love" | "good" | "meh" | "";
+
+const MOOD_LABELS: Record<Exclude<FeedbackMood, "">, string> = {
+  love: "💚 Loving it",
+  good: "🙂 Helpful",
+  meh: "🤔 Needs work",
+};
 
 const CATEGORY_META: Record<FeedbackCategory, { emoji: string; label: string }> = {
   feature: { emoji: "💡", label: "Feature Idea" },
@@ -67,6 +74,8 @@ export async function POST(request: NextRequest) {
   }
 
   const category: FeedbackCategory = isValidCategory(body.category) ? body.category : "feature";
+  const mood: FeedbackMood =
+    body.mood === "love" || body.mood === "good" || body.mood === "meh" ? body.mood : "";
   const message = cleanText(body.message, 2000);
   const contact = cleanText(body.contact, 120);
   const page = cleanText(body.page, 120);
@@ -113,6 +122,7 @@ export async function POST(request: NextRequest) {
     "",
   ];
 
+  if (mood) lines.push(`<b>Feeling:</b> ${MOOD_LABELS[mood]}`);
   if (page) lines.push(`<b>Page:</b> <code>${escapeHtml(page)}</code>`);
   if (userName || userEmail) {
     const who = [userName, userEmail ? `(${userEmail})` : ""].filter(Boolean).join(" ");
