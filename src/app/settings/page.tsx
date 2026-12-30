@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { Download, Monitor, Moon, Play, Sun, Trash2, Volume2, VolumeX } from "lucide-react";
+import { Download, MessageSquarePlus, Monitor, Moon, Play, Sun, Trash2, Volume2, VolumeX } from "lucide-react";
 import { AmbientSoundChoice, ThemePreference, useStudy } from "@/lib/study-store";
 import { AMBIENT_TRACKS, checkLibrarySoundAvailable } from "@/lib/ambient-sound";
 
@@ -169,10 +169,9 @@ export default function SettingsPage() {
           </div>
         )}
 
-        <div className={`grid gap-2.5 ${libraryAvailable ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
+        <div className="grid sm:grid-cols-2 gap-2.5">
           {(
             [
-              "endless-rain",
               "gentle-rain",
               "heavy-rain",
               ...(libraryAvailable ? (["library"] as AmbientSoundChoice[]) : []),
@@ -250,6 +249,25 @@ export default function SettingsPage() {
           className="min-h-[44px] px-4 rounded-full bg-[var(--bg-surface)] text-[15px] font-medium text-[var(--ink-primary)] cursor-pointer"
         >
           {config.streakFreeze ? "On" : "Off"}
+        </motion.button>
+      </section>
+
+      {/* Suggestions & Feedback */}
+      <section className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-subtle)] pt-7">
+        <div className="grid gap-1 max-w-[46ch]">
+          <h2 className="text-[20px] font-semibold">Suggestions &amp; feedback</h2>
+          <p className="text-[16px] text-[var(--ink-muted)]">
+            Have a feature wish, improvement idea, or spotted a typo? Send it straight to our Telegram.
+          </p>
+        </div>
+        <motion.button
+          type="button"
+          whileTap={tapMotion}
+          onClick={() => window.dispatchEvent(new Event("tomeband:open-feedback"))}
+          className="min-h-[46px] px-5 rounded-full bg-[var(--bg-accent-tint)] border border-[var(--accent-primary)]/40 text-[15px] font-semibold text-[var(--accent-primary)] inline-flex items-center gap-2 hover:bg-[var(--accent-primary)] hover:text-[var(--ink-on-accent)] cursor-pointer transition-colors"
+        >
+          <MessageSquarePlus className="w-4 h-4" />
+          <span>Send suggestion</span>
         </motion.button>
       </section>
 
